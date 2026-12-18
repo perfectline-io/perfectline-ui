@@ -18,6 +18,7 @@ import { transform } from "lightningcss";
 import { tailwindCss } from "../src/tailwind/adapter.ts";
 import { themeCss } from "../src/tokens/theme-css.ts";
 import { tokensJson } from "../src/tokens/tokens-json.ts";
+import { writeAgentFiles } from "./agent-guide.ts";
 
 const ROOT = join(import.meta.dir, "..");
 const FINAL = join(ROOT, "dist");
@@ -191,6 +192,9 @@ async function buildInto(): Promise<void> {
     });
     if (!r.success) throw new AggregateError(r.logs, "JS build failed");
   }
+
+  // The guide for agents (AGENTS.md), the docs pages, a search index and the icons `pl-ui show/search/icon` read.
+  writeAgentFiles(ROOT, DIST);
 
   // Registry and CLI, when present.
   if (existsSync(join(ROOT, "scripts/registry.ts"))) {

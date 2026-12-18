@@ -1,0 +1,19 @@
+## Page recipes
+
+Block ids in page order. A slash means "one of these"; brackets mean optional. `pl-ui show ID` prints a block, `pl-ui search WORDS` finds others.
+
+- **Landing page (product or dev tool)**: [`banner-announcement`] → `header-simple` / `header-centered` → one hero: `hero-split-window` (an app), `hero-split-code` (a dev tool with an install command), `hero-centered-frame`, `hero-split-signup`, `hero-minimal` → [`logos-row`] → `feature-icon-tiles` / `feature-grid-icons` → one or two deeper features: `feature-split-window`, `feature-split-code`, `feature-tabs`, `bento-platform`, `feature-steps` → [`stats-tiles` / `testimonial-grid`] → `pricing-three-tiers` → `faq-accordion-centered` → `cta-dark-panel` / `cta-checklist` → `footer-columns` / `footer-cta`. Add a theme switch (markup below) to the header's end or the footer.
+- **Pricing page**: header → `hero-minimal` → `pricing-three-tiers` / `pricing-two-tiers` / `pricing-single-price` → `pricing-compare-table` → `faq-offset` → `cta-justified` → footer.
+- **About, blog, contact**: header → `hero-minimal` → `stats-split` / `team-grid` / `blog-post-list` / `contact-split-form` → [`newsletter-split`] → footer.
+- **Dashboard**: `shell-sidebar` (or `shell-stacked` for a few top-level pages); in its `<main>`: `heading-breadcrumbs` / `heading-stats` → `dashboard-stats` → `dashboard-charts` → `table-logs` / `dashboard-activity` / `dashboard-usage`. `dashboard-charts` lays two chart cards out as 2fr + 1fr; keep both, or when you keep one, take it out of `dashboard-charts` into a plain `<div class="page">` so it spans the width.
+- **List page in the app**: shell → `heading-tabs` (or a `page-head`) → `list-filtered` / `table-selectable` / `table-row-actions` / `list-deployments` / `list-projects`; empty and loading: `empty-first-run`, `empty-no-results`, `table-states`.
+- **Detail page in the app**: shell → `detail-deployment` / `detail-domain` → [`list-timeline`]; list and detail side by side: `shell-two-pane`.
+- **Settings**: shell → `heading-tabs` → `settings-profile` / `form-sections` → `settings-team-members` → `settings-danger-zone`; confirmation: `modal-confirm-delete`; new item: `form-create-project`.
+- **Sign in and onboarding**: `auth-sign-in` / `auth-sign-up` / `auth-verify-code` (no shell); first run: `onboarding-setup-steps`, `empty-first-run`; alerts: `notification-banners`, `notification-panel`.
+- **Docs page**: `docs-shell`, then inside `doc-main`: the inner part of `docs-page-header` → the article (`.prose`: headings, paragraphs, `code-block` figures, `docs-code-group` for one sample in several languages, `docs-callouts` for notes and warnings, `docs-params` / `docs-api-endpoint` for API reference) → the inner part of `docs-pager` → [`docs-feedback`]. Docs home: `docs-guide-cards`, `docs-quickstart`. Search: `docs-search` (⌘K with `command.js`). Changelog: `docs-changelog`.
+- **Course landing**: header → `course-hero` → `course-syllabus` → `course-instructor` → `course-pricing` → `faq-accordion-centered` → footer.
+- **Learning pages**: `course-progress` (the learner's overview), `lesson-layout` (a lesson, with `lesson-quiz` inside it), `lesson-complete`.
+- **Shop home**: `store-header-search` → [`promo-band`] → `category-tiles` → `product-grid-quick-add` → `promo-incentives` → `store-footer-newsletter`.
+- **Category page**: store header → `category-header-sort` → `category-filter-sidebar` (or `product-grid-swatches` / `product-list-rows` without filters) → store footer.
+- **Product page**: store header → `product-detail-gallery` / `product-detail-tabs` → `reviews-summary-list` → `product-related-row` → store footer; [`product-quick-view`] from a grid.
+- **Cart and checkout**: `cart-drawer` (from the header) or `cart-page` → `checkout-form-summary` → `order-confirmation`; account: `order-history-list`.
