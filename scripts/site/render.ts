@@ -124,6 +124,8 @@ export interface Rendered {
 export function renderDoc(body: string, file: string, kind: string, idPrefix: string): Rendered {
   const headings: Heading[] = [];
   const used = new Set<string>();
+  // A table's region is named after the heading above it ("Classes"), so a screen reader can tell them apart.
+  let lastHeading = "";
   const md = new Marked({ gfm: true });
   md.use({
     renderer: {
@@ -132,7 +134,9 @@ export function renderDoc(body: string, file: string, kind: string, idPrefix: st
         let id = slugify(inner);
         while (used.has(id)) id = `${id}-x`;
         used.add(id);
-        if (t.depth === 2 || t.depth === 3) headings.push({ depth: t.depth, id, text: inner.replace(/<[^>]+>/g, "") });
+        const text = inner.replace(/<[^>]+>/g, "");
+        lastHeading = text;
+        if (t.depth === 2 || t.depth === 3) headings.push({ depth: t.depth, id, text });
         return `<h${t.depth} id="${id}">${inner}</h${t.depth}>\n`;
       },
       code(t: Tokens.Code) {
@@ -143,7 +147,7 @@ export function renderDoc(body: string, file: string, kind: string, idPrefix: st
         const cell = (c: Tokens.TableCell) => this.parser.parseInline(c.tokens);
         const head = `<tr>${t.header.map((c) => `<th>${cell(c)}</th>`).join("")}</tr>`;
         const rows = t.rows.map((r) => `<tr>${r.map((c) => `<td>${cell(c)}</td>`).join("")}</tr>`).join("\n");
-        return `<div class="table-wrap site-table" tabindex="0" role="region" aria-label="Table"><table class="table table-compact"><thead>${head}</thead><tbody>${rows}</tbody></table></div>\n`;
+        return `<div class="table-wrap site-table" tabindex="0" role="region" aria-label="${(lastHeading || "Table").replaceAll('"', "&quot;")}"><table class="table table-compact"><thead>${head}</thead><tbody>${rows}</tbody></table></div>\n`;
       },
     },
   });

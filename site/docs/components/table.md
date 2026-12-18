@@ -6,10 +6,12 @@ module: table
 
 Use a table when people compare rows across the same columns. Put it in `.table-wrap` so a wide table scrolls inside its frame instead of widening the page, and right-align number columns with `.num`.
 
+A wrapper that can scroll also needs `tabindex="0" role="region" aria-label="…"`: then people on a keyboard can focus it and scroll it with the arrow keys, and screen readers announce it by name. Every example below has them.
+
 ## Default
 
 ```html preview
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Invoices">
   <table class="table">
     <thead>
       <tr><th>Invoice</th><th>Customer</th><th>Status</th><th>Date</th><th class="num">Amount</th></tr>
@@ -26,7 +28,7 @@ Use a table when people compare rows across the same columns. Put it in `.table-
 ## Compact, zebra and hover
 
 ```html preview
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Endpoints">
   <table class="table table-compact table-zebra table-hover">
     <thead>
       <tr><th>Endpoint</th><th>Region</th><th class="num">Requests</th><th class="num">p95</th><th class="num">Errors</th></tr>
@@ -46,7 +48,7 @@ Use a table when people compare rows across the same columns. Put it in `.table-
 Give the wrapper a height and `.table-pin-head` keeps the header row in view while the body scrolls.
 
 ```html preview
-<div class="table-wrap" style="max-height: 12rem">
+<div class="table-wrap" style="max-height: 12rem" tabindex="0" role="region" aria-label="Members">
   <table class="table table-compact table-pin-head">
     <thead><tr><th>Member</th><th>Role</th><th class="num">Seats</th></tr></thead>
     <tbody>
@@ -66,7 +68,7 @@ Give the wrapper a height and `.table-pin-head` keeps the header row in view whi
 
 | Class | What it does |
 |---|---|
-| `table-wrap` | The frame: border, corners, a surface fill, and sideways scrolling inside itself |
+| `table-wrap` | The frame: border, corners, a surface fill, and sideways scrolling inside itself; add `tabindex="0" role="region" aria-label` so the keyboard can reach it |
 | `table` | Full width, hairlines between rows, muted header; cells don't wrap |
 | `num` | On a `th` or `td`: right-aligned tabular numbers |
 | `table-compact` | Tighter rows and UI-size text |

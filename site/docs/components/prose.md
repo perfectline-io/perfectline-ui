@@ -53,3 +53,7 @@ Wrap rendered Markdown in `.prose` (or `.prose prose-sm` for dense docs) inside 
 |---|---|
 | `prose` | 16px body, 24px between blocks, 64px above `h2`, 40px above `h3`, headings close to their text |
 | `prose-sm` | 14px body with tighter gaps, for dense docs |
+
+## Tables in prose
+
+On phones a bare `<table>` in `.prose` scrolls sideways inside itself, so a wide one never widens the page. A scrolling element needs keyboard focus to be usable without a pointer, so where your Markdown renderer lets you, wrap each table in `<div class="table-wrap" tabindex="0" role="region" aria-label="…">` (and give the table `class="table"` for the framed look): the wrapper takes focus and scrolls, and the table inside it stops scrolling on its own. This site does that for every Markdown table.

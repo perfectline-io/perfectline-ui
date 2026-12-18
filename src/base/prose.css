@@ -127,8 +127,12 @@
     inline-size: 100%;
     font-size: var(--text-sm);
     line-height: 1.5;
-    /* On phones a wide table scrolls inside itself instead of widening the page. */
-    @media (width < 40rem) {
+  }
+  /* On phones a bare table scrolls inside itself instead of widening the page. Where you can, wrap it in
+     <div class="table-wrap" tabindex="0" role="region" aria-label="…"> instead: that wrapper takes keyboard focus,
+     so it can be scrolled without a pointer, and the table inside it no longer scrolls on its own. */
+  @media (width < 40rem) {
+    .prose :where(table:not(.table-wrap > table)) {
       display: block;
       overflow-x: auto;
     }
