@@ -1,0 +1,16 @@
+{
+  "gzip": {
+    "perfectline-ui.css": 48000,
+    "tokens.css": 3500,
+    "base.css": 3000,
+    "core.css": 700,
+    "components.css": 22000,
+    "motion.css": 3000,
+    "charts.css": 3000,
+    "components/*.css": 1800,
+    "motion/*.css": 1200,
+    "charts/*.css": 1500,
+    "blocks/*/*/block.css": 1500,
+    "js/*.js": 1200
+  }
+}
