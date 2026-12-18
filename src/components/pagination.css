@@ -1,6 +1,6 @@
 /* Pagination: <nav class="pagination" aria-label="Pagination"> with .page-link items; the current one has
-   aria-current="page". Where there is nowhere to go (Previous on page 1), use a <span class="page-link"> (or a
-   disabled <button>): it is dimmed. .pagination-info holds "Showing 1–20 of 248" and pushes the links to the end. */
+   aria-current="page". Where there is nowhere to go (Previous on page 1), use a <span class="page-link" aria-disabled="true">
+   (or a disabled <button>): it is dimmed, and aria-disabled marks the dim text as inactive. .pagination-info holds "Showing 1–20 of 248" and pushes the links to the end. */
 @layer components {
   .pagination {
     display: flex;

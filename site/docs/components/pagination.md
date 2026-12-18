@@ -34,7 +34,7 @@ Use numbered pages for tables and search results people scan; use previous and n
 
 ```html preview
 <nav class="pagination" aria-label="Pagination">
-  <span class="page-link">{{icon:chevron-left}}Previous</span>
+  <span class="page-link" aria-disabled="true">{{icon:chevron-left}}Previous</span>
   <a class="page-link" href="?page=1" aria-current="page">1</a>
   <a class="page-link" href="?page=2">2</a>
   <a class="page-link" href="?page=3">3</a>
@@ -47,6 +47,6 @@ Use numbered pages for tables and search results people scan; use previous and n
 | Class | What it does |
 |---|---|
 | `pagination` | The row; wraps when it runs out of room |
-| `page-link` | A page number or previous/next link; `aria-current="page"` marks the current one. On a `<span>` (nowhere to go, like Previous on page 1) or a disabled `<button type="button">` it is dimmed |
+| `page-link` | A page number or previous/next link; `aria-current="page"` marks the current one. On a `<span aria-disabled="true">` (nowhere to go, like Previous on page 1) or a disabled `<button type="button">` it is dimmed; `aria-disabled` tells assistive tech and contrast checkers that the dim text is inactive |
 | `page-gap` | The ellipsis between ranges |
 | `pagination-info` | Muted text at the start ("Showing 21–40 of 248") that pushes the links to the end |
