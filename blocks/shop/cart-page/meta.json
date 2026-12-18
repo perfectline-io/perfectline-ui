@@ -1,0 +1,9 @@
+{
+  "id": "cart-page",
+  "group": "shop",
+  "family": "cart",
+  "title": "Cart page with summary",
+  "description": "Full cart page: line items with picture, variant, unit or sale price, stock or made-to-order line, a quantity stepper, line total and remove, beside a sticky order summary with subtotal, shipping, estimated tax and total that add up. The summary follows the items on phones.",
+  "uses": ["button", "input", "badge", "frame"],
+  "tags": ["cart", "summary", "quantity", "totals", "two-column"]
+}

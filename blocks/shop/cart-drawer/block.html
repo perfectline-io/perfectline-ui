@@ -1,0 +1,79 @@
+<div class="cart-stage">
+  <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">
+    <div class="modal-header">
+      <h2 class="modal-title" id="cart-drawer-title">Your cart <span class="muted tabular">(4)</span></h2>
+    </div>
+    <button class="btn btn-ghost btn-square btn-sm modal-close" type="button" aria-label="Close cart">{{icon:x}}</button>
+    <div class="modal-body">
+      <div class="cart-ship">
+        <p>You are <strong class="tabular">$8.00</strong> away from free shipping.</p>
+        <progress class="progress progress-accent" value="112" max="120" aria-label="Spent toward free shipping">$112 of $120</progress>
+      </div>
+      <ul class="cart-lines">
+        <li class="cart-line">
+          <div class="ph" style="--ratio: 1"></div>
+          <div class="cart-line-info">
+            <div class="cart-line-top">
+              <h3 class="cart-line-name"><a href="/products/ridge-stoneware-mug">Ridge stoneware mug</a></h3>
+              <p class="cart-line-price">$56.00</p>
+            </div>
+            <p class="cart-line-note">Chalk · 12 oz · $28.00 each</p>
+            <div class="cart-line-actions">
+              <div class="join cart-qty">
+                <button class="btn btn-sm btn-square" type="button" aria-label="One fewer Ridge stoneware mug">{{icon:minus}}</button>
+                <input class="input input-sm" type="number" name="quantity" value="2" min="0" max="12" inputmode="numeric" aria-label="Quantity of Ridge stoneware mug">
+                <button class="btn btn-sm btn-square" type="button" aria-label="One more Ridge stoneware mug">{{icon:plus}}</button>
+              </div>
+              <button class="btn btn-ghost btn-sm" type="button">Remove<span class="sr-only"> Ridge stoneware mug</span></button>
+            </div>
+          </div>
+        </li>
+        <li class="cart-line">
+          <div class="ph" style="--ratio: 1"></div>
+          <div class="cart-line-info">
+            <div class="cart-line-top">
+              <h3 class="cart-line-name"><a href="/products/washed-linen-napkins-set-of-4">Washed linen napkins, set of 4</a></h3>
+              <p class="cart-line-price">$38.00</p>
+            </div>
+            <p class="cart-line-note">Oat</p>
+            <div class="cart-line-actions">
+              <div class="join cart-qty">
+                <button class="btn btn-sm btn-square" type="button" aria-label="One fewer Washed linen napkins, set of 4">{{icon:minus}}</button>
+                <input class="input input-sm" type="number" name="quantity" value="1" min="0" max="12" inputmode="numeric" aria-label="Quantity of Washed linen napkins, set of 4">
+                <button class="btn btn-sm btn-square" type="button" aria-label="One more Washed linen napkins, set of 4">{{icon:plus}}</button>
+              </div>
+              <button class="btn btn-ghost btn-sm" type="button">Remove<span class="sr-only"> Washed linen napkins, set of 4</span></button>
+            </div>
+          </div>
+        </li>
+        <li class="cart-line">
+          <div class="ph" style="--ratio: 1"></div>
+          <div class="cart-line-info">
+            <div class="cart-line-top">
+              <h3 class="cart-line-name"><a href="/products/beeswax-taper-candles-pair">Beeswax taper candles, pair</a></h3>
+              <p class="cart-line-price">$18.00</p>
+            </div>
+            <p class="cart-line-note">Natural</p>
+            <div class="cart-line-actions">
+              <div class="join cart-qty">
+                <button class="btn btn-sm btn-square" type="button" aria-label="One fewer Beeswax taper candles, pair">{{icon:minus}}</button>
+                <input class="input input-sm" type="number" name="quantity" value="1" min="0" max="12" inputmode="numeric" aria-label="Quantity of Beeswax taper candles, pair">
+                <button class="btn btn-sm btn-square" type="button" aria-label="One more Beeswax taper candles, pair">{{icon:plus}}</button>
+              </div>
+              <button class="btn btn-ghost btn-sm" type="button">Remove<span class="sr-only"> Beeswax taper candles, pair</span></button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="cart-drawer-foot">
+      <dl class="cart-drawer-sum">
+        <dt>Subtotal</dt>
+        <dd class="tabular">$112.00</dd>
+      </dl>
+      <p class="hint">Shipping and tax are worked out at checkout.</p>
+      <a class="btn btn-primary btn-block" href="/checkout">Check out</a>
+      <a class="btn btn-ghost btn-block" href="/cart">View cart</a>
+    </div>
+  </div>
+</div>

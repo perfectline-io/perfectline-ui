@@ -1,0 +1,95 @@
+<section class="section-sm">
+  <div class="contain">
+    <h1 class="checkout-title">Checkout</h1>
+    <div class="checkout-layout">
+      <details class="checkout-summary">
+        <summary class="checkout-toggle">{{icon:shopping-bag}}<span>Order summary</span><span class="checkout-toggle-total">$148.09</span>{{icon:chevron-down}}</summary>
+        <div class="checkout-panel">
+          <h2 class="subheading checkout-panel-title">Order summary</h2>
+          <ul class="checkout-items">
+            <li class="checkout-item">
+              <span class="checkout-thumb"><span class="ph" style="--ratio: 1"></span><span class="checkout-count"><span class="sr-only">Quantity </span>1</span></span>
+              <span class="checkout-item-text"><span class="checkout-item-name">Speckled bud vase</span><span class="checkout-item-note">Moss</span></span>
+              <span class="checkout-item-price">$34.00</span>
+            </li>
+            <li class="checkout-item">
+              <span class="checkout-thumb"><span class="ph" style="--ratio: 1"></span><span class="checkout-count"><span class="sr-only">Quantity </span>2</span></span>
+              <span class="checkout-item-text"><span class="checkout-item-name">Washed linen napkins, set of 4</span><span class="checkout-item-note">Oat</span></span>
+              <span class="checkout-item-price">$76.00</span>
+            </li>
+            <li class="checkout-item">
+              <span class="checkout-thumb"><span class="ph" style="--ratio: 1"></span><span class="checkout-count"><span class="sr-only">Quantity </span>1</span></span>
+              <span class="checkout-item-text"><span class="checkout-item-name">Brass candle holder</span><span class="checkout-item-note">Brass</span></span>
+              <span class="checkout-item-price">$42.00</span>
+            </li>
+          </ul>
+          <form class="join checkout-code" action="/checkout/code" method="post">
+            <input class="input" type="text" name="code" placeholder="Discount or gift card code" aria-label="Discount or gift card code">
+            <button class="btn" type="submit">Apply</button>
+          </form>
+          <dl class="checkout-totals">
+            <div><dt>Subtotal</dt><dd>$152.00</dd></div>
+            <div><dt>Discount <span class="chip">WELCOME10<button type="button" aria-label="Remove code WELCOME10">{{icon:x}}</button></span></dt><dd>−$15.20</dd></div>
+            <div><dt>Shipping</dt><dd>Free</dd></div>
+            <div><dt>Tax</dt><dd>$11.29</dd></div>
+            <div class="checkout-total"><dt>Total</dt><dd><span class="checkout-currency">USD</span> $148.09</dd></div>
+          </dl>
+        </div>
+      </details>
+
+      <form class="checkout-form" action="/checkout/pay" method="post">
+        <fieldset class="fieldset checkout-step">
+          <legend class="legend">Contact</legend>
+          <div class="field">
+            <label class="label" for="co-email">Email</label>
+            <input class="input" id="co-email" type="email" name="email" autocomplete="email" value="maya.chen@example.com" required>
+          </div>
+          <label class="field-row"><input class="checkbox" type="checkbox" name="news" checked><span>Email me about new pieces and restocks</span></label>
+        </fieldset>
+
+        <fieldset class="fieldset checkout-step">
+          <legend class="legend">Shipping address</legend>
+          <div class="form-grid">
+            <div class="field"><label class="label" for="co-first">First name</label><input class="input" id="co-first" name="first" autocomplete="given-name" value="Maya" required></div>
+            <div class="field"><label class="label" for="co-last">Last name</label><input class="input" id="co-last" name="last" autocomplete="family-name" value="Chen" required></div>
+            <div class="field field-full"><label class="label" for="co-street">Address</label><input class="input" id="co-street" name="street" autocomplete="address-line1" value="2417 NE Alberta St" required></div>
+            <div class="field field-full"><label class="label" for="co-unit">Apartment, suite <span class="muted">(optional)</span></label><input class="input" id="co-unit" name="unit" autocomplete="address-line2"></div>
+            <div class="field"><label class="label" for="co-city">City</label><input class="input" id="co-city" name="city" autocomplete="address-level2" value="Portland" required></div>
+            <div class="field"><label class="label" for="co-state">State</label>
+              <select class="select" id="co-state" name="state" autocomplete="address-level1">
+                <option>California</option>
+                <option selected>Oregon</option>
+                <option>Washington</option>
+              </select>
+            </div>
+            <div class="field"><label class="label" for="co-zip">ZIP code</label><input class="input" id="co-zip" name="zip" autocomplete="postal-code" inputmode="numeric" value="97211" required></div>
+            <div class="field"><label class="label" for="co-phone">Phone <span class="muted">(optional)</span></label><input class="input" id="co-phone" type="tel" name="phone" autocomplete="tel"></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset checkout-step">
+          <legend class="legend">Delivery</legend>
+          <div class="checkout-options">
+            <label class="checkout-option"><input class="radio" type="radio" name="delivery" value="standard" checked><span><span class="label">Standard</span><span class="hint">4–6 business days</span></span><span class="checkout-option-price">Free</span></label>
+            <label class="checkout-option"><input class="radio" type="radio" name="delivery" value="express"><span><span class="label">Express</span><span class="hint">1–2 business days</span></span><span class="checkout-option-price">$18.00</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset checkout-step">
+          <legend class="legend">Payment</legend>
+          <p class="hint checkout-secure">{{icon:lock icon-sm}}Card details are encrypted and never stored with us.</p>
+          <div class="form-grid">
+            <div class="field field-full"><label class="label" for="co-card">Card number</label><label class="input">{{icon:credit-card}}<input id="co-card" name="card" autocomplete="cc-number" inputmode="numeric" placeholder="1234 1234 1234 1234" required></label></div>
+            <div class="field field-full"><label class="label" for="co-name">Name on card</label><input class="input" id="co-name" name="cc-name" autocomplete="cc-name" value="Maya Chen" required></div>
+            <div class="field"><label class="label" for="co-exp">Expiry date</label><input class="input" id="co-exp" name="cc-exp" autocomplete="cc-exp" inputmode="numeric" placeholder="MM / YY" required></div>
+            <div class="field"><label class="label" for="co-cvc">Security code</label><input class="input" id="co-cvc" name="cc-csc" autocomplete="cc-csc" inputmode="numeric" placeholder="3 digits" required></div>
+          </div>
+          <label class="field-row"><input class="checkbox" type="checkbox" name="billing-same" checked><span>Billing address is the same as shipping</span></label>
+        </fieldset>
+
+        <button class="btn btn-primary btn-lg btn-block" type="submit">{{icon:lock}}Pay $148.09</button>
+        <p class="hint checkout-fine">By paying you agree to our <a class="link" href="/terms">terms of sale</a>. Unused pieces can come back within 30 days.</p>
+      </form>
+    </div>
+  </div>
+</section>
