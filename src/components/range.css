@@ -1,0 +1,26 @@
+/* Range slider: the native <input type="range"> in the theme's colours via accent-color, plus an optional row of
+   tick labels under it. */
+@layer components {
+  .range {
+    display: block;
+    width: 100%;
+    height: 1.25rem;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+    &:disabled {
+      opacity: 0.5;
+    }
+  }
+  .range-accent {
+    accent-color: var(--color-accent);
+  }
+  .range-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-block-start: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+    color: var(--color-subtle);
+  }
+}

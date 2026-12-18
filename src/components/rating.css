@@ -1,0 +1,35 @@
+/* Star rating in one element: <span class="rating" style="--value: 4.5" role="img" aria-label="4.5 out of 5">.
+   A star mask repeats along the box; a gradient fills it to --value of --max (5). */
+@layer components {
+  .rating {
+    --rating-size: 1rem;
+    --rating-color: var(--color-base-content);
+    --rating-dir: to right;
+    display: inline-block;
+    flex-shrink: 0;
+    width: calc(var(--rating-size) * var(--max, 5));
+    height: var(--rating-size);
+    vertical-align: middle;
+    background: linear-gradient(
+      var(--rating-dir),
+      var(--rating-color) calc(var(--value, 0) / var(--max, 5) * 100%),
+      color-mix(in oklch, var(--color-base-content) 18%, transparent) 0
+    );
+    mask:
+      url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2.5 14.5 9.5 22 9.8 16.1 14.3 18.2 21.5 12 17.3 5.8 21.5 7.9 14.3 2 9.8 9.5 9.5z'/></svg>")
+      0 0 / var(--rating-size) repeat-x;
+
+    &:where([dir="rtl"] *) {
+      --rating-dir: to left;
+    }
+  }
+  .rating-accent {
+    --rating-color: var(--color-accent);
+  }
+  .rating-sm {
+    --rating-size: 0.875rem;
+  }
+  .rating-lg {
+    --rating-size: 1.25rem;
+  }
+}

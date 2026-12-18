@@ -1,0 +1,47 @@
+/* Colour choice: <input type="radio" class="swatch" style="--swatch: …" aria-label="Sand">. Also works on a <span>
+   to show a colour. An inner hairline keeps pale colours visible; the checked one gets an ink ring. */
+@layer components {
+  .swatch {
+    appearance: none;
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: var(--radius-selector);
+    background-color: var(--swatch, var(--color-base-content));
+    box-shadow: inset 0 0 0 var(--border) var(--color-border-strong);
+    vertical-align: middle;
+    cursor: pointer;
+
+    &:checked {
+      outline: 2px solid var(--color-base-content);
+      outline-offset: 2px;
+    }
+    /* Sold out: faded and struck through. */
+    &:disabled {
+      opacity: 0.5;
+      background-image: linear-gradient(
+        to top right,
+        transparent calc(50% - 0.75px),
+        var(--color-base-content) 0 calc(50% + 0.75px),
+        transparent 0
+      );
+      cursor: not-allowed;
+    }
+    @media (pointer: coarse) {
+      &::after {
+        content: "";
+        position: absolute;
+        inset: -0.5rem;
+      }
+    }
+  }
+  span.swatch {
+    cursor: default;
+  }
+  .swatch-sm {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}

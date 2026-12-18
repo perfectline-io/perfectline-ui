@@ -1,0 +1,67 @@
+/* Checkbox: a native <input type="checkbox" class="checkbox">. The tick is a clip-path, so it takes the theme's
+   colours and scales in; `indeterminate` (set from script) draws a bar. */
+@layer components {
+  .checkbox {
+    --check-bg: var(--color-primary);
+    --check-fg: var(--color-primary-content);
+    appearance: none;
+    position: relative;
+    display: inline-grid;
+    place-content: center;
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    border: var(--border) solid var(--color-border-control);
+    /* Never fully round, also in the soft preset: round is the radio's shape. */
+    border-radius: min(var(--radius-selector), 0.3125rem);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-xs);
+    color: var(--check-fg);
+    vertical-align: middle;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-1) var(--ease-standard),
+      border-color var(--dur-1) var(--ease-standard);
+
+    &::before {
+      content: "";
+      width: 0.625rem;
+      height: 0.625rem;
+      background-color: currentColor;
+      clip-path: polygon(0 55%, 15% 40%, 38% 63%, 85% 15%, 100% 30%, 38% 92%);
+      scale: 0;
+      transition: scale var(--dur-1) var(--ease-out);
+    }
+    &:hover {
+      border-color: color-mix(in oklch, var(--color-base-content) 32%, transparent);
+    }
+    &:checked,
+    &:indeterminate {
+      border-color: var(--check-bg);
+      background-color: var(--check-bg);
+      &::before {
+        scale: 1;
+      }
+    }
+    &:indeterminate::before {
+      clip-path: inset(40% 5%);
+    }
+    &[aria-invalid="true"] {
+      border-color: var(--color-error);
+    }
+    &:disabled {
+      opacity: 0.5;
+    }
+    @media (pointer: coarse) {
+      &::after {
+        content: "";
+        position: absolute;
+        inset: -0.875rem;
+      }
+    }
+  }
+  .checkbox-accent {
+    --check-bg: var(--color-accent);
+    --check-fg: var(--color-accent-content);
+  }
+}

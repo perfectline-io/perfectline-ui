@@ -1,0 +1,70 @@
+/* Toggle switch: <input type="checkbox" role="switch" class="toggle">. A 36×20 track with the selector radius; the
+   thumb is ::before and slides on :checked. */
+@layer components {
+  .toggle {
+    --toggle-bg: var(--color-primary);
+    --toggle-fg: var(--color-primary-content);
+    --toggle-x: 1rem;
+    appearance: none;
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 1.25rem;
+    border: var(--border) solid var(--color-border-control);
+    border-radius: var(--radius-selector);
+    background-color: var(--color-selected);
+    vertical-align: middle;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-2) var(--ease-standard),
+      border-color var(--dur-2) var(--ease-standard);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset-block-start: 0.125rem;
+      inset-inline-start: 0.125rem;
+      width: 0.875rem;
+      height: 0.875rem;
+      border-radius: max(calc(var(--radius-selector) - 0.125rem), 0.125rem);
+      /* A white knob on light themes; on dark ones a surface knob would vanish into the track. */
+      background-color: light-dark(var(--color-surface), var(--color-muted));
+      box-shadow: var(--shadow-sm);
+      transition:
+        translate var(--dur-2) var(--ease-out),
+        background-color var(--dur-2) var(--ease-standard);
+    }
+    &:where([dir="rtl"] *) {
+      --toggle-x: -1rem;
+    }
+    &:hover {
+      border-color: color-mix(in oklch, var(--color-base-content) 32%, transparent);
+    }
+    &:checked {
+      border-color: var(--toggle-bg);
+      background-color: var(--toggle-bg);
+      &::before {
+        translate: var(--toggle-x) 0;
+        background-color: var(--toggle-fg);
+      }
+    }
+    &[aria-invalid="true"] {
+      border-color: var(--color-error);
+    }
+    &:disabled {
+      opacity: 0.5;
+    }
+    @media (pointer: coarse) {
+      &::after {
+        content: "";
+        position: absolute;
+        inset: -0.75rem -0.25rem;
+      }
+    }
+  }
+  .toggle-accent {
+    --toggle-bg: var(--color-accent);
+    --toggle-fg: var(--color-accent-content);
+  }
+}

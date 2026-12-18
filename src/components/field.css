@@ -1,0 +1,81 @@
+/* Labels, hints and errors around a control, fieldsets, and the two-column form grid. */
+@layer components {
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    min-width: 0;
+  }
+  .label {
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-base-content);
+    > .muted {
+      font-weight: var(--font-weight-normal);
+    }
+  }
+  .hint,
+  .field-error {
+    font-size: var(--text-ui);
+    line-height: var(--text-ui--line-height);
+    color: var(--color-muted);
+  }
+  .field-error {
+    display: flex;
+    gap: 0.375rem;
+    color: var(--color-error-text);
+    > .icon {
+      --icon-size: 0.875rem;
+      margin-block-start: 0.1875rem;
+    }
+  }
+
+  .fieldset {
+    display: grid;
+    gap: 1.25rem;
+    min-inline-size: 0;
+  }
+  .legend {
+    margin-block-end: 1rem;
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem 1rem;
+    @media (width >= 40rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .field-full {
+    grid-column: 1 / -1;
+  }
+
+  /* A checkbox, radio or toggle beside its label (and hint), lined up on the label's first line. */
+  .field-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    > .checkbox,
+    > .radio {
+      margin-block-start: 0.1875rem;
+    }
+    > .toggle {
+      margin-block-start: 0.0625rem;
+    }
+    > :where(span, div):last-child {
+      display: flex;
+      flex-direction: column;
+      gap: 0.125rem;
+    }
+  }
+  label.field-row {
+    cursor: pointer;
+  }
+}
