@@ -1,0 +1,51 @@
+/* A status dot with a soft halo. Always pair it with a text label: the colour alone says nothing to a screen reader. */
+@layer components {
+  .status {
+    --status: var(--color-subtle);
+
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: var(--radius-full);
+    background-color: var(--status);
+    box-shadow: 0 0 0 0.1875rem color-mix(in oklch, var(--status) 20%, transparent);
+    vertical-align: middle;
+  }
+  .status-success {
+    --status: var(--color-success);
+  }
+  .status-warning {
+    --status: var(--color-warning);
+  }
+  .status-error {
+    --status: var(--color-error);
+  }
+  .status-info {
+    --status: var(--color-info);
+  }
+  .status-accent {
+    --status: var(--color-accent);
+  }
+  /* A ring that grows and fades: for "live" and "deploying". The reduced-motion switch in core.css stops it. */
+  .status-pulse::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: var(--status);
+    animation: pl-ping 1.8s var(--ease-out) infinite;
+  }
+}
+
+@keyframes pl-ping {
+  from {
+    opacity: 0.6;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 2.6;
+  }
+}

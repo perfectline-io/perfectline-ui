@@ -1,0 +1,34 @@
+/* Description lists: <dl class="dl"><div><dt>Term</dt><dd>Detail</dd></div>…</dl>. Hairlines between rows, the term
+   muted. From 40rem the term gets its own column (at most 40% wide); set --dl-term to change its width. */
+@layer components {
+  .dl {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    > div {
+      display: grid;
+      gap: 0.125rem 1.5rem;
+      padding-block: 0.75rem;
+      border-block-start: var(--border) solid var(--color-border-soft);
+      @media (width >= 40rem) {
+        grid-template-columns: min(40%, var(--dl-term, 14rem)) minmax(0, 1fr);
+      }
+    }
+    > div:first-child {
+      border-block-start: 0;
+    }
+    dt {
+      color: var(--color-muted);
+    }
+    dd {
+      margin: 0;
+      min-width: 0;
+      color: var(--color-base-content);
+      overflow-wrap: anywhere;
+    }
+  }
+  /* Rules above the first and below the last row, for a list that stands on its own in a page. */
+  .dl-ruled {
+    border-block: var(--border) solid var(--color-border);
+  }
+}

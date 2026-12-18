@@ -1,0 +1,75 @@
+/* Alerts: a soft tint of a status hue with a hairline in the same hue. The icon and title take the hue; the text stays
+   full contrast. .alert-bar swaps the box for a rule on the starting edge. */
+@layer components {
+  .alert {
+    --alert-hue: var(--color-base-content);
+    --alert-bg: color-mix(in oklch, var(--color-base-content) 3%, transparent);
+    --alert-line: var(--color-border);
+    --alert-text: var(--color-base-content);
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+    border: var(--border) solid var(--alert-line);
+    border-radius: var(--radius-box);
+    background-color: var(--alert-bg);
+    color: var(--color-base-content);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+
+    > .icon {
+      --icon-size: 1.125rem;
+      margin-block: 0.125rem;
+      color: var(--alert-text);
+    }
+  }
+  .alert-info,
+  .alert-success,
+  .alert-warning,
+  .alert-error {
+    --alert-bg: color-mix(in oklch, var(--alert-hue) 9%, transparent);
+    --alert-line: color-mix(in oklch, var(--alert-hue) 28%, transparent);
+  }
+  .alert-info {
+    --alert-hue: var(--color-info);
+    --alert-text: var(--color-info-text);
+  }
+  .alert-success {
+    --alert-hue: var(--color-success);
+    --alert-text: var(--color-success-text);
+  }
+  .alert-warning {
+    --alert-hue: var(--color-warning);
+    --alert-text: var(--color-warning-text);
+  }
+  .alert-error {
+    --alert-hue: var(--color-error);
+    --alert-text: var(--color-error-text);
+  }
+  .alert-bar {
+    border-width: 0;
+    border-inline-start: 0.1875rem solid var(--alert-hue);
+    border-radius: 0;
+  }
+
+  .alert-content {
+    flex: 1 1 14rem;
+    min-width: 0;
+    > * + * {
+      margin-block-start: 0.25rem;
+    }
+  }
+  .alert-title {
+    font-weight: var(--font-weight-semibold);
+    color: var(--alert-text);
+  }
+  .alert-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-inline-start: auto;
+    align-self: center;
+  }
+}

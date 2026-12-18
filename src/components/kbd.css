@@ -1,0 +1,24 @@
+/* Keyboard keys: <kbd class="kbd">⌘</kbd><kbd class="kbd">K</kbd>. A slightly heavier lower edge, nothing more. */
+@layer components {
+  .kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.25rem;
+    height: 1.25rem;
+    padding-inline: 0.3125rem;
+    border: var(--border) solid var(--color-border);
+    border-block-end-color: var(--color-border-strong);
+    border-radius: var(--radius-selector);
+    background-color: var(--color-surface);
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1;
+    font-weight: var(--font-weight-medium);
+    vertical-align: middle;
+    & + & {
+      margin-inline-start: 0.25rem;
+    }
+  }
+}

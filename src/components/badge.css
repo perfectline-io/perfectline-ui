@@ -1,0 +1,128 @@
+/* Badges label status, counts and categories. A hue class tints the badge; on an outline badge it only colours the dot.
+   .chip is a filter pill: pressable, with an optional remove button inside. */
+@layer components {
+  .badge {
+    --badge-bg: var(--color-selected);
+    --badge-fg: var(--color-base-content);
+    --badge-border: transparent;
+    --badge-dot: currentColor;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3125rem;
+    height: 1.375rem;
+    padding-inline: 0.4375rem;
+    border: var(--border) solid var(--badge-border);
+    border-radius: var(--radius-selector);
+    background-color: var(--badge-bg);
+    color: var(--badge-fg);
+    font-size: var(--text-xs);
+    line-height: 1;
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+    vertical-align: middle;
+    text-decoration: none;
+
+    > .icon {
+      --icon-size: 0.75rem;
+    }
+    &:is(a, button):hover {
+      background-image: linear-gradient(var(--color-hover) 0 0);
+    }
+  }
+
+  .badge-primary {
+    --badge-bg: var(--color-primary);
+    --badge-fg: var(--color-primary-content);
+  }
+  .badge-accent {
+    --badge-bg: var(--color-accent-soft);
+    --badge-fg: var(--color-accent-text);
+    --badge-dot: var(--color-accent);
+  }
+  .badge-success {
+    --badge-bg: var(--color-success-soft);
+    --badge-fg: var(--color-success-text);
+    --badge-dot: var(--color-success);
+  }
+  .badge-warning {
+    --badge-bg: var(--color-warning-soft);
+    --badge-fg: var(--color-warning-text);
+    --badge-dot: var(--color-warning);
+  }
+  .badge-error {
+    --badge-bg: var(--color-error-soft);
+    --badge-fg: var(--color-error-text);
+    --badge-dot: var(--color-error);
+  }
+  .badge-info {
+    --badge-bg: var(--color-info-soft);
+    --badge-fg: var(--color-info-text);
+    --badge-dot: var(--color-info);
+  }
+  /* After the hues on purpose: "badge badge-success badge-outline" is a neutral badge with a green dot. */
+  .badge-outline {
+    --badge-bg: transparent;
+    --badge-fg: var(--color-base-content);
+    --badge-border: var(--color-border);
+  }
+  .badge-dot::before {
+    content: "";
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: var(--radius-full);
+    background-color: var(--badge-dot);
+  }
+  .badge-lg {
+    height: 1.75rem;
+    padding-inline: 0.625rem;
+    font-size: var(--text-ui);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    height: var(--h-sm);
+    padding-inline: 0.75rem;
+    border: var(--border) solid var(--color-border-control);
+    border-radius: var(--radius-field);
+    background-color: var(--color-surface);
+    color: var(--color-base-content);
+    font-size: var(--text-ui);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+    transition:
+      background-color var(--dur-1) var(--ease-standard),
+      border-color var(--dur-1) var(--ease-standard);
+
+    &:is(button, a):hover {
+      background-color: var(--color-hover);
+    }
+    &[aria-pressed="true"],
+    &[aria-selected="true"] {
+      border-color: transparent;
+      background-color: var(--color-primary);
+      color: var(--color-primary-content);
+    }
+    &:has(> button) {
+      padding-inline-end: 0.25rem;
+    }
+    /* The remove button: a small square that only darkens its icon on hover. */
+    > button {
+      display: inline-grid;
+      place-items: center;
+      width: 1.375rem;
+      height: 1.375rem;
+      border-radius: var(--radius-selector);
+      color: var(--color-subtle);
+      &:hover {
+        background-color: var(--color-hover);
+        color: var(--color-base-content);
+      }
+      > .icon {
+        --icon-size: 0.875rem;
+      }
+    }
+  }
+}

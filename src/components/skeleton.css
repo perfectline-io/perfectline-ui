@@ -1,0 +1,42 @@
+/* Loading placeholders: a faint ink block with a slow sheen. Size them like the content they stand in for.
+   Under reduced motion the sheen is gone and the block stays still. */
+@layer components {
+  .skeleton {
+    display: block;
+    border-radius: var(--radius-selector);
+    background-color: var(--color-selected);
+    background-image: linear-gradient(
+      90deg,
+      transparent 30%,
+      color-mix(in oklch, var(--color-base-content) 6%, transparent) 50%,
+      transparent 70%
+    );
+    background-size: 200% 100%;
+    background-repeat: no-repeat;
+    animation: pl-shimmer 1.6s linear infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+      background-image: none;
+    }
+  }
+  .skeleton-text {
+    height: 0.75rem;
+    width: var(--w, 100%);
+    margin-block: 0.25rem;
+  }
+  .skeleton-circle {
+    border-radius: var(--radius-full);
+    aspect-ratio: 1;
+  }
+}
+
+/* Moves a 200%-wide gradient from off the end to off the start, so the sheen crosses once per loop. */
+@keyframes pl-shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}

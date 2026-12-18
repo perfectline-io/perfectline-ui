@@ -1,0 +1,36 @@
+/* Dividers: <hr class="divider">, a labelled one ("or"), and a short vertical rule between groups in a row. */
+@layer components {
+  .divider {
+    height: 0;
+    margin-block: var(--divider-space, 1rem);
+    border: 0;
+    border-block-start: var(--border) solid var(--color-border);
+  }
+  .divider-soft {
+    border-color: var(--color-border-soft);
+  }
+  .divider-vertical {
+    align-self: center;
+    width: 0;
+    height: var(--divider-length, 1.25rem);
+    margin-block: 0;
+    border-block-start: 0;
+    border-inline-start: var(--border) solid var(--color-border);
+  }
+  .divider-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-block: var(--divider-space, 1rem);
+    font-size: var(--text-xs);
+    line-height: 1rem;
+    color: var(--color-subtle);
+    white-space: nowrap;
+    &::before,
+    &::after {
+      content: "";
+      flex: 1;
+      border-block-start: var(--border) solid var(--color-border);
+    }
+  }
+}

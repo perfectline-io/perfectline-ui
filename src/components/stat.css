@@ -1,0 +1,51 @@
+/* Stats: a small muted label over a big, tight number. Colour only on the change. Put several in .tiles for a hairline
+   grid, or one in a .card. */
+@layer components {
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    min-width: 0;
+    padding: var(--stat-pad, 1.5rem);
+  }
+  .stat-label {
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    color: var(--color-muted);
+  }
+  .stat-value {
+    font-size: var(--text-3xl);
+    line-height: var(--text-3xl--line-height);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-tight);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-base-content);
+  }
+  .stat-unit {
+    margin-inline-start: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-normal);
+    letter-spacing: 0;
+    color: var(--color-muted);
+  }
+  .stat-delta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: var(--text-xs);
+    line-height: 1rem;
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-muted);
+    > .icon {
+      --icon-size: 0.875rem;
+    }
+  }
+  .stat-delta-up {
+    color: var(--color-success-text);
+  }
+  .stat-delta-down {
+    color: var(--color-error-text);
+  }
+}

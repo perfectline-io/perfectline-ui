@@ -1,0 +1,52 @@
+/* Empty states: an icon, a short title, one line of why, and the action that fills the space.
+   .empty-dashed draws the outline of the missing content; on a <button> or <a> the whole box is the action. */
+@layer components {
+  .empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 3rem 1.5rem;
+    text-align: center;
+    color: var(--color-base-content);
+    text-decoration: none;
+
+    > .icon {
+      --icon-size: 2rem;
+      color: var(--color-subtle);
+    }
+    > :is(.icon, .icon-tile) {
+      margin-block-end: 1rem;
+    }
+  }
+  .empty-title {
+    font-size: var(--text-sm);
+    line-height: 1.5rem;
+    font-weight: var(--font-weight-semibold);
+  }
+  .empty-text {
+    max-width: 24rem;
+    margin-block-start: 0.25rem;
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    color: var(--color-muted);
+  }
+  .empty-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-block-start: 1.5rem;
+  }
+  .empty-dashed {
+    border: var(--border) dashed var(--color-border-control);
+    border-radius: var(--radius-panel);
+    transition:
+      border-color var(--dur-1) var(--ease-standard),
+      background-color var(--dur-1) var(--ease-standard);
+    &:is(a, button):hover {
+      border-color: color-mix(in oklch, var(--color-base-content) 40%, transparent);
+      background-color: var(--color-hover);
+    }
+  }
+}
