@@ -1,0 +1,92 @@
+@layer components {
+  .feature-tabs {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+    @media (width >= 64rem) {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 4rem;
+    }
+  }
+  .feature-tabs-list {
+    display: grid;
+    margin-block-start: 2.5rem;
+    border-inline-start: var(--border) solid var(--color-border);
+  }
+  /* Each tab is a row with a title and a line of text; the selected one gets a rule in the accent. */
+  .feature-tabs-tab {
+    display: grid;
+    gap: 0.25rem;
+    margin-inline-start: calc(var(--border) * -1);
+    padding: 1rem 1.25rem;
+    border: 0;
+    border-inline-start: 2px solid transparent;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: var(--text-sm);
+    text-align: start;
+    cursor: pointer;
+    transition:
+      border-color var(--dur-1) var(--ease-standard),
+      background-color var(--dur-1) var(--ease-standard);
+    > .subheading {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      color: var(--color-muted);
+      > .icon {
+        --icon-size: 1.125rem;
+      }
+    }
+    &:hover {
+      background-color: var(--color-hover);
+    }
+    &[aria-selected="true"] {
+      border-inline-start-color: var(--color-accent);
+      > .subheading {
+        color: var(--color-base-content);
+      }
+    }
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+  }
+
+  .feature-tabs-panel {
+    display: grid;
+    gap: 1.25rem;
+    min-block-size: 18rem;
+    padding: 1.25rem;
+    @media (width >= 48rem) {
+      padding: 1.75rem;
+    }
+  }
+  .feature-tabs-cohorts td[style] {
+    background-color: color-mix(in oklch, var(--color-chart-1) calc(var(--v) * 0.4%), transparent);
+  }
+  .feature-tabs-stream {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-ui);
+    > li {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 0.75rem;
+      align-items: center;
+      padding-block: 0.625rem;
+      border-block-end: var(--border) solid var(--color-border-soft);
+      > .muted {
+        display: none;
+      }
+      @media (width >= 40rem) {
+        grid-template-columns: auto minmax(0, 1fr) 8rem 2rem;
+        > .muted {
+          display: block;
+        }
+      }
+    }
+  }
+}

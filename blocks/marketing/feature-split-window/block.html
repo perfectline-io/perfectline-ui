@@ -1,0 +1,55 @@
+<section class="section">
+  <div class="contain feature-window">
+    <div class="feature-window-copy">
+      <p class="eyebrow">Project settings</p>
+      <h2 class="title">Sensible defaults, with every switch in reach</h2>
+      <p class="lead">Wharf reads your framework and fills in the build for you. When you need to change something, it is one setting, not a support ticket.</p>
+      <dl class="feature-window-list">
+        <div>
+          <dt>{{icon:git-branch}}Branch rules.</dt>
+          <dd>Choose which branches build previews and which one goes to production.</dd>
+        </div>
+        <div>
+          <dt>{{icon:lock}}Protected previews.</dt>
+          <dd>Put a password or your company's sign-in in front of any preview link.</dd>
+        </div>
+        <div>
+          <dt>{{icon:git-pull-request}}Pull request comments.</dt>
+          <dd>Links, check results and a size diff of the build, posted on every push.</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="frame frame-lg" role="img" aria-label="The settings page of a project: production branch main, build command bun run build, previews on and posted to pull requests.">
+      <div class="window" inert>
+        <div class="window-bar"><span>storefront / settings / build</span></div>
+        <div class="feature-window-form">
+          <div class="feature-window-fields">
+            <div class="field">
+              <label class="label" for="feature-window-branch">Production branch</label>
+              <input class="input" id="feature-window-branch" value="main">
+            </div>
+            <div class="field">
+              <label class="label" for="feature-window-output">Output directory</label>
+              <input class="input mono" id="feature-window-output" value="dist">
+            </div>
+            <div class="field feature-window-full">
+              <label class="label" for="feature-window-cmd">Build command</label>
+              <input class="input mono" id="feature-window-cmd" value="bun run build">
+              <p class="hint">Detected from package.json. Leave empty to use the default.</p>
+            </div>
+          </div>
+          <div class="feature-window-toggles">
+            <label class="field-row"><input class="toggle" type="checkbox" checked><span><span class="label">Preview deployments</span><span class="hint">Build every pull request on its own URL.</span></span></label>
+            <label class="field-row"><input class="toggle" type="checkbox"><span><span class="label">Protect previews</span><span class="hint">Ask for a password before showing a preview.</span></span></label>
+            <label class="field-row"><input class="toggle" type="checkbox" checked><span><span class="label">Comment on pull requests</span><span class="hint">Post links and check results on each push.</span></span></label>
+          </div>
+          <div class="feature-window-foot">
+            <span class="text-ui subtle">Last changed by Ana Ruiz on Dec 14</span>
+            <span class="cluster"><span class="btn btn-sm btn-ghost">Cancel</span><span class="btn btn-sm btn-primary">Save</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

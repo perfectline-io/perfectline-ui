@@ -1,0 +1,50 @@
+<section class="section">
+  <div class="contain">
+    <div class="section-head section-head-center">
+      <p class="eyebrow-mono">Logs</p>
+      <h2 class="title">Find the failing request in seconds</h2>
+      <p class="lead">Every request, function call and build step lands in one searchable stream, linked to the release that served it.</p>
+    </div>
+
+    <div class="frame frame-lg fade-b feature-frame-shot" role="img" aria-label="A log explorer filtered to server errors in the last hour, showing two failed checkout requests among successful ones.">
+      <div class="window" inert>
+        <div class="window-bar"><span>storefront / logs</span></div>
+        <div class="feature-frame-toolbar">
+          <span class="input feature-frame-search">{{icon:search}}<span>path:/api/checkout</span></span>
+          <button class="chip" type="button" aria-pressed="true">Status: 5xx</button>
+          <button class="chip" type="button" aria-pressed="false">Region: all</button>
+          <button class="chip" type="button" aria-pressed="false">Last hour</button>
+        </div>
+        <table class="table table-compact feature-frame-table">
+          <thead>
+            <tr><th class="feature-frame-time">Time</th><th>Status</th><th>Request</th><th class="feature-frame-wide">Region</th><th class="feature-frame-wide">Release</th><th class="num">Duration</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono feature-frame-time">14:02:12.730</td><td><span class="badge badge-error">500</span></td><td class="mono">POST /api/checkout</td><td class="feature-frame-wide">fra</td><td class="mono feature-frame-wide">v214</td><td class="num">2,041 ms</td></tr>
+            <tr><td class="mono feature-frame-time">14:02:11.902</td><td><span class="badge">201</span></td><td class="mono">POST /api/checkout</td><td class="feature-frame-wide">iad</td><td class="mono feature-frame-wide">v214</td><td class="num">214 ms</td></tr>
+            <tr aria-selected="true"><td class="mono feature-frame-time">14:01:58.114</td><td><span class="badge badge-error">502</span></td><td class="mono">POST /api/checkout</td><td class="feature-frame-wide">fra</td><td class="mono feature-frame-wide">v214</td><td class="num">30,000 ms</td></tr>
+            <tr><td class="mono feature-frame-time">14:01:40.567</td><td><span class="badge">201</span></td><td class="mono">POST /api/checkout</td><td class="feature-frame-wide">sin</td><td class="mono feature-frame-wide">v214</td><td class="num">188 ms</td></tr>
+            <tr><td class="mono feature-frame-time">14:01:22.009</td><td><span class="badge">201</span></td><td class="mono">POST /api/checkout</td><td class="feature-frame-wide">gru</td><td class="mono feature-frame-wide">v213</td><td class="num">241 ms</td></tr>
+            <tr><td class="mono feature-frame-time">14:00:57.381</td><td><span class="badge">201</span></td><td class="mono">POST /api/checkout</td><td class="feature-frame-wide">fra</td><td class="mono feature-frame-wide">v213</td><td class="num">197 ms</td></tr>
+            <tr><td class="mono feature-frame-time">14:00:31.840</td><td><span class="badge">201</span></td><td class="mono">POST /api/checkout</td><td class="feature-frame-wide">iad</td><td class="mono feature-frame-wide">v213</td><td class="num">205 ms</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <ul class="feature-frame-points">
+      <li>
+        <h3 class="subheading">{{icon:text-search}}Search everything</h3>
+        <p class="muted">Full text and fields like status, path and region, across seven days of logs.</p>
+      </li>
+      <li>
+        <h3 class="subheading">{{icon:bookmark}}Saved views</h3>
+        <p class="muted">Keep the filters you use every week and share them with a link.</p>
+      </li>
+      <li>
+        <h3 class="subheading">{{icon:bell-ring}}Alerts from any search</h3>
+        <p class="muted">Turn a search into an alert when it returns more than a set number of lines.</p>
+      </li>
+    </ul>
+  </div>
+</section>

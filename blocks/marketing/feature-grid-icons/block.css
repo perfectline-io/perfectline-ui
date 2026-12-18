@@ -1,0 +1,32 @@
+@layer components {
+  .feature-icons {
+    display: grid;
+    gap: 2.5rem 2rem;
+    @media (width >= 40rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @media (width >= 64rem) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 3.5rem 3rem;
+    }
+    > li {
+      display: grid;
+      gap: 0.5rem;
+      align-content: start;
+    }
+    .subheading {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      > .icon {
+        --icon-size: 1.25rem;
+        color: var(--color-muted);
+      }
+    }
+    p {
+      max-width: 24rem;
+      padding-inline-start: 2rem;
+      color: var(--color-muted);
+    }
+  }
+}

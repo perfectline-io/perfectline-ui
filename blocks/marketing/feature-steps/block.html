@@ -1,0 +1,54 @@
+<section class="section">
+  <div class="contain">
+    <div class="section-head section-head-center">
+      <p class="eyebrow-mono">How it works</p>
+      <h2 class="title">From repository to production in three steps</h2>
+      <p class="lead">No build servers to keep, no YAML to copy between projects. Most teams ship their first deploy within ten minutes.</p>
+    </div>
+
+    <ol class="feature-steps reveal-stagger">
+      <li>
+        <span class="feature-steps-num">01</span>
+        <h3 class="subheading">Link your repository</h3>
+        <p class="muted">Run one command in the project folder, or pick the repository from the dashboard.</p>
+        <div class="code-block feature-steps-shot" data-theme="dark" aria-hidden="true">
+          <pre><code><span class="line line-prompt">wharf link</span>
+<span class="line"><span class="tok-comment">Found a Bun app in ./</span></span>
+<span class="line"><span class="tok-string">Linked</span> to copperline/storefront</span></code></pre>
+        </div>
+      </li>
+      <li>
+        <span class="feature-steps-num">02</span>
+        <h3 class="subheading">Open a pull request</h3>
+        <p class="muted">Each push builds a preview and posts the link where your team reviews code.</p>
+        <div class="card feature-steps-shot" aria-hidden="true">
+          <div class="feature-steps-check">
+            <span class="status status-success"></span>
+            <span><strong>wharf</strong> <span class="muted">Preview ready</span></span>
+            <span class="subtle">41s</span>
+          </div>
+          <div class="feature-steps-check">
+            {{icon:link-2}}
+            <span class="mono">storefront-git-gift-wrap.wharf.app</span>
+          </div>
+        </div>
+      </li>
+      <li>
+        <span class="feature-steps-num">03</span>
+        <h3 class="subheading">Merge to ship</h3>
+        <p class="muted">Merging promotes the exact build you reviewed. Nothing is rebuilt on the way.</p>
+        <div class="card feature-steps-shot" aria-hidden="true">
+          <div class="feature-steps-check">
+            <span class="status status-success status-pulse"></span>
+            <span><strong>Production</strong> <span class="muted">v214</span></span>
+            <span class="badge">Live</span>
+          </div>
+          <div class="feature-steps-check">
+            {{icon:globe}}
+            <span class="muted">Serving from 18 regions</span>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>

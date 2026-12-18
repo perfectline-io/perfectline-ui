@@ -1,0 +1,9 @@
+{
+  "id": "feature-steps",
+  "group": "marketing",
+  "family": "feature",
+  "title": "Three steps with small product shots",
+  "description": "A centred intro, then three numbered steps joined by a dashed line, each with a title, a sentence and a small drawn proof: a terminal, a pull request check, a live release. For onboarding and how-it-works sections.",
+  "uses": ["code", "card", "status", "badge", "motion-reveal"],
+  "tags": ["steps", "three-column", "how-it-works", "dev-tool"]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "feature-checklist",
+  "group": "marketing",
+  "family": "feature",
+  "title": "Offset feature checklist",
+  "description": "A sticky intro with a button on the left, and ten ruled checklist items in two columns on the right, each a bold name running into one line. For what every plan includes.",
+  "uses": ["button"],
+  "tags": ["offset", "checklist", "two-column", "pricing-support"]
+}

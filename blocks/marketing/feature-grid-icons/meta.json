@@ -1,0 +1,9 @@
+{
+  "id": "feature-grid-icons",
+  "group": "marketing",
+  "family": "feature",
+  "title": "Feature grid with inline icons",
+  "description": "An intro, then six features in three columns, each a small muted icon beside its title with one sentence under it. The plainest feature list; pick it when the words carry the section.",
+  "uses": ["motion-reveal"],
+  "tags": ["grid", "icons", "text-only", "three-column"]
+}

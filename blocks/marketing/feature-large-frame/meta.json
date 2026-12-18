@@ -1,0 +1,9 @@
+{
+  "id": "feature-large-frame",
+  "group": "marketing",
+  "family": "feature",
+  "title": "Feature with large framed screenshot",
+  "description": "A centred intro, a full-width framed window (a log explorer with filters and a table) that fades out at the bottom, and three short points underneath. For the one screen that explains the feature.",
+  "uses": ["frame", "decor", "input", "badge", "table"],
+  "tags": ["centered", "with-screenshot", "table", "dev-tool"]
+}

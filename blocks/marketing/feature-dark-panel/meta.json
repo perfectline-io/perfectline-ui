@@ -1,0 +1,9 @@
+{
+  "id": "feature-dark-panel",
+  "group": "marketing",
+  "family": "feature",
+  "title": "Feature in a dark panel with chart",
+  "description": "A dark panel inside a light page: intro, a ruled list of three points and a link beside a stacked column chart with a legend and a table view. Runs edge to edge on phones. For one feature that needs contrast.",
+  "uses": ["chart-card", "chart-column", "chart-legend", "table"],
+  "tags": ["dark-panel", "two-column", "chart", "analytics"]
+}

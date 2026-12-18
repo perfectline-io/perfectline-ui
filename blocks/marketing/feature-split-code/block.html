@@ -1,0 +1,47 @@
+<section class="section">
+  <div class="contain feature-code">
+    <div class="feature-code-copy">
+      <p class="eyebrow">Infrastructure as code</p>
+      <h2 class="title">Review infrastructure in the pull request</h2>
+      <p class="lead">Regions, scaling and routes are plain diffs. Before anyone merges, Wharf comments with what will change and what it will cost.</p>
+      <ul class="feature-code-checks">
+        <li>{{icon:check}}A plan runs on every push</li>
+        <li>{{icon:check}}A cost estimate comes with every change</li>
+        <li>{{icon:check}}Merging applies the plan, closing throws it away</li>
+      </ul>
+      <a class="link-arrow" href="/docs/plans">How plans work</a>
+    </div>
+
+    <div class="feature-code-media">
+      <figure class="code-block code-numbers" data-theme="dark">
+        <figcaption class="code-header">
+          <span class="code-title">{{icon:file-code}}wharf.toml</span>
+          <span class="feature-code-stat"><span class="feature-code-add">+3</span> <span class="feature-code-del">−2</span></span>
+        </figcaption>
+        <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling code block must take focus -->
+        <pre tabindex="0"><code><span class="line"><span class="tok-punct">[</span><span class="tok-type">regions</span><span class="tok-punct">]</span></span>
+<span class="line"><span class="tok-property">primary</span>  <span class="tok-operator">=</span> <span class="tok-string">"fra"</span></span>
+<span class="line line-del"><span class="tok-property">replicas</span> <span class="tok-operator">=</span> [<span class="tok-string">"iad"</span>]</span>
+<span class="line line-add"><span class="tok-property">replicas</span> <span class="tok-operator">=</span> [<span class="tok-string">"iad"</span>, <span class="tok-string">"sin"</span>, <span class="tok-string">"gru"</span>]</span>
+<span class="line"></span>
+<span class="line"><span class="tok-punct">[</span><span class="tok-type">scale</span><span class="tok-punct">]</span></span>
+<span class="line line-del"><span class="tok-property">min</span> <span class="tok-operator">=</span> <span class="tok-number">1</span></span>
+<span class="line line-add"><span class="tok-property">min</span> <span class="tok-operator">=</span> <span class="tok-number">2</span></span>
+<span class="line"><span class="tok-property">max</span> <span class="tok-operator">=</span> <span class="tok-number">20</span></span>
+<span class="line line-add"><span class="tok-property">cpu_target</span> <span class="tok-operator">=</span> <span class="tok-number">0.7</span></span></code></pre>
+      </figure>
+
+      <div class="card feature-code-plan" role="img" aria-label="Plan for this pull request: two regions added, minimum instances from one to two, about 38 dollars more a month.">
+        <div class="feature-code-plan-head">
+          <span class="cluster"><span class="avatar avatar-sm avatar-square">W</span><span class="text-ui"><strong>wharf</strong> <span class="muted">plan for #491</span></span></span>
+          <span class="badge badge-outline badge-dot badge-success">Ready to merge</span>
+        </div>
+        <ul class="feature-code-plan-rows">
+          <li><span class="muted">Regions</span><span>2 added: sin, gru</span></li>
+          <li><span class="muted">Instances</span><span>at least 2, was 1</span></li>
+          <li><span class="muted">Estimated cost</span><span class="tabular">+$38.40 a month</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,95 @@
+@layer components {
+  .feature-code {
+    display: grid;
+    gap: 3.5rem;
+    align-items: center;
+    @media (width >= 64rem) {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      gap: 5rem;
+      > .feature-code-media {
+        order: -1;
+      }
+    }
+  }
+  .feature-code-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    > .title {
+      margin-block-start: 0.5rem;
+    }
+    > .lead {
+      margin-block-start: 1.25rem;
+    }
+    > .link-arrow {
+      margin-block-start: 2rem;
+    }
+  }
+  .feature-code-checks {
+    display: grid;
+    gap: 0.75rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+    > li {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      > .icon {
+        --icon-size: 1.125rem;
+        color: var(--color-success-text);
+      }
+    }
+  }
+
+  .feature-code-media {
+    display: grid;
+    gap: 1rem;
+  }
+  /* Room under the last line for the plan card that overlaps the code. */
+  .feature-code-media > .code-block pre {
+    @media (width >= 48rem) {
+      padding-block-end: 4.5rem;
+    }
+  }
+  .feature-code-stat {
+    margin-inline: auto 0.625rem;
+  }
+  .feature-code-add {
+    color: var(--color-success-text);
+  }
+  .feature-code-del {
+    color: var(--color-error-text);
+  }
+  .feature-code-plan {
+    font-size: var(--text-sm);
+    @media (width >= 48rem) {
+      justify-self: end;
+      width: min(100%, 26rem);
+      margin-inline-end: -1rem;
+      margin-block-start: -3.5rem;
+      box-shadow: var(--shadow-lg);
+    }
+  }
+  .feature-code-plan-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.875rem 1.25rem;
+    border-block-end: var(--border) solid var(--color-border-soft);
+  }
+  .feature-code-plan-rows {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 1rem 1.25rem;
+    list-style: none;
+    > li {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+  }
+}

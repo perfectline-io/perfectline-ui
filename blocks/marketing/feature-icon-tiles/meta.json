@@ -1,0 +1,9 @@
+{
+  "id": "feature-icon-tiles",
+  "group": "marketing",
+  "family": "feature",
+  "title": "Feature tiles with icon boxes",
+  "description": "A centred intro over six hairline tiles, each with a boxed icon, a title, a sentence and a mono line of specifics at the foot. For security, compliance or spec-heavy feature sets.",
+  "uses": ["icon", "motion-reveal"],
+  "tags": ["tiles", "icons", "three-column", "security"]
+}

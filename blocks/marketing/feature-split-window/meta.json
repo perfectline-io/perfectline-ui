@@ -1,0 +1,9 @@
+{
+  "id": "feature-split-window",
+  "group": "marketing",
+  "family": "feature",
+  "title": "Split feature with settings window",
+  "description": "Intro and three features whose bold names run into their descriptions, beside a framed settings window with fields, switches and a save bar. For showing how configurable a product is.",
+  "uses": ["frame", "field", "input", "toggle", "button"],
+  "tags": ["two-column", "with-screenshot", "settings", "form"]
+}

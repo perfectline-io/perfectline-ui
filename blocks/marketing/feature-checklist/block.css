@@ -1,0 +1,55 @@
+@layer components {
+  .feature-checklist {
+    display: grid;
+    gap: 3rem;
+    align-items: start;
+    @media (width >= 64rem) {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 5rem;
+    }
+  }
+  .feature-checklist-head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    @media (width >= 64rem) {
+      position: sticky;
+      top: 6rem;
+    }
+    > .title {
+      margin-block-start: 0.5rem;
+    }
+    > .lead {
+      margin-block-start: 1.25rem;
+    }
+    > .btn {
+      margin-block-start: 2rem;
+    }
+  }
+  .feature-checklist-list {
+    display: grid;
+    gap: 1.5rem 2.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    @media (width >= 40rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    > li {
+      display: flex;
+      gap: 0.875rem;
+      padding-block-start: 1.5rem;
+      border-block-start: var(--border) solid var(--color-border-soft);
+      color: var(--color-muted);
+      > .icon {
+        --icon-size: 1.25rem;
+        margin-block-start: 0.1875rem;
+        color: var(--color-base-content);
+      }
+    }
+    strong {
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-base-content);
+    }
+  }
+}

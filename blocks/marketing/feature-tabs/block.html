@@ -1,0 +1,76 @@
+<section class="section">
+  <div class="contain feature-tabs">
+    <div class="feature-tabs-side">
+      <div class="section-head">
+        <p class="eyebrow-mono">Three views, one data set</p>
+        <h2 class="title">From a hunch to an answer</h2>
+      </div>
+      <div class="feature-tabs-list" role="tablist" aria-label="Analytics views" aria-orientation="vertical">
+        <button class="feature-tabs-tab" type="button" role="tab" id="feature-tabs-funnels" aria-controls="feature-tabs-panel-funnels" aria-selected="true">
+          <span class="subheading">{{icon:funnel}}Funnels</span>
+          <span class="muted">Where people stop between signing up and paying.</span>
+        </button>
+        <button class="feature-tabs-tab" type="button" role="tab" id="feature-tabs-retention" aria-controls="feature-tabs-panel-retention" aria-selected="false" tabindex="-1">
+          <span class="subheading">{{icon:repeat}}Retention</span>
+          <span class="muted">Which weekly cohorts come back, and for how long.</span>
+        </button>
+        <button class="feature-tabs-tab" type="button" role="tab" id="feature-tabs-live" aria-controls="feature-tabs-panel-live" aria-selected="false" tabindex="-1">
+          <span class="subheading">{{icon:activity}}Live events</span>
+          <span class="muted">What is happening right now, one event at a time.</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="frame frame-lg feature-tabs-shot">
+      <div class="window">
+        <div class="window-bar"><span>Larkspur / insights</span></div>
+
+        <div class="feature-tabs-panel" role="tabpanel" id="feature-tabs-panel-funnels" aria-labelledby="feature-tabs-funnels">
+          <div class="feature-tabs-head">
+            <p class="subheading">Trial to paid</p>
+            <p class="text-ui muted">Last 30 days · 1,284 trials started</p>
+          </div>
+          <ul class="bar-chart" style="--max: 1284; --bar-room: 4.5rem">
+            <li class="bar-row" style="--value: 1284"><span class="bar-label">Started trial</span><span class="bar-track"><span class="bar"></span><span class="bar-value">1,284</span></span></li>
+            <li class="bar-row" style="--value: 902"><span class="bar-label">Created a project</span><span class="bar-track"><span class="bar"></span><span class="bar-value">902 · 70%</span></span></li>
+            <li class="bar-row" style="--value: 611"><span class="bar-label">Sent first event</span><span class="bar-track"><span class="bar"></span><span class="bar-value">611 · 48%</span></span></li>
+            <li class="bar-row" style="--value: 288"><span class="bar-label">Invited a teammate</span><span class="bar-track"><span class="bar"></span><span class="bar-value">288 · 22%</span></span></li>
+            <li class="bar-row" style="--value: 193"><span class="bar-label">Paid</span><span class="bar-track"><span class="bar"></span><span class="bar-value">193 · 15%</span></span></li>
+          </ul>
+        </div>
+
+        <div class="feature-tabs-panel" role="tabpanel" id="feature-tabs-panel-retention" aria-labelledby="feature-tabs-retention" hidden>
+          <div class="feature-tabs-head">
+            <p class="subheading">Weekly retention</p>
+            <p class="text-ui muted">Share of each signup week still active</p>
+          </div>
+          <div class="table-wrap">
+            <table class="table table-compact feature-tabs-cohorts">
+              <thead><tr><th>Week of</th><th class="num">People</th><th class="num">W1</th><th class="num">W2</th><th class="num">W3</th><th class="num">W4</th></tr></thead>
+              <tbody>
+                <tr><td>Nov 17</td><td class="num">312</td><td class="num" style="--v: 64">64%</td><td class="num" style="--v: 48">48%</td><td class="num" style="--v: 41">41%</td><td class="num" style="--v: 38">38%</td></tr>
+                <tr><td>Nov 24</td><td class="num">298</td><td class="num" style="--v: 61">61%</td><td class="num" style="--v: 46">46%</td><td class="num" style="--v: 40">40%</td><td></td></tr>
+                <tr><td>Dec 1</td><td class="num">341</td><td class="num" style="--v: 67">67%</td><td class="num" style="--v: 51">51%</td><td></td><td></td></tr>
+                <tr><td>Dec 8</td><td class="num">333</td><td class="num" style="--v: 69">69%</td><td></td><td></td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="feature-tabs-panel" role="tabpanel" id="feature-tabs-panel-live" aria-labelledby="feature-tabs-live" hidden>
+          <div class="feature-tabs-head">
+            <p class="subheading">Live events</p>
+            <p class="text-ui muted">24 in the last minute</p>
+          </div>
+          <ul class="feature-tabs-stream">
+            <li><span class="status status-success"></span><span class="mono">subscription.paid</span><span class="muted">Team plan, $240</span><span class="subtle">now</span></li>
+            <li><span class="status"></span><span class="mono">project.created</span><span class="muted">Berlin, DE</span><span class="subtle">4s</span></li>
+            <li><span class="status"></span><span class="mono">event.first</span><span class="muted">Austin, US</span><span class="subtle">9s</span></li>
+            <li><span class="status status-warning"></span><span class="mono">checkout.abandoned</span><span class="muted">Lyon, FR</span><span class="subtle">15s</span></li>
+            <li><span class="status"></span><span class="mono">trial.started</span><span class="muted">Osaka, JP</span><span class="subtle">22s</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

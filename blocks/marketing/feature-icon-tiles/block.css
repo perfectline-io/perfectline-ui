@@ -1,0 +1,24 @@
+@layer components {
+  .feature-tiles {
+    --cols-md: 2;
+    --cols: 3;
+  }
+  .feature-tiles-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 1.75rem 1.5rem;
+    font-size: var(--text-sm);
+    @media (width >= 48rem) {
+      padding: 2.5rem 2rem;
+    }
+    > .subheading {
+      margin-block-start: 1rem;
+    }
+    > .eyebrow-mono {
+      margin-block-start: auto;
+      padding-block-start: 1.25rem;
+    }
+  }
+}

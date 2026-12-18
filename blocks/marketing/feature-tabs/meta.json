@@ -1,0 +1,9 @@
+{
+  "id": "feature-tabs",
+  "group": "marketing",
+  "family": "feature",
+  "title": "Feature showcase with vertical tabs",
+  "description": "Three tabs down the left, each a title and a line of text, switch a framed window on the right between a funnel chart, a retention table and a live event stream. Switching needs the tabs helper from src/js; without it the first view shows.",
+  "uses": ["frame", "table", "status", "chart-card", "chart-bar"],
+  "tags": ["tabs", "two-column", "with-screenshot", "analytics", "interactive"]
+}
