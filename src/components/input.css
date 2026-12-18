@@ -113,6 +113,18 @@
         0.75rem 52%,
         1.125rem 52%;
     }
+    &.select-sm {
+      height: var(--h-sm);
+      padding-inline: 0.625rem 1.75rem;
+      background-position:
+        calc(100% - 1rem) 52%,
+        calc(100% - 0.625rem) 52%;
+      &:where([dir="rtl"] *) {
+        background-position:
+          0.625rem 52%,
+          1rem 52%;
+      }
+    }
     &[multiple],
     &[size] {
       height: auto;

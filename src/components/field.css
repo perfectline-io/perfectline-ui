@@ -43,6 +43,49 @@
     font-weight: var(--font-weight-semibold);
   }
 
+  /* A long form in parts: <fieldset class="form-section"><legend>…</legend><p class="muted">…</p><div>fields</div>.
+     From 48rem the legend and its description sit in a left column beside the fields; hairlines between parts. */
+  .form-section {
+    display: grid;
+    gap: 0.25rem 3rem;
+    align-content: start;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 2rem 0;
+    border: 0;
+    border-block-start: var(--border) solid var(--color-border);
+    /* A floated legend is laid out like any other child, so it can take a grid cell. */
+    > legend {
+      float: inline-start;
+      padding: 0;
+    }
+    > :last-child {
+      margin-block-start: 1.25rem;
+    }
+    @media (width >= 48rem) {
+      grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      > :last-child {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        margin-block-start: 0;
+      }
+    }
+  }
+  /* The buttons that end a form, at the end of the row; a note ("Last saved …") takes the start. */
+  .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding-block-start: 1.5rem;
+    border-block-start: var(--border) solid var(--color-border);
+    > :is(p, span) {
+      margin-inline-end: auto;
+    }
+  }
+
   .form-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

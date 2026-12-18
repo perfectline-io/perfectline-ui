@@ -42,6 +42,12 @@
       padding-inline: 1rem;
       counter-reset: line;
     }
+    /* .code-wrap: long lines (logs) wrap instead of scrolling sideways. */
+    &.code-wrap pre > code {
+      inline-size: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
     /* Without a header the copy button sits in the top corner. */
     > .code-copy {
       position: absolute;

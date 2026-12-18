@@ -48,6 +48,36 @@ Two columns from 40rem; `.field-full` spans both.
 </fieldset>
 ```
 
+## Form in sections
+
+A long settings form in parts. From 48rem each part's legend and description sit in a left column beside its fields; the actions close the form.
+
+```html preview
+<form class="text-sm" aria-label="Project settings">
+  <fieldset class="form-section" aria-describedby="fsec-general-desc">
+    <legend class="subheading">General</legend>
+    <p class="muted" id="fsec-general-desc">How the project shows up in the dashboard.</p>
+    <div class="form-grid">
+      <div class="field"><label class="label" for="fsec-name">Project name</label><input class="input" id="fsec-name" value="northwind-web"></div>
+      <div class="field"><label class="label" for="fsec-branch">Production branch</label><input class="input mono" id="fsec-branch" value="main"></div>
+    </div>
+  </fieldset>
+  <fieldset class="form-section" aria-describedby="fsec-notify-desc">
+    <legend class="subheading">Notifications</legend>
+    <p class="muted" id="fsec-notify-desc">Sent to everyone with the Admin role.</p>
+    <div class="fieldset">
+      <label class="field-row"><input class="checkbox" type="checkbox" checked><span><span class="label">Failed deploys</span><span class="hint">With the last 40 lines of the build log.</span></span></label>
+      <label class="field-row"><input class="toggle" type="checkbox" role="switch"><span class="label">Weekly usage summary</span></label>
+    </div>
+  </fieldset>
+  <div class="form-actions">
+    <p class="muted text-ui">Last saved Dec 17 at 16:40</p>
+    <button class="btn btn-ghost" type="reset">Discard</button>
+    <button class="btn btn-primary" type="submit">Save changes</button>
+  </div>
+</form>
+```
+
 ## Classes
 
 | Class | What it does |
@@ -58,3 +88,5 @@ Two columns from 40rem; `.field-full` spans both.
 | `fieldset`, `legend` | A group of fields with a heading |
 | `form-grid`, `field-full` | One column on phones, two from 40rem; `field-full` spans both |
 | `field-row` | A checkbox, radio or toggle beside its label and hint |
+| `form-section` | A `<fieldset>` part of a long form: legend and description in a left column from 48rem, the fields (its last child) beside them, a hairline above |
+| `form-actions` | The buttons that end a form, at the end of the row; a `<p>` or `<span>` note takes the start |

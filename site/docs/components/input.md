@@ -36,10 +36,11 @@ Inputs line up with buttons of the same size.
 
 ```html preview
 <div class="stack" style="max-width: 26rem">
-  <div class="cluster" style="flex-wrap: nowrap"><input class="input input-sm" placeholder="Small" aria-label="Small"><button class="btn btn-sm">Apply</button></div>
-  <div class="cluster" style="flex-wrap: nowrap"><input class="input" placeholder="Default" aria-label="Default"><button class="btn btn-primary">Save</button></div>
-  <div class="cluster" style="flex-wrap: nowrap"><input class="input input-lg" placeholder="Large" aria-label="Large"><button class="btn btn-lg">Subscribe</button></div>
-  <div class="join"><input class="input" type="email" placeholder="you@example.com" aria-label="Email"><button class="btn">Invite</button></div>
+  <div class="cluster" style="flex-wrap: nowrap"><input class="input input-sm" placeholder="Small" aria-label="Small"><button class="btn btn-sm" type="button">Apply</button></div>
+  <div class="cluster" style="flex-wrap: nowrap"><input class="input" placeholder="Default" aria-label="Default"><button class="btn btn-primary" type="button">Save</button></div>
+  <div class="cluster" style="flex-wrap: nowrap"><input class="input input-lg" placeholder="Large" aria-label="Large"><button class="btn btn-lg" type="button">Subscribe</button></div>
+  <div class="join"><input class="input" type="email" placeholder="you@example.com" aria-label="Email"><button class="btn" type="button">Invite</button></div>
+  <div class="cluster" style="flex-wrap: nowrap"><select class="select select-sm" aria-label="Role"><option>Admin</option><option selected>Member</option><option>Viewer</option></select><button class="btn btn-sm" type="button">Change role</button></div>
 </div>
 ```
 
@@ -59,6 +60,7 @@ Inputs line up with buttons of the same size.
 |---|---|
 | `input` | On an `<input>`, or on a `<label>` wrapping one plus icons, `.muted` text or a `.btn` |
 | `input-sm`, `input-lg` | Heights matching `btn-sm` and `btn-lg` |
+| `select-sm` | A select at `btn-sm` height, for rows and toolbars |
 | `textarea` | Multi-line text; grows with its content where `field-sizing` is supported |
 | `select` | A native `<select>` with our chevron; a styled picker where `appearance: base-select` works |
 | `aria-invalid="true"` | Red border and focus ring; `:user-invalid` does the same after the person edits |

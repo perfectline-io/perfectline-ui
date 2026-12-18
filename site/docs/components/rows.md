@@ -1,0 +1,52 @@
+---
+title: Rows
+description: A list whose rows share columns, so names, values and actions line up like a table's but wrap like a list's.
+module: rows
+---
+
+Use rows for members, environment variables, API keys, domains: a handful of things per row that should line up from row to row, where a table would be too rigid on a phone. Set the columns once on `.rows` with `--rows-cols`; each row takes them through subgrid, so a long name in one row widens that column for every row. Change `--rows-cols` at a breakpoint to fold columns away on small screens.
+
+## Members
+
+```html preview
+<ul class="rows rows-panel text-sm" style="--rows-cols: minmax(0, 1fr) auto auto">
+  <li>
+    <div class="cluster" style="--cluster-gap: 0.75rem; flex-wrap: nowrap"><span class="avatar">MO</span><div><p><strong>Maya Okafor</strong></p><p class="muted text-ui">maya@northwind.dev</p></div></div>
+    <span class="badge">Owner</span>
+    <button class="btn btn-ghost btn-sm btn-square" type="button" aria-label="More actions for Maya Okafor">{{icon:ellipsis}}</button>
+  </li>
+  <li>
+    <div class="cluster" style="--cluster-gap: 0.75rem; flex-wrap: nowrap"><span class="avatar">JL</span><div><p><strong>Jonas Lindqvist</strong></p><p class="muted text-ui">jonas@northwind.dev</p></div></div>
+    <span class="badge">Admin</span>
+    <button class="btn btn-ghost btn-sm btn-square" type="button" aria-label="More actions for Jonas Lindqvist">{{icon:ellipsis}}</button>
+  </li>
+  <li>
+    <div class="cluster" style="--cluster-gap: 0.75rem; flex-wrap: nowrap"><span class="avatar">{{icon:bot}}</span><div><p><strong>Deploy bot</strong></p><p class="muted text-ui">Added by Maya, Dec 2</p></div></div>
+    <span class="badge">Viewer</span>
+    <button class="btn btn-ghost btn-sm btn-square" type="button" aria-label="More actions for Deploy bot">{{icon:ellipsis}}</button>
+  </li>
+</ul>
+```
+
+## Key and value
+
+```html preview
+<ul class="rows rows-panel text-sm" style="--rows-cols: minmax(0, 12rem) minmax(0, 1fr) auto">
+  <li><span class="mono">DATABASE_URL</span><span class="mono muted">postgres://••••••••@db.internal:5432/app</span><button class="btn btn-ghost btn-sm" type="button">Edit</button></li>
+  <li><span class="mono">STRIPE_KEY</span><span class="mono muted">sk_live_••••••••4f2a</span><button class="btn btn-ghost btn-sm" type="button">Edit</button></li>
+  <li><span class="mono">LOG_LEVEL</span><span class="mono">info</span><button class="btn btn-ghost btn-sm" type="button">Edit</button></li>
+</ul>
+```
+
+## Classes
+
+| Class | What it does |
+|---|---|
+| `rows` | The list: a grid whose columns come from `--rows-cols` (default: the rest, then the action); every child is one row on subgrid, with a soft hairline between rows |
+| `rows-panel` | Puts the list on a card surface with a border and shadow |
+
+| Variable | Default | What it sets |
+|---|---|---|
+| `--rows-cols` | `minmax(0, 1fr) auto` | The shared columns |
+| `--rows-gap` | `1rem` | Space between columns |
+| `--rows-pad` | `0.75rem 1rem` | Padding of each row |

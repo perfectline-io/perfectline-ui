@@ -1,4 +1,4 @@
-/* Avatars: an image or initials in a circle. A 1px ring drawn inside the edge keeps photos from bleeding into the page.
+/* Avatars: an image, initials or an icon in a circle. A 1px ring drawn inside the edge keeps photos from bleeding into the page.
    Set --avatar-bg for a tinted initials avatar and --avatar-ring to the colour behind a group. */
 @layer components {
   .avatar {
@@ -22,7 +22,7 @@
     vertical-align: middle;
 
     > img,
-    > svg {
+    > svg:not(.icon) {
       width: 100%;
       height: 100%;
       border-radius: inherit;
@@ -35,6 +35,10 @@
       border-radius: inherit;
       box-shadow: inset 0 0 0 var(--border) var(--color-border);
       pointer-events: none;
+    }
+    /* An icon in place of initials or a photo: a bot, a team, a deleted user. */
+    > .icon {
+      --icon-size: calc(var(--avatar-size) * 0.5);
     }
     /* A presence dot in the corner (see status.css). */
     > .status {
