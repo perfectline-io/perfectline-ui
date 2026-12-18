@@ -1,6 +1,7 @@
 @layer components {
+  /* One column of tiles below 64rem, as a bento reads best there; the 4 + 2 / 2 + 4 grid from 64rem. */
   .bento-platform {
-    --cols-md: 2;
+    --cols-md: 1;
     --cols: 6;
   }
   .bento-platform-wide {
@@ -52,6 +53,20 @@
     overflow: hidden;
     > .table {
       font-size: var(--text-xs);
+      /* On phones the project column goes (its name starts each link) and a long link ends in an ellipsis. */
+      @media (width < 40rem) {
+        table-layout: fixed;
+        :is(th, td):first-child {
+          display: none;
+        }
+        th:last-child {
+          inline-size: 6.5rem;
+        }
+        td.mono {
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+      }
     }
   }
   .bento-platform-comment-head {

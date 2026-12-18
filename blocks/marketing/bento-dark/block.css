@@ -1,6 +1,7 @@
 @layer components {
+  /* One column of tiles below 64rem (five cells would leave a hole in two columns); 3 + 3 / 2 + 2 + 2 from 64rem. */
   .bento-dark {
-    --cols-md: 2;
+    --cols-md: 1;
     --cols: 6;
   }
   .bento-dark-half {

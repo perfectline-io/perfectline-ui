@@ -25,9 +25,9 @@
 <span class="line">    <span class="tok-property">branches</span>: [<span class="tok-string">"*"</span>, <span class="tok-string">"!deps/*"</span>],</span>
 <span class="line">    <span class="tok-property">protect</span>: <span class="tok-constant">true</span>,</span>
 <span class="line">  },</span>
-<span class="line">  <span class="tok-property">crons</span>: [</span>
-<span class="line">    { <span class="tok-property">path</span>: <span class="tok-string">"/api/digest"</span>, <span class="tok-property">at</span>: <span class="tok-string">"0 7 * * 1"</span> },</span>
-<span class="line">  ],</span>
+<span class="line">  <span class="tok-property">crons</span>: {</span>
+<span class="line">    <span class="tok-string">"/api/digest"</span>: <span class="tok-string">"0 7 * * 1"</span>,</span>
+<span class="line">  },</span>
 <span class="line">});</span></code></pre>
           </div>
         </div>
@@ -41,7 +41,7 @@
         <div class="bento-tall-visual" aria-hidden="true">
           <ul class="bento-tall-rows">
             <li><span class="mono">DATABASE_URL</span><span class="subtle">••••••••</span><span class="badge">Production</span></li>
-            <li><span class="mono">STRIPE_KEY</span><span class="subtle">••••••••</span><span class="badge">All</span></li>
+            <li><span class="mono">PAYMENTS_KEY</span><span class="subtle">••••••••</span><span class="badge">All</span></li>
             <li><span class="mono">MAIL_TOKEN</span><span class="subtle">••••••••</span><span class="badge">Preview</span></li>
           </ul>
         </div>
@@ -56,7 +56,7 @@
           <ol class="bento-tall-feed">
             <li><span class="avatar avatar-sm">AR</span><span><strong>Ana Ruiz</strong> promoted v214 to production</span><span class="subtle">2m</span></li>
             <li><span class="avatar avatar-sm avatar-square">W</span><span><strong>wharf</strong> built a preview for feat/gift-wrap</span><span class="subtle">4m</span></li>
-            <li><span class="avatar avatar-sm">KM</span><span><strong>Kofi Mensah</strong> changed STRIPE_KEY in production</span><span class="subtle">1h</span></li>
+            <li><span class="avatar avatar-sm">KM</span><span><strong>Kofi Mensah</strong> changed PAYMENTS_KEY in production</span><span class="subtle">1h</span></li>
             <li><span class="avatar avatar-sm">LP</span><span><strong>Lena Park</strong> rolled docs back to v88</span><span class="subtle">3h</span></li>
             <li><span class="avatar avatar-sm">SO</span><span><strong>Sam Ortiz</strong> added shop.copperline.dev</span><span class="subtle">1d</span></li>
             <li><span class="avatar avatar-sm">JW</span><span><strong>Jonas Weber</strong> invited two people</span><span class="subtle">1d</span></li>
