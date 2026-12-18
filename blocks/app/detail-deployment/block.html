@@ -1,0 +1,58 @@
+<div class="detail-page contain-narrow">
+  <div class="detail-head">
+    <div class="detail-title">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/northwind">Projects</a></li><li><a href="/northwind/northwind-web">northwind-web</a></li><li><a href="/northwind/northwind-web/deployments">Deployments</a></li><li aria-current="page">dpl_8KfQ2xLm</li></ol></nav>
+      <h2 class="heading">Round totals before tax in checkout</h2>
+      <div class="detail-meta cluster">
+        <span class="badge badge-outline badge-dot badge-success">Ready</span>
+        <span>{{icon:git-branch icon-sm}}<span class="mono">main</span></span>
+        <span>{{icon:git-commit-horizontal icon-sm}}<span class="mono">7f3a9c2</span></span>
+        <span>{{icon:clock icon-sm}}52s</span>
+      </div>
+    </div>
+    <div class="cluster detail-actions">
+      <button class="btn" type="button">{{icon:rotate-ccw}}Redeploy</button>
+      <a class="btn btn-primary" href="https://northwind.dev">{{icon:external-link}}Visit</a>
+    </div>
+  </div>
+
+  <div class="detail-split">
+    <dl class="dl dl-ruled">
+      <div><dt>Status</dt><dd class="detail-inline"><span class="status status-success"></span>Ready <span class="muted">in 52s</span></dd></div>
+      <div><dt>Environment</dt><dd>Production <span class="badge">Current</span></dd></div>
+      <div>
+        <dt>Domains</dt>
+        <dd class="detail-links">
+          <a class="link" href="https://northwind.dev">northwind.dev</a>
+          <a class="link" href="https://www.northwind.dev">www.northwind.dev</a>
+          <a class="link" href="https://northwind-web-8kfq2xlm.copperline.app">northwind-web-8kfq2xlm.copperline.app</a>
+        </dd>
+      </div>
+      <div><dt>Source</dt><dd><span class="mono">main</span> at <span class="mono">7f3a9c2</span></dd></div>
+      <div><dt>Created</dt><dd class="detail-inline"><span class="avatar avatar-sm">PR</span>Priya Raman, Dec 18, 2026 at 14:02</dd></div>
+      <div><dt>Region</dt><dd>Frankfurt (eu-central-1)</dd></div>
+      <div><dt>Build cache</dt><dd>Restored from <span class="mono">dpl_3Hc9vT1q</span>, 412 MB</dd></div>
+    </dl>
+    <div class="frame">
+      <div class="ph" style="--ratio: 4 / 3">northwind.dev at 14:03</div>
+    </div>
+  </div>
+
+  <figure class="code-block" data-theme="dark">
+    <figcaption class="code-header">
+      <h3 class="code-title">{{icon:terminal}}Build log</h3>
+      <button class="code-copy" type="button" data-copy aria-label="Copy build log">{{icon:copy}}{{icon:check}}</button>
+    </figcaption>
+    <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: the log scrolls sideways, so it must take keyboard focus -->
+    <pre tabindex="0"><code><span class="line"><span class="tok-comment">14:02:07</span>  Cloning git.northwind.dev/web/storefront (branch main, commit 7f3a9c2)</span>
+<span class="line"><span class="tok-comment">14:02:09</span>  Restored build cache from dpl_3Hc9vT1q (412 MB)</span>
+<span class="line"><span class="tok-comment">14:02:10</span>  Running <span class="tok-string">"bun install --frozen-lockfile"</span></span>
+<span class="line"><span class="tok-comment">14:02:14</span>  Installed 618 packages in 3.8s</span>
+<span class="line"><span class="tok-comment">14:02:14</span>  Running <span class="tok-string">"bun run build"</span></span>
+<span class="line"><span class="tok-comment">14:02:41</span>  Built 84 pages in 26.4s</span>
+<span class="line"><span class="tok-comment">14:02:44</span>  Uploading 1,204 files (38.6 MB)</span>
+<span class="line"><span class="tok-comment">14:02:56</span>  Functions deployed to eu-central-1</span>
+<span class="line"><span class="tok-comment">14:02:59</span>  Assigned northwind.dev and www.northwind.dev</span>
+<span class="line line-hl"><span class="tok-comment">14:02:59</span>  Ready in 52s</span></code></pre>
+  </figure>
+</div>

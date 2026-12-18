@@ -1,0 +1,9 @@
+{
+  "id": "detail-domain",
+  "group": "app",
+  "family": "detail",
+  "title": "Domain detail",
+  "description": "A record page for a custom domain: name with a verified badge and actions, a ruled description list (project, certificate, traffic), and the DNS records in a table with copy buttons.",
+  "uses": ["breadcrumbs", "description-list", "table", "badge", "status", "avatar", "button"],
+  "tags": ["detail", "description-list", "table", "dev-tool"]
+}

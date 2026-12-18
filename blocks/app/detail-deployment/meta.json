@@ -1,0 +1,9 @@
+{
+  "id": "detail-deployment",
+  "group": "app",
+  "family": "detail",
+  "title": "Deployment detail",
+  "description": "A record page for one deployment: title with status, branch and duration, actions, a ruled description list beside a framed preview, and the build log in a dark code block. For any run, job or build page.",
+  "uses": ["breadcrumbs", "description-list", "badge", "status", "avatar", "frame", "code", "button"],
+  "tags": ["detail", "description-list", "log", "dev-tool"]
+}
