@@ -1,0 +1,21 @@
+# Dev preview of the docs and gallery site: https://ethan-perfectline-ui-docs.dev.perfectline.io
+# Serves site-dist/ (built by `bun run site`); a rebuild shows up on the next reload.
+name: ethan-perfectline-ui
+
+services:
+  docs:
+    image: nginx:1.27-alpine
+    mem_limit: 64m
+    restart: unless-stopped
+    volumes:
+      - ./site-dist:/usr/share/nginx/html:ro
+      - ./docker/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks: [default, proxy]
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.ethan-perfectline-ui-docs.rule=Host(`ethan-perfectline-ui-docs.dev.perfectline.io`)
+      - traefik.http.services.ethan-perfectline-ui-docs.loadbalancer.server.port=80
+
+networks:
+  proxy:
+    external: true

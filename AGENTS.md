@@ -1,0 +1,51 @@
+# perfectline-ui: rules for every agent and person working here
+
+PerfectLine UI is a pure-CSS design system: themes and tokens, base styles, components, motion, charts and page blocks, plus a Tailwind v4 adapter. No runtime dependencies. It may become a product, so everything in it must be our own work.
+
+## Clean room (the most important rule)
+
+- Never copy anything from `~/ui-examples/` (Tailwind Plus, Catalyst, daisyUI charts) or any other paid kit into this repo: no markup, no class lists, no copywriting, no images, no chart configs, no near-identical layouts. Their licenses forbid selling or giving away derivatives.
+- What we learned from them is written down, in our own words, in `docs/principles.md`. Work from that file, not from the examples.
+- `tests/unit/copy-check.test.ts` fails if a long class list or an image from `~/ui-examples` shows up here.
+- Icons come from `lucide-static` (ISC license), inlined as SVG. Images are our own SVG or CSS placeholders. No real company logos, no stock photos.
+
+## How the CSS is built
+
+- Layers, in this order, the same names Tailwind uses: `@layer theme, base, components, utilities;`. Tokens and themes go in `theme`, the reset and typography in `base`, components and blocks in `components`. Nothing of ours is unlayered, so an app's own CSS always wins.
+- Class names are short, unprefixed and in daisyUI's style: a component class plus modifiers (`btn btn-primary btn-sm`, `card`, `badge badge-accent`). Block classes start with the block group (`hero-…`, `bento-…`, `pricing-…`).
+- Component and block CSS uses tokens only: `var(--color-…)`, `var(--radius-…)`, `var(--space-…)`/`calc(var(--spacing) * n)`, `var(--dur-…)`, `var(--ease-…)`. No colour literals (no hex, no `oklch(` numbers, no named colours) outside `src/tokens/`. `color-mix()` of tokens is fine. A test enforces this.
+- Sizes in `rem`, borders in `px`. Logical properties (`margin-inline`, `padding-block`, `inset-inline-start`) where direction matters.
+- Native HTML for behaviour: `<dialog>`, the `popover` attribute, `<details>`, `:has()`, `@starting-style`, anchor positioning with a fallback. JavaScript is optional, tiny, dependency-free, and lives in `src/js/`.
+- Motion is subtle and always wrapped so `prefers-reduced-motion: reduce` turns it off. Durations and easings come from tokens.
+- Every interactive element has a visible `:focus-visible` ring (`--color-focus`, 2px, offset 2px).
+- Light, dark and dim must all work: never assume a light background. Check both themes in the gallery.
+
+## Files
+
+- `src/tokens/`: `scale.css` (everything but colour), `themes/*.css`, `accents.css`, `fonts.css`.
+- `src/base/`, `src/components/<name>.css`, `src/motion/<name>.css`, `src/charts/<name>.css`, `src/js/<name>.ts`, `src/tailwind/`.
+- `blocks/<group>/<block-id>/`: `block.html` (the markup, a fragment, no `<html>`), optional `block.css`, and `meta.json` (see `blocks/README.md`). Block ids are kebab-case and start with their family (`hero-split-code`).
+- `site/`: the docs and gallery site generator. `scripts/`: build, registry, checks. `tests/unit/` (bun test), `tests/e2e/` (Playwright).
+- File and folder names are kebab-case, never spaces.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `bun run build` | Builds `dist/`: the bundle, every module on its own, the Tailwind adapter, `tokens.json`, the registry |
+| `bun run site` | Build, then the docs and gallery site into `site-dist/` |
+| `bun run test` | Unit tests: contrast of every theme, size budget, token rules, copy check, registry |
+| `trun bun run e2e` | Playwright: every page at 390, 768 and 1440px in light and dark: no sideways overflow, no serious axe findings |
+| `bun run lint` / `bun run typecheck` | Biome, tsc |
+
+Heavy runs (Playwright, full builds in a loop) go through `trun`.
+
+## Git
+
+- Several sessions share this working tree. Stage only your own paths (`git add -- <paths>`), never `git add -A` or `git commit -a`.
+- Conventional commit messages (`feat(blocks): …`, `fix(tokens): …`). No AI co-author lines or "Generated with" lines: only people appear in history.
+- Never push; this repo has no remote yet.
+
+## Decisions (Ethan, 2026-12-18)
+
+Graphite base tint (faint cool, hue 255, chroma at most about 0.01), light, dark and dim themes; sharp corners by default (panels 4px, controls 6px), with balanced and soft presets; monochrome primary, accent iris by default (ember, jade, mono as switches); Geist and Geist Mono; pure CSS with a small footprint and Tailwind adapters; modular installs like shadcn; first build covers marketing, app, docs, courses and shop blocks.

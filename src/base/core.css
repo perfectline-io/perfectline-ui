@@ -1,0 +1,36 @@
+/* What every page needs, also next to another reset (Tailwind's preflight): theme roots, focus, selection, reduced motion. */
+@layer base {
+  /* Any element can be a theme root: <section data-theme="dark"> inside a light page draws itself dark. */
+  :root,
+  [data-theme] {
+    background-color: var(--color-base-100);
+    color: var(--color-base-content);
+  }
+
+  :focus-visible {
+    outline: var(--focus-width) solid var(--color-focus);
+    outline-offset: var(--focus-offset);
+  }
+
+  ::selection {
+    background-color: color-mix(in oklch, var(--color-accent) 24%, transparent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html:focus-within {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* One switch for every animation in the system. Motion classes also show their end state (see motion/). */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

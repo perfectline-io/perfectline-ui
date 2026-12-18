@@ -1,0 +1,10 @@
+node_modules/
+dist/
+site-dist/
+coverage/
+.fallow/
+test-results/
+playwright-report/
+shots/
+.cache/
+*.tgz

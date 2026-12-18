@@ -1,0 +1,38 @@
+/** tokens.json: every theme colour (OKLCH and hex) and every scale token, for JS, charts, canvas and video (Remotion). */
+import { ACCENTS, COLOR_ROLES, css, DEFAULT_ACCENT, THEMES } from "./colors.ts";
+import { toHex } from "./color-math.ts";
+
+/** Reads the custom properties of the first :root block in scale.css. */
+export function parseScale(scaleCss: string): Record<string, string> {
+  const start = scaleCss.indexOf(":root {");
+  const end = scaleCss.indexOf("\n  }", start);
+  const block = scaleCss.slice(start, end).replace(/\/\*[\s\S]*?\*\//g, "");
+  const out: Record<string, string> = {};
+  for (const m of block.matchAll(/--([\w-]+):\s*([^;]+);/g)) {
+    const [, name, value] = m;
+    if (name && value) out[name] = value.trim();
+  }
+  return out;
+}
+
+export function tokensJson(scaleCss: string) {
+  const themes = Object.fromEntries(
+    THEMES.map((t) => [
+      t.name,
+      {
+        scheme: t.scheme,
+        colors: Object.fromEntries(COLOR_ROLES.map((r) => [r, { oklch: css(t.colors[r]), hex: toHex(t.colors[r]) }])),
+        accents: Object.fromEntries(
+          ACCENTS.map((a) => [
+            a,
+            {
+              fill: { oklch: css(t.accents[a].fill), hex: toHex(t.accents[a].fill) },
+              content: { oklch: css(t.accents[a].content), hex: toHex(t.accents[a].content) },
+            },
+          ]),
+        ),
+      },
+    ]),
+  );
+  return { name: "perfectline-ui", defaultAccent: DEFAULT_ACCENT, themes, scale: parseScale(scaleCss) };
+}
