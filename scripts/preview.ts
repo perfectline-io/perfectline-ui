@@ -32,11 +32,26 @@ export function parseDoc(md: string): DocPage {
   return { title: field("title"), description: field("description"), previews };
 }
 
+/** The same examples appear once per pane: give the copies their own ids and radio/details group names,
+ *  so a checked radio or an open accordion item in one pane doesn't uncheck the other. */
+export function uniqueIds(html: string, suffix: string): string {
+  const one = (v: string) => `${v}${suffix}`;
+  return html
+    .replace(/\b(id|name|for|popovertarget|commandfor|anchor)="([^"]+)"/g, (_, a, v) => `${a}="${one(v)}"`)
+    .replace(/\b(aria-controls|aria-labelledby|aria-describedby)="([^"]+)"/g, (_, a, v: string) => {
+      return `${a}="${v.split(/\s+/).map(one).join(" ")}"`;
+    })
+    .replace(/href="#([^"]+)"/g, (_, v) => `href="#${one(v)}"`);
+}
+
 function page(doc: DocPage, file: string, themes: string[], accent: string, columns: number): string {
   const css = join(ROOT, "dist/perfectline-ui.css");
   const blocks = doc.previews.map((p) => `<div class="pv-ex">${expandIcons(p, file)}</div>`).join("\n");
   const panes = themes
-    .map((t) => `<section class="pv-pane" data-theme="${t}"><p class="eyebrow-mono">${t}</p>${blocks}</section>`)
+    .map((t, i) => {
+      const html = i === 0 ? blocks : uniqueIds(blocks, `-${t}`);
+      return `<section class="pv-pane" data-theme="${t}"><p class="eyebrow-mono">${t}</p>${html}</section>`;
+    })
     .join("\n");
   return `<!doctype html><html lang="en" data-accent="${accent}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>${doc.title}</title>
