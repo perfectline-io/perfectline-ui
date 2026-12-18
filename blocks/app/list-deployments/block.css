@@ -2,17 +2,7 @@
    branch, who and when. The title link covers the row. Below 48rem the row folds into two lines. */
 @layer components {
   .list-deploys {
-    display: grid;
-    gap: 1rem;
-    padding-block: 2.5rem;
-    font-size: var(--text-sm);
-    line-height: var(--text-sm--line-height);
-  }
-  .list-deploys-head {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1rem;
+    --page-gap: 1rem;
   }
   .list-deploys-rows {
     border: var(--border) solid var(--color-border);

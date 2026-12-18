@@ -2,11 +2,7 @@
    production commit below, the runtime at the foot. The whole card links to the project. */
 @layer components {
   .list-projects {
-    display: grid;
-    gap: 1.25rem;
-    padding-block: 2.5rem;
-    font-size: var(--text-sm);
-    line-height: var(--text-sm--line-height);
+    --page-gap: 1.25rem;
   }
   .list-projects-head {
     display: flex;

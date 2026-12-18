@@ -2,16 +2,8 @@
    row is checked the footer swaps "Showing…" for a bulk bar whose count is a CSS counter: no script needed. */
 @layer components {
   .table-sel {
-    display: grid;
-    gap: 1rem;
-    padding-block: 2.5rem;
+    --page-gap: 1rem;
     counter-reset: table-sel;
-  }
-  .table-sel-head {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1rem;
   }
   .table-sel-frame {
     min-width: 0;

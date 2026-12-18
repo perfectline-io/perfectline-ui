@@ -4,8 +4,6 @@
     place-items: center;
     min-height: 100dvh;
     padding: 3rem var(--gutter);
-    font-size: var(--text-sm);
-    line-height: var(--text-sm--line-height);
   }
   .auth-panel {
     --divider-space: 0;

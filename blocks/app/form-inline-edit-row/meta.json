@@ -4,6 +4,6 @@
   "family": "form",
   "title": "Inline edit row",
   "description": "A list of environment variables with hidden values, where one row opens in place into a small form with key, value, environments and save. For editing one record without leaving the list.",
-  "uses": ["breadcrumbs", "field", "input", "checkbox", "badge", "button"],
+  "uses": ["breadcrumbs", "rows", "field", "input", "checkbox", "badge", "button"],
   "tags": ["form", "list", "inline-edit", "dense"]
 }

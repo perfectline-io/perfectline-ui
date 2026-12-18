@@ -12,51 +12,7 @@
     }
   }
 
-  .shell-side-nav {
-    height: 100%;
-    margin: 0;
-    overflow-y: auto;
-    background-color: transparent;
-    color: inherit;
-    @media (width >= 48rem) {
-      position: static;
-      width: auto;
-    }
-    @media (width < 48rem) {
-      position: fixed;
-      inset: 0 auto 0 0;
-      width: min(18rem, 100vw - 3rem);
-      height: 100dvh;
-      border-inline-end: var(--border) solid var(--color-border);
-      background-color: var(--color-base-100);
-      box-shadow: var(--shadow-xl);
-      &:not(:popover-open) {
-        display: none;
-      }
-      &::backdrop {
-        background-color: var(--color-scrim);
-      }
-      @media (prefers-reduced-motion: no-preference) {
-        transition:
-          translate var(--dur-2) var(--ease-in),
-          display var(--dur-2) allow-discrete,
-          overlay var(--dur-2) allow-discrete;
-        &:not(:popover-open) {
-          translate: -100% 0;
-        }
-        &:popover-open {
-          transition-duration: var(--dur-3);
-          transition-timing-function: var(--ease-out);
-        }
-        @starting-style {
-          &:popover-open {
-            translate: -100% 0;
-          }
-        }
-      }
-    }
-  }
-
+  /* The sidebar is a .sidebar-sheet: a popover sheet below 48rem, the grid's first column from there. */
   .shell-side-top {
     display: flex;
     gap: 0.25rem;
@@ -156,13 +112,7 @@
     gap: 0.25rem;
     margin-inline-start: auto;
   }
-  /* Nested under the root so they win over .btn in any load order. */
-  .shell-side .shell-side-open,
-  .shell-side .shell-side-close {
-    @media (width >= 48rem) {
-      display: none;
-    }
-  }
+  /* Nested under the root so it wins over .btn in any load order. */
   .shell-side .shell-side-wide {
     @media (width < 40rem) {
       display: none;
@@ -185,16 +135,10 @@
   }
 
   .shell-side-main {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
+    --page-gap: 1rem;
     width: 100%;
     max-width: 72rem;
     margin-inline: auto;
-    padding: 1.5rem 1rem 2.5rem;
-    @media (width >= 48rem) {
-      padding: 2rem 1.5rem 3rem;
-    }
   }
   .shell-side-grid {
     display: grid;
@@ -203,13 +147,5 @@
     @media (width >= 64rem) {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
-  }
-  .shell-side-title {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-block-end: 0.5rem;
   }
 }

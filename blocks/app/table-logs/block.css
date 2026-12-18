@@ -2,15 +2,7 @@
    row stays pinned while the log scrolls inside its frame; filters sit above it, and Live pulses beside the title. */
 @layer components {
   .table-logs {
-    display: grid;
-    gap: 1rem;
-    padding-block: 2.5rem;
-  }
-  .table-logs-head {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1rem;
+    --page-gap: 1rem;
   }
   .table-logs-live {
     display: flex;
@@ -45,11 +37,8 @@
       flex: 1 1 14rem;
       max-width: 22rem;
     }
-    /* .select has no small size yet; match the bar's one control height. */
     > .select {
       width: auto;
-      height: var(--h-sm);
-      padding-inline-start: 0.625rem;
       font-size: var(--text-ui);
     }
     @media (width < 40rem) {

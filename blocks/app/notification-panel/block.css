@@ -1,10 +1,6 @@
 @layer components {
   .notification-page {
-    display: grid;
-    gap: 1rem;
-    padding-block: 2.5rem;
-    font-size: var(--text-sm);
-    line-height: var(--text-sm--line-height);
+    --page-gap: 1rem;
   }
   /* Sized like a popover; drop it into a dropdown panel anchored to a bell button. */
   .notification-panel {

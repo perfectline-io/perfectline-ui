@@ -1,16 +1,16 @@
-<div class="detail-page contain-narrow">
-  <div class="detail-head">
-    <div class="detail-title">
+<div class="page contain-narrow detail-deploy">
+  <div class="page-head">
+    <div class="page-head-text">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/northwind">Projects</a></li><li><a href="/northwind/northwind-web">northwind-web</a></li><li><a href="/northwind/northwind-web/deployments">Deployments</a></li><li aria-current="page">dpl_8KfQ2xLm</li></ol></nav>
-      <h2 class="heading">Round totals before tax in checkout</h2>
-      <div class="detail-meta cluster">
-        <span class="badge badge-outline badge-dot badge-success">Ready</span>
-        <span>{{icon:git-branch icon-sm}}<span class="mono">main</span></span>
-        <span>{{icon:git-commit-horizontal icon-sm}}<span class="mono">7f3a9c2</span></span>
-        <span>{{icon:clock icon-sm}}52s</span>
-      </div>
+      <h2 class="page-title">Round totals before tax in checkout</h2>
+      <ul class="page-head-meta">
+        <li><span class="badge badge-outline badge-dot badge-success">Ready</span></li>
+        <li>{{icon:git-branch icon-sm}}<span class="mono">main</span></li>
+        <li>{{icon:git-commit-horizontal icon-sm}}<span class="mono">7f3a9c2</span></li>
+        <li>{{icon:clock icon-sm}}52s</li>
+      </ul>
     </div>
-    <div class="cluster detail-actions">
+    <div class="page-head-actions">
       <button class="btn" type="button">{{icon:rotate-ccw}}Redeploy</button>
       <a class="btn btn-primary" href="https://northwind.dev">{{icon:external-link}}Visit</a>
     </div>
@@ -38,13 +38,12 @@
     </div>
   </div>
 
-  <figure class="code-block" data-theme="dark">
+  <figure class="code-block code-wrap" data-theme="dark">
     <figcaption class="code-header">
       <h3 class="code-title">{{icon:terminal}}Build log</h3>
       <button class="code-copy" type="button" data-copy aria-label="Copy build log">{{icon:copy}}{{icon:check}}</button>
     </figcaption>
-    <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: the log scrolls sideways, so it must take keyboard focus -->
-    <pre tabindex="0"><code><span class="line"><span class="tok-comment">14:02:07</span>  Cloning git.northwind.dev/web/storefront (branch main, commit 7f3a9c2)</span>
+    <pre><code><span class="line"><span class="tok-comment">14:02:07</span>  Cloning git.northwind.dev/web/storefront (branch main, commit 7f3a9c2)</span>
 <span class="line"><span class="tok-comment">14:02:09</span>  Restored build cache from dpl_3Hc9vT1q (412 MB)</span>
 <span class="line"><span class="tok-comment">14:02:10</span>  Running <span class="tok-string">"bun install --frozen-lockfile"</span></span>
 <span class="line"><span class="tok-comment">14:02:14</span>  Installed 618 packages in 3.8s</span>

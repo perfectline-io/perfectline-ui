@@ -1,11 +1,4 @@
 @layer components {
-  .settings-page {
-    display: grid;
-    gap: 1.5rem;
-    padding-block: 2.5rem;
-    font-size: var(--text-sm);
-    line-height: var(--text-sm--line-height);
-  }
   .settings-avatar {
     display: flex;
     flex-wrap: wrap;

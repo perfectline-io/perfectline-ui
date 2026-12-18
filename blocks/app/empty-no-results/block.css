@@ -1,14 +1,6 @@
 @layer components {
   .empty-page {
-    display: grid;
-    gap: 2rem;
-    padding-block: 2.5rem;
-    font-size: var(--text-sm);
-    line-height: var(--text-sm--line-height);
-  }
-  .empty-head {
-    display: grid;
-    gap: 0.25rem;
+    --page-gap: 2rem;
   }
   .empty-toolbar {
     display: flex;

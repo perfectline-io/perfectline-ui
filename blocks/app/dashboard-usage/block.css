@@ -2,12 +2,8 @@
    beside the bill so far with a spending-limit meter that marks where the month is heading. */
 @layer components {
   .dashboard-usage {
-    display: grid;
-    gap: 1rem;
+    --page-gap: 1rem;
     align-items: start;
-    padding-block: 2.5rem;
-    font-size: var(--text-sm);
-    line-height: var(--text-sm--line-height);
     @media (width >= 64rem) {
       grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     }

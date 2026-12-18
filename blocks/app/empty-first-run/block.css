@@ -1,10 +1,6 @@
 @layer components {
   .empty-page {
-    display: grid;
-    gap: 2rem;
-    padding-block: 2.5rem;
-    font-size: var(--text-sm);
-    line-height: var(--text-sm--line-height);
+    --page-gap: 2rem;
   }
   .empty-starts {
     display: grid;

@@ -1,21 +1,9 @@
 @layer components {
-  /* The page under an open dialog: the scrim, with the in-place panel centred on it (a bottom sheet on phones). */
-  .modal-scene {
-    display: flex;
-    min-height: 38rem;
-    padding: 3rem var(--gutter);
-    background-color: var(--color-scrim);
-    font-size: var(--text-sm);
-    line-height: var(--text-sm--line-height);
-    @media (width < 40rem) {
-      padding: 8rem 0 0;
-    }
-  }
-  .modal-losses-title {
+  .confirm-delete-losses-title {
     margin: 0 0 0.5rem;
     font-weight: var(--font-weight-medium);
   }
-  .modal-losses {
+  .confirm-delete-losses {
     display: grid;
     gap: 0.5rem;
     margin: 0 0 1.25rem;

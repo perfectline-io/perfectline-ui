@@ -1,30 +1,14 @@
 /* A row of chart cards: deployments over two weeks beside requests by region. One column below 64rem. */
 @layer components {
   .dashboard-charts {
-    display: grid;
-    gap: 1rem;
+    --page-gap: 1rem;
     align-items: start;
-    padding-block: 2.5rem;
     @media (width >= 64rem) {
       grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     }
     > .chart-card {
       min-width: 0;
     }
-  }
-  /* Workarounds for the chart parts: tick labels centre on their gridline (an li stretched to its row was moved
-     up half a row), and tips at either end open inward so they never pass the page edge. */
-  .dashboard-charts .chart-ticks > li {
-    align-self: start;
-  }
-  .dashboard-charts .column:nth-child(-n + 3) > .column-tip {
-    left: 0;
-    translate: 0 0;
-  }
-  .dashboard-charts .column:nth-last-child(-n + 4) > .column-tip {
-    left: auto;
-    right: 0;
-    translate: 0 0;
   }
   .dashboard-charts-note {
     color: var(--color-muted);

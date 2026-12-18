@@ -4,6 +4,6 @@
   "family": "settings",
   "title": "Team members with roles",
   "description": "Invite by email with a role, then hairline rows of members with avatars, a role select each, a pending invite and the seat count in the footer. For a team or workspace settings page.",
-  "uses": ["card", "field", "input", "avatar", "badge", "button"],
+  "uses": ["rows", "card", "field", "input", "avatar", "badge", "button"],
   "tags": ["settings", "team", "list", "roles"]
 }

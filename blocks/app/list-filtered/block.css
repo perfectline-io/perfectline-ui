@@ -3,11 +3,7 @@
    need action carry a button instead of the chevron. Below 48rem rows stack into three lines. */
 @layer components {
   .list-filter {
-    display: grid;
-    gap: 1rem;
-    padding-block: 2.5rem;
-    font-size: var(--text-sm);
-    line-height: var(--text-sm--line-height);
+    --page-gap: 1rem;
   }
   .list-filter-frame {
     border: var(--border) solid var(--color-border);
@@ -25,11 +21,8 @@
       flex: 1 1 12rem;
       max-width: 18rem;
     }
-    /* .select has no small size yet; match the bar's one control height. */
     > .select {
       width: auto;
-      height: var(--h-sm);
-      padding-inline-start: 0.625rem;
       font-size: var(--text-ui);
     }
     @media (width < 40rem) {

@@ -1,10 +1,9 @@
 /* A project's history as a timeline: icons in circles cut out of one hairline, grouped by day. Production deploys
    get the accent ring, failures the error tint, and a build error shows its log lines. */
 @layer components {
+  /* Days and their entries keep their own margins, so the page flows as a block, not a grid. */
   .list-timeline {
-    padding-block: 2.5rem;
-    font-size: var(--text-sm);
-    line-height: var(--text-sm--line-height);
+    display: block;
     strong {
       font-weight: var(--font-weight-medium);
     }

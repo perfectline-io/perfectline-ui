@@ -1,49 +1,13 @@
 @layer components {
-  .form-page {
-    display: grid;
-    gap: 1.5rem;
-    padding-block: 2.5rem;
-    font-size: var(--text-sm);
-    line-height: var(--text-sm--line-height);
-  }
-  .form-intro {
-    display: grid;
-    gap: 0.375rem;
-    max-width: 36rem;
-  }
-  .form-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1rem 1.5rem;
-  }
-  /* Rows share the list's columns (subgrid), so keys, values and badges line up from row to row. */
+  /* Rows share the list's columns (.rows), so keys, values and badges line up from row to row. Phones: the key and
+     its menu on the first line, the rest below. */
   .form-vars {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 1rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border: var(--border) solid var(--color-border);
-    border-radius: var(--radius-panel);
-    background-color: var(--color-surface);
-    box-shadow: var(--shadow-card);
+    --rows-pad: 0.625rem 1rem;
     @media (width >= 48rem) {
-      grid-template-columns: minmax(0, 13rem) minmax(0, 1fr) auto auto auto;
+      --rows-cols: minmax(0, 13rem) minmax(0, 1fr) auto auto auto;
     }
   }
   .form-var {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: subgrid;
-    align-items: center;
-    row-gap: 0.25rem;
-    padding: 0.625rem 1rem;
-    & + & {
-      border-block-start: var(--border) solid var(--color-border-soft);
-    }
     > * {
       grid-column: 1 / -1;
     }
@@ -87,7 +51,7 @@
       text-align: end;
     }
   }
-  .form-var-editing {
+  .form-vars > .form-var-editing {
     display: block;
     padding-block: 1.25rem;
     background-color: color-mix(in oklch, var(--color-base-content) 2.5%, transparent);

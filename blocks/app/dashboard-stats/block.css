@@ -2,16 +2,7 @@
    The range switch is a row of links, so it works without a script. */
 @layer components {
   .dashboard-stats {
-    display: grid;
-    gap: 1rem;
-    padding-block: 2.5rem;
-  }
-  .dashboard-stats-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1rem;
+    --page-gap: 1rem;
   }
   .dashboard-stats-tile {
     --stat-pad: 1.25rem;

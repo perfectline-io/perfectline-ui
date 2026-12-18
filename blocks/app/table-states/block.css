@@ -3,10 +3,8 @@
    From 64rem the panels share rows through subgrid, so both tables start on the same line. */
 @layer components {
   .table-states {
-    display: grid;
-    gap: 2.5rem 1.5rem;
+    --page-gap: 2.5rem 1.5rem;
     align-items: start;
-    padding-block: 2.5rem;
     @media (width >= 64rem) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }

@@ -2,15 +2,7 @@
    button, in the top layer, so the table's scroll frame never clips it). Expiring and expired tokens say so in words. */
 @layer components {
   .table-actions {
-    display: grid;
-    gap: 1rem;
-    padding-block: 2.5rem;
-  }
-  .table-actions-head {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1rem;
+    --page-gap: 1rem;
   }
   .table-actions .table {
     tbody th {

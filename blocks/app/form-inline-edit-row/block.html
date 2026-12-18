@@ -1,14 +1,16 @@
-<div class="form-page contain-narrow">
-  <div class="form-head">
-    <div class="form-intro">
+<div class="page contain-narrow">
+  <div class="page-head">
+    <div class="page-head-text">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/northwind">Projects</a></li><li><a href="/northwind/northwind-web">northwind-web</a></li><li><a href="/northwind/northwind-web/settings">Settings</a></li><li aria-current="page">Environment variables</li></ol></nav>
-      <h2 class="heading">Environment variables</h2>
+      <h2 class="page-title">Environment variables</h2>
       <p class="muted">Encrypted at rest and read only by builds and functions. Changes apply to the next deploy.</p>
     </div>
-    <button class="btn" type="button">{{icon:plus}}Add variable</button>
+    <div class="page-head-actions">
+      <button class="btn" type="button">{{icon:plus}}Add variable</button>
+    </div>
   </div>
 
-  <ul class="form-vars" aria-label="Environment variables">
+  <ul class="rows rows-panel form-vars" aria-label="Environment variables">
     <li class="form-var">
       <span class="form-var-key mono">DATABASE_URL</span>
       <span class="form-var-value"><span class="sr-only">Hidden value</span><span class="mono subtle" aria-hidden="true">••••••••••••••••</span><button class="btn btn-ghost btn-square btn-xs" type="button" aria-label="Show DATABASE_URL">{{icon:eye}}</button></span>

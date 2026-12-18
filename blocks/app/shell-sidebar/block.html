@@ -1,12 +1,12 @@
 <div class="shell-side">
-  <nav class="sidebar shell-side-nav" id="shell-side-nav" popover aria-label="Main">
+  <nav class="sidebar sidebar-sheet shell-side-nav" id="shell-side-nav" popover aria-label="Main">
     <div class="shell-side-top">
       <button class="shell-side-switch" type="button" popovertarget="shell-side-teams">
         <span class="avatar avatar-sm avatar-square shell-side-mark">NW</span>
         <span class="shell-side-who"><strong>Northwind</strong><span>Pro plan</span></span>
         {{icon:chevrons-up-down}}
       </button>
-      <button class="btn btn-ghost btn-sm btn-square shell-side-close" type="button" popovertarget="shell-side-nav" popovertargetaction="hide" aria-label="Close navigation">{{icon:x}}</button>
+      <button class="btn btn-ghost btn-sm btn-square sidebar-sheet-toggle" type="button" popovertarget="shell-side-nav" popovertargetaction="hide" aria-label="Close navigation">{{icon:x}}</button>
     </div>
     <div class="dropdown" id="shell-side-teams" popover>
       <div class="menu" role="menu" aria-label="Switch team">
@@ -51,7 +51,7 @@
 
   <div class="shell-side-sheet">
     <header class="shell-side-head">
-      <button class="btn btn-ghost btn-sm btn-square shell-side-open" type="button" popovertarget="shell-side-nav" aria-label="Open navigation">{{icon:menu}}</button>
+      <button class="btn btn-ghost btn-sm btn-square sidebar-sheet-toggle" type="button" popovertarget="shell-side-nav" aria-label="Open navigation">{{icon:menu}}</button>
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <ol>
           <li><a href="/northwind">Northwind</a></li>
@@ -64,13 +64,15 @@
         <button class="btn btn-ghost btn-sm btn-square shell-side-bell" type="button" aria-label="Notifications, 3 unread">{{icon:bell}}</button>
       </div>
     </header>
-    <main class="shell-side-main">
-      <div class="shell-side-title">
-        <div>
-          <h1 class="heading">Projects</h1>
+    <main class="page shell-side-main">
+      <div class="page-head">
+        <div class="page-head-text">
+          <h1 class="page-title">Projects</h1>
           <p class="muted text-ui">8 projects, 1 deploying right now</p>
         </div>
-        <a class="btn btn-primary btn-sm" href="/new">{{icon:plus}}New project</a>
+        <div class="page-head-actions">
+          <a class="btn btn-primary btn-sm" href="/new">{{icon:plus}}New project</a>
+        </div>
       </div>
       <div class="shell-side-grid">
         <div class="ph" style="--ratio: 16 / 9">Stat</div>

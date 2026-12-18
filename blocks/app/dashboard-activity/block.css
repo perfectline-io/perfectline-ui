@@ -2,12 +2,8 @@
    production status. One column below 64rem. */
 @layer components {
   .dashboard-activity {
-    display: grid;
-    gap: 1rem;
+    --page-gap: 1rem;
     align-items: start;
-    padding-block: 2.5rem;
-    font-size: var(--text-sm);
-    line-height: var(--text-sm--line-height);
     @media (width >= 64rem) {
       grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     }
