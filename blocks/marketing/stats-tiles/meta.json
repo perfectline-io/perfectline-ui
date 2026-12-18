@@ -1,0 +1,9 @@
+{
+  "id": "stats-tiles",
+  "group": "marketing",
+  "family": "stats",
+  "title": "Stats in hairline tiles",
+  "description": "Four headline numbers in a ruled grid under a left-aligned intro, each with a label above and a short note of where the number comes from; two of them count up as they scroll in.",
+  "uses": ["stat", "motion-ticker"],
+  "tags": ["stats", "tiles", "numbers", "proof"]
+}

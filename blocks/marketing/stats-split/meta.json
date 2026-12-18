@@ -1,0 +1,9 @@
+{
+  "id": "stats-split",
+  "group": "marketing",
+  "family": "stats",
+  "title": "Stats beside a short story",
+  "description": "Two paragraphs on the left explain where the numbers come from; four big figures on the right, each on a left hairline with its label underneath. For an about or why-us section.",
+  "uses": [],
+  "tags": ["stats", "two-column", "numbers", "story"]
+}

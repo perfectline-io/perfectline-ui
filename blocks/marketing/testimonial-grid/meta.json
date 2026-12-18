@@ -1,0 +1,9 @@
+{
+  "id": "testimonial-grid",
+  "group": "marketing",
+  "family": "testimonial",
+  "title": "Masonry grid of quotes",
+  "description": "Six customer quotes in hairline cards that flow into one, two or three columns, the first set larger. For a wall of proof on a landing or customers page.",
+  "uses": ["card", "avatar"],
+  "tags": ["testimonial", "grid", "masonry", "cards"]
+}

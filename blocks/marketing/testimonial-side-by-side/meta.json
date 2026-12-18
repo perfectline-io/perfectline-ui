@@ -1,0 +1,9 @@
+{
+  "id": "testimonial-side-by-side",
+  "group": "marketing",
+  "family": "testimonial",
+  "title": "Two quotes on a dark band",
+  "description": "Two customer quotes split by a hairline, each with a wordmark, one result in mono and the person. Stacks on phones. A dark break in a light page, after the features.",
+  "uses": ["avatar"],
+  "tags": ["testimonial", "dark-band", "two-column", "metrics"]
+}

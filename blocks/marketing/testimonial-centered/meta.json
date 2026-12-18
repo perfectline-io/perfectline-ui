@@ -1,0 +1,9 @@
+{
+  "id": "testimonial-centered",
+  "group": "marketing",
+  "family": "testimonial",
+  "title": "Centred quote",
+  "description": "One customer quote as the biggest text on the page, under the customer's wordmark, with an initials avatar, name and role. Use it between feature sections for a single strong voice.",
+  "uses": ["avatar"],
+  "tags": ["testimonial", "centered", "quote", "single"]
+}
