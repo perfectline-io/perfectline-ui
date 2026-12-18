@@ -113,3 +113,46 @@ Files: `src/cli/pl-ui.ts`, `tests/unit/cli.test.ts`.
 - Export the functions (`loadIndex`, `resolve`, `add`) so the tests call them directly; the tests build a tiny fake registry in a temporary folder and add into another one.
 
 Commit: `feat(cli): pl-ui list, info and add`.
+
+## Rules for the JS helpers (T7 onward)
+
+Each helper is one file `src/js/NAME.ts`, bundled by `scripts/build.ts` to `dist/js/NAME.js` (ESM, minified, browser). Budget: 1200 bytes gzip each (`bun scripts/size.ts`). No dependencies, no classes unless they help, no `any`.
+
+- Importing the module wires it up once for the whole page (event delegation on `document`, so elements added later work too). A second import or call does nothing. It also exports `init(root: Document | HTMLElement = document): () => void`, which does the same and returns a cleanup that removes every listener it added (frameworks call it themselves).
+- Guard the browser globals so importing in Bun's test runner doesn't throw: `if (typeof document !== "undefined") init();`.
+- Keep the logic that can be tested without a browser in small exported pure functions and test those in `tests/unit/js-NAME.test.ts`. The DOM wiring is checked later by the coordinator's Playwright run; don't add a DOM library.
+- Respect `prefers-reduced-motion: reduce` wherever you start a transition.
+
+## T7: theme switcher
+
+Files: `src/js/theme.ts`, `tests/unit/js-theme.test.ts`.
+
+Three settings, each stored in `localStorage` and written as an attribute on `<html>`:
+
+| Setting | Key | Values | Attribute | Default |
+|---|---|---|---|---|
+| theme | `pl-theme` | `light`, `dark`, `dim`, `system` | `data-theme` (removed for `system`) | `system` |
+| accent | `pl-accent` | `iris`, `ember`, `jade`, `mono` | `data-accent` | `iris` |
+| corners | `pl-corners` | `sharp`, `balanced`, `soft` | `data-corners` (removed for `sharp`) | `sharp` |
+
+- Export `type Settings = { theme: Theme; accent: Accent; corners: Corners }`, `read(storage: Pick<Storage, "getItem">): Settings` (unknown or missing values fall back to the default; storage that throws counts as empty), and `attributes(s: Settings): Record<"data-theme" | "data-accent" | "data-corners", string | null>` (null means remove).
+- Export `set(partial: Partial<Settings>)`: merges into the current settings, stores them (ignore storage errors), applies the attributes to `document.documentElement`, updates the controls (below), and dispatches `new CustomEvent("pl:theme", { detail: settings })` on `document`. If only the theme changes, `document.startViewTransition` exists and reduced motion is not asked for, do the attribute change inside `document.startViewTransition(() => …)`; core.css already times that crossfade.
+- Controls, found by delegation: a click on `[data-set-theme]`, `[data-set-accent]` or `[data-set-corners]` calls `set` with that attribute's value; a `change` on `<select data-theme-select>` / `data-accent-select` / `data-corners-select` does the same with the select's value. After every `set`, and once at `init`, buttons get `aria-pressed="true"` when their value is the current one (else `"false"`), and selects get the current value.
+- At `init`, apply the stored settings once (without the view transition). The page should also have the inline snippet below in `<head>` so there is no flash before the module loads; export it as `BOOT_SNIPPET` (a string) so the docs site can inline the same text: `try{var d=document.documentElement,s=localStorage,t=s.getItem("pl-theme"),a=s.getItem("pl-accent"),c=s.getItem("pl-corners");if(t&&t!=="system")d.dataset.theme=t;if(a)d.dataset.accent=a;if(c&&c!=="sharp")d.dataset.corners=c}catch(e){}`.
+- When the theme is `system`, nothing else is needed: the CSS follows `prefers-color-scheme` when `data-theme` is absent.
+- Tests: `read` with empty storage, valid values, invalid values, throwing storage; `attributes` for `system` and `sharp` (null) and for others; `BOOT_SNIPPET` is a string that `new Function(...)` can parse.
+
+Commit: `feat(js): theme, accent and corners switcher`.
+
+## T8: spotlight
+
+Files: `src/js/spotlight.ts`, `tests/unit/js-spotlight.test.ts`.
+
+Sets `--x` and `--y` (in px, relative to the element's border box) on `.spotlight` elements as a mouse pointer moves, for `src/motion/spotlight.css`.
+
+- One passive `pointermove` listener on the root. Ignore events whose `pointerType` isn't `"mouse"`. Throttle with `requestAnimationFrame`: remember the latest event, handle it once per frame.
+- The element is `event.target.closest(".spotlight")`. If the target is inside a `.spotlight-group`, update every `.spotlight` inside that group instead (each relative to its own rect), so the light spills into neighbouring cards.
+- Export `localPoint(rect: { left: number; top: number }, clientX: number, clientY: number): { x: string; y: string }` returning e.g. `{ x: "12px", y: "40px" }` (rounded to whole px), and use it for every element.
+- Tests: `localPoint` with a few rects and points (negative values allowed when the pointer is outside the element, which is what makes the group spill work).
+
+Commit: `feat(js): pointer spotlight`.
