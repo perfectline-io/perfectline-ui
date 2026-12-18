@@ -1,0 +1,9 @@
+{
+  "id": "heading-tabs",
+  "group": "app",
+  "family": "heading",
+  "title": "Project heading with tabs",
+  "description": "A project's mark, name and production status with its domain, repository, runtime and region, two actions, and page tabs with counts on the closing hairline. The tabs scroll sideways on phones.",
+  "uses": ["avatar", "badge", "button", "tabs"],
+  "tags": ["page-heading", "tabs", "counts", "meta", "project"]
+}

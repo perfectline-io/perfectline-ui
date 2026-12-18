@@ -1,0 +1,36 @@
+<div class="contain heading-crumbs">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="/northwind">Northwind</a></li>
+      <li><a href="/northwind/northwind-web">northwind-web</a></li>
+      <li aria-current="page">Domains</li>
+    </ol>
+  </nav>
+  <div class="heading-crumbs-row">
+    <div class="heading-crumbs-text">
+      <h2 class="heading-crumbs-title">Domains</h2>
+      <p class="muted">Point your own domains at northwind-web. Certificates are issued and renewed for you.</p>
+    </div>
+    <div class="heading-crumbs-actions">
+      <a class="btn heading-crumbs-wide" href="/docs/domains">{{icon:book-open}}Guide</a>
+      <button class="btn heading-crumbs-wide" type="button">{{icon:refresh-cw}}Check DNS</button>
+      <button class="btn btn-primary" type="button">{{icon:plus}}Add domain</button>
+      <button class="btn btn-square" type="button" popovertarget="heading-crumbs-more" aria-label="More actions">{{icon:ellipsis}}</button>
+      <div class="dropdown dropdown-end" id="heading-crumbs-more" popover>
+        <div class="menu" role="menu" aria-label="More actions">
+          <a class="menu-item heading-crumbs-narrow" href="/docs/domains" role="menuitem">{{icon:book-open}}Guide</a>
+          <button class="menu-item heading-crumbs-narrow" type="button" role="menuitem">{{icon:refresh-cw}}Check DNS</button>
+          <hr class="menu-divider heading-crumbs-narrow">
+          <button class="menu-item" type="button" role="menuitem">{{icon:arrow-right-left}}Move a domain here</button>
+          <button class="menu-item" type="button" role="menuitem">{{icon:file-down}}Export DNS records</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ul class="heading-crumbs-meta">
+    <li>{{icon:globe}}2 domains</li>
+    <li><span class="status status-success"></span>Both resolving</li>
+    <li>{{icon:shield-check}}Certificates valid until Mar 14, 2027</li>
+    <li>{{icon:clock}}DNS checked 3 min ago</li>
+  </ul>
+</div>

@@ -1,0 +1,71 @@
+/* A project's heading: its mark, name and production status, a meta line, actions, then the project's tabs with
+   counts sitting on the closing hairline. */
+@layer components {
+  .heading-tabs {
+    display: grid;
+    gap: 1.5rem;
+    padding-block-start: 2.5rem;
+  }
+  .heading-tabs-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.25rem;
+  }
+  .heading-tabs-mark {
+    --avatar-size: 2.75rem;
+    color: var(--color-base-content);
+    @media (width >= 40rem) {
+      --avatar-size: 3.5rem;
+    }
+  }
+  .heading-tabs-text {
+    display: grid;
+    flex: 1;
+    gap: 0.375rem;
+    min-width: min(100%, 16rem);
+  }
+  .heading-tabs-name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+  }
+  .heading-tabs-title {
+    overflow-wrap: anywhere;
+    font-size: var(--text-2xl);
+    line-height: var(--text-2xl--line-height);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-tight);
+  }
+  .heading-tabs-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    color: var(--color-muted);
+    font-size: var(--text-ui);
+    line-height: var(--text-ui--line-height);
+    > * {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+    > a {
+      color: var(--color-base-content);
+      text-decoration: underline;
+      text-decoration-color: var(--color-border-strong);
+      text-underline-offset: 0.2em;
+      &:hover {
+        text-decoration-color: currentColor;
+      }
+    }
+    .icon {
+      --icon-size: 0.875rem;
+      color: var(--color-subtle);
+    }
+  }
+  .heading-tabs-actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+}

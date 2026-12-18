@@ -1,0 +1,73 @@
+/* A team's heading: its mark and name, two actions, and a strip of key facts between hairlines, divided by rules
+   from 48rem and in two columns below. */
+@layer components {
+  .heading-stats {
+    display: grid;
+    gap: 1.5rem;
+    padding-block: 2.5rem;
+  }
+  .heading-stats-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+  }
+  .heading-stats-id {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .heading-stats-mark {
+    --avatar-size: 3rem;
+    --avatar-bg: var(--color-primary);
+    color: var(--color-primary-content);
+  }
+  .heading-stats-title {
+    font-size: var(--text-2xl);
+    line-height: var(--text-2xl--line-height);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-tight);
+  }
+  .heading-stats-actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .heading-stats-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    padding-block: 1rem;
+    border-block: var(--border) solid var(--color-border);
+    font-size: var(--text-sm);
+    > div {
+      display: grid;
+      gap: 0.25rem;
+      min-width: 0;
+    }
+    dt {
+      color: var(--color-muted);
+      font-size: var(--text-xs);
+      line-height: 1rem;
+    }
+    dd {
+      font-weight: var(--font-weight-medium);
+      > span {
+        font-weight: var(--font-weight-normal);
+      }
+    }
+    @media (width >= 48rem) {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 0;
+      > div {
+        padding-inline: 1.5rem;
+        border-inline-start: var(--border) solid var(--color-border);
+        &:first-child {
+          padding-inline-start: 0;
+          border-inline-start: 0;
+        }
+      }
+    }
+  }
+}

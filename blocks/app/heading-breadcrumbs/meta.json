@@ -1,0 +1,9 @@
+{
+  "id": "heading-breadcrumbs",
+  "group": "app",
+  "family": "heading",
+  "title": "Page heading with breadcrumbs",
+  "description": "Breadcrumbs, a title with one line of purpose, secondary and primary actions with a More menu, and a muted meta row closed by a hairline. On phones the secondary actions move into the menu.",
+  "uses": ["breadcrumbs", "button", "dropdown", "menu", "status"],
+  "tags": ["page-heading", "breadcrumbs", "actions", "overflow-menu", "meta"]
+}

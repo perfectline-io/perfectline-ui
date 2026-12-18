@@ -1,0 +1,9 @@
+{
+  "id": "heading-stats",
+  "group": "app",
+  "family": "heading",
+  "title": "Team heading with key facts",
+  "description": "A team's mark and name with invite and new-project actions, over a strip of key facts (plan, members, projects, region, spend) between hairlines. For overview and account pages.",
+  "uses": ["avatar", "button"],
+  "tags": ["page-heading", "meta", "facts-strip", "team", "overview"]
+}
