@@ -1,0 +1,78 @@
+<div class="lesson-layout">
+  <header class="lesson-layout-bar">
+    <a class="btn btn-ghost btn-sm lesson-layout-back" href="/postgres" aria-label="Back to Postgres for application developers">{{icon:arrow-left}}<span>Postgres for application developers</span></a>
+    <div class="lesson-layout-progress">
+      <span>15 of 41</span>
+      <progress class="progress progress-accent" value="15" max="41" aria-label="Course progress">37%</progress>
+    </div>
+    <a class="btn btn-sm" href="/postgres/lessons/composite-indexes-and-column-order/discussion">{{icon:message-circle}}Discussion<span class="lesson-layout-count">23</span></a>
+  </header>
+
+  <div class="lesson-layout-body">
+    <main class="lesson-layout-main">
+      <div class="ph lesson-layout-video" style="--ratio: 16 / 9">
+        <button class="btn btn-primary btn-lg btn-square" type="button" aria-label="Play the lesson, 11 minutes 5 seconds">{{icon:play}}</button>
+      </div>
+
+      <div class="lesson-layout-head">
+        <div>
+          <p class="eyebrow-mono">Module 3 · Lesson 3 of 8 · 11:05</p>
+          <h1 class="lesson-layout-title">Composite indexes and column order</h1>
+        </div>
+        <button class="btn btn-sm" type="button">{{icon:check}}Mark complete</button>
+      </div>
+
+      <article class="prose">
+        <p>An index on two columns is sorted by the first column, then by the second within each value of the first. It works like a phone book sorted by last name, then first name: quick for every Lindqvist, no help at all for every Mara.</p>
+        <figure class="code-block" data-theme="dark">
+          <figcaption class="code-header">
+            <span class="code-title">{{icon:file-code}}exercises/03-composite.sql</span>
+            <button class="code-copy" type="button" data-copy aria-label="Copy code">{{icon:copy}}{{icon:check}}</button>
+          </figcaption>
+          <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling code block must take focus -->
+          <pre tabindex="0"><code><span class="line"><span class="tok-keyword">CREATE INDEX</span> orders_customer_created_idx</span>
+<span class="line">  <span class="tok-keyword">ON</span> orders (customer_id, created_at <span class="tok-keyword">DESC</span>)<span class="tok-punct">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="tok-keyword">SELECT</span> id, total, created_at</span>
+<span class="line"><span class="tok-keyword">FROM</span> orders</span>
+<span class="line line-hl"><span class="tok-keyword">WHERE</span> customer_id <span class="tok-operator">=</span> <span class="tok-number">4821</span></span>
+<span class="line"><span class="tok-keyword">ORDER BY</span> created_at <span class="tok-keyword">DESC</span></span>
+<span class="line"><span class="tok-keyword">LIMIT</span> <span class="tok-number">20</span><span class="tok-punct">;</span></span></code></pre>
+        </figure>
+        <p>This query can use the index from top to bottom. It jumps to one customer, the rows are already in the order it asks for, and Postgres stops reading after twenty.</p>
+
+        <h2>The leftmost column decides</h2>
+        <p>A query that filters only on <code>created_at</code> can't use this index to narrow its search, because last week's orders are spread across every customer. So order the columns by how you query:</p>
+        <ul>
+          <li>Columns you compare with <code>=</code> come first.</li>
+          <li>Then one column you sort by or compare with <code>&gt;</code> or <code>&lt;</code>.</li>
+          <li>Columns after that range only filter rows the index already found.</li>
+        </ul>
+        <div class="alert" role="note">{{icon:flask-conical}}<div class="alert-content"><p class="alert-title">Try it</p><p>Run both queries with <code>EXPLAIN</code> in the sample database, swap the column order in the index, and run them again. Note which plan changes.</p></div></div>
+      </article>
+
+      <nav class="lesson-layout-pager" aria-label="Previous and next lesson">
+        <a class="card" href="/postgres/lessons/reading-explain-without-fear" rel="prev"><span>{{icon:arrow-left}}Previous</span>Reading EXPLAIN without fear</a>
+        <a class="card" href="/postgres/lessons/partial-and-expression-indexes" rel="next"><span>Next{{icon:arrow-right}}</span>Partial and expression indexes</a>
+      </nav>
+    </main>
+
+    <nav class="sidebar lesson-layout-nav" aria-label="Course lessons">
+      <p class="sidebar-label">03 · Indexes, for real</p>
+      <a class="sidebar-link" href="/postgres/lessons/how-a-b-tree-finds-a-row">{{icon:circle-check}}How a B-tree finds a row<span class="sr-only"> (done)</span><span class="sidebar-count">9:40</span></a>
+      <a class="sidebar-link" href="/postgres/lessons/reading-explain-without-fear">{{icon:circle-check}}Reading EXPLAIN without fear<span class="sr-only"> (done)</span><span class="sidebar-count">12:15</span></a>
+      <a class="sidebar-link" href="/postgres/lessons/composite-indexes-and-column-order" aria-current="page">{{icon:circle-play}}Composite indexes and column order<span class="sidebar-count">11:05</span></a>
+      <a class="sidebar-link" href="/postgres/lessons/partial-and-expression-indexes">{{icon:circle}}Partial and expression indexes<span class="sidebar-count">8:50</span></a>
+      <a class="sidebar-link" href="/postgres/lessons/when-an-index-is-ignored">{{icon:circle}}When an index is ignored<span class="sidebar-count">10:30</span></a>
+      <a class="sidebar-link" href="/postgres/lessons/covering-indexes-and-index-only-scans">{{icon:circle}}Covering indexes and index-only scans<span class="sidebar-count">9:20</span></a>
+      <a class="sidebar-link" href="/postgres/lessons/indexes-on-jsonb">{{icon:circle}}Indexes on JSONB<span class="sidebar-count">9:55</span></a>
+      <a class="sidebar-link" href="/postgres/lessons/project-speed-up-the-orders-page">{{icon:circle}}Project: speed up the orders page<span class="sidebar-count">9:25</span></a>
+      <p class="sidebar-label">Other modules</p>
+      <a class="sidebar-link" href="/postgres/modules/1">{{icon:circle-check}}Tables you won't regret<span class="sr-only"> (done)</span><span class="sidebar-count">6/6</span></a>
+      <a class="sidebar-link" href="/postgres/modules/2">{{icon:circle-check}}Queries that read well<span class="sr-only"> (done)</span><span class="sidebar-count">7/7</span></a>
+      <a class="sidebar-link" href="/postgres/modules/4">{{icon:circle}}Transactions and locks<span class="sidebar-count">0/7</span></a>
+      <a class="sidebar-link" href="/postgres/modules/5">{{icon:circle}}Migrations without downtime<span class="sidebar-count">0/6</span></a>
+      <a class="sidebar-link" href="/postgres/modules/6">{{icon:circle}}Finding slow queries<span class="sidebar-count">0/7</span></a>
+    </nav>
+  </div>
+</div>

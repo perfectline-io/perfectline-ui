@@ -1,0 +1,9 @@
+{
+  "id": "course-progress",
+  "group": "courses",
+  "family": "course",
+  "title": "Course progress overview",
+  "description": "A learner's view of one course: overall progress with time watched, streak and quiz score, a bar per module, and a card for the next lesson with a resume button. For a student dashboard.",
+  "uses": ["progress", "card", "button", "frame"],
+  "tags": ["course", "progress", "dashboard", "two-column", "learner"]
+}

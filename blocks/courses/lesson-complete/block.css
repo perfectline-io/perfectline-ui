@@ -1,0 +1,114 @@
+@layer components {
+  .lesson-complete {
+    max-inline-size: 34rem;
+    margin-inline: auto;
+  }
+  .lesson-complete-body {
+    align-items: center;
+    padding-block: 2.5rem 2rem;
+    text-align: center;
+  }
+  .lesson-complete-mark {
+    --tile-size: 3.5rem;
+    margin-block-end: 0.75rem;
+    > .icon {
+      --icon-size: 1.75rem;
+      stroke-width: 2;
+    }
+  }
+  .lesson-complete-title {
+    font-size: var(--text-2xl);
+    line-height: var(--text-2xl--line-height);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-snug);
+  }
+  .lesson-complete-lead {
+    max-inline-size: 26rem;
+    color: var(--color-muted);
+  }
+  .lesson-complete-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-self: stretch;
+    margin-block-start: 1rem;
+    border-block: var(--border) solid var(--color-border-soft);
+    > div {
+      padding-block: 0.875rem;
+      & + div {
+        border-inline-start: var(--border) solid var(--color-border-soft);
+      }
+    }
+    dt {
+      color: var(--color-subtle);
+      font-size: var(--text-xs);
+    }
+    dd {
+      margin-block-start: 0.125rem;
+      font-family: var(--font-mono);
+      font-weight: var(--font-weight-medium);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+  .lesson-complete-course {
+    display: grid;
+    gap: 0.5rem;
+    align-self: stretch;
+    margin-block-start: 0.5rem;
+    text-align: start;
+    > p {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.25rem 1rem;
+      font-size: var(--text-ui);
+      > span {
+        color: var(--color-muted);
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+      }
+    }
+  }
+  .lesson-complete-next {
+    flex-wrap: wrap;
+    gap: 1rem;
+    > .btn {
+      @media (width < 30rem) {
+        flex-basis: 100%;
+      }
+    }
+  }
+  .lesson-complete-thumb {
+    display: grid;
+    place-items: center;
+    inline-size: 5.5rem;
+    color: var(--color-muted);
+  }
+  .lesson-complete-next-text {
+    flex: 1;
+    min-width: 0;
+  }
+  .lesson-complete-next-title {
+    margin-block-start: 0.25rem;
+    font-weight: var(--font-weight-medium);
+  }
+  .lesson-complete-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.5rem;
+    margin-block-start: 1.5rem;
+    font-size: var(--text-ui);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .lesson-complete-mark {
+      animation: lesson-complete-pop var(--dur-4) var(--ease-out);
+    }
+  }
+}
+
+@keyframes lesson-complete-pop {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "lesson-quiz",
+  "group": "courses",
+  "family": "lesson",
+  "title": "Lesson quiz question",
+  "description": "One multiple-choice question in a card: radio answers as boxes, feedback that appears as soon as an answer is picked (right or not quite, with why), a rewatch link and the next button. No script: the right answer carries data-correct.",
+  "uses": ["card", "field", "radio", "alert", "button", "code"],
+  "tags": ["course", "lesson", "quiz", "form", "no-js"]
+}

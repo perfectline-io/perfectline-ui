@@ -1,0 +1,9 @@
+{
+  "id": "lesson-layout",
+  "group": "courses",
+  "family": "lesson",
+  "title": "Lesson page",
+  "description": "A full lesson page: a bar with the way back and course progress, the video, title and mark-complete, lesson notes in prose with code, previous and next, and the module's lessons with done marks in a sticky side column that moves under the lesson on phones.",
+  "uses": ["button", "progress", "frame", "code", "alert", "card", "sidebar"],
+  "tags": ["course", "lesson", "video", "sidebar", "prose", "full-page"]
+}

@@ -1,0 +1,25 @@
+<section class="section-sm">
+  <div class="contain-prose">
+    <form class="card lesson-quiz" action="/postgres/quizzes/indexes" method="post">
+      <div class="card-header">
+        <p class="eyebrow-mono">Check your understanding</p>
+        <p class="lesson-quiz-step"><span class="sr-only">Question </span>2 of 4</p>
+      </div>
+      <div class="card-body">
+        <fieldset class="fieldset lesson-quiz-set">
+          <legend class="legend">You have an index on <code class="code">orders (customer_id, created_at)</code>. Which query can't use it to narrow the search?</legend>
+          <label class="lesson-quiz-option"><input class="radio" type="radio" name="lesson-quiz-2" value="a"><code>WHERE customer_id = 42 ORDER BY created_at DESC</code></label>
+          <label class="lesson-quiz-option"><input class="radio" type="radio" name="lesson-quiz-2" value="b"><code>WHERE customer_id = 42 AND created_at &gt; now() - interval '7 days'</code></label>
+          <label class="lesson-quiz-option"><input class="radio" type="radio" name="lesson-quiz-2" value="c" data-correct checked><code>WHERE created_at &gt; now() - interval '7 days'</code></label>
+          <label class="lesson-quiz-option"><input class="radio" type="radio" name="lesson-quiz-2" value="d"><code>WHERE customer_id IN (42, 57)</code></label>
+        </fieldset>
+        <div class="alert alert-success lesson-quiz-right" role="status">{{icon:circle-check}}<div class="alert-content"><p class="alert-title">That's the one</p><p>It skips <code class="code">customer_id</code>, the index's first column, and last week's orders are spread across every customer. Postgres would read the whole index or the table. If this query matters, give <code class="code">created_at</code> an index of its own.</p></div></div>
+        <div class="alert alert-error lesson-quiz-wrong" role="status">{{icon:circle-x}}<div class="alert-content"><p class="alert-title">Not quite</p><p>That query filters on <code class="code">customer_id</code>, the index's first column, so Postgres can jump straight to it. Look for the query that leaves the first column out.</p></div></div>
+      </div>
+      <div class="card-footer">
+        <a class="btn btn-ghost btn-sm lesson-quiz-back" href="/postgres/lessons/composite-indexes-and-column-order?t=252">{{icon:rotate-ccw}}Rewatch from 4:12</a>
+        <button class="btn btn-primary btn-sm" type="submit">Next question</button>
+      </div>
+    </form>
+  </div>
+</section>

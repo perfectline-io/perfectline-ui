@@ -1,0 +1,62 @@
+@layer components {
+  /* Picking an answer shows its feedback at once, in CSS: the right answer carries data-correct. */
+  .lesson-quiz-step {
+    color: var(--color-subtle);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    white-space: nowrap;
+  }
+  .lesson-quiz-set {
+    gap: 0.5rem;
+    > .legend {
+      line-height: 1.6;
+    }
+  }
+  .lesson-quiz-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border: var(--border) solid var(--color-border);
+    border-radius: var(--radius-box);
+    cursor: pointer;
+    transition:
+      background-color var(--dur-1) var(--ease-standard),
+      border-color var(--dur-1) var(--ease-standard);
+    &:hover {
+      background-color: var(--color-hover);
+    }
+    &:has(:checked) {
+      border-color: var(--color-border-strong);
+      background-color: var(--color-selected);
+    }
+    &:has([data-correct]:checked) {
+      border-color: color-mix(in oklch, var(--color-success) 55%, transparent);
+    }
+    &:has(:checked:not([data-correct])) {
+      border-color: color-mix(in oklch, var(--color-error) 55%, transparent);
+    }
+    > .radio {
+      margin-block-start: 0.1875rem;
+    }
+    > code {
+      min-width: 0;
+      font-family: var(--font-mono);
+      font-size: var(--text-ui);
+      line-height: 1.375rem;
+      overflow-wrap: anywhere;
+    }
+  }
+  .lesson-quiz .lesson-quiz-right,
+  .lesson-quiz .lesson-quiz-wrong {
+    display: none;
+    margin-block-start: 0.75rem;
+  }
+  .lesson-quiz:has([data-correct]:checked) .lesson-quiz-right,
+  .lesson-quiz:has(.radio:not([data-correct]):checked) .lesson-quiz-wrong {
+    display: flex;
+  }
+  .lesson-quiz-back {
+    margin-inline-end: auto;
+  }
+}
