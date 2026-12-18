@@ -1,0 +1,9 @@
+{
+  "id": "pricing-two-tiers",
+  "group": "marketing",
+  "family": "pricing",
+  "title": "Two tiers beside the intro",
+  "description": "Intro and a shared feature list on the left, two plans joined by a hairline on the right, the recommended one marked by an accent rule. For products with a simple usage-based choice.",
+  "uses": ["button"],
+  "tags": ["pricing", "two-column", "tiles", "usage-based"]
+}

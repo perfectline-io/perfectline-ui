@@ -1,0 +1,9 @@
+{
+  "id": "pricing-single-price",
+  "group": "marketing",
+  "family": "pricing",
+  "title": "Single price with what's included",
+  "description": "One wide card: the plan and a two-column list of what's included, beside an inset box with the per-member price and the trial button. For products with one plan.",
+  "uses": ["card", "button"],
+  "tags": ["pricing", "single-plan", "centered", "per-seat"]
+}

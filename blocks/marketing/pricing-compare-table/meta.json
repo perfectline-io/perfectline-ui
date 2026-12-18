@@ -1,0 +1,9 @@
+{
+  "id": "pricing-compare-table",
+  "group": "marketing",
+  "family": "pricing",
+  "title": "Plan comparison table",
+  "description": "Every limit of three plans in one table, grouped by topic, with prices and buttons in the header. The feature column stays put while the table scrolls sideways on phones. Put it under the plan cards on a pricing page.",
+  "uses": ["table", "button", "badge"],
+  "tags": ["pricing", "comparison", "table", "dense"]
+}
