@@ -1,0 +1,19 @@
+@layer components {
+  .faq-centered {
+    max-width: 48rem;
+    margin-inline: auto;
+    > .accordion > summary {
+      padding-block: 1.25rem;
+      font-size: var(--text-base);
+    }
+    .accordion-body {
+      max-width: 40rem;
+    }
+  }
+  .faq-centered-more {
+    margin-block-start: 2.5rem;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    text-align: center;
+  }
+}

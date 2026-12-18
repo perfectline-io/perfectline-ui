@@ -1,0 +1,9 @@
+{
+  "id": "newsletter-split",
+  "group": "marketing",
+  "family": "newsletter",
+  "title": "Newsletter sign-up on a band",
+  "description": "A tinted band with the pitch on the left and an email field, button, privacy line and two short promises on the right. The button never wraps; the field shrinks instead.",
+  "uses": ["input", "button"],
+  "tags": ["newsletter", "form", "band", "two-column"]
+}

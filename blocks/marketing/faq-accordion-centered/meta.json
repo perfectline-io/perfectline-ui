@@ -1,0 +1,9 @@
+{
+  "id": "faq-accordion-centered",
+  "group": "marketing",
+  "family": "faq",
+  "title": "Centred FAQ accordion",
+  "description": "Six questions in a narrow centred accordion that keeps one answer open at a time, with a line to support and the forum underneath. The usual FAQ near the end of a pricing or landing page.",
+  "uses": ["accordion"],
+  "tags": ["faq", "accordion", "centered"]
+}

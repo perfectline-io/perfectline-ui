@@ -1,0 +1,27 @@
+@layer components {
+  .faq-offset {
+    display: grid;
+    gap: 2.5rem 4rem;
+    @media (width >= 64rem) {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+  }
+  .faq-offset-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+    max-width: 28rem;
+    @media (width >= 64rem) {
+      position: sticky;
+      top: calc(var(--header-height) + 2rem);
+      align-self: start;
+    }
+  }
+  .faq-offset-list > .accordion:first-child {
+    border-block-start: 0;
+    > summary {
+      padding-block-start: 0;
+    }
+  }
+}

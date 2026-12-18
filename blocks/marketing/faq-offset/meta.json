@@ -1,0 +1,9 @@
+{
+  "id": "faq-offset",
+  "group": "marketing",
+  "family": "faq",
+  "title": "FAQ beside its heading",
+  "description": "A heading, a short note and a contact link that stay in view on the left while the accordion runs down the right; the first answer starts open. For security, billing or procurement questions.",
+  "uses": ["accordion"],
+  "tags": ["faq", "accordion", "two-column", "sticky"]
+}

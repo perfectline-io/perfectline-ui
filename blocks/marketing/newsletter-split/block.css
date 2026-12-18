@@ -1,0 +1,44 @@
+@layer components {
+  .newsletter-split {
+    display: grid;
+    gap: 2.5rem 4rem;
+    align-items: center;
+    @media (width >= 64rem) {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+    > .stack:first-child {
+      max-width: 36rem;
+    }
+  }
+  .newsletter-split-form {
+    display: flex;
+    gap: 0.5rem;
+    > .input {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+  .newsletter-split-points {
+    display: grid;
+    gap: 1rem;
+    margin-block-start: 1rem;
+    padding-block-start: 1.5rem;
+    border-block-start: var(--border) solid var(--color-border);
+    @media (width >= 40rem) {
+      grid-template-columns: 1fr 1fr;
+    }
+    > li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: var(--text-ui);
+      line-height: 1.25rem;
+      color: var(--color-muted);
+    }
+    strong {
+      display: block;
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-base-content);
+    }
+  }
+}
