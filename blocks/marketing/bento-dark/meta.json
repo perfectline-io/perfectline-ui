@@ -1,0 +1,9 @@
+{
+  "id": "bento-dark",
+  "group": "marketing",
+  "family": "bento",
+  "title": "Dark bento for monitoring",
+  "description": "A dark band with a 3 + 3 / 2 + 2 + 2 hairline grid: a traffic chart, a 30-day uptime strip, a trace waterfall, alert rules and an on-call rotation. For observability and operations features.",
+  "uses": ["badge", "avatar", "status", "chart-card", "chart-column", "motion-reveal"],
+  "tags": ["bento", "dark-band", "tiles", "chart", "monitoring"]
+}

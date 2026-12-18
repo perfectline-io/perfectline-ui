@@ -1,0 +1,128 @@
+@layer components {
+  .bento-dark {
+    --cols-md: 2;
+    --cols: 6;
+  }
+  .bento-dark-half {
+    @media (width >= 64rem) {
+      grid-column: span 3;
+    }
+  }
+  .bento-dark-third {
+    @media (width >= 64rem) {
+      grid-column: span 2;
+    }
+  }
+  .bento-dark-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-width: 0;
+    padding: 1.5rem;
+    font-size: var(--text-ui);
+    @media (width >= 48rem) {
+      padding: 2rem;
+    }
+  }
+  .bento-dark-text {
+    display: grid;
+    gap: 0.25rem;
+    > .muted {
+      font-size: var(--text-sm);
+    }
+  }
+  .bento-dark-chart {
+    margin-block-start: auto;
+  }
+
+  /* 30 days as thin bars: healthy, degraded, down. */
+  .bento-dark-uptime {
+    display: flex;
+    gap: 0.1875rem;
+    block-size: 2.5rem;
+    margin-block-start: auto;
+    > span {
+      flex: 1;
+      border-radius: 0.0625rem;
+      background-color: color-mix(in oklch, var(--color-success) 50%, transparent);
+    }
+    > .bento-dark-warn {
+      background-color: var(--color-warning);
+    }
+    > .bento-dark-down {
+      background-color: var(--color-error);
+    }
+  }
+  .bento-dark-scale {
+    display: flex;
+    justify-content: space-between;
+    margin-block-start: -0.75rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-subtle);
+  }
+
+  /* A trace waterfall: each bar starts and ends at its share of the whole request. */
+  .bento-dark-trace {
+    display: grid;
+    gap: 0.5rem;
+    margin: auto 0 0;
+    padding: 0;
+    list-style: none;
+    > li {
+      display: grid;
+      grid-template-columns: 7.5rem minmax(0, 1fr) 3.5rem;
+      gap: 0.75rem;
+      align-items: center;
+      font-size: var(--text-xs);
+      > .mono {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: var(--color-muted);
+      }
+      > .tabular {
+        text-align: end;
+        color: var(--color-muted);
+      }
+    }
+  }
+  .bento-dark-bar {
+    position: relative;
+    block-size: 0.5rem;
+    border-radius: 0.0625rem;
+    background-color: var(--color-chart-track);
+    &::before {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: calc(var(--start) / 214 * 100%);
+      inline-size: calc(var(--len) / 214 * 100%);
+      border-radius: inherit;
+      background-color: var(--color-chart-ink);
+    }
+  }
+
+  .bento-dark-rows {
+    display: grid;
+    margin: auto 0 0;
+    padding: 0;
+    list-style: none;
+    > li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-block: 0.625rem;
+      border-block-start: var(--border) solid var(--color-border-soft);
+    }
+  }
+  .bento-dark-oncall {
+    display: grid;
+    gap: 1.25rem;
+    margin-block-start: auto;
+    strong {
+      font-weight: var(--font-weight-medium);
+    }
+  }
+}

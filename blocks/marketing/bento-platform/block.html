@@ -1,0 +1,87 @@
+<section class="section">
+  <div class="contain">
+    <div class="section-head">
+      <p class="eyebrow">Platform</p>
+      <h2 class="title">Everything a release needs, in one place</h2>
+      <p class="lead">Previews, rollbacks, logs and regions share one project, one set of secrets and one bill. Nothing to wire together.</p>
+    </div>
+
+    <div class="tiles bento-platform reveal-stagger">
+      <article class="bento-platform-cell bento-platform-wide">
+        <div class="bento-platform-visual" aria-hidden="true">
+          <div class="card bento-platform-comment">
+            <div class="bento-platform-comment-head">
+              <span class="avatar avatar-sm avatar-square">W</span>
+              <span><strong>wharf</strong> <span class="muted">commented on #482 · just now</span></span>
+            </div>
+            <table class="table table-compact">
+              <thead><tr><th>Project</th><th>Preview</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>storefront</td><td class="mono">storefront-git-gift-wrap.wharf.app</td><td><span class="badge badge-outline badge-dot badge-success">Ready</span></td></tr>
+                <tr><td>docs</td><td class="mono">docs-git-gift-wrap.wharf.app</td><td><span class="badge badge-outline badge-dot badge-success">Ready</span></td></tr>
+                <tr><td>admin</td><td class="mono">admin-git-gift-wrap.wharf.app</td><td><span class="badge badge-outline badge-dot badge-warning">Building</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="bento-platform-text">
+          <p class="eyebrow-mono">Previews</p>
+          <h3 class="heading">A live link for every branch</h3>
+          <p class="muted">Each push builds every app in the repository and comments the links on the pull request, so reviewers never check out a branch.</p>
+        </div>
+      </article>
+
+      <article class="bento-platform-cell bento-platform-narrow">
+        <div class="bento-platform-visual" aria-hidden="true">
+          <ol class="card bento-platform-releases">
+            <li><span class="mono">v214</span><span class="muted">2 min ago</span><span class="badge">Current</span></li>
+            <li><span class="mono">v213</span><span class="muted">Yesterday</span><span class="btn btn-xs">{{icon:undo-2}}Roll back</span></li>
+            <li><span class="mono">v212</span><span class="muted">Dec 15</span><span class="btn btn-xs">{{icon:undo-2}}Roll back</span></li>
+            <li><span class="mono">v211</span><span class="muted">Dec 12</span><span class="btn btn-xs">{{icon:undo-2}}Roll back</span></li>
+          </ol>
+        </div>
+        <div class="bento-platform-text">
+          <p class="eyebrow-mono">Rollbacks</p>
+          <h3 class="heading">Back in one click</h3>
+          <p class="muted">Every release stays warm for 30 days. Rolling back swaps traffic in under a second, with no rebuild.</p>
+        </div>
+      </article>
+
+      <article class="bento-platform-cell bento-platform-narrow">
+        <div class="bento-platform-visual" aria-hidden="true">
+          <div class="code-block bento-platform-logs" data-theme="dark">
+            <pre><code><span class="line"><span class="tok-comment">14:02:11</span> GET  /api/cart     <span class="tok-string">200</span></span>
+<span class="line"><span class="tok-comment">14:02:11</span> POST /api/checkout <span class="tok-string">201</span></span>
+<span class="line line-del"><span class="tok-comment">14:02:12</span> POST /api/coupon   <span class="tok-number">500</span></span>
+<span class="line"><span class="tok-comment">14:02:12</span> GET  /products     <span class="tok-string">200</span></span>
+<span class="line"><span class="tok-comment">14:02:13</span> GET  /api/cart     <span class="tok-string">200</span></span>
+<span class="line"><span class="tok-comment">14:02:13</span> GET  /             <span class="tok-string">200</span></span></code></pre>
+          </div>
+        </div>
+        <div class="bento-platform-text">
+          <p class="eyebrow-mono">Logs</p>
+          <h3 class="heading">Seven days of logs, searchable</h3>
+          <p class="muted">Filter by route, status or region and jump from a failed request straight to the release that served it.</p>
+        </div>
+      </article>
+
+      <article class="bento-platform-cell bento-platform-wide">
+        <div class="bento-platform-visual" aria-hidden="true">
+          <ul class="bento-platform-regions">
+            <li><span class="status status-success"></span><span class="mono">fra</span><span class="muted">Frankfurt</span><span class="tabular">12 ms</span></li>
+            <li><span class="status status-success"></span><span class="mono">iad</span><span class="muted">Ashburn</span><span class="tabular">18 ms</span></li>
+            <li><span class="status status-success"></span><span class="mono">hnd</span><span class="muted">Tokyo</span><span class="tabular">19 ms</span></li>
+            <li><span class="status status-success"></span><span class="mono">sin</span><span class="muted">Singapore</span><span class="tabular">21 ms</span></li>
+            <li><span class="status status-success"></span><span class="mono">syd</span><span class="muted">Sydney</span><span class="tabular">24 ms</span></li>
+            <li><span class="status status-success"></span><span class="mono">gru</span><span class="muted">São Paulo</span><span class="tabular">26 ms</span></li>
+          </ul>
+        </div>
+        <div class="bento-platform-text">
+          <p class="eyebrow-mono">Regions</p>
+          <h3 class="heading">18 regions without a single config file</h3>
+          <p class="muted">Traffic goes to the nearest healthy region. If one goes down, requests move to the next closest within seconds.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

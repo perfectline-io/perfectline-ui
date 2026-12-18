@@ -1,0 +1,9 @@
+{
+  "id": "bento-tall-cards",
+  "group": "marketing",
+  "family": "bento",
+  "title": "Bento with tall cards on a band",
+  "description": "A centred intro over a tinted band, then three columns of cards: the outer two run two rows tall (a config file, an activity feed) around two short ones (secrets, webhooks). For developer-experience sections.",
+  "uses": ["card", "code", "badge", "avatar", "motion-reveal"],
+  "tags": ["bento", "band", "cards", "dev-tool", "centered"]
+}

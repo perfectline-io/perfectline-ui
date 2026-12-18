@@ -1,0 +1,9 @@
+{
+  "id": "bento-platform",
+  "group": "marketing",
+  "family": "bento",
+  "title": "Bento grid with drawn product UI",
+  "description": "Four hairline tiles in a 4 + 2 / 2 + 4 layout, each with a small drawn UI (a pull request comment, releases, logs, regions) fading out above a mono label, title and text. For a platform overview below the hero.",
+  "uses": ["card", "table", "badge", "button", "avatar", "code", "status", "motion-reveal"],
+  "tags": ["bento", "tiles", "dev-tool", "with-screenshot"]
+}

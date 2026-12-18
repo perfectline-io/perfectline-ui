@@ -1,0 +1,94 @@
+<section class="section" data-theme="dark">
+  <div class="contain">
+    <div class="section-head">
+      <p class="eyebrow-mono">Observability</p>
+      <h2 class="title">See the problem before your customers do</h2>
+      <p class="lead">Traffic, uptime, traces and alerts come with every project. No agent to install and no second bill.</p>
+    </div>
+
+    <div class="tiles bento-dark reveal-stagger">
+      <article class="bento-dark-cell bento-dark-half">
+        <div class="bento-dark-text">
+          <h3 class="subheading">Traffic</h3>
+          <p class="muted">851k requests in the last 12 hours, by hour.</p>
+        </div>
+        <div class="column-chart bento-dark-chart" style="--max: 120; --ticks: 3; --chart-height: 8rem" aria-hidden="true">
+          <ol class="chart-ticks"><li>120k</li><li>80k</li><li>40k</li><li>0</li></ol>
+          <div class="column-plot chart-grid">
+            <div class="column" style="--value: 42"></div>
+            <div class="column" style="--value: 38"></div>
+            <div class="column" style="--value: 35"></div>
+            <div class="column" style="--value: 41"></div>
+            <div class="column" style="--value: 56"></div>
+            <div class="column" style="--value: 72"></div>
+            <div class="column" style="--value: 88"></div>
+            <div class="column" style="--value: 96"></div>
+            <div class="column" style="--value: 104"></div>
+            <div class="column" style="--value: 99"></div>
+            <div class="column" style="--value: 93"></div>
+            <div class="column" style="--value: 87" aria-current="true"></div>
+          </div>
+          <div class="column-axis"><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span><span>08</span><span>09</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span></div>
+        </div>
+      </article>
+
+      <article class="bento-dark-cell bento-dark-half">
+        <div class="bento-dark-text">
+          <h3 class="subheading">Uptime</h3>
+          <p class="muted">99.98% over 30 days: one slow afternoon, one 9-minute outage.</p>
+        </div>
+        <div class="bento-dark-uptime" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          <span class="bento-dark-warn"></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          <span class="bento-dark-down"></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="bento-dark-scale" aria-hidden="true"><span>Nov 19</span><span>Today</span></div>
+      </article>
+
+      <article class="bento-dark-cell bento-dark-third">
+        <div class="bento-dark-text">
+          <h3 class="subheading">Traces</h3>
+          <p class="muted">Every slow request, broken into the calls it made.</p>
+        </div>
+        <ul class="bento-dark-trace" aria-hidden="true">
+          <li style="--start: 0; --len: 214"><span class="mono">POST /api/checkout</span><span class="bento-dark-bar"></span><span class="tabular">214 ms</span></li>
+          <li style="--start: 4; --len: 12"><span class="mono">auth.verify</span><span class="bento-dark-bar"></span><span class="tabular">12 ms</span></li>
+          <li style="--start: 16; --len: 38"><span class="mono">db.cart</span><span class="bento-dark-bar"></span><span class="tabular">38 ms</span></li>
+          <li style="--start: 58; --len: 142"><span class="mono">payments.charge</span><span class="bento-dark-bar"></span><span class="tabular">142 ms</span></li>
+          <li style="--start: 201; --len: 9"><span class="mono">email.queue</span><span class="bento-dark-bar"></span><span class="tabular">9 ms</span></li>
+        </ul>
+      </article>
+
+      <article class="bento-dark-cell bento-dark-third">
+        <div class="bento-dark-text">
+          <h3 class="subheading">Alerts</h3>
+          <p class="muted">Rules in plain words, sent where your team already looks.</p>
+        </div>
+        <ul class="bento-dark-rows" aria-hidden="true">
+          <li><span>Error rate above 1% for 5 min</span><span class="badge">#oncall</span></li>
+          <li><span>p95 latency above 400 ms</span><span class="badge">Pager</span></li>
+          <li><span>Certificate expires in 14 days</span><span class="badge">Email</span></li>
+        </ul>
+      </article>
+
+      <article class="bento-dark-cell bento-dark-third">
+        <div class="bento-dark-text">
+          <h3 class="subheading">On call</h3>
+          <p class="muted">A weekly rotation that hands over on Monday morning.</p>
+        </div>
+        <div class="bento-dark-oncall" aria-hidden="true">
+          <div class="cluster">
+            <span class="avatar avatar-lg">AR<span class="status status-success"></span></span>
+            <span><strong>Ana Ruiz</strong><br><span class="muted">On call until Mon 09:00</span></span>
+          </div>
+          <ul class="bento-dark-rows">
+            <li><span>Kofi Mensah</span><span class="subtle">Dec 21 to 28</span></li>
+            <li><span>Lena Park</span><span class="subtle">Dec 28 to Jan 4</span></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

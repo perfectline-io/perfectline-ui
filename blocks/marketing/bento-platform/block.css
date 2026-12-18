@@ -1,0 +1,113 @@
+@layer components {
+  .bento-platform {
+    --cols-md: 2;
+    --cols: 6;
+  }
+  .bento-platform-wide {
+    @media (width >= 64rem) {
+      grid-column: span 4;
+    }
+  }
+  .bento-platform-narrow {
+    @media (width >= 64rem) {
+      grid-column: span 2;
+    }
+  }
+  .bento-platform-cell {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  /* The drawn UI sits flush in a tinted well and fades out at the bottom, as if it went on. */
+  .bento-platform-visual {
+    block-size: 15rem;
+    padding: 1.5rem 1.5rem 0;
+    overflow: hidden;
+    border-block-end: var(--border) solid var(--color-border-soft);
+    background-color: color-mix(in oklch, var(--color-base-content) 2.5%, transparent);
+    font-size: var(--text-ui);
+    > * {
+      mask-image: linear-gradient(var(--color-base-content) 55%, transparent);
+    }
+  }
+  .bento-platform-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.5rem;
+    @media (width >= 48rem) {
+      padding: 2rem;
+    }
+    > .heading {
+      margin-block-start: 0.25rem;
+    }
+    > .muted {
+      max-width: 34rem;
+      font-size: var(--text-sm);
+    }
+  }
+
+  .bento-platform-comment {
+    overflow: hidden;
+    > .table {
+      font-size: var(--text-xs);
+    }
+  }
+  .bento-platform-comment-head {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.75rem 1rem;
+    border-block-end: var(--border) solid var(--color-border-soft);
+    white-space: nowrap;
+  }
+
+  .bento-platform-releases {
+    margin: 0;
+    padding: 0.25rem 0;
+    list-style: none;
+    > li {
+      display: grid;
+      grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+      gap: 0.75rem;
+      align-items: center;
+      min-block-size: 2.75rem;
+      padding-inline: 1rem;
+      & + li {
+        border-block-start: var(--border) solid var(--color-border-soft);
+      }
+    }
+  }
+
+  .bento-platform-logs {
+    font-size: var(--text-xs);
+  }
+
+  .bento-platform-regions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    @media (width >= 40rem) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    > li {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 0.25rem 0.5rem;
+      align-items: center;
+      padding: 0.875rem 1rem;
+      border: var(--border) solid var(--color-border);
+      border-radius: var(--radius-box);
+      background-color: var(--color-surface);
+      box-shadow: var(--shadow-card);
+      > .muted {
+        grid-column: 2 / -1;
+        grid-row: 2;
+      }
+    }
+  }
+}

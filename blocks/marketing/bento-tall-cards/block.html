@@ -1,0 +1,84 @@
+<section class="section section-band">
+  <div class="contain">
+    <div class="section-head section-head-center">
+      <p class="eyebrow">Developer experience</p>
+      <h2 class="title">Fits the way your team already works</h2>
+      <p class="lead">Configuration lives in your repository, secrets stay out of it, and everything that changes is written down.</p>
+    </div>
+
+    <div class="bento-tall reveal-stagger">
+      <article class="card bento-tall-span">
+        <div class="bento-tall-text">
+          <h3 class="subheading">{{icon:file-code}}Configuration in code</h3>
+          <p class="muted">One typed file next to your app. Change it in a pull request and the preview shows the result.</p>
+        </div>
+        <div class="bento-tall-visual" aria-hidden="true">
+          <div class="code-block" data-theme="dark">
+            <div class="code-header"><span class="code-title">wharf.config.ts</span></div>
+            <pre><code><span class="line"><span class="tok-keyword">import</span> { defineProject } <span class="tok-keyword">from</span> <span class="tok-string">"wharf"</span><span class="tok-punct">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="tok-keyword">export default</span> <span class="tok-function">defineProject</span>({</span>
+<span class="line">  <span class="tok-property">name</span>: <span class="tok-string">"storefront"</span>,</span>
+<span class="line">  <span class="tok-property">build</span>: <span class="tok-string">"bun run build"</span>,</span>
+<span class="line">  <span class="tok-property">regions</span>: [<span class="tok-string">"fra"</span>, <span class="tok-string">"iad"</span>, <span class="tok-string">"sin"</span>],</span>
+<span class="line">  <span class="tok-property">previews</span>: {</span>
+<span class="line">    <span class="tok-property">branches</span>: [<span class="tok-string">"*"</span>, <span class="tok-string">"!deps/*"</span>],</span>
+<span class="line">    <span class="tok-property">protect</span>: <span class="tok-constant">true</span>,</span>
+<span class="line">  },</span>
+<span class="line">  <span class="tok-property">crons</span>: [</span>
+<span class="line">    { <span class="tok-property">path</span>: <span class="tok-string">"/api/digest"</span>, <span class="tok-property">at</span>: <span class="tok-string">"0 7 * * 1"</span> },</span>
+<span class="line">  ],</span>
+<span class="line">});</span></code></pre>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="bento-tall-text">
+          <h3 class="subheading">{{icon:key-round}}Secrets per environment</h3>
+          <p class="muted">Encrypted at rest, never printed in logs, and scoped to production, previews or both.</p>
+        </div>
+        <div class="bento-tall-visual" aria-hidden="true">
+          <ul class="bento-tall-rows">
+            <li><span class="mono">DATABASE_URL</span><span class="subtle">••••••••</span><span class="badge">Production</span></li>
+            <li><span class="mono">STRIPE_KEY</span><span class="subtle">••••••••</span><span class="badge">All</span></li>
+            <li><span class="mono">MAIL_TOKEN</span><span class="subtle">••••••••</span><span class="badge">Preview</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card bento-tall-span">
+        <div class="bento-tall-text">
+          <h3 class="subheading">{{icon:history}}An activity log for the team</h3>
+          <p class="muted">Who deployed, rolled back or changed a secret, and when. Kept for a year on every plan.</p>
+        </div>
+        <div class="bento-tall-visual" aria-hidden="true">
+          <ol class="bento-tall-feed">
+            <li><span class="avatar avatar-sm">AR</span><span><strong>Ana Ruiz</strong> promoted v214 to production</span><span class="subtle">2m</span></li>
+            <li><span class="avatar avatar-sm avatar-square">W</span><span><strong>wharf</strong> built a preview for feat/gift-wrap</span><span class="subtle">4m</span></li>
+            <li><span class="avatar avatar-sm">KM</span><span><strong>Kofi Mensah</strong> changed STRIPE_KEY in production</span><span class="subtle">1h</span></li>
+            <li><span class="avatar avatar-sm">LP</span><span><strong>Lena Park</strong> rolled docs back to v88</span><span class="subtle">3h</span></li>
+            <li><span class="avatar avatar-sm">SO</span><span><strong>Sam Ortiz</strong> added shop.copperline.dev</span><span class="subtle">1d</span></li>
+            <li><span class="avatar avatar-sm">JW</span><span><strong>Jonas Weber</strong> invited two people</span><span class="subtle">1d</span></li>
+            <li><span class="avatar avatar-sm">MT</span><span><strong>Mei Tanaka</strong> paused previews for admin</span><span class="subtle">2d</span></li>
+            <li><span class="avatar avatar-sm">AR</span><span><strong>Ana Ruiz</strong> moved builds to fra</span><span class="subtle">3d</span></li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="bento-tall-text">
+          <h3 class="subheading">{{icon:webhook}}Webhooks with retries</h3>
+          <p class="muted">Signed payloads for every deploy event, retried for 24 hours until your endpoint answers.</p>
+        </div>
+        <div class="bento-tall-visual" aria-hidden="true">
+          <ul class="bento-tall-rows">
+            <li><span class="mono">deploy.ready</span><span class="subtle tabular">84 ms</span><span class="badge badge-outline badge-dot badge-success">200</span></li>
+            <li><span class="mono">deploy.failed</span><span class="subtle tabular">2.1 s</span><span class="badge badge-outline badge-dot badge-warning">Retry 2</span></li>
+            <li><span class="mono">domain.added</span><span class="subtle tabular">61 ms</span><span class="badge badge-outline badge-dot badge-success">200</span></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
