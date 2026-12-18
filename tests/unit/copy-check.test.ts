@@ -1,7 +1,15 @@
 import { describe, expect, test } from "bun:test";
-import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, extname, join, relative } from "node:path";
-import { buildIndex, cacheFile, examplesDir, extractClassLists, normalizeClassList, sha256, type Index } from "../../scripts/copy-index.ts";
+import {
+  buildIndex,
+  cacheFile,
+  examplesDir,
+  extractClassLists,
+  type Index,
+  normalizeClassList,
+  sha256,
+} from "../../scripts/copy-index.ts";
 
 const ROOT = join(import.meta.dir, "../..");
 const EXAMPLES = examplesDir();

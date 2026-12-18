@@ -34,7 +34,9 @@ export function parseDoc(md: string): DocPage {
 function page(doc: DocPage, file: string, themes: string[], accent: string, columns: number): string {
   const css = join(ROOT, "dist/perfectline-ui.css");
   const blocks = doc.previews.map((p) => `<div class="pv-ex">${expandIcons(p, file)}</div>`).join("\n");
-  const panes = themes.map((t) => `<section class="pv-pane" data-theme="${t}"><p class="eyebrow-mono">${t}</p>${blocks}</section>`).join("\n");
+  const panes = themes
+    .map((t) => `<section class="pv-pane" data-theme="${t}"><p class="eyebrow-mono">${t}</p>${blocks}</section>`)
+    .join("\n");
   return `<!doctype html><html lang="en" data-accent="${accent}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>${doc.title}</title>
 <link rel="stylesheet" href="file://${css}">

@@ -25,31 +25,154 @@ export function stripComments(css: string): string {
 
 /** The 148 CSS named colours (CSS Color 4, rebeccapurple included). transparent, currentColor and inherit are not among them. */
 export const NAMED_COLORS: ReadonlySet<string> = new Set([
-  "aliceblue", "antiquewhite", "aqua", "aquamarine", "azure", "beige",
-  "bisque", "black", "blanchedalmond", "blue", "blueviolet", "brown",
-  "burlywood", "cadetblue", "chartreuse", "chocolate", "coral", "cornflowerblue",
-  "cornsilk", "crimson", "cyan", "darkblue", "darkcyan", "darkgoldenrod",
-  "darkgray", "darkgreen", "darkgrey", "darkkhaki", "darkmagenta", "darkolivegreen",
-  "darkorange", "darkorchid", "darkred", "darksalmon", "darkseagreen", "darkslateblue",
-  "darkslategray", "darkslategrey", "darkturquoise", "darkviolet", "deeppink", "deepskyblue",
-  "dimgray", "dimgrey", "dodgerblue", "firebrick", "floralwhite", "forestgreen",
-  "fuchsia", "gainsboro", "ghostwhite", "gold", "goldenrod", "gray",
-  "green", "greenyellow", "grey", "honeydew", "hotpink", "indianred",
-  "indigo", "ivory", "khaki", "lavender", "lavenderblush", "lawngreen",
-  "lemonchiffon", "lightblue", "lightcoral", "lightcyan", "lightgoldenrodyellow", "lightgray",
-  "lightgreen", "lightgrey", "lightpink", "lightsalmon", "lightseagreen", "lightskyblue",
-  "lightslategray", "lightslategrey", "lightsteelblue", "lightyellow", "lime", "limegreen",
-  "linen", "magenta", "maroon", "mediumaquamarine", "mediumblue", "mediumorchid",
-  "mediumpurple", "mediumseagreen", "mediumslateblue", "mediumspringgreen", "mediumturquoise", "mediumvioletred",
-  "midnightblue", "mintcream", "mistyrose", "moccasin", "navajowhite", "navy",
-  "oldlace", "olive", "olivedrab", "orange", "orangered", "orchid",
-  "palegoldenrod", "palegreen", "paleturquoise", "palevioletred", "papayawhip", "peachpuff",
-  "peru", "pink", "plum", "powderblue", "purple", "rebeccapurple",
-  "red", "rosybrown", "royalblue", "saddlebrown", "salmon", "sandybrown",
-  "seagreen", "seashell", "sienna", "silver", "skyblue", "slateblue",
-  "slategray", "slategrey", "snow", "springgreen", "steelblue", "tan",
-  "teal", "thistle", "tomato", "turquoise", "violet", "wheat",
-  "white", "whitesmoke", "yellow", "yellowgreen",
+  "aliceblue",
+  "antiquewhite",
+  "aqua",
+  "aquamarine",
+  "azure",
+  "beige",
+  "bisque",
+  "black",
+  "blanchedalmond",
+  "blue",
+  "blueviolet",
+  "brown",
+  "burlywood",
+  "cadetblue",
+  "chartreuse",
+  "chocolate",
+  "coral",
+  "cornflowerblue",
+  "cornsilk",
+  "crimson",
+  "cyan",
+  "darkblue",
+  "darkcyan",
+  "darkgoldenrod",
+  "darkgray",
+  "darkgreen",
+  "darkgrey",
+  "darkkhaki",
+  "darkmagenta",
+  "darkolivegreen",
+  "darkorange",
+  "darkorchid",
+  "darkred",
+  "darksalmon",
+  "darkseagreen",
+  "darkslateblue",
+  "darkslategray",
+  "darkslategrey",
+  "darkturquoise",
+  "darkviolet",
+  "deeppink",
+  "deepskyblue",
+  "dimgray",
+  "dimgrey",
+  "dodgerblue",
+  "firebrick",
+  "floralwhite",
+  "forestgreen",
+  "fuchsia",
+  "gainsboro",
+  "ghostwhite",
+  "gold",
+  "goldenrod",
+  "gray",
+  "green",
+  "greenyellow",
+  "grey",
+  "honeydew",
+  "hotpink",
+  "indianred",
+  "indigo",
+  "ivory",
+  "khaki",
+  "lavender",
+  "lavenderblush",
+  "lawngreen",
+  "lemonchiffon",
+  "lightblue",
+  "lightcoral",
+  "lightcyan",
+  "lightgoldenrodyellow",
+  "lightgray",
+  "lightgreen",
+  "lightgrey",
+  "lightpink",
+  "lightsalmon",
+  "lightseagreen",
+  "lightskyblue",
+  "lightslategray",
+  "lightslategrey",
+  "lightsteelblue",
+  "lightyellow",
+  "lime",
+  "limegreen",
+  "linen",
+  "magenta",
+  "maroon",
+  "mediumaquamarine",
+  "mediumblue",
+  "mediumorchid",
+  "mediumpurple",
+  "mediumseagreen",
+  "mediumslateblue",
+  "mediumspringgreen",
+  "mediumturquoise",
+  "mediumvioletred",
+  "midnightblue",
+  "mintcream",
+  "mistyrose",
+  "moccasin",
+  "navajowhite",
+  "navy",
+  "oldlace",
+  "olive",
+  "olivedrab",
+  "orange",
+  "orangered",
+  "orchid",
+  "palegoldenrod",
+  "palegreen",
+  "paleturquoise",
+  "palevioletred",
+  "papayawhip",
+  "peachpuff",
+  "peru",
+  "pink",
+  "plum",
+  "powderblue",
+  "purple",
+  "rebeccapurple",
+  "red",
+  "rosybrown",
+  "royalblue",
+  "saddlebrown",
+  "salmon",
+  "sandybrown",
+  "seagreen",
+  "seashell",
+  "sienna",
+  "silver",
+  "skyblue",
+  "slateblue",
+  "slategray",
+  "slategrey",
+  "snow",
+  "springgreen",
+  "steelblue",
+  "tan",
+  "teal",
+  "thistle",
+  "tomato",
+  "turquoise",
+  "violet",
+  "wheat",
+  "white",
+  "whitesmoke",
+  "yellow",
+  "yellowgreen",
 ]);
 
 /** A declaration value: the text after a `:` inside a rule (depth > 0, outside parens), up to the `;`, `}` or `{` that ends it. */
@@ -146,7 +269,8 @@ export function colorLiteralViolations(css: string): { line: number; value: stri
   const out: { line: number; value: string; hits: string[] }[] = [];
   for (const { line, value } of declarationValues(css)) {
     const hits: string[] = [];
-    for (const m of value.matchAll(/#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{4}|[0-9a-fA-F]{3})(?![0-9a-fA-F])/g)) hits.push(m[0]);
+    for (const m of value.matchAll(/#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{4}|[0-9a-fA-F]{3})(?![0-9a-fA-F])/g))
+      hits.push(m[0]);
     for (const m of value.matchAll(/\b(?:rgb|rgba|hsl|hsla|hwb|lab|lch|oklab|oklch)\s*\(/gi)) hits.push(m[0]);
     for (const m of value.matchAll(/[a-zA-Z]+/g)) if (NAMED_COLORS.has(m[0]!.toLowerCase())) hits.push(m[0]);
     if (hits.length > 0) out.push({ line, value, hits });
@@ -344,7 +468,9 @@ export function blockViolations(blocksDir: string): string[] {
   if (!existsSync(blocksDir)) return out;
   for (const group of readdirSync(blocksDir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
     if (!group.isDirectory()) continue;
-    for (const id of readdirSync(join(blocksDir, group.name), { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    for (const id of readdirSync(join(blocksDir, group.name), { withFileTypes: true }).sort((a, b) =>
+      a.name.localeCompare(b.name)
+    )) {
       if (!id.isDirectory()) continue;
       const dir = join(blocksDir, group.name, id.name);
       const files = readdirSync(dir);
@@ -363,13 +489,15 @@ export function blockViolations(blocksDir: string): string[] {
         continue;
       }
       if (meta["id"] !== id.name) out.push(`${rel}: meta.json id ${JSON.stringify(meta["id"])} != folder "${id.name}"`);
-      if (meta["group"] !== group.name) out.push(`${rel}: meta.json group ${JSON.stringify(meta["group"])} != folder "${group.name}"`);
+      if (meta["group"] !== group.name)
+        out.push(`${rel}: meta.json group ${JSON.stringify(meta["group"])} != folder "${group.name}"`);
       for (const key of ["family", "title", "description"]) {
         if (typeof meta[key] !== "string") out.push(`${rel}: meta.json ${key} must be a string`);
       }
       for (const key of ["uses", "tags"]) {
         const v = meta[key];
-        if (!Array.isArray(v) || !v.every((x) => typeof x === "string")) out.push(`${rel}: meta.json ${key} must be an array of strings`);
+        if (!Array.isArray(v) || !v.every((x) => typeof x === "string"))
+          out.push(`${rel}: meta.json ${key} must be an array of strings`);
       }
       const htmlPath = join(dir, "block.html");
       if (existsSync(htmlPath)) {

@@ -5,7 +5,9 @@
   "private": true,
   "license": "UNLICENSED",
   "type": "module",
-  "sideEffects": ["**/*.css"],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "bin": {
     "pl-ui": "./dist/cli/pl-ui.js"
   },
@@ -28,7 +30,9 @@
     "./registry/*": "./dist/registry/*",
     "./package.json": "./package.json"
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "bun scripts/build.ts",
     "site": "bun scripts/build.ts && bun scripts/site.ts",

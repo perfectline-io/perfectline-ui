@@ -49,7 +49,7 @@ export function tailwindCss(): string {
     "  --ease-standard: cubic-bezier(0.2, 0, 0, 1);",
     "  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);",
     "  --ease-in: cubic-bezier(0.4, 0, 1, 1);",
-    "  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);",
+    "  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);"
   );
   for (const [name, value] of Object.entries(ANIMATIONS)) lines.push(`  --animate-${name}: ${value};`);
 

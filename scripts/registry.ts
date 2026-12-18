@@ -3,7 +3,7 @@
  * from the built files, so `shadcn add <url>` works as well as our own pl-ui CLI.
  * scripts/build.ts calls buildRegistry(distDir) at the end of a build when this file exists.
  */
-import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const SCHEMA_ITEM = "https://ui.shadcn.com/schema/registry-item.json";
@@ -38,7 +38,12 @@ function requiresOf(srcFile: string): string[] {
   if (!existsSync(srcFile)) return [];
   const firstLine = read(srcFile).split("\n", 1)[0] ?? "";
   const names = firstLine.match(/\/\*\s*requires:\s*([^*]+?)\s*\*\//)?.[1];
-  return names ? names.split(",").map((s) => s.trim()).filter(Boolean) : [];
+  return names
+    ? names
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean)
+    : [];
 }
 
 export function buildRegistry(distDir: string): void {
@@ -117,7 +122,11 @@ export function buildRegistry(distDir: string): void {
       for (const id of readdirSync(gdir).sort()) {
         const idir = join(gdir, id);
         if (!existsSync(join(idir, "meta.json"))) continue;
-        const meta = JSON.parse(read(join(idir, "meta.json"))) as { title: string; description: string; uses: string[] };
+        const meta = JSON.parse(read(join(idir, "meta.json"))) as {
+          title: string;
+          description: string;
+          uses: string[];
+        };
         const files = [file(`blocks/${group}/${id}/block.html`, `perfectline/blocks/${id}.html`)];
         if (existsSync(join(idir, "block.css"))) {
           files.push(file(`blocks/${group}/${id}/block.css`, `styles/perfectline/blocks/${id}.css`));

@@ -1,5 +1,5 @@
 /** Writes the themes, accents and derived colour tokens as CSS, from colors.ts. */
-import { ACCENTS, type AccentName, COLOR_ROLES, css, DEFAULT_ACCENT, type Theme, THEMES } from "./colors.ts";
+import { ACCENTS, type AccentName, COLOR_ROLES, css, DEFAULT_ACCENT, THEMES, type Theme } from "./colors.ts";
 
 const SHADOWS = {
   light: {
@@ -89,11 +89,16 @@ export function accentRule(a: AccentName): string {
 }
 
 export function themeCss(): string {
-  const parts: string[] = ["/* Generated from src/tokens/colors.ts by scripts/build.ts. Do not edit. */", "@layer theme {"];
+  const parts: string[] = [
+    "/* Generated from src/tokens/colors.ts by scripts/build.ts. Do not edit. */",
+    "@layer theme {",
+  ];
   for (const t of THEMES) {
     parts.push(`  ${SELECTOR[t.name] ?? `[data-theme="${t.name}"]`} {\n${decl(themeProps(t))}\n  }`);
     if (t.name === "dark") {
-      parts.push(`  @media (prefers-color-scheme: dark) {\n    :root:not([data-theme]) {\n${decl(themeProps(t), "      ")}\n    }\n  }`);
+      parts.push(
+        `  @media (prefers-color-scheme: dark) {\n    :root:not([data-theme]) {\n${decl(themeProps(t), "      ")}\n    }\n  }`
+      );
     }
   }
   for (const a of [...ACCENTS, "mono"] as const) parts.push(accentRule(a));

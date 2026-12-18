@@ -22,8 +22,21 @@ const item = (name: string, type: string, deps: string[], target: string, conten
 
 const TOKENS = item("tokens", "registry:theme", [], "styles/perfectline/tokens.css", ":root { --x: 1; }");
 const BASE = item("base", "registry:style", ["tokens"], "styles/perfectline/base.css", "* { box-sizing: border-box; }");
-const BUTTON = item("button", "registry:ui", ["base"], "styles/perfectline/components/button.css", ".btn { color: red; }");
-const HERO = item("hero", "registry:block", ["button"], "perfectline/blocks/hero.html", `<div class="hero">hi</div>`, "marketing");
+const BUTTON = item(
+  "button",
+  "registry:ui",
+  ["base"],
+  "styles/perfectline/components/button.css",
+  ".btn { color: red; }"
+);
+const HERO = item(
+  "hero",
+  "registry:block",
+  ["button"],
+  "perfectline/blocks/hero.html",
+  `<div class="hero">hi</div>`,
+  "marketing"
+);
 
 afterAll(() => {
   if (root) rmSync(root, { recursive: true, force: true });
@@ -37,7 +50,12 @@ mkdirSync(registryDir);
 for (const it of [TOKENS, BASE, BUTTON, HERO]) writeFileSync(join(registryDir, `${it.name}.json`), JSON.stringify(it));
 writeFileSync(
   join(registryDir, "index.json"),
-  JSON.stringify({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "perfectline", homepage: "https://example.com", items: [TOKENS, BASE, BUTTON, HERO] })
+  JSON.stringify({
+    $schema: "https://ui.shadcn.com/schema/registry.json",
+    name: "perfectline",
+    homepage: "https://example.com",
+    items: [TOKENS, BASE, BUTTON, HERO],
+  })
 );
 
 describe("pl-ui", () => {
@@ -61,7 +79,9 @@ describe("pl-ui", () => {
     expect(result.written).toHaveLength(3);
     expect(result.conflicts).toHaveLength(0);
     expect(readFileSync(join(projectDir, "styles/perfectline/tokens.css"), "utf8")).toBe(":root { --x: 1; }");
-    expect(readFileSync(join(projectDir, "styles/perfectline/components/button.css"), "utf8")).toBe(".btn { color: red; }");
+    expect(readFileSync(join(projectDir, "styles/perfectline/components/button.css"), "utf8")).toBe(
+      ".btn { color: red; }"
+    );
     expect(lines.at(-1)).toBe("3 written, 0 skipped, 0 conflicts");
   });
 
@@ -73,7 +93,9 @@ describe("pl-ui", () => {
     writeFileSync(join(projectDir, "styles/perfectline/base.css"), "* { box-sizing: content-box; }");
     const conflict = await add(reg(), ["base"], { dir: projectDir, log: (l) => lines.push(l) });
     expect(conflict.conflicts).toHaveLength(1);
-    expect(readFileSync(join(projectDir, "styles/perfectline/base.css"), "utf8")).toBe("* { box-sizing: content-box; }");
+    expect(readFileSync(join(projectDir, "styles/perfectline/base.css"), "utf8")).toBe(
+      "* { box-sizing: content-box; }"
+    );
     expect(lines.at(-1)).toBe("0 written, 1 skipped, 1 conflicts");
 
     const forced = await add(reg(), ["base"], { dir: projectDir, force: true, log: () => {} });

@@ -28,7 +28,7 @@ describe("icons", () => {
   });
 
   test("text without placeholders is unchanged", () => {
-    const text = "<div class=\"card\">Hello &amp; goodbye, no icons here.</div>";
+    const text = '<div class="card">Hello &amp; goodbye, no icons here.</div>';
     expect(expandIcons(text)).toBe(text);
   });
 

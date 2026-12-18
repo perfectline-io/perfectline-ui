@@ -1,6 +1,7 @@
 /** tokens.json: every theme colour (OKLCH and hex) and every scale token, for JS, charts, canvas and video (Remotion). */
-import { ACCENTS, COLOR_ROLES, css, DEFAULT_ACCENT, THEMES } from "./colors.ts";
+
 import { toHex } from "./color-math.ts";
+import { ACCENTS, COLOR_ROLES, css, DEFAULT_ACCENT, THEMES } from "./colors.ts";
 
 /** Reads the custom properties of the first :root block in scale.css. */
 export function parseScale(scaleCss: string): Record<string, string> {
@@ -29,10 +30,10 @@ export function tokensJson(scaleCss: string) {
               fill: { oklch: css(t.accents[a].fill), hex: toHex(t.accents[a].fill) },
               content: { oklch: css(t.accents[a].content), hex: toHex(t.accents[a].content) },
             },
-          ]),
+          ])
         ),
       },
-    ]),
+    ])
   );
   return { name: "perfectline-ui", defaultAccent: DEFAULT_ACCENT, themes, scale: parseScale(scaleCss) };
 }

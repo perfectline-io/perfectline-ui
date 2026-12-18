@@ -4,7 +4,7 @@
  * at the bottom prove each one actually fails on bad input.
  */
 import { afterAll, describe, expect, test } from "bun:test";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
 import { blockViolations, colorLiteralViolations, namingViolations, unlayeredViolations } from "./rules.ts";
@@ -23,7 +23,9 @@ function coveredCss(): string[] {
   if (!existsSync(blocks)) return out;
   for (const g of readdirSync(blocks, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
     if (!g.isDirectory()) continue;
-    for (const id of readdirSync(join(blocks, g.name), { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    for (const id of readdirSync(join(blocks, g.name), { withFileTypes: true }).sort((a, b) =>
+      a.name.localeCompare(b.name)
+    )) {
       if (!id.isDirectory()) continue;
       const css = join(blocks, g.name, id.name, "block.css");
       if (existsSync(css)) out.push(css);
@@ -84,15 +86,23 @@ describe("self-checks", () => {
 
   test("colour literals: tokens, color-mix and the allowed keywords pass", () => {
     expect(colorLiteralViolations("@layer base { .a { color: var(--color-accent); } }")).toEqual([]);
-    expect(colorLiteralViolations("@layer base { .a { background: color-mix(in oklch, var(--color-accent) 24%, transparent); } }")).toEqual([]);
-    expect(colorLiteralViolations("@layer base { .a { color: currentColor; border-color: inherit; background: transparent; } }")).toEqual([]);
-    expect(colorLiteralViolations("@layer base { .a { content: \"see #docs\"; } }")).toEqual([]);
+    expect(
+      colorLiteralViolations(
+        "@layer base { .a { background: color-mix(in oklch, var(--color-accent) 24%, transparent); } }"
+      )
+    ).toEqual([]);
+    expect(
+      colorLiteralViolations(
+        "@layer base { .a { color: currentColor; border-color: inherit; background: transparent; } }"
+      )
+    ).toEqual([]);
+    expect(colorLiteralViolations('@layer base { .a { content: "see #docs"; } }')).toEqual([]);
   });
 
   test("layering: plain rules and top-level at-rules fail", () => {
     expect(unlayeredViolations(".card { color: red; }")).toHaveLength(1);
     expect(unlayeredViolations("@media (max-width: 600px) { .a { color: red; } }")).toHaveLength(1);
-    expect(unlayeredViolations("@import \"x.css\";")).toHaveLength(1);
+    expect(unlayeredViolations('@import "x.css";')).toHaveLength(1);
     expect(unlayeredViolations("@supports (display: grid) { .a { color: red; } }")).toHaveLength(1);
   });
 
@@ -100,10 +110,12 @@ describe("self-checks", () => {
     expect(unlayeredViolations("@layer theme, base, components, utilities;")).toEqual([]);
     expect(unlayeredViolations("@layer base { .card { color: red; } }")).toEqual([]);
     expect(unlayeredViolations("@keyframes spin { from { opacity: 0; } to { opacity: 1; } }")).toEqual([]);
-    expect(unlayeredViolations("@property --radius { syntax: \"<length>\"; initial-value: 4px; }")).toEqual([]);
-    expect(unlayeredViolations("@font-face { font-family: \"Geist\"; src: url(x.woff2); }")).toEqual([]);
+    expect(unlayeredViolations('@property --radius { syntax: "<length>"; initial-value: 4px; }')).toEqual([]);
+    expect(unlayeredViolations('@font-face { font-family: "Geist"; src: url(x.woff2); }')).toEqual([]);
     // Nested at-rules inside a layer are fine, however they look.
-    expect(unlayeredViolations("@layer base { @media (prefers-reduced-motion: reduce) { .a { color: red; } } }")).toEqual([]);
+    expect(
+      unlayeredViolations("@layer base { @media (prefers-reduced-motion: reduce) { .a { color: red; } } }")
+    ).toEqual([]);
   });
 
   test("naming: non-kebab names fail, kebab names and README.md pass", () => {
@@ -130,12 +142,20 @@ describe("self-checks", () => {
     writeFileSync(join(hero, "block.html"), "<section>hi</section>");
     expect(blockViolations(blocks)).toEqual(["marketing/hero-split: meta.json missing"]);
 
-    const meta = { id: "hero-split", group: "marketing", family: "hero", title: "Split hero", description: "Text and code side by side.", uses: [], tags: ["marketing"] };
+    const meta = {
+      id: "hero-split",
+      group: "marketing",
+      family: "hero",
+      title: "Split hero",
+      description: "Text and code side by side.",
+      uses: [],
+      tags: ["marketing"],
+    };
     writeFileSync(join(hero, "meta.json"), JSON.stringify(meta));
     expect(blockViolations(blocks)).toEqual([]);
 
     writeFileSync(join(hero, "meta.json"), JSON.stringify({ ...meta, id: "hero" }));
-    expect(blockViolations(blocks)).toEqual(["marketing/hero-split: meta.json id \"hero\" != folder \"hero-split\""]);
+    expect(blockViolations(blocks)).toEqual(['marketing/hero-split: meta.json id "hero" != folder "hero-split"']);
     writeFileSync(join(hero, "meta.json"), JSON.stringify({ ...meta, uses: "base" }));
     expect(blockViolations(blocks)).toEqual(["marketing/hero-split: meta.json uses must be an array of strings"]);
     writeFileSync(join(hero, "meta.json"), JSON.stringify(meta));

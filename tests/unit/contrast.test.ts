@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { ACCENTS, COLOR_ROLES, type ColorRole, type Oklch, type Theme, THEMES } from "../../src/tokens/colors.ts";
 import { contrast, inGamut, mixOklch, over, toRgb } from "../../src/tokens/color-math.ts";
+import { ACCENTS, COLOR_ROLES, type ColorRole, type Oklch, THEMES, type Theme } from "../../src/tokens/colors.ts";
 
 const AA = 4.5;
 const UI = 3;

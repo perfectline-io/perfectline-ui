@@ -34,7 +34,13 @@ export function toRgb(c: Oklch): Rgb {
 
 export function toHex(c: Oklch | Rgb, isRgb = false): string {
   const rgb = isRgb ? (c as Rgb) : toRgb(c as Oklch);
-  return `#${rgb.map((v) => Math.round(clamp01(v) * 255).toString(16).padStart(2, "0")).join("")}`;
+  return `#${rgb
+    .map((v) =>
+      Math.round(clamp01(v) * 255)
+        .toString(16)
+        .padStart(2, "0")
+    )
+    .join("")}`;
 }
 
 /** True when the colour fits in sRGB without clipping (small tolerance for rounding). */

@@ -2,7 +2,7 @@
  * The gzip size budget: every built module has a ceiling in size-budget.json.
  * `bun scripts/size.ts` builds, measures dist/ and prints a table, exiting 1 when anything is over.
  */
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const ROOT = join(import.meta.dir, "..");
@@ -22,7 +22,10 @@ export interface Row {
 
 /** A pattern's `*` matches exactly one path segment; every other character is literal. */
 function patternToRegExp(pat: string): RegExp {
-  const src = pat.split("*").map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("[^/]+");
+  const src = pat
+    .split("*")
+    .map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+    .join("[^/]+");
   return new RegExp(`^${src}$`);
 }
 
@@ -60,7 +63,9 @@ if (import.meta.main) {
   const w = Math.max(...rows.map((r) => r.file.length), 4) + 2;
   console.log(`${"file".padEnd(w)}${"gzip".padStart(8)}${"budget".padStart(9)}  ok`);
   for (const r of rows) {
-    console.log(`${r.file.padEnd(w)}${String(r.gzip).padStart(8)}${String(r.budget).padStart(9)}  ${r.ok ? "ok" : "OVER"}`);
+    console.log(
+      `${r.file.padEnd(w)}${String(r.gzip).padStart(8)}${String(r.budget).padStart(9)}  ${r.ok ? "ok" : "OVER"}`
+    );
   }
   if (rows.some((r) => !r.ok)) process.exit(1);
 }

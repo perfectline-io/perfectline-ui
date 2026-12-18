@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, test } from "bun:test";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { build } from "../../scripts/build.ts";
 
@@ -45,7 +45,11 @@ describe("registry", () => {
   });
 
   test("every dependency exists as an item", () => {
-    const names = new Set(readdirSync(REG).filter((f) => f.endsWith(".json") && f !== "index.json").map((f) => f.replace(/\.json$/, "")));
+    const names = new Set(
+      readdirSync(REG)
+        .filter((f) => f.endsWith(".json") && f !== "index.json")
+        .map((f) => f.replace(/\.json$/, ""))
+    );
     for (const f of names) {
       for (const dep of parse(join(REG, `${f}.json`)).registryDependencies) {
         expect(names.has(dep)).toBe(true);
