@@ -13,11 +13,11 @@ Without the `popover` attribute the panel draws in place; this is how it looks w
 ```html preview
 <div class="cluster" style="align-items: flex-start">
   <div class="dropdown">
-    <div class="menu">
+    <div class="menu" role="menu" aria-label="Sort by">
       <p class="menu-label">Sort by</p>
-      <button class="menu-item" aria-checked="true" role="menuitemradio" type="button">Last deployed</button>
-      <button class="menu-item" role="menuitemradio" type="button">Name</button>
-      <button class="menu-item" role="menuitemradio" type="button">Created</button>
+      <button class="menu-item" role="menuitemradio" aria-checked="true" type="button">Last deployed</button>
+      <button class="menu-item" role="menuitemradio" aria-checked="false" type="button">Name</button>
+      <button class="menu-item" role="menuitemradio" aria-checked="false" type="button">Created</button>
     </div>
   </div>
   <div class="dropdown popover-panel">
@@ -46,7 +46,7 @@ The button names the panel with `popovertarget`. Anchor positioning puts the pan
 </div>
 ```
 
-Keep the `.menu` inside the panel rather than on it. In browsers without anchor positioning the panel opens in the middle of the screen; `src/js/popover-anchor.ts` places it under its button there instead. To anchor to another element than the button, give that element `style="anchor-name: --NAME"` and the panel `style="position-anchor: --NAME"`.
+Keep the `.menu` inside the panel rather than on it. Items with `role="menuitem"`, `menuitemradio` or `menuitemcheckbox` need a `role="menu"` parent; radio and checkbox items each carry `aria-checked`, `"true"` on the chosen one and `"false"` on the rest (it also draws the check). In browsers without anchor positioning the panel opens in the middle of the screen; `src/js/popover-anchor.ts` places it under its button there instead. To anchor to another element than the button, give that element `style="anchor-name: --NAME"` and the panel `style="position-anchor: --NAME"`.
 
 | What `popover-anchor.ts` relies on | Meaning |
 |---|---|
