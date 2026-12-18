@@ -1,0 +1,9 @@
+{
+  "id": "table-states",
+  "group": "app",
+  "family": "table",
+  "title": "Table loading and empty states",
+  "description": "Two states of a table side by side: invoices loading, with the header kept and skeleton rows sized like the real cells, and deployments filtered to nothing, with the applied filters as removable chips, an empty state inside the table and one Clear filters button.",
+  "uses": ["table", "skeleton", "empty", "badge", "button"],
+  "tags": ["table", "loading", "skeleton", "empty", "no-results", "states"]
+}

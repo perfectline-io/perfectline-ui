@@ -1,0 +1,57 @@
+<div class="contain table-states">
+  <section class="table-states-panel" aria-labelledby="table-states-invoices">
+    <div class="table-states-head">
+      <div>
+        <h2 class="subheading" id="table-states-invoices">Invoices</h2>
+        <p class="muted text-ui">Northwind · Pro plan, billed on the 1st</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="table" aria-busy="true">
+        <caption class="sr-only">Loading invoices</caption>
+        <thead>
+          <tr><th>Invoice</th><th>Period</th><th>Status</th><th class="num">Amount</th><th><span class="sr-only">Download</span></th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="skeleton skeleton-text" style="--w: 4.5rem"></span></td><td><span class="skeleton skeleton-text" style="--w: 6.5rem"></span></td><td><span class="skeleton skeleton-text" style="--w: 4rem"></span></td><td class="num"><span class="skeleton skeleton-text" style="--w: 4.5rem"></span></td><td><span class="skeleton table-states-icon"></span></td></tr>
+          <tr><td><span class="skeleton skeleton-text" style="--w: 4.5rem"></span></td><td><span class="skeleton skeleton-text" style="--w: 7rem"></span></td><td><span class="skeleton skeleton-text" style="--w: 3.5rem"></span></td><td class="num"><span class="skeleton skeleton-text" style="--w: 4rem"></span></td><td><span class="skeleton table-states-icon"></span></td></tr>
+          <tr><td><span class="skeleton skeleton-text" style="--w: 4.5rem"></span></td><td><span class="skeleton skeleton-text" style="--w: 6rem"></span></td><td><span class="skeleton skeleton-text" style="--w: 4rem"></span></td><td class="num"><span class="skeleton skeleton-text" style="--w: 4.5rem"></span></td><td><span class="skeleton table-states-icon"></span></td></tr>
+          <tr><td><span class="skeleton skeleton-text" style="--w: 4.5rem"></span></td><td><span class="skeleton skeleton-text" style="--w: 6.5rem"></span></td><td><span class="skeleton skeleton-text" style="--w: 3.5rem"></span></td><td class="num"><span class="skeleton skeleton-text" style="--w: 4rem"></span></td><td><span class="skeleton table-states-icon"></span></td></tr>
+          <tr><td><span class="skeleton skeleton-text" style="--w: 4.5rem"></span></td><td><span class="skeleton skeleton-text" style="--w: 7rem"></span></td><td><span class="skeleton skeleton-text" style="--w: 4rem"></span></td><td class="num"><span class="skeleton skeleton-text" style="--w: 4.5rem"></span></td><td><span class="skeleton table-states-icon"></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="table-states-panel" aria-labelledby="table-states-deploys">
+    <div class="table-states-head">
+      <div>
+        <h2 class="subheading" id="table-states-deploys">Deployments</h2>
+        <p class="muted text-ui">northwind-web</p>
+      </div>
+    </div>
+    <div class="table-states-filters">
+      <span class="chip">Branch: <span class="mono">feat/checkout-v2</span><button type="button" aria-label="Remove the branch filter">{{icon:x}}</button></span>
+      <span class="chip">Status: Error<button type="button" aria-label="Remove the status filter">{{icon:x}}</button></span>
+      <span class="table-states-count" role="status">0 of 214 deployments</span>
+    </div>
+    <div class="table-states-frame">
+      <div class="table-wrap">
+        <table class="table">
+          <caption class="sr-only">Deployments that match the filters</caption>
+          <thead>
+            <tr><th>Deployment</th><th>Status</th><th>Branch</th><th class="num">Build</th><th>Created</th></tr>
+          </thead>
+        </table>
+      </div>
+      <div class="empty">
+        {{icon:search-x}}
+        <p class="empty-title">No deployments match</p>
+        <p class="empty-text">No build on feat/checkout-v2 has failed. Remove a filter to see more.</p>
+        <div class="empty-actions">
+          <button class="btn btn-sm" type="button">Clear filters</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

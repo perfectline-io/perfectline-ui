@@ -1,0 +1,109 @@
+/* A data table with row selection and pagination in one frame. Checked rows take the selected fill, and while any
+   row is checked the footer swaps "Showing…" for a bulk bar whose count is a CSS counter: no script needed. */
+@layer components {
+  .table-sel {
+    display: grid;
+    gap: 1rem;
+    padding-block: 2.5rem;
+    counter-reset: table-sel;
+  }
+  .table-sel-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .table-sel-frame {
+    min-width: 0;
+    border: var(--border) solid var(--color-border);
+    border-radius: var(--radius-box);
+    background-color: var(--color-surface);
+    > .table-wrap {
+      border: 0;
+      border-radius: var(--radius-box) var(--radius-box) 0 0;
+    }
+  }
+  .table-sel .table {
+    :is(th, td):first-child {
+      width: 1rem;
+      padding-inline-end: 0;
+    }
+    tbody th {
+      font-weight: var(--font-weight-regular);
+      line-height: 1.125rem;
+      > * {
+        display: block;
+      }
+      > a {
+        font-weight: var(--font-weight-medium);
+        &:hover {
+          text-decoration: underline;
+          text-underline-offset: 0.2em;
+        }
+      }
+    }
+    .status {
+      margin-inline: 0.125rem 0.5rem;
+      vertical-align: 0.0625rem;
+    }
+    .badge {
+      margin-inline-start: 0.375rem;
+    }
+    td.mono {
+      color: var(--color-muted);
+      font-size: var(--text-ui);
+    }
+    tbody tr:has(.checkbox:checked) {
+      background-color: var(--color-selected);
+    }
+    tbody .checkbox:checked {
+      counter-increment: table-sel;
+    }
+  }
+  .table-sel-id,
+  .table-sel-by {
+    color: var(--color-muted);
+    font-size: var(--text-ui);
+  }
+  .table-sel-id {
+    font-family: var(--font-mono);
+  }
+  .table-sel-by {
+    display: block;
+    line-height: 1.125rem;
+  }
+  .table-sel-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding: 0.625rem 0.75rem 0.625rem 1rem;
+    border-block-start: var(--border) solid var(--color-border);
+    font-size: var(--text-ui);
+    > .pagination {
+      flex: 1 1 auto;
+      justify-content: flex-end;
+    }
+  }
+  .table-sel-bulk {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    > p {
+      margin-inline-end: 0.5rem;
+      font-weight: var(--font-weight-medium);
+    }
+  }
+  .table-sel-count::before {
+    content: counter(table-sel);
+    font-variant-numeric: tabular-nums;
+  }
+  .table-sel:has(tbody .checkbox:checked) {
+    .table-sel-bulk {
+      display: flex;
+    }
+    .pagination-info {
+      display: none;
+    }
+  }
+}

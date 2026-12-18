@@ -1,0 +1,9 @@
+{
+  "id": "table-logs",
+  "group": "app",
+  "family": "table",
+  "title": "Compact log table",
+  "description": "A service's request log as a dense mono table: time, level as dot and word, status, method, path, duration, region and message, with error rows faintly tinted. Search, time range and level chips sit above, a pinned header row and Live with a pulse keep it readable while it streams.",
+  "uses": ["table", "status", "input", "badge", "button"],
+  "tags": ["table", "logs", "compact", "monospace", "live", "filters"]
+}

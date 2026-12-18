@@ -1,0 +1,9 @@
+{
+  "id": "table-selectable",
+  "group": "app",
+  "family": "table",
+  "title": "Data table with selection and pagination",
+  "description": "A project's deployments with a checkbox on every row. Checked rows take the selected fill and the footer turns into a bulk bar (count, Redeploy, Delete) by CSS alone; numbered pagination sits beside it. Scrolls inside its frame on phones.",
+  "uses": ["table", "checkbox", "status", "badge", "pagination", "button"],
+  "tags": ["table", "selection", "bulk-actions", "pagination", "deployments"]
+}

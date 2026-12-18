@@ -1,0 +1,9 @@
+{
+  "id": "table-row-actions",
+  "group": "app",
+  "family": "table",
+  "title": "Table with row actions menus",
+  "description": "A team's access tokens (name and last four characters, scope, creator, last use, status in words and expiry), each row ending in an ellipsis button that opens its own native popover menu: rename, roll or renew, copy ID, and revoke in the danger colour.",
+  "uses": ["table", "dropdown", "menu", "button", "badge", "avatar", "status"],
+  "tags": ["table", "row-actions", "menu", "popover", "tokens", "settings"]
+}

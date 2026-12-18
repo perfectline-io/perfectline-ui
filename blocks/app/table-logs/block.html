@@ -1,0 +1,48 @@
+<div class="contain table-logs">
+  <div class="table-logs-head">
+    <div>
+      <h2 class="subheading">Logs</h2>
+      <p class="muted text-ui">northwind-api · Production · all regions</p>
+    </div>
+    <p class="table-logs-live"><span class="status status-success status-pulse"></span>Live<button class="btn btn-sm" type="button">{{icon:pause}}Pause</button></p>
+  </div>
+  <div class="table-logs-frame">
+    <search class="table-logs-bar">
+      <label class="input input-sm">{{icon:search}}<input type="search" placeholder="Filter by path, status or text" aria-label="Filter logs"></label>
+      <select class="select" aria-label="Time range">
+        <option>Last 15 minutes</option>
+        <option>Last hour</option>
+        <option>Last 24 hours</option>
+      </select>
+      <fieldset class="table-logs-levels">
+        <legend class="sr-only">Level</legend>
+        <button class="chip" type="button" aria-pressed="true">All</button>
+        <button class="chip" type="button" aria-pressed="false"><span class="status status-warning"></span>Warnings <span class="tabular">2</span></button>
+        <button class="chip" type="button" aria-pressed="false"><span class="status status-error"></span>Errors <span class="tabular">3</span></button>
+      </fieldset>
+    </search>
+    <div class="table-wrap">
+      <table class="table table-compact table-pin-head">
+        <caption class="sr-only">Request logs for northwind-api, newest first</caption>
+        <thead>
+          <tr><th>Time</th><th>Level</th><th class="num">Status</th><th>Method</th><th>Path</th><th class="num">Duration</th><th>Region</th><th>Message</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><time datetime="2026-12-18T14:16:04.211">14:16:04.211</time></td><td><span class="status"></span>Info</td><td class="num">200</td><td>GET</td><td class="table-logs-path">/v1/catalog?page=2</td><td class="num">42 ms</td><td>eu-central-1</td><td class="table-logs-msg">Served from cache</td></tr>
+          <tr><td><time datetime="2026-12-18T14:16:03.876">14:16:03.876</time></td><td><span class="status status-error"></span>Error</td><td class="num">502</td><td>POST</td><td class="table-logs-path">/v1/webhooks/payments</td><td class="num">30.0 s</td><td>eu-central-1</td><td class="table-logs-msg">Payment provider timed out after 30 s; it will retry</td></tr>
+          <tr><td><time datetime="2026-12-18T14:16:03.402">14:16:03.402</time></td><td><span class="status"></span>Info</td><td class="num">201</td><td>POST</td><td class="table-logs-path">/v1/orders</td><td class="num">184 ms</td><td>eu-central-1</td><td class="table-logs-msg">Order ord_9Kd2Lx created</td></tr>
+          <tr><td><time datetime="2026-12-18T14:16:02.950">14:16:02.950</time></td><td><span class="status status-warning"></span>Warning</td><td class="num">429</td><td>GET</td><td class="table-logs-path">/v1/search?q=boots</td><td class="num">3 ms</td><td>us-east-1</td><td class="table-logs-msg">Key …c41e passed 120 requests a minute</td></tr>
+          <tr><td><time datetime="2026-12-18T14:16:02.117">14:16:02.117</time></td><td><span class="status"></span>Info</td><td class="num">200</td><td>GET</td><td class="table-logs-path">/v1/orders/ord_9Kc7Qa</td><td class="num">61 ms</td><td>eu-central-1</td><td class="table-logs-msg">Served from database</td></tr>
+          <tr><td><time datetime="2026-12-18T14:16:01.630">14:16:01.630</time></td><td><span class="status status-error"></span>Error</td><td class="num">502</td><td>POST</td><td class="table-logs-path">/v1/webhooks/payments</td><td class="num">30.0 s</td><td>eu-central-1</td><td class="table-logs-msg">Payment provider timed out after 30 s; it will retry</td></tr>
+          <tr><td><time datetime="2026-12-18T14:16:01.208">14:16:01.208</time></td><td><span class="status"></span>Info</td><td class="num">200</td><td>GET</td><td class="table-logs-path">/v1/cart</td><td class="num">27 ms</td><td>us-east-1</td><td class="table-logs-msg">Served from database</td></tr>
+          <tr><td><time datetime="2026-12-18T14:16:00.744">14:16:00.744</time></td><td><span class="status status-warning"></span>Warning</td><td class="num">200</td><td>GET</td><td class="table-logs-path">/v1/catalog/featured</td><td class="num">1.20 s</td><td>ap-southeast-1</td><td class="table-logs-msg">Slow query: products_by_tag took 1.1 s</td></tr>
+          <tr><td><time datetime="2026-12-18T14:15:59.981">14:15:59.981</time></td><td><span class="status"></span>Info</td><td class="num">204</td><td>DELETE</td><td class="table-logs-path">/v1/cart/items/12</td><td class="num">33 ms</td><td>eu-central-1</td><td class="table-logs-msg">Item removed</td></tr>
+          <tr><td><time datetime="2026-12-18T14:15:59.402">14:15:59.402</time></td><td><span class="status"></span>Info</td><td class="num">200</td><td>GET</td><td class="table-logs-path">/v1/healthz</td><td class="num">2 ms</td><td>us-west-2</td><td class="table-logs-msg">Health check</td></tr>
+          <tr><td><time datetime="2026-12-18T14:15:58.866">14:15:58.866</time></td><td><span class="status"></span>Info</td><td class="num">200</td><td>POST</td><td class="table-logs-path">/v1/auth/refresh</td><td class="num">49 ms</td><td>eu-central-1</td><td class="table-logs-msg">Session renewed</td></tr>
+          <tr><td><time datetime="2026-12-18T14:15:58.120">14:15:58.120</time></td><td><span class="status status-error"></span>Error</td><td class="num">500</td><td>GET</td><td class="table-logs-path">/v1/invoices/inv_2041.pdf</td><td class="num">412 ms</td><td>eu-central-1</td><td class="table-logs-msg">PDF renderer exited with code 1</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-logs-foot"><span>12 of 1,284 lines from the last 15 minutes</span><button class="btn btn-ghost btn-sm" type="button">{{icon:arrow-down}}Load older</button></p>
+  </div>
+</div>

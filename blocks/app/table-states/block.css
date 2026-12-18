@@ -1,0 +1,71 @@
+/* Two states of a table side by side: loading (header kept, skeleton rows sized like the real cells, aria-busy) and
+   no results (the applied filters as removable chips, the header row kept, an empty state under it, one way out).
+   From 64rem the panels share rows through subgrid, so both tables start on the same line. */
+@layer components {
+  .table-states {
+    display: grid;
+    gap: 2.5rem 1.5rem;
+    align-items: start;
+    padding-block: 2.5rem;
+    @media (width >= 64rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .table-states-panel {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+    @media (width >= 64rem) {
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      > :last-child {
+        grid-row: 3;
+        align-self: start;
+      }
+    }
+  }
+  .table-states-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .table-states-frame {
+    min-width: 0;
+    border: var(--border) solid var(--color-border);
+    border-radius: var(--radius-box);
+    background-color: var(--color-surface);
+    > .table-wrap {
+      border: 0;
+      border-radius: var(--radius-box) var(--radius-box) 0 0;
+    }
+  }
+  .table-states .table {
+    :is(th, td):last-child {
+      width: 1%;
+    }
+    td.num > .skeleton {
+      margin-inline-start: auto;
+    }
+  }
+  /* Same size as the ghost download button it stands in for. */
+  .table-states-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .table-states-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--text-ui);
+    .mono {
+      font-size: var(--text-xs);
+    }
+  }
+  .table-states-count {
+    margin-inline-start: auto;
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+  }
+}

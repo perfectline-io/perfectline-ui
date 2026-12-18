@@ -1,0 +1,113 @@
+/* A compact log table: mono times, paths and values, level as dot and word, error rows faintly tinted. The header
+   row stays pinned while the log scrolls inside its frame; filters sit above it, and Live pulses beside the title. */
+@layer components {
+  .table-logs {
+    display: grid;
+    gap: 1rem;
+    padding-block: 2.5rem;
+  }
+  .table-logs-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .table-logs-live {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--text-ui);
+    font-weight: var(--font-weight-medium);
+    > .btn {
+      margin-inline-start: 0.5rem;
+    }
+  }
+  .table-logs-frame {
+    min-width: 0;
+    border: var(--border) solid var(--color-border);
+    border-radius: var(--radius-box);
+    background-color: var(--color-surface);
+    > .table-wrap {
+      max-block-size: 26rem;
+      overflow: auto;
+      border: 0;
+      border-radius: 0;
+    }
+  }
+  .table-logs-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    border-block-end: var(--border) solid var(--color-border);
+    > .input {
+      flex: 1 1 14rem;
+      max-width: 22rem;
+    }
+    /* .select has no small size yet; match the bar's one control height. */
+    > .select {
+      width: auto;
+      height: var(--h-sm);
+      padding-inline-start: 0.625rem;
+      font-size: var(--text-ui);
+    }
+    @media (width < 40rem) {
+      > .input {
+        max-width: none;
+      }
+    }
+  }
+  .table-logs-levels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    min-width: 0;
+    margin: 0;
+    margin-inline-start: auto;
+    padding: 0;
+    border: 0;
+    .tabular {
+      color: var(--color-subtle);
+    }
+    @media (width < 40rem) {
+      margin-inline-start: 0;
+    }
+  }
+  .table-logs .table {
+    --table-head-bg: var(--color-surface);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    thead th {
+      font-family: var(--font-sans);
+    }
+    time,
+    td:nth-child(7) {
+      color: var(--color-muted);
+    }
+    .status {
+      margin-inline: 0.125rem 0.5rem;
+      vertical-align: 0.0625rem;
+    }
+    td:nth-child(2) {
+      font-family: var(--font-sans);
+      font-size: var(--text-ui);
+    }
+    tbody tr:has(.status-error) {
+      background-color: color-mix(in oklch, var(--color-error) 6%, transparent);
+    }
+  }
+  .table-logs-msg {
+    width: 100%;
+  }
+  .table-logs-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 0.75rem 0.5rem 1rem;
+    border-block-start: var(--border) solid var(--color-border);
+    color: var(--color-muted);
+    font-size: var(--text-ui);
+  }
+}
