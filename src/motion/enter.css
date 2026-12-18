@@ -1,0 +1,61 @@
+/* Entrances for what is on screen when the page loads: they play once. <h1 class="enter">, and for a row of
+   things, <ul class="enter-stagger"> (children 60ms apart) or style="--i: 2" on each element. */
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    .enter,
+    .enter-fade,
+    .enter-scale,
+    .enter-stagger > * {
+      animation: pl-fade-up var(--dur-5) var(--ease-out) both;
+      animation-delay: calc(var(--i, 0) * var(--stagger) + var(--enter-delay, 0ms));
+    }
+    .enter-fade {
+      animation-name: pl-fade-in;
+    }
+    .enter-scale {
+      animation-name: pl-scale-in;
+      animation-duration: var(--dur-4);
+    }
+    .enter-stagger {
+      > :nth-child(2) {
+        --i: 1;
+      }
+      > :nth-child(3) {
+        --i: 2;
+      }
+      > :nth-child(4) {
+        --i: 3;
+      }
+      > :nth-child(5) {
+        --i: 4;
+      }
+      > :nth-child(n + 6) {
+        --i: 5;
+      }
+    }
+  }
+}
+
+@keyframes pl-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pl-fade-up {
+  from {
+    opacity: 0;
+    translate: 0 var(--reveal-distance);
+  }
+}
+@keyframes pl-fade-down {
+  from {
+    opacity: 0;
+    translate: 0 calc(var(--reveal-distance) * -1);
+  }
+}
+@keyframes pl-scale-in {
+  from {
+    opacity: 0;
+    scale: 0.97;
+  }
+}

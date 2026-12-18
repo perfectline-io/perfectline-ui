@@ -1,0 +1,35 @@
+/* Reveal on scroll: fades and rises as it enters the viewport, driven by scrolling itself (no JS). Browsers
+   without scroll-driven animations, and reduced motion, simply show the content. --i staggers siblings. */
+@layer components {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal,
+      .reveal-stagger > * {
+        animation: pl-reveal linear both;
+        animation-timeline: view();
+        animation-range: entry calc(var(--i, 0) * 4%) entry calc(55% + var(--i, 0) * 4%);
+      }
+      .reveal-stagger {
+        > :nth-child(2) {
+          --i: 1;
+        }
+        > :nth-child(3) {
+          --i: 2;
+        }
+        > :nth-child(4) {
+          --i: 3;
+        }
+        > :nth-child(n + 5) {
+          --i: 4;
+        }
+      }
+    }
+  }
+}
+
+@keyframes pl-reveal {
+  from {
+    opacity: 0;
+    translate: 0 var(--reveal-distance);
+  }
+}

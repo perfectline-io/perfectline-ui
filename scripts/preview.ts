@@ -1,6 +1,7 @@
 /**
  * Quick visual check while writing a component: renders the ```html preview blocks of
- * site/docs/components/NAME.md in light and dark side by side and screenshots them.
+ * site/docs/components/NAME.md (or site/docs/GROUP/NAME.md for "motion/marquee") in light and dark side by side
+ * and screenshots them.
  *
  *   bun scripts/preview.ts button input            -> .cache/preview/button.png, input.png (1280 wide)
  *   bun scripts/preview.ts button --width 390      -> one column, light above dark, phone width
@@ -71,15 +72,16 @@ async function main() {
     const ctx = await browser.newContext({ viewport: { width, height: 800 }, deviceScaleFactor: 1 });
     const tab = await ctx.newPage();
     for (const name of positionals) {
-      const file = join(ROOT, "site/docs/components", `${name}.md`);
+      const file = join(ROOT, "site/docs", name.includes("/") ? `${name}.md` : `components/${name}.md`);
       if (!existsSync(file)) throw new Error(`No page ${file}`);
       const doc = parseDoc(readFileSync(file, "utf8"));
-      const suffix = width < 700 ? `-${width}` : "";
-      const html = join(OUT, `${name}${suffix}.html`);
+      const suffix = `${width < 700 ? `-${width}` : ""}`;
+      const base = name.replaceAll("/", "-");
+      const html = join(OUT, `${base}${suffix}.html`);
       writeFileSync(html, page(doc, file, themes, values.accent ?? "iris", columns));
       await tab.goto(`file://${html}`);
       await tab.evaluate(() => document.fonts.ready);
-      const png = join(OUT, `${name}${suffix}.png`);
+      const png = join(OUT, `${base}${suffix}.png`);
       await tab.screenshot({ path: png, fullPage: true });
       console.log(`${png}  (${doc.previews.length} examples)`);
     }

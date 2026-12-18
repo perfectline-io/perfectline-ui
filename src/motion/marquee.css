@@ -1,0 +1,86 @@
+/* A row that scrolls forever: logos, quotes. The second group is a copy with aria-hidden="true", so the loop is
+   seamless and read once. Pauses on hover and focus; under reduced motion it is a plain wrapped row.
+   <div class="marquee"><div class="marquee-track"><ul class="marquee-group">…</ul>
+   <ul class="marquee-group" aria-hidden="true">…</ul></div></div> */
+@layer components {
+  .marquee {
+    --marquee-gap: 3rem;
+    --marquee-fade: 10%;
+    overflow: hidden;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      var(--color-base-content) var(--marquee-fade),
+      var(--color-base-content) calc(100% - var(--marquee-fade)),
+      transparent
+    );
+  }
+  .marquee-track {
+    display: flex;
+    gap: var(--marquee-gap);
+    width: max-content;
+  }
+  .marquee-group {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--marquee-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .marquee-y {
+    mask-image: linear-gradient(
+      transparent,
+      var(--color-base-content) var(--marquee-fade),
+      var(--color-base-content) calc(100% - var(--marquee-fade)),
+      transparent
+    );
+    .marquee-track,
+    .marquee-group {
+      flex-direction: column;
+      width: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .marquee-track {
+      animation: pl-marquee var(--marquee-duration, 40s) linear infinite;
+    }
+    .marquee-y .marquee-track {
+      animation-name: pl-marquee-y;
+    }
+    .marquee-reverse .marquee-track {
+      animation-direction: reverse;
+    }
+    .marquee:hover .marquee-track,
+    .marquee:focus-within .marquee-track {
+      animation-play-state: paused;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      mask-image: none;
+    }
+    .marquee-track,
+    .marquee-group {
+      flex-wrap: wrap;
+      width: auto;
+    }
+    .marquee-group[aria-hidden="true"] {
+      display: none;
+    }
+  }
+}
+
+/* Two equal groups plus one gap: moving by half the track and half a gap lands exactly on the copy. */
+@keyframes pl-marquee {
+  to {
+    translate: calc(-50% - var(--marquee-gap) / 2) 0;
+  }
+}
+@keyframes pl-marquee-y {
+  to {
+    translate: 0 calc(-50% - var(--marquee-gap) / 2);
+  }
+}

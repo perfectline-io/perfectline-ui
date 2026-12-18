@@ -1,0 +1,41 @@
+/* A number that counts up to its value as it scrolls into view (on load where scroll-driven animations are
+   missing). The real value stays in the text for screen readers and copying:
+   <span class="ticker" style="--to: 1280" data-suffix="+"><span class="sr-only">1,280+</span></span>
+   Reduced motion shows the end value at once. */
+@property --num {
+  syntax: "<integer>";
+  initial-value: 0;
+  inherits: false;
+}
+
+@layer components {
+  .ticker {
+    --num: var(--to, 0);
+    counter-reset: num var(--num);
+    font-variant-numeric: tabular-nums;
+    &::after {
+      /* Empty alt text: the sr-only span already says the number once. */
+      content: counter(num) attr(data-suffix) / "";
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ticker {
+      animation: pl-count var(--ticker-duration, 1.6s) var(--ease-out) both;
+    }
+    @supports (animation-timeline: view()) {
+      .ticker {
+        animation-timeline: view();
+        animation-range: entry 20% cover 45%;
+      }
+    }
+  }
+}
+
+@keyframes pl-count {
+  from {
+    --num: 0;
+  }
+  to {
+    --num: var(--to, 0);
+  }
+}

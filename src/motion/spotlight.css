@@ -1,0 +1,29 @@
+/* A soft light under the pointer on cards and tiles. src/js/spotlight.ts sets --x and --y; without it nothing
+   shows. At most 5% ink (accent: 10%), so text contrast never changes. */
+@layer components {
+  .spotlight {
+    position: relative;
+    isolation: isolate;
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      background: radial-gradient(
+        var(--spotlight-size, 22rem) circle at var(--x, 50%) var(--y, -50%),
+        var(--spotlight-color, color-mix(in oklch, var(--color-base-content) 5%, transparent)),
+        transparent 70%
+      );
+      opacity: 0;
+      transition: opacity var(--dur-3) var(--ease-standard);
+      pointer-events: none;
+    }
+    &:hover::after {
+      opacity: 1;
+    }
+  }
+  .spotlight-accent {
+    --spotlight-color: color-mix(in oklch, var(--color-accent) 10%, transparent);
+  }
+}
