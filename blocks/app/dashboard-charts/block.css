@@ -1,13 +1,17 @@
-/* A row of chart cards: deployments over two weeks beside requests by region. One column below 64rem. */
+/* A row of chart cards that wraps: the first card takes two shares, the others one, and a card alone on its line
+   (or the only card left) fills it. Deployments over two weeks beside requests by region. */
 @layer components {
   .dashboard-charts {
     --page-gap: 1rem;
-    align-items: start;
-    @media (width >= 64rem) {
-      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-    }
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
     > .chart-card {
+      flex: 1 1 16rem;
       min-width: 0;
+    }
+    > .chart-card:first-child {
+      flex: 2 1 32rem;
     }
   }
   .dashboard-charts-note {

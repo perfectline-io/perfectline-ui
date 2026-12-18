@@ -15,6 +15,10 @@
       }
     }
   }
+  /* Both card heads as tall as the one holding the switch, so titles and hairlines line up across the row. */
+  .dashboard-activity .card-header {
+    min-block-size: calc(var(--h-md) + 1.75rem + var(--border));
+  }
   .dashboard-activity-day {
     padding: 1rem var(--card-pad) 0.25rem;
     color: var(--color-subtle);
