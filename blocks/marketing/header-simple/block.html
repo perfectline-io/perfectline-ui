@@ -9,6 +9,12 @@
       <a href="/changelog">Changelog</a>
     </nav>
     <div class="navbar-end">
+      <fieldset class="header-simple-theme">
+        <legend class="sr-only">Colour theme</legend>
+        <button class="btn btn-ghost btn-xs btn-square" type="button" data-set-theme="light" aria-pressed="false" aria-label="Light">{{icon:sun}}</button>
+        <button class="btn btn-ghost btn-xs btn-square" type="button" data-set-theme="dark" aria-pressed="false" aria-label="Dark">{{icon:moon}}</button>
+        <button class="btn btn-ghost btn-xs btn-square" type="button" data-set-theme="system" aria-pressed="true" aria-label="Match the system">{{icon:monitor}}</button>
+      </fieldset>
       <a class="btn btn-ghost btn-sm navbar-wide" href="/login">Sign in</a>
       <a class="btn btn-primary btn-sm" href="/signup">Start free</a>
       <button class="btn btn-ghost btn-sm btn-square navbar-toggle" type="button" popovertarget="header-simple-sheet" aria-label="Open menu">{{icon:menu}}</button>
@@ -23,5 +29,14 @@
       <a href="/changelog">Changelog</a>
       <a href="/login">Sign in</a>
     </nav>
+    <div class="header-simple-sheet-theme">
+      <span aria-hidden="true">Theme</span>
+      <fieldset class="header-simple-theme">
+        <legend class="sr-only">Colour theme</legend>
+        <button class="btn btn-ghost btn-sm btn-square" type="button" data-set-theme="light" aria-pressed="false" aria-label="Light">{{icon:sun}}</button>
+        <button class="btn btn-ghost btn-sm btn-square" type="button" data-set-theme="dark" aria-pressed="false" aria-label="Dark">{{icon:moon}}</button>
+        <button class="btn btn-ghost btn-sm btn-square" type="button" data-set-theme="system" aria-pressed="true" aria-label="Match the system">{{icon:monitor}}</button>
+      </fieldset>
+    </div>
   </div>
 </header>

@@ -3,4 +3,33 @@
     padding-inline-start: 1rem;
     border-inline-start: var(--border) solid var(--color-border);
   }
+  /* Light, dark or system (js/theme): in the bar from 56rem (below that the links need the room), in the sheet on phones. */
+  .header-simple-theme {
+    display: inline-flex;
+    gap: 0.125rem;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0.125rem;
+    border: var(--border) solid var(--color-border);
+    border-radius: var(--radius-field);
+    > .btn {
+      border-radius: max(0px, calc(var(--radius-field) - 0.1875rem));
+    }
+    > [aria-pressed="true"] {
+      --btn-bg: var(--color-selected);
+    }
+  }
+  .navbar-end > .header-simple-theme {
+    margin-inline-end: 0.25rem;
+    @media (width < 56rem) {
+      display: none;
+    }
+  }
+  .header-simple-sheet-theme {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block-start: 1rem;
+    font-weight: var(--font-weight-medium);
+  }
 }
