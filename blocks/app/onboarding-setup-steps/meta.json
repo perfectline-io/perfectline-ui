@@ -1,0 +1,9 @@
+{
+  "id": "onboarding-setup-steps",
+  "group": "app",
+  "family": "onboarding",
+  "title": "Setup steps with progress",
+  "description": "A setup checklist in a card: a progress bar, done steps with what happened, the current step open with its one field and button, and the step still to come. For a new project or account overview.",
+  "uses": ["card", "progress", "steps", "input", "button"],
+  "tags": ["onboarding", "steps", "progress", "checklist"]
+}

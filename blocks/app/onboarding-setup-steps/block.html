@@ -1,0 +1,37 @@
+<div class="onboarding-page contain-prose">
+  <section class="card" aria-labelledby="ob-title">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title" id="ob-title">Get northwind-docs live</h2>
+        <p class="muted text-ui">Five steps, about ten minutes. This list stays on the project overview until you finish or hide it.</p>
+      </div>
+      <button class="btn btn-ghost btn-sm" type="button">Hide</button>
+    </div>
+    <div class="card-body">
+      <div class="onboarding-progress">
+        <div class="onboarding-progress-label">
+          <label for="ob-progress">Setup</label>
+          <span class="muted tabular">3 of 5 done</span>
+        </div>
+        <progress class="progress" id="ob-progress" value="3" max="5">3 of 5</progress>
+      </div>
+
+      <ol class="steps steps-vertical">
+        <li class="step step-done"><span>Import a repository</span><span class="step-hint">docs/handbook from git.northwind.dev</span></li>
+        <li class="step step-done"><span>Set environment variables</span><span class="step-hint">4 variables for Production and Preview</span></li>
+        <li class="step step-done"><span>Deploy for the first time</span><span class="step-hint">Ready in 41s at northwind-docs.copperline.app</span></li>
+        <li class="step" aria-current="step">
+          <span id="ob-domain-step">Add your domain</span>
+          <span class="step-hint">Point a domain you own at this project. We issue the certificate once the DNS record is found.</span>
+          <form class="onboarding-form" aria-labelledby="ob-domain-step">
+            <div class="join">
+              <input class="input" type="text" placeholder="docs.example.com" aria-labelledby="ob-domain-step" autocomplete="off">
+              <button class="btn btn-primary" type="submit">Add domain</button>
+            </div>
+          </form>
+        </li>
+        <li class="step"><span>Invite your team</span><span class="step-hint">Share preview links and let others deploy.</span></li>
+      </ol>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,9 @@
+{
+  "id": "modal-confirm-delete",
+  "group": "app",
+  "family": "modal",
+  "title": "Confirm delete dialog",
+  "description": "A destructive confirmation shown open over its scrim: what will be lost, listed, and the project name typed to confirm before the red button. Move the panel into a <dialog class=\"modal\"> to use it.",
+  "uses": ["dialog", "field", "input", "button"],
+  "tags": ["modal", "dialog", "destructive", "confirm"]
+}
