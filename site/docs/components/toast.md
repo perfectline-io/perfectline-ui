@@ -26,7 +26,7 @@ Use a toast to confirm something that just happened away from where the person i
     <button class="btn btn-sm">Undo</button>
   </div>
   <div class="toast toast-error">
-    {{icon:circle-alert}}
+    {{icon:circle-x}}
     <div class="toast-body">
       <p class="toast-title">Couldn't sync</p>
       <p class="toast-text">The server didn't answer. We'll try again in 30 seconds.</p>
