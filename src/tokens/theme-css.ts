@@ -1,5 +1,15 @@
 /** Writes the themes, accents and derived colour tokens as CSS, from colors.ts. */
-import { ACCENTS, type AccentName, COLOR_ROLES, css, DEFAULT_ACCENT, THEMES, type Theme } from "./colors.ts";
+import {
+  ACCENTS,
+  type AccentName,
+  CHART_HUES,
+  CHART_ORDER,
+  COLOR_ROLES,
+  css,
+  DEFAULT_ACCENT,
+  THEMES,
+  type Theme,
+} from "./colors.ts";
 
 const SHADOWS = {
   light: {
@@ -49,11 +59,9 @@ const DERIVED: Record<string, string> = {
   "--color-warning-text": "color-mix(in oklab, var(--color-warning) 50%, var(--color-base-content))",
   "--color-error-soft": "color-mix(in oklch, var(--color-error) 12%, transparent)",
   "--color-error-text": "color-mix(in oklab, var(--color-error) 62%, var(--color-base-content))",
-  "--color-chart-1": "color-mix(in oklch, var(--color-base-content) 82%, transparent)",
-  "--color-chart-2": "var(--color-accent)",
-  "--color-chart-3": "color-mix(in oklch, var(--color-base-content) 42%, transparent)",
-  "--color-chart-4": "color-mix(in oklch, var(--color-accent) 50%, transparent)",
-  "--color-chart-5": "color-mix(in oklch, var(--color-base-content) 22%, transparent)",
+  // Single-series marks are ink, opaque so overlapping marks don't darken; "muted" is the comparison or Other.
+  "--color-chart-ink": "color-mix(in oklab, var(--color-base-content) 78%, var(--color-surface))",
+  "--color-chart-muted": "color-mix(in oklab, var(--color-base-content) 26%, var(--color-surface))",
   "--color-chart-grid": "color-mix(in oklch, var(--color-base-content) 7%, transparent)",
   "--color-chart-track": "color-mix(in oklch, var(--color-base-content) 8%, transparent)",
 };
@@ -70,6 +78,8 @@ function themeProps(t: Theme): Record<string, string> {
     props[`--accent-${a}`] = css(t.accents[a].fill);
     props[`--accent-${a}-content`] = css(t.accents[a].content);
   }
+  for (const h of CHART_HUES) props[`--color-chart-${h}`] = css(t.chart[h]);
+  Object.assign(props, chartOrder(DEFAULT_ACCENT));
   props["--color-accent"] = `var(--accent-${DEFAULT_ACCENT})`;
   props["--color-accent-content"] = `var(--accent-${DEFAULT_ACCENT}-content)`;
   Object.assign(props, SHADOWS[t.scheme]);
@@ -82,10 +92,16 @@ const SELECTOR: Record<string, string> = {
   dim: '[data-theme="dim"]',
 };
 
+/** --color-chart-1..5 for an accent: the series order the palette validator passed. */
+function chartOrder(a: AccentName): Record<string, string> {
+  return Object.fromEntries(CHART_ORDER[a].map((h, i) => [`--color-chart-${i + 1}`, `var(--color-chart-${h})`]));
+}
+
 export function accentRule(a: AccentName): string {
   const fill = a === "mono" ? "var(--color-base-content)" : `var(--accent-${a})`;
   const content = a === "mono" ? "var(--color-base-100)" : `var(--accent-${a}-content)`;
-  return `  [data-accent="${a}"],\n  [data-accent="${a}"] [data-theme] {\n    --color-accent: ${fill};\n    --color-accent-content: ${content};\n  }`;
+  const chart = `\n${decl(chartOrder(a))}`;
+  return `  [data-accent="${a}"],\n  [data-accent="${a}"] [data-theme] {\n    --color-accent: ${fill};\n    --color-accent-content: ${content};${chart}\n  }`;
 }
 
 export function themeCss(): string {

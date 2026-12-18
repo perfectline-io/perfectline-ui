@@ -37,11 +37,25 @@ export type ColorRole = (typeof COLOR_ROLES)[number];
 export const ACCENTS = ["iris", "ember", "jade"] as const;
 export type AccentName = (typeof ACCENTS)[number] | "mono";
 
+/** Chart series hues: the three accent hues plus two more, each tuned per theme for marks (not text).
+ *  Checked with the dataviz palette validator (lightness band, chroma floor, colour-blind separation of
+ *  neighbours, contrast on the surface): jade never sits next to rose or sky, which it is close to. */
+export const CHART_HUES = ["iris", "ember", "jade", "rose", "sky"] as const;
+export type ChartHue = (typeof CHART_HUES)[number];
+/** Series order per accent: the accent leads, so a two-series chart is ink-free and on brand. */
+export const CHART_ORDER: Record<AccentName, readonly ChartHue[]> = {
+  iris: ["iris", "jade", "ember", "sky", "rose"],
+  ember: ["ember", "jade", "iris", "rose", "sky"],
+  jade: ["jade", "iris", "ember", "sky", "rose"],
+  mono: ["iris", "jade", "ember", "sky", "rose"],
+};
+
 export interface Theme {
   name: string;
   scheme: "light" | "dark";
   colors: Record<ColorRole, Oklch>;
   accents: Record<(typeof ACCENTS)[number], { fill: Oklch; content: Oklch }>;
+  chart: Record<ChartHue, Oklch>;
 }
 
 const H = 255;
@@ -78,6 +92,13 @@ const light: Theme = {
     ember: { fill: [54, 0.17, 40], content: [98.5, 0.01, 40] },
     jade: { fill: [49, 0.085, 170], content: [98.5, 0.01, 168] },
   },
+  chart: {
+    iris: [55, 0.17, 277],
+    ember: [64, 0.16, 45],
+    jade: [60, 0.12, 170],
+    rose: [56, 0.19, 350],
+    sky: [62, 0.12, 232],
+  },
 };
 
 const dark: Theme = {
@@ -111,6 +132,13 @@ const dark: Theme = {
     ember: { fill: [73, 0.15, 45], content: [20, 0.03, 45] },
     jade: { fill: [76, 0.11, 168], content: [20, 0.03, 168] },
   },
+  chart: {
+    iris: [64, 0.15, 277],
+    ember: [68, 0.15, 45],
+    jade: [66, 0.12, 170],
+    rose: [60, 0.17, 350],
+    sky: [67, 0.11, 232],
+  },
 };
 
 const dim: Theme = {
@@ -143,6 +171,13 @@ const dim: Theme = {
     iris: { fill: [77, 0.1, 277], content: [22, 0.03, 277] },
     ember: { fill: [76, 0.14, 45], content: [22, 0.03, 45] },
     jade: { fill: [79, 0.1, 168], content: [22, 0.03, 168] },
+  },
+  chart: {
+    iris: [66, 0.14, 277],
+    ember: [69, 0.14, 45],
+    jade: [68, 0.11, 170],
+    rose: [63, 0.16, 350],
+    sky: [69, 0.1, 232],
   },
 };
 

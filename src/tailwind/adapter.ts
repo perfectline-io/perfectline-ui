@@ -6,7 +6,7 @@
  *   @import "tailwindcss";
  *   @import "@perfectline-io/ui/tailwind.css";
  */
-import { COLOR_ROLES, css, DEFAULT_ACCENT, THEMES } from "../tokens/colors.ts";
+import { CHART_HUES, COLOR_ROLES, css, DEFAULT_ACCENT, THEMES } from "../tokens/colors.ts";
 import { DERIVED_TOKENS } from "../tokens/theme-css.ts";
 
 export const ANIMATIONS: Record<string, string> = {
@@ -20,6 +20,8 @@ export const ANIMATIONS: Record<string, string> = {
 };
 
 const SHADOWS = ["xs", "sm", "md", "lg", "xl", "card"];
+/** Chart colours depend on theme and accent (the series order follows the accent), so they stay references too. */
+const CHART = ["1", "2", "3", "4", "5", ...CHART_HUES];
 
 export function tailwindCss(): string {
   const light = THEMES.find((t) => t.name === "light");
@@ -76,10 +78,11 @@ export function tailwindCss(): string {
 ${lines.join("\n")}
 }
 
-/* Shadows change per theme (hairline highlights in dark), but Tailwind writes a shadow's value into the utility.
+/* Shadows and chart series change per theme (hairline highlights in dark), but Tailwind writes a shadow's value into the utility.
    Inline references keep shadow-md and friends pointing at our live tokens instead. */
 @theme inline {
 ${SHADOWS.map((s) => `  --shadow-${s}: var(--shadow-${s});`).join("\n")}
+${CHART.map((c) => `  --color-chart-${c}: var(--color-chart-${c});`).join("\n")}
 }
 `;
 }

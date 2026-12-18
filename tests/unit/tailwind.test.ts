@@ -23,6 +23,8 @@ beforeAll(async () => {
     "shadow-card",
     "font-display",
     "animate-fade-up",
+    "bg-chart-1",
+    "bg-chart-ink",
   ]);
 });
 
@@ -59,6 +61,11 @@ describe("Tailwind adapter", () => {
     const darkTheme = out.search(/\[data-theme="?dark"?\]\s*\{/);
     expect(tailwindVars).toBeGreaterThan(-1);
     expect(darkTheme).toBeGreaterThan(tailwindVars);
+  });
+
+  test("chart colours follow theme and accent", () => {
+    expect(rule(".bg-chart-1")).toContain("background-color: var(--color-chart-1)");
+    expect(rule(".bg-chart-ink")).toContain("background-color: var(--color-chart-ink)");
   });
 
   test("animation utilities exist", () => {
