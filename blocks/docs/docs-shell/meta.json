@@ -4,6 +4,6 @@
   "family": "docs",
   "title": "Docs page shell",
   "description": "Header with search, a sticky sidebar of folding nav groups, the article in prose and an \"On this page\" list. The sidebar becomes a popover sheet on phones; the table of contents shows from 80rem.",
-  "uses": ["navbar", "button", "kbd", "sidebar", "code", "alert"],
+  "uses": ["navbar", "button", "kbd", "sidebar", "code", "alert", "doc"],
   "tags": ["docs", "three-column", "sidebar", "toc", "mobile-sheet"]
 }

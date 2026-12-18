@@ -4,55 +4,55 @@
     <h2 class="docs-params-title">Queue settings</h2>
     <p class="docs-params-lead">Set these in a <code class="code">[queues.NAME]</code> table in <code class="code">copper.toml</code>, or in the body of <code class="code">POST /v1/queues</code>. A change applies to attempts that start after it.</p>
 
-    <ul class="docs-params" aria-label="Queue settings">
+    <ul class="params params-split" aria-label="Queue settings">
       <li>
-        <p class="docs-params-key"><code>name</code><span>string</span><strong>Required</strong></p>
-        <div class="docs-params-about">
+        <p class="param-key"><code>name</code><span>string</span><strong>Required</strong></p>
+        <div class="param-about">
           <p>Lowercase letters, numbers and dashes, up to 64 characters. Unique in the project, and fixed once the queue exists.</p>
         </div>
       </li>
       <li>
-        <p class="docs-params-key"><code>concurrency</code><span>integer</span></p>
-        <div class="docs-params-about">
+        <p class="param-key"><code>concurrency</code><span>integer</span></p>
+        <div class="param-about">
           <p>How many jobs from this queue run at once, across all workers. From 1 to 500.</p>
-          <p class="docs-params-default">Default <code>5</code></p>
+          <p class="param-default">Default <code>5</code></p>
         </div>
       </li>
       <li>
-        <p class="docs-params-key"><code>max_attempts</code><span>integer</span></p>
-        <div class="docs-params-about">
+        <p class="param-key"><code>max_attempts</code><span>integer</span></p>
+        <div class="param-about">
           <p>Attempts per job before it moves to the dead-letter list. A job can set its own, up to 25.</p>
-          <p class="docs-params-default">Default <code>3</code></p>
+          <p class="param-default">Default <code>3</code></p>
         </div>
       </li>
       <li>
-        <p class="docs-params-key"><code>timeout</code><span>duration</span></p>
-        <div class="docs-params-about">
+        <p class="param-key"><code>timeout</code><span>duration</span></p>
+        <div class="param-about">
           <p>How long one attempt may run before it is stopped and counted as failed. From <code class="code">"1s"</code> to <code class="code">"6h"</code>.</p>
-          <p class="docs-params-default">Default <code>"5m"</code></p>
+          <p class="param-default">Default <code>"5m"</code></p>
         </div>
       </li>
       <li>
-        <p class="docs-params-key"><code>backoff</code><span>enum</span></p>
-        <div class="docs-params-about">
+        <p class="param-key"><code>backoff</code><span>enum</span></p>
+        <div class="param-about">
           <p>How the wait between attempts grows. One of <code class="code">fixed</code>, <code class="code">linear</code> or <code class="code">exponential</code>.</p>
-          <p class="docs-params-default">Default <code>"exponential"</code></p>
+          <p class="param-default">Default <code>"exponential"</code></p>
         </div>
       </li>
       <li>
-        <p class="docs-params-key"><code>rate_limit</code><span>object or null</span></p>
-        <div class="docs-params-about">
+        <p class="param-key"><code>rate_limit</code><span>object or null</span></p>
+        <div class="param-about">
           <p>Caps how many jobs start in each period, counted across all workers. Leave it out for no limit.</p>
-          <details class="docs-params-children" open>
+          <details class="params-nested" open>
             <summary>2 child attributes</summary>
-            <ul class="docs-params">
+            <ul class="params">
               <li>
-                <p class="docs-params-key"><code>limit</code><span>integer</span><strong>Required</strong></p>
-                <div class="docs-params-about"><p>Jobs that may start per period, from 1 to 10,000.</p></div>
+                <p class="param-key"><code>limit</code><span>integer</span><strong>Required</strong></p>
+                <div class="param-about"><p>Jobs that may start per period, from 1 to 10,000.</p></div>
               </li>
               <li>
-                <p class="docs-params-key"><code>period</code><span>duration</span><strong>Required</strong></p>
-                <div class="docs-params-about"><p>The window the limit counts over, such as <code class="code">"1s"</code> or <code class="code">"1m"</code>.</p></div>
+                <p class="param-key"><code>period</code><span>duration</span><strong>Required</strong></p>
+                <div class="param-about"><p>The window the limit counts over, such as <code class="code">"1s"</code> or <code class="code">"1m"</code>.</p></div>
               </li>
             </ul>
           </details>

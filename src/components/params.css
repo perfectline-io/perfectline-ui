@@ -1,0 +1,109 @@
+/* Parameter lists for API and config references: one row per parameter, its name, type and a required mark on a
+   mono key line, the description under it, hairlines between. .params-split puts the key in its own column from
+   40rem. A <details class="params-nested"> folds a parameter's children into a box. */
+@layer components {
+  .params {
+    border-block-start: var(--border) solid var(--color-border);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    > li {
+      display: grid;
+      gap: 0.375rem 1.5rem;
+      padding-block: 1rem;
+      border-block-end: var(--border) solid var(--color-border-soft);
+    }
+  }
+  .params-split > li {
+    @media (width >= 40rem) {
+      grid-template-columns: 11rem minmax(0, 1fr);
+      padding-block: 1.25rem;
+    }
+  }
+
+  /* Name in ink, then the type in quiet mono, then <strong> for required. */
+  .param-key {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-subtle);
+    > code {
+      color: var(--color-base-content);
+      font-size: var(--text-ui);
+      font-weight: var(--font-weight-semibold);
+    }
+    > strong {
+      color: var(--color-warning-text);
+      font-weight: var(--font-weight-medium);
+    }
+    .params-split > li > & {
+      @media (width >= 40rem) {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.125rem;
+      }
+    }
+  }
+  .param-about {
+    min-width: 0;
+    color: var(--color-muted);
+    > * + * {
+      margin-block-start: 0.5rem;
+    }
+  }
+  .param-default {
+    color: var(--color-subtle);
+    font-size: var(--text-xs);
+    > code {
+      color: var(--color-base-content);
+      font-family: var(--font-mono);
+    }
+  }
+
+  /* Children of an object parameter, folded into a box; inside it rows are one column. */
+  .params-nested {
+    margin-block-start: 0.875rem;
+    border: var(--border) solid var(--color-border);
+    border-radius: var(--radius-box);
+    > summary {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.375rem 0.75rem;
+      color: var(--color-base-content);
+      font-size: var(--text-ui);
+      font-weight: var(--font-weight-medium);
+      list-style: none;
+      cursor: pointer;
+      &::-webkit-details-marker {
+        display: none;
+      }
+      &::before {
+        content: "";
+        inline-size: 0.375rem;
+        block-size: 0.375rem;
+        border-inline-end: 1.5px solid;
+        border-block-end: 1.5px solid;
+        rotate: -45deg;
+        transition: rotate var(--dur-2) var(--ease-standard);
+      }
+    }
+    &[open] > summary::before {
+      rotate: 45deg;
+    }
+    .params > li {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 0.875rem 0.75rem;
+      &:last-child {
+        border-block-end: 0;
+      }
+    }
+    .param-key {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 0.25rem 0.75rem;
+    }
+  }
+}

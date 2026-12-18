@@ -4,6 +4,6 @@
   "family": "docs",
   "title": "Changelog timeline",
   "description": "Releases down a ruled timeline: mono dates and version badges on one side, entries with a picture or code and a list of changes on the other. Dates move above each entry on phones.",
-  "uses": ["badge", "code", "frame"],
+  "uses": ["badge", "code", "frame", "timeline"],
   "tags": ["docs", "changelog", "timeline", "mono", "dashed"]
 }

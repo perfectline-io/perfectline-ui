@@ -4,6 +4,6 @@
   "family": "docs",
   "title": "API endpoint reference",
   "description": "One endpoint: method badge and path, a lead, the body parameters with types and required marks, and request examples in tabs beside a response. The examples stick while the text scrolls; they stack under it below 64rem.",
-  "uses": ["badge", "code", "tabs"],
+  "uses": ["badge", "code", "tabs", "params"],
   "tags": ["docs", "api", "two-column", "code", "sticky"]
 }

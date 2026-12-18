@@ -7,30 +7,30 @@
       <p class="docs-api-lead">Adds a job to a queue. It runs as soon as a worker is free, or once <code class="code">delay</code> or <code class="code">run_at</code> has passed. Returns the job with status <code class="code">queued</code> or <code class="code">scheduled</code>.</p>
 
       <h3 class="docs-api-label">Body parameters</h3>
-      <ul class="docs-api-params">
+      <ul class="params docs-api-params">
         <li>
-          <p class="docs-api-param"><code>queue</code><span class="docs-api-type">string</span><span class="docs-api-req">required</span></p>
-          <p>Name of the queue to add the job to. The queue must already exist.</p>
+          <p class="param-key"><code>queue</code><span>string</span><strong>required</strong></p>
+          <p class="param-about">Name of the queue to add the job to. The queue must already exist.</p>
         </li>
         <li>
-          <p class="docs-api-param"><code>data</code><span class="docs-api-type">object</span><span class="docs-api-req">required</span></p>
-          <p>Any JSON your worker needs, up to 256 KB. The worker receives it as <code class="code">job.data</code>.</p>
+          <p class="param-key"><code>data</code><span>object</span><strong>required</strong></p>
+          <p class="param-about">Any JSON your worker needs, up to 256 KB. The worker receives it as <code class="code">job.data</code>.</p>
         </li>
         <li>
-          <p class="docs-api-param"><code>delay</code><span class="docs-api-type">integer</span></p>
-          <p>Seconds to wait before the job can run, up to 30 days. Can't be combined with <code class="code">run_at</code>.</p>
+          <p class="param-key"><code>delay</code><span>integer</span></p>
+          <p class="param-about">Seconds to wait before the job can run, up to 30 days. Can't be combined with <code class="code">run_at</code>.</p>
         </li>
         <li>
-          <p class="docs-api-param"><code>run_at</code><span class="docs-api-type">timestamp</span></p>
-          <p>When the job can run, as an ISO 8601 time in UTC. Defaults to now.</p>
+          <p class="param-key"><code>run_at</code><span>timestamp</span></p>
+          <p class="param-about">When the job can run, as an ISO 8601 time in UTC. Defaults to now.</p>
         </li>
         <li>
-          <p class="docs-api-param"><code>max_attempts</code><span class="docs-api-type">integer</span></p>
-          <p>Attempts before the job moves to the dead-letter list, from 1 to 25. Defaults to the queue's setting.</p>
+          <p class="param-key"><code>max_attempts</code><span>integer</span></p>
+          <p class="param-about">Attempts before the job moves to the dead-letter list, from 1 to 25. Defaults to the queue's setting.</p>
         </li>
         <li>
-          <p class="docs-api-param"><code>idempotency_key</code><span class="docs-api-type">string</span></p>
-          <p>A key you choose. Another request with the same key in the next 24 hours returns the first job instead of creating a second one.</p>
+          <p class="param-key"><code>idempotency_key</code><span>string</span></p>
+          <p class="param-about">A key you choose. Another request with the same key in the next 24 hours returns the first job instead of creating a second one.</p>
         </li>
       </ul>
     </div>

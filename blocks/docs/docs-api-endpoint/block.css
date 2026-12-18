@@ -40,35 +40,6 @@
   }
   .docs-api-params {
     margin-block-start: 0.75rem;
-    border-block-start: var(--border) solid var(--color-border);
-    font-size: var(--text-sm);
-    line-height: 1.6;
-    > li {
-      padding-block: 1rem;
-      border-block-end: var(--border) solid var(--color-border-soft);
-    }
-    > li > p:last-child {
-      margin-block-start: 0.375rem;
-      color: var(--color-muted);
-    }
-  }
-  .docs-api-param {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.25rem 0.75rem;
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    > code {
-      font-size: var(--text-ui);
-      font-weight: var(--font-weight-semibold);
-    }
-  }
-  .docs-api-type {
-    color: var(--color-subtle);
-  }
-  .docs-api-req {
-    color: var(--color-warning-text);
   }
   .docs-api-examples {
     display: grid;

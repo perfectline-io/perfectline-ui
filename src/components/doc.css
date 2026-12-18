@@ -1,0 +1,103 @@
+/* A documentation page under a header: navigation, the article and an "On this page" column. The nav is a sticky
+   column from 48rem and, on phones, one popover sheet under the header (give it `popover` and an id, and a toggle
+   button `popovertarget` that id). The contents column shows from 80rem. --header-height is the header above.
+   .toc is the list of the page's sections, usable anywhere. */
+@layer components {
+  .doc {
+    display: grid;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+    @media (width >= 48rem) {
+      grid-template-columns: 13.5rem minmax(0, 1fr);
+      column-gap: 2.5rem;
+    }
+    @media (width >= 80rem) {
+      grid-template-columns: 15rem minmax(0, 1fr) 13rem;
+      column-gap: 4rem;
+    }
+  }
+
+  .doc-nav {
+    inline-size: auto;
+    margin: 0;
+    border: 0;
+    background-color: var(--color-base-100);
+    color: inherit;
+    @media (width >= 48rem) {
+      /* Shown even with the popover attribute, which hides it until opened. */
+      display: block;
+      position: sticky;
+      inset: var(--header-height) auto auto;
+      align-self: start;
+      max-block-size: calc(100dvh - var(--header-height));
+      padding: 2rem 0;
+      overflow-y: auto;
+      background: none;
+    }
+    @media (width < 48rem) {
+      position: fixed;
+      inset: var(--header-height) 0 0;
+      max-inline-size: none;
+      block-size: auto;
+      padding: 1rem var(--gutter) 2rem;
+      border-block-start: var(--border) solid var(--color-border);
+      overflow-y: auto;
+      /* As a popover it shows only when open; the UA hides a closed one, this keeps our display from undoing that. */
+      &[popover]:not(:popover-open) {
+        display: none;
+      }
+    }
+  }
+
+  .doc-main {
+    min-width: 0;
+    padding-block: 2.5rem 5rem;
+    > .prose {
+      max-inline-size: var(--container-prose);
+    }
+  }
+
+  .doc-aside {
+    display: none;
+    @media (width >= 80rem) {
+      display: block;
+      position: sticky;
+      inset-block-start: var(--header-height);
+      align-self: start;
+      max-block-size: calc(100dvh - var(--header-height));
+      padding-block: 2.5rem;
+      overflow-y: auto;
+    }
+  }
+
+  /* On this page: a hairline down the start, nested sections indented, the section in view in the accent
+     (aria-current="location"). */
+  .toc {
+    font-size: var(--text-ui);
+    line-height: var(--text-ui--line-height);
+    ul {
+      margin-block-start: 0.75rem;
+      padding-inline-start: 0.875rem;
+      border-inline-start: var(--border) solid var(--color-border);
+      ul {
+        margin-block-start: 0.5rem;
+        border: 0;
+      }
+    }
+    li + li {
+      margin-block-start: 0.5rem;
+    }
+    a:not([class]) {
+      color: var(--color-muted);
+      text-decoration: none;
+      transition: color var(--dur-1) var(--ease-standard);
+      &:hover {
+        color: var(--color-base-content);
+      }
+      &[aria-current] {
+        color: var(--color-accent-text);
+      }
+    }
+  }
+}
