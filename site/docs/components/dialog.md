@@ -16,10 +16,10 @@ A `<div class="modal">` draws the panel in place; this is how it looks when open
     <h2 class="modal-title">Delete this project?</h2>
     <p>The project, its 14 deployments and their logs are removed for everyone on the team. This can't be undone.</p>
   </div>
-  <button class="btn btn-ghost btn-square btn-sm modal-close" aria-label="Close">{{icon:x}}</button>
+  <button type="button" class="btn btn-ghost btn-square btn-sm modal-close" aria-label="Close">{{icon:x}}</button>
   <div class="modal-footer">
-    <button class="btn">Cancel</button>
-    <button class="btn btn-error">Delete project</button>
+    <button type="button" class="btn">Cancel</button>
+    <button type="button" class="btn btn-error">Delete project</button>
   </div>
 </div>
 ```
@@ -31,7 +31,7 @@ A `<div class="modal">` draws the panel in place; this is how it looks when open
   <div class="modal-header">
     <h2 class="modal-title">Rename project</h2>
   </div>
-  <button class="btn btn-ghost btn-square btn-sm modal-close" aria-label="Close">{{icon:x}}</button>
+  <button type="button" class="btn btn-ghost btn-square btn-sm modal-close" aria-label="Close">{{icon:x}}</button>
   <div class="modal-body">
     <label class="field">
       <span class="label">Name</span>
@@ -39,8 +39,8 @@ A `<div class="modal">` draws the panel in place; this is how it looks when open
     </label>
   </div>
   <div class="modal-footer">
-    <button class="btn">Cancel</button>
-    <button class="btn btn-primary">Save</button>
+    <button type="button" class="btn">Cancel</button>
+    <button type="button" class="btn btn-primary">Save</button>
   </div>
 </div>
 ```
@@ -50,7 +50,7 @@ A `<div class="modal">` draws the panel in place; this is how it looks when open
 A real dialog is a `<dialog class="modal">` with an id. Buttons open and close it with invoker commands, and `closedby="any"` closes it on a click outside or Escape. `src/js/dialog.ts` does the same in browsers that lack `commandfor` or `closedby`; with neither, `dialog.showModal()` and `dialog.close()` work everywhere.
 
 ```html preview
-<button class="btn" commandfor="rename-dialog" command="show-modal">Rename</button>
+<button type="button" class="btn" commandfor="rename-dialog" command="show-modal">Rename</button>
 
 <dialog class="modal modal-sm" id="rename-dialog" closedby="any" aria-labelledby="rename-title">
   <form method="dialog">
@@ -66,7 +66,7 @@ A real dialog is a `<dialog class="modal">` with an id. Buttons open and close i
     </div>
     <div class="modal-footer">
       <button type="button" class="btn" commandfor="rename-dialog" command="close">Cancel</button>
-      <button class="btn btn-primary" value="save">Save</button>
+      <button type="submit" class="btn btn-primary" value="save">Save</button>
     </div>
   </form>
 </dialog>

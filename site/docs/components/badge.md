@@ -40,9 +40,9 @@ Filter chips are buttons with `aria-pressed`. A chip with a remove button holds 
 
 ```html preview
 <div class="cluster">
-  <button class="chip" aria-pressed="true">All</button>
-  <button class="chip" aria-pressed="false">Open</button>
-  <button class="chip" aria-pressed="false">Closed</button>
+  <button type="button" class="chip" aria-pressed="true">All</button>
+  <button type="button" class="chip" aria-pressed="false">Open</button>
+  <button type="button" class="chip" aria-pressed="false">Closed</button>
   <span class="chip">Region: Europe<button type="button" aria-label="Remove filter Region: Europe">{{icon:x}}</button></span>
 </div>
 ```
