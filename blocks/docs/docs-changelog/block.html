@@ -1,0 +1,52 @@
+<section class="section">
+  <div class="contain-narrow">
+    <div class="section-head">
+      <p class="eyebrow-mono">Changelog</p>
+      <h2 class="title">What changed in Copperline</h2>
+      <p class="lead">New features, fixes and anything you might need to act on, for the API, the CLI and the dashboard. <a class="link" href="/changelog/rss.xml">Follow by RSS</a></p>
+    </div>
+
+    <ol class="docs-changelog">
+      <li>
+        <p class="docs-changelog-when"><time datetime="2026-12-16">Dec 16, 2026</time><span class="badge badge-outline mono">v2.8.0</span></p>
+        <article class="docs-changelog-entry">
+          <h3>Pause a queue without stopping workers <span class="badge badge-accent">Latest</span></h3>
+          <p>A paused queue holds its queued and scheduled jobs where they are while running jobs finish. Workers stay connected, so resuming is instant. Pause from the queue page, the API or the CLI.</p>
+          <div class="ph" style="--ratio: 16 / 7">Queue page with the paused banner, 1600 × 700</div>
+          <h4>{{icon:sparkles}}Improvements</h4>
+          <ul>
+            <li>The queue page shows who paused a queue, when, and the reason they gave.</li>
+            <li><code class="code">GET /v1/queues/{name}</code> now returns <code class="code">paused_at</code> and <code class="code">paused_reason</code>.</li>
+            <li>Job search in the dashboard is about four times faster on queues with over a million jobs.</li>
+          </ul>
+        </article>
+      </li>
+      <li>
+        <p class="docs-changelog-when"><time datetime="2026-12-04">Dec 4, 2026</time><span class="badge badge-outline mono">v2.7.2</span></p>
+        <article class="docs-changelog-entry">
+          <h3>Fixes for schedules and the CLI</h3>
+          <ul>
+            <li>Schedules with a <code class="code">tz</code> no longer skip the run in the hour after a daylight saving change.</li>
+            <li><code class="code">copper logs --follow</code> reconnects after a network drop instead of exiting.</li>
+            <li><code class="code">copper dev</code> no longer crashes when <code class="code">copper.toml</code> has an empty <code class="code">[queues]</code> table.</li>
+          </ul>
+        </article>
+      </li>
+      <li>
+        <p class="docs-changelog-when"><time datetime="2026-11-20">Nov 20, 2026</time><span class="badge badge-outline mono">v2.7.0</span></p>
+        <article class="docs-changelog-entry">
+          <h3>Time zones for schedules</h3>
+          <p>A schedule can name an IANA time zone, so a job set for 09:00 runs at 09:00 local time all year, across daylight saving changes.</p>
+          <figure class="code-block" data-theme="dark">
+            <figcaption class="code-header"><span class="code-title">{{icon:file-code}}copper.toml</span></figcaption>
+            <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling code block must take focus -->
+            <pre tabindex="0"><code><span class="line"><span class="tok-type">[schedules.daily-digest]</span></span>
+<span class="line"><span class="tok-property">cron</span> <span class="tok-operator">=</span> <span class="tok-string">"0 9 * * 1-5"</span></span>
+<span class="line"><span class="tok-property">tz</span> <span class="tok-operator">=</span> <span class="tok-string">"Europe/Stockholm"</span></span>
+<span class="line"><span class="tok-property">queue</span> <span class="tok-operator">=</span> <span class="tok-string">"emails"</span></span></code></pre>
+          </figure>
+        </article>
+      </li>
+    </ol>
+  </div>
+</section>

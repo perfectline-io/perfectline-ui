@@ -1,0 +1,51 @@
+<section class="section">
+  <div class="contain">
+    <div class="docs-guides-head">
+      <div class="section-head">
+        <p class="eyebrow-mono">Guides</p>
+        <h2 class="title">Recipes for common jobs</h2>
+        <p class="lead">Each guide starts from a working app and ends with the job running in production, with the code to copy on the way.</p>
+      </div>
+      <a class="link-arrow" href="/docs/guides">All 24 guides</a>
+    </div>
+
+    <ul class="tiles docs-guides" style="--cols: 3">
+      <li class="docs-guide">
+        <span class="icon-tile icon-tile-sm">{{icon:mail}}</span>
+        <h3><a href="/docs/guides/email">Send email from a queue</a></h3>
+        <p>Move slow mail calls out of the request, and retry them when the provider is down.</p>
+        <p class="docs-guide-meta">8 min · TypeScript</p>
+      </li>
+      <li class="docs-guide">
+        <span class="icon-tile icon-tile-sm">{{icon:calendar-clock}}</span>
+        <h3><a href="/docs/guides/schedules">Run jobs on a schedule</a></h3>
+        <p>Cron schedules with time zones, rules for overlapping runs, and a history of each one.</p>
+        <p class="docs-guide-meta">6 min · Any language</p>
+      </li>
+      <li class="docs-guide">
+        <span class="icon-tile icon-tile-sm">{{icon:layers}}</span>
+        <h3><a href="/docs/guides/fan-out-imports">Fan out a large import</a> <span class="badge badge-accent">New</span></h3>
+        <p>Split one upload into a thousand jobs as a batch, and know when the last one has finished.</p>
+        <p class="docs-guide-meta">10 min · TypeScript</p>
+      </li>
+      <li class="docs-guide">
+        <span class="icon-tile icon-tile-sm">{{icon:webhook}}</span>
+        <h3><a href="/docs/guides/webhooks">Receive webhooks reliably</a></h3>
+        <p>Answer the sender at once, verify the signature, then do the work from a queue.</p>
+        <p class="docs-guide-meta">7 min · Python</p>
+      </li>
+      <li class="docs-guide">
+        <span class="icon-tile icon-tile-sm">{{icon:gauge}}</span>
+        <h3><a href="/docs/guides/rate-limit-an-api">Stay under an API's rate limit</a></h3>
+        <p>One queue-level limit that holds across every worker, so a partner never sees a burst.</p>
+        <p class="docs-guide-meta">5 min · Any language</p>
+      </li>
+      <li class="docs-guide">
+        <span class="icon-tile icon-tile-sm">{{icon:rocket}}</span>
+        <h3><a href="/docs/guides/deploy-without-dropping-jobs">Deploy without dropping jobs</a></h3>
+        <p>Drain running jobs before a release, so nothing stops halfway through a payment.</p>
+        <p class="docs-guide-meta">6 min · Any language</p>
+      </li>
+    </ul>
+  </div>
+</section>

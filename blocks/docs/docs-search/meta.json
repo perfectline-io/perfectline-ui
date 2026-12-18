@@ -1,0 +1,9 @@
+{
+  "id": "docs-search",
+  "group": "docs",
+  "family": "docs",
+  "title": "Docs search palette",
+  "description": "The command palette drawn open over a dimmed page: a query, results grouped into guides, API and CLI with their path under each, matches underlined, and key hints. Use it to show search, or as the markup for a real ⌘K dialog.",
+  "uses": ["command", "dialog", "menu", "kbd"],
+  "tags": ["docs", "search", "command-palette", "dialog", "keyboard"]
+}

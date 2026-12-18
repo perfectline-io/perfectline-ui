@@ -1,0 +1,9 @@
+{
+  "id": "docs-quickstart",
+  "group": "docs",
+  "family": "docs",
+  "title": "Quickstart steps",
+  "description": "Four numbered steps joined by a dashed rule, each with its command, file or terminal output in a dark code block beside it, and links onward after the last. For a getting-started page.",
+  "uses": ["code", "tabs"],
+  "tags": ["docs", "steps", "code", "two-column", "onboarding"]
+}

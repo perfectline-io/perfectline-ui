@@ -1,0 +1,63 @@
+@layer components {
+  .docs-guides-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+    > .link-arrow {
+      margin-block-start: 0;
+    }
+  }
+  .docs-guides {
+    margin-block-start: clamp(2.5rem, 2rem + 2vw, 4rem);
+  }
+  /* A tile whose title link covers it; hover lays a tint over the tile's own fill. */
+  .docs-guide {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 1.5rem;
+    transition: background-color var(--dur-1) var(--ease-standard);
+    &:hover {
+      background-image: linear-gradient(var(--color-hover) 0 0);
+    }
+    &:has(a:focus-visible) {
+      outline: var(--focus-width) solid var(--color-focus);
+      outline-offset: calc(var(--focus-width) * -1);
+    }
+    h3 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-block-start: 0.75rem;
+      font-size: var(--text-base);
+      line-height: 1.5rem;
+      font-weight: var(--font-weight-semibold);
+      letter-spacing: var(--tracking-snug);
+    }
+    a {
+      outline: none;
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+      }
+    }
+    > p {
+      color: var(--color-muted);
+      font-size: var(--text-sm);
+      line-height: var(--text-sm--line-height);
+    }
+  }
+  .docs-guide > .docs-guide-meta {
+    margin-block-start: auto;
+    padding-block-start: 0.75rem;
+    color: var(--color-subtle);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+}

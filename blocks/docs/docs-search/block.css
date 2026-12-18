@@ -1,0 +1,81 @@
+@layer components {
+  /* The palette drawn open over a dimmed, wordless docs page. */
+  .docs-search {
+    display: grid;
+    > *,
+    &::after {
+      grid-area: 1 / 1;
+    }
+    &::after {
+      content: "";
+      border-radius: var(--radius-panel);
+      background-color: var(--color-scrim);
+    }
+    mark {
+      background: none;
+      color: inherit;
+      font-weight: var(--font-weight-semibold);
+      text-decoration: underline 2px var(--color-accent);
+      text-underline-offset: 0.2em;
+    }
+  }
+  .docs-search-page {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    min-block-size: 36rem;
+    padding: clamp(1.5rem, 1rem + 3vw, 4rem) clamp(1.5rem, 1rem + 8vw, 12rem);
+    border: var(--border) solid var(--color-border);
+    border-radius: var(--radius-panel);
+    background-color: var(--color-base-100);
+    > span {
+      block-size: 0.625rem;
+      border-radius: var(--radius-selector);
+      background-color: color-mix(in oklch, var(--color-base-content) 7%, transparent);
+    }
+    > :nth-child(1) {
+      inline-size: 20%;
+    }
+    > :nth-child(2) {
+      inline-size: 55%;
+      block-size: 1.75rem;
+      margin-block-end: 1rem;
+    }
+    > :nth-child(5) {
+      inline-size: 70%;
+    }
+    > :nth-child(6) {
+      block-size: 8rem;
+      margin-block: 1rem;
+    }
+    > :nth-child(8) {
+      inline-size: 85%;
+    }
+  }
+  .docs-search-panel {
+    position: relative;
+    z-index: 1;
+  }
+  .docs-search-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding-block: 0.25rem;
+  }
+  .docs-search-path {
+    color: var(--color-subtle);
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+  }
+  .menu-item > .docs-search-go {
+    margin-inline-start: auto;
+    visibility: hidden;
+  }
+  .menu-item:is([aria-selected="true"], :hover) > .docs-search-go {
+    visibility: visible;
+  }
+  .docs-search-count {
+    margin-inline-start: auto;
+    font-family: var(--font-mono);
+  }
+}

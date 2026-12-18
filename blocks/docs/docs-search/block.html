@@ -1,0 +1,30 @@
+<section class="section section-band">
+  <div class="contain docs-search">
+    <div class="docs-search-page" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="modal command docs-search-panel" role="dialog" aria-label="Search the docs">
+      <label class="command-search">
+        {{icon:search}}
+        <input type="search" role="combobox" aria-expanded="true" aria-controls="docs-search-list" aria-activedescendant="docs-search-1" aria-label="Search the docs" placeholder="Search guides, API and CLI" value="retr">
+        <kbd class="kbd">esc</kbd>
+      </label>
+      <div class="command-list menu" id="docs-search-list" role="listbox" aria-label="Results">
+        <p class="menu-label">Guides</p>
+        <a class="menu-item" id="docs-search-1" role="option" href="/docs/queues/retries" aria-selected="true">{{icon:file-text}}<span class="docs-search-text"><span><mark>Retr</mark>ies and backoff</span><span class="docs-search-path">Queues</span></span>{{icon:corner-down-left docs-search-go}}</a>
+        <a class="menu-item" id="docs-search-2" role="option" href="/docs/queues/retries#permanent-errors">{{icon:hash}}<span class="docs-search-text"><span>Stop <mark>retr</mark>ying from the worker</span><span class="docs-search-path">Queues / Retries and backoff</span></span>{{icon:corner-down-left docs-search-go}}</a>
+        <a class="menu-item" id="docs-search-3" role="option" href="/docs/guides/retry-by-hand">{{icon:file-text}}<span class="docs-search-text"><span><mark>Retr</mark>y failed jobs by hand</span><span class="docs-search-path">Guides / Operations</span></span>{{icon:corner-down-left docs-search-go}}</a>
+        <p class="menu-label">API reference</p>
+        <a class="menu-item" id="docs-search-4" role="option" href="/docs/api/jobs#retry">{{icon:braces}}<span class="docs-search-text"><span class="mono">POST /v1/jobs/{id}/<mark>retr</mark>y</span><span class="docs-search-path">API / Jobs</span></span>{{icon:corner-down-left docs-search-go}}</a>
+        <p class="menu-label">CLI</p>
+        <a class="menu-item" id="docs-search-5" role="option" href="/docs/cli/jobs#retry">{{icon:square-terminal}}<span class="docs-search-text"><span class="mono">copper jobs <mark>retr</mark>y</span><span class="docs-search-path">CLI / copper jobs</span></span>{{icon:corner-down-left docs-search-go}}</a>
+      </div>
+      <div class="command-footer">
+        <span><kbd>↑↓</kbd>move</span>
+        <span><kbd>↵</kbd>open</span>
+        <span><kbd>esc</kbd>close</span>
+        <span class="docs-search-count">5 results</span>
+      </div>
+    </div>
+  </div>
+</section>

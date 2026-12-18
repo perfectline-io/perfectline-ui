@@ -1,0 +1,94 @@
+<section class="section">
+  <div class="contain">
+    <div class="section-head">
+      <p class="eyebrow-mono">Quickstart</p>
+      <h2 class="title">Run your first job in five minutes</h2>
+      <p class="lead">Install the CLI, write a worker, push a job to it and watch it run on your machine. You need Node 20 or later.</p>
+    </div>
+
+    <ol class="docs-quickstart">
+      <li>
+        <div class="docs-quickstart-text">
+          <h3>Install the CLI</h3>
+          <p>The <code class="code">copper</code> command runs workers locally and deploys them. Install it once per machine.</p>
+        </div>
+        <figure class="code-block" data-theme="dark">
+          <div class="code-header">
+            <div class="code-tabs" role="tablist" aria-label="Package manager">
+              <button class="code-tab" type="button" role="tab" id="qs-npm" aria-controls="qs-npm-panel" aria-selected="true">npm</button>
+              <button class="code-tab" type="button" role="tab" id="qs-bun" aria-controls="qs-bun-panel" aria-selected="false" tabindex="-1">bun</button>
+              <button class="code-tab" type="button" role="tab" id="qs-brew" aria-controls="qs-brew-panel" aria-selected="false" tabindex="-1">Homebrew</button>
+            </div>
+            <button class="code-copy" type="button" data-copy aria-label="Copy command">{{icon:copy}}{{icon:check}}</button>
+          </div>
+          <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling code block must take focus -->
+          <pre role="tabpanel" id="qs-npm-panel" aria-labelledby="qs-npm" tabindex="0"><code><span class="line line-prompt">npm install --global @copperline/cli</span></code></pre>
+          <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling code block must take focus -->
+          <pre role="tabpanel" id="qs-bun-panel" aria-labelledby="qs-bun" tabindex="0" hidden><code><span class="line line-prompt">bun add --global @copperline/cli</span></code></pre>
+          <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling code block must take focus -->
+          <pre role="tabpanel" id="qs-brew-panel" aria-labelledby="qs-brew" tabindex="0" hidden><code><span class="line line-prompt">brew install copperline/tap/copper</span></code></pre>
+        </figure>
+      </li>
+
+      <li>
+        <div class="docs-quickstart-text">
+          <h3>Create a project</h3>
+          <p>Run <code class="code">copper init</code> in your app's folder. It signs you in, creates the project and writes a <code class="code">copper.toml</code> with one queue called <code class="code">default</code>.</p>
+        </div>
+        <figure class="code-block" data-theme="dark">
+          <figcaption class="code-header"><span class="code-title">{{icon:terminal}}Terminal</span></figcaption>
+          <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling code block must take focus -->
+          <pre tabindex="0"><code><span class="line line-prompt">copper init</span>
+<span class="line"><span class="tok-comment">?</span> Project name <span class="tok-property">storefront</span></span>
+<span class="line"><span class="tok-comment">?</span> Region       <span class="tok-property">eu-west</span></span>
+<span class="line"><span class="tok-string">✓</span> Signed in as ana@example.com</span>
+<span class="line"><span class="tok-string">✓</span> Created project storefront in eu-west</span>
+<span class="line"><span class="tok-string">✓</span> Wrote copper.toml with the queue "default"</span></code></pre>
+        </figure>
+      </li>
+
+      <li>
+        <div class="docs-quickstart-text">
+          <h3>Write a worker</h3>
+          <p>A worker is a function that takes a job from one queue. Whatever you pass as <code class="code">data</code> when you enqueue arrives as <code class="code">job.data</code>.</p>
+        </div>
+        <figure class="code-block" data-theme="dark">
+          <figcaption class="code-header">
+            <span class="code-title">{{icon:file-code}}src/worker.ts</span>
+            <button class="code-copy" type="button" data-copy aria-label="Copy code">{{icon:copy}}{{icon:check}}</button>
+          </figcaption>
+          <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling code block must take focus -->
+          <pre tabindex="0"><code><span class="line"><span class="tok-keyword">import</span> { worker } <span class="tok-keyword">from</span> <span class="tok-string">"@copperline/sdk"</span><span class="tok-punct">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="tok-keyword">export default</span> <span class="tok-function">worker</span>(<span class="tok-string">"default"</span>, <span class="tok-keyword">async</span> (job) <span class="tok-operator">=&gt;</span> {</span>
+<span class="line">  console.<span class="tok-function">log</span>(<span class="tok-string">`Hello, ${job.data.name}`</span>)<span class="tok-punct">;</span></span>
+<span class="line">})<span class="tok-punct">;</span></span></code></pre>
+        </figure>
+      </li>
+
+      <li>
+        <div class="docs-quickstart-text">
+          <h3>Enqueue a job</h3>
+          <p>Start the worker with <code class="code">copper dev</code>, then push a job to it from a second terminal. The first one prints the run as it happens.</p>
+        </div>
+        <figure class="code-block" data-theme="dark">
+          <figcaption class="code-header"><span class="code-title">{{icon:terminal}}Terminal</span></figcaption>
+          <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling code block must take focus -->
+          <pre tabindex="0"><code><span class="line line-prompt">copper jobs enqueue default --data '{"name": "Ana"}'</span>
+<span class="line">job_2x7Kq9fRb4  <span class="tok-property">queued</span>  default</span>
+<span class="line"></span>
+<span class="line"><span class="tok-comment"># in the terminal running copper dev</span></span>
+<span class="line"><span class="tok-comment">09:29:30</span> job_2x7Kq9fRb4 started, attempt 1 of 3</span>
+<span class="line"><span class="tok-comment">09:29:30</span> Hello, Ana</span>
+<span class="line"><span class="tok-comment">09:29:30</span> job_2x7Kq9fRb4 <span class="tok-string">succeeded</span> in 12 ms</span></code></pre>
+        </figure>
+        <div class="docs-quickstart-next">
+          <p class="eyebrow-mono">Next</p>
+          <a class="link-arrow" href="/docs/queues/retries">Retry failed jobs</a>
+          <a class="link-arrow" href="/docs/guides/schedules">Run jobs on a schedule</a>
+          <a class="link-arrow" href="/docs/deploy">Deploy your workers</a>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
