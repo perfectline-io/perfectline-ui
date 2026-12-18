@@ -2,7 +2,17 @@
  * Builds dist/: every module on its own and the bundles, the Tailwind adapter, tokens.json, fonts, JS helpers,
  * blocks (icons inlined), the registry and the CLI. Run with `bun scripts/build.ts`.
  */
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { basename, dirname, join, relative } from "node:path";
 import { transform } from "lightningcss";
 import { tailwindCss } from "../src/tailwind/adapter.ts";
@@ -10,7 +20,10 @@ import { themeCss } from "../src/tokens/theme-css.ts";
 import { tokensJson } from "../src/tokens/tokens-json.ts";
 
 const ROOT = join(import.meta.dir, "..");
-const DIST = join(ROOT, "dist");
+const FINAL = join(ROOT, "dist");
+/** Where this build writes. A build fills a private folder and swaps it in at the end, so a preview, the site
+ *  or a test that reads dist/ while another session builds never sees it empty or half written. */
+let DIST = FINAL;
 const LAYERS = "@layer theme, base, components, utilities;\n";
 
 /** Browsers the output must work in: oklch, color-mix, :has and @layer are the floor. Nesting is lowered for older ones. */
@@ -23,7 +36,13 @@ const TARGETS = {
 };
 
 export function compile(css: string, filename: string, minify = true): string {
-  const { code, warnings } = transform({ filename, code: Buffer.from(css), minify, targets: TARGETS, errorRecovery: false });
+  const { code, warnings } = transform({
+    filename,
+    code: Buffer.from(css),
+    minify,
+    targets: TARGETS,
+    errorRecovery: false,
+  });
   for (const w of warnings) console.warn(`${filename}: ${w.message}`);
   return code.toString();
 }
@@ -66,12 +85,33 @@ async function loadIcons(): Promise<(html: string) => string> {
 }
 
 export async function build(): Promise<void> {
-  rmSync(DIST, { recursive: true, force: true });
+  DIST = join(ROOT, `.dist-build-${process.pid}-${Date.now()}`);
+  try {
+    await buildInto();
+    const old = join(ROOT, `.dist-old-${process.pid}-${Date.now()}`);
+    if (existsSync(FINAL)) renameSync(FINAL, old);
+    renameSync(DIST, FINAL);
+    rmSync(old, { recursive: true, force: true });
+  } finally {
+    rmSync(DIST, { recursive: true, force: true });
+    DIST = FINAL;
+  }
+}
+
+async function buildInto(): Promise<void> {
   mkdirSync(DIST, { recursive: true });
 
   const sources = {
-    tokens: [{ name: "fonts", css: read("src/tokens/fonts.css") }, { name: "scale", css: read("src/tokens/scale.css") }, { name: "themes", css: themeCss() }],
-    base: ["src/base/core.css", "src/base/reset.css", ...list("src/base").filter((f) => !/\/(core|reset)\.css$/.test(f))].map((f) => ({
+    tokens: [
+      { name: "fonts", css: read("src/tokens/fonts.css") },
+      { name: "scale", css: read("src/tokens/scale.css") },
+      { name: "themes", css: themeCss() },
+    ],
+    base: [
+      "src/base/core.css",
+      "src/base/reset.css",
+      ...list("src/base").filter((f) => !/\/(core|reset)\.css$/.test(f)),
+    ].map((f) => ({
       name: basename(f, ".css"),
       css: read(f),
     })),
@@ -104,10 +144,12 @@ export async function build(): Promise<void> {
     "blocks.css": join_(sources.blocks),
   };
   for (const [file, css] of Object.entries(bundles)) write(file, compile(LAYERS + css, file));
-  const all = LAYERS + Object.entries(bundles)
-    .filter(([f]) => f !== "core.css")
-    .map(([, css]) => css)
-    .join("\n");
+  const all =
+    LAYERS +
+    Object.entries(bundles)
+      .filter(([f]) => f !== "core.css")
+      .map(([, css]) => css)
+      .join("\n");
   write("perfectline-ui.css", compile(all, "perfectline-ui.css"));
   write("perfectline-ui.dev.css", compile(all, "perfectline-ui.dev.css", false));
 
@@ -128,17 +170,32 @@ export async function build(): Promise<void> {
   // JS helpers: small, dependency-free ES modules.
   const js = list("src/js", ".ts").map((f) => join(ROOT, f));
   if (js.length) {
-    const r = await Bun.build({ entrypoints: js, root: join(ROOT, "src/js"), outdir: join(DIST, "js"), minify: true, target: "browser", format: "esm" });
+    const r = await Bun.build({
+      entrypoints: js,
+      root: join(ROOT, "src/js"),
+      outdir: join(DIST, "js"),
+      minify: true,
+      target: "browser",
+      format: "esm",
+    });
     if (!r.success) throw new AggregateError(r.logs, "JS build failed");
   }
 
   // Registry and CLI, when present.
   if (existsSync(join(ROOT, "scripts/registry.ts"))) {
-    const { buildRegistry } = (await import(join(ROOT, "scripts/registry.ts"))) as { buildRegistry: (dist: string) => Promise<void> | void };
+    const { buildRegistry } = (await import(join(ROOT, "scripts/registry.ts"))) as {
+      buildRegistry: (dist: string) => Promise<void> | void;
+    };
     await buildRegistry(DIST);
   }
   if (existsSync(join(ROOT, "src/cli/pl-ui.ts"))) {
-    const r = await Bun.build({ entrypoints: [join(ROOT, "src/cli/pl-ui.ts")], outdir: join(DIST, "cli"), target: "node", format: "esm", banner: "#!/usr/bin/env node" });
+    const r = await Bun.build({
+      entrypoints: [join(ROOT, "src/cli/pl-ui.ts")],
+      outdir: join(DIST, "cli"),
+      target: "node",
+      format: "esm",
+      banner: "#!/usr/bin/env node",
+    });
     if (!r.success) throw new AggregateError(r.logs, "CLI build failed");
   }
 }

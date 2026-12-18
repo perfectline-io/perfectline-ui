@@ -8,3 +8,5 @@ playwright-report/
 shots/
 .cache/
 *.tgz
+.dist-build-*/
+.dist-old-*/

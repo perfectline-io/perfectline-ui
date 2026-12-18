@@ -4,7 +4,8 @@
  * and screenshots them.
  *
  *   bun scripts/preview.ts button input            -> .cache/preview/button.png, input.png (1280 wide)
- *   bun scripts/preview.ts button --width 390      -> one column, light above dark, phone width
+ *   bun scripts/preview.ts button --width 390      -> button-390.png: one column, light above dark, phone width
+ *   (any width but the default gets its own file name; motion is off, so reveals show their end state)
  *   bun scripts/preview.ts button --theme dim --accent ember
  *
  * Build first (`bun run build`): the page links dist/perfectline-ui.css. Run it through `trun` when
@@ -100,9 +101,15 @@ async function main() {
     for (const name of names) {
       // Blocks are whole page sections: full width, the themes stacked, 1440 wide unless --width says otherwise.
       const block = name.startsWith("blocks/");
-      const width = Number(values.width ?? (block ? 1440 : 1280));
+      const defaultWidth = block ? 1440 : 1280;
+      const width = Number(values.width ?? defaultWidth);
       const columns = block || width < 700 ? 1 : themes.length;
-      const ctx = await browser.newContext({ viewport: { width, height: 800 }, deviceScaleFactor: 1 });
+      // Reduced motion: entrances and reveals show their end state at once, so nothing is shot mid-fade.
+      const ctx = await browser.newContext({
+        viewport: { width, height: 800 },
+        deviceScaleFactor: 1,
+        reducedMotion: "reduce",
+      });
       const tab = await ctx.newPage();
       const file = block
         ? join(ROOT, name, "block.html")
@@ -111,7 +118,7 @@ async function main() {
       const doc = block
         ? { title: name, description: "", previews: [readFileSync(file, "utf8")] }
         : parseDoc(readFileSync(file, "utf8"));
-      const suffix = `${width < 700 ? `-${width}` : ""}`;
+      const suffix = width === defaultWidth ? "" : `-${width}`;
       const base = name.replaceAll("/", "-");
       const html = join(OUT, `${base}${suffix}.html`);
       writeFileSync(html, page(doc, file, themes, values.accent ?? "iris", columns, block));
