@@ -19,6 +19,8 @@ export const ANIMATIONS: Record<string, string> = {
   shimmer: "pl-shimmer 1.6s linear infinite",
 };
 
+const SHADOWS = ["xs", "sm", "md", "lg", "xl", "card"];
+
 export function tailwindCss(): string {
   const light = THEMES.find((t) => t.name === "light");
   if (!light) throw new Error("light theme missing");
@@ -41,11 +43,6 @@ export function tailwindCss(): string {
     "  --radius-field: 0.375rem;",
     "  --radius-box: 0.25rem;",
     "  --radius-panel: 0.375rem;",
-    "  --shadow-xs: 0 1px 2px 0 oklch(20% 0.01 255 / 0.05);",
-    "  --shadow-sm: 0 1px 3px 0 oklch(20% 0.01 255 / 0.08), 0 1px 2px -1px oklch(20% 0.01 255 / 0.06);",
-    "  --shadow-md: 0 4px 10px -2px oklch(20% 0.01 255 / 0.08), 0 2px 4px -2px oklch(20% 0.01 255 / 0.05);",
-    "  --shadow-lg: 0 12px 28px -6px oklch(20% 0.01 255 / 0.14), 0 4px 10px -4px oklch(20% 0.01 255 / 0.06);",
-    "  --shadow-xl: 0 24px 56px -12px oklch(20% 0.01 255 / 0.24);",
     "  --ease-standard: cubic-bezier(0.2, 0, 0, 1);",
     "  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);",
     "  --ease-in: cubic-bezier(0.4, 0, 1, 1);",
@@ -77,6 +74,12 @@ export function tailwindCss(): string {
 
 @theme {
 ${lines.join("\n")}
+}
+
+/* Shadows change per theme (hairline highlights in dark), but Tailwind writes a shadow's value into the utility.
+   Inline references keep shadow-md and friends pointing at our live tokens instead. */
+@theme inline {
+${SHADOWS.map((s) => `  --shadow-${s}: var(--shadow-${s});`).join("\n")}
 }
 `;
 }
