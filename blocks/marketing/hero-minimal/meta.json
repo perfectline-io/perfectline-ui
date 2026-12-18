@@ -1,0 +1,9 @@
+{
+  "id": "hero-minimal",
+  "group": "marketing",
+  "family": "hero",
+  "title": "Minimal text hero",
+  "description": "A very large two-tone headline, one button and a link, and a ruled row of three quiet links (changelog, status, quickstart). For a product that can lead with words alone.",
+  "uses": ["button", "status", "motion-enter"],
+  "tags": ["text-only", "minimal", "left-aligned", "dev-tool"]
+}

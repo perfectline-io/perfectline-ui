@@ -1,0 +1,85 @@
+@layer components {
+  .hero-dark {
+    --glow-color: color-mix(in oklch, var(--color-base-content) 60%, transparent);
+    --glow-at: 50% 10%;
+    padding-block-end: 0;
+    overflow: hidden;
+  }
+  .hero-dark-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 46rem;
+    margin-inline: auto;
+    text-align: center;
+    > .display {
+      margin-block-start: 1.25rem;
+    }
+    > .lead {
+      max-width: 38rem;
+      text-wrap: pretty;
+      margin-block-start: 1.5rem;
+    }
+  }
+  .hero-dark-cmd {
+    width: min(100%, 30rem);
+    margin-block-start: 2.5rem;
+    text-align: start;
+    > pre {
+      padding-inline-end: 2.5rem;
+    }
+  }
+  .hero-dark-actions {
+    justify-content: center;
+    margin-block-start: 1.75rem;
+  }
+
+  /* The terminal is cut by the bottom of the band, as if it went on below. */
+  .hero-dark-peek {
+    max-width: 60rem;
+    max-height: 15rem;
+    margin: clamp(3.5rem, 2rem + 5vw, 5rem) auto 0;
+    overflow: hidden;
+    > .window {
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+    }
+  }
+  .hero-dark-log {
+    margin: 0;
+    padding: 0.875rem 1rem;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.9;
+    color: var(--color-muted);
+    > li {
+      display: grid;
+      grid-template-columns: 2.5rem 2rem minmax(0, 1fr) 3.5rem;
+      gap: 1rem;
+      white-space: nowrap;
+      > :first-child,
+      > :last-child {
+        display: none;
+      }
+      > :nth-child(4) {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        color: var(--color-base-content);
+      }
+      > :nth-child(5) {
+        text-align: end;
+      }
+      @media (width >= 40rem) {
+        grid-template-columns: 6.5rem 2.5rem 2rem minmax(0, 1fr) 4rem 2rem;
+        > :first-child,
+        > :last-child {
+          display: block;
+        }
+      }
+    }
+  }
+  .hero-dark-warn > :nth-child(3) {
+    color: var(--color-warning-text);
+  }
+}

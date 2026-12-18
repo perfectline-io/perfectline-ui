@@ -1,0 +1,9 @@
+{
+  "id": "hero-grid-lines",
+  "group": "marketing",
+  "family": "hero",
+  "title": "Ruled hero with grid lines",
+  "description": "A centred headline in a box drawn by hairlines that run to the screen edges, with corner marks, a faded grid inside and a ruled strip of three facts below. Structure instead of gradients, for technical products.",
+  "uses": ["button", "decor", "motion-enter"],
+  "tags": ["centered", "grid-lines", "decoration", "dev-tool"]
+}

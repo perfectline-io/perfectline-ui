@@ -1,0 +1,9 @@
+{
+  "id": "hero-split-code",
+  "group": "marketing",
+  "family": "hero",
+  "title": "Split hero with code",
+  "description": "Announcement pill, headline, lead and one button beside a dark config file overlapped by a light terminal window. For developer tools and platforms.",
+  "uses": ["button", "badge", "code", "frame", "decor", "motion-enter"],
+  "tags": ["dev-tool", "dark-panel", "two-column", "code"]
+}

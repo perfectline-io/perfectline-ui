@@ -1,0 +1,60 @@
+@layer components {
+  .hero-stats-grid {
+    display: grid;
+    gap: 4rem;
+    align-items: center;
+    @media (width >= 64rem) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 5rem;
+    }
+  }
+  .hero-stats-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    > .display {
+      margin-block-start: 0.75rem;
+    }
+    > .lead {
+      max-width: 34rem;
+      margin-block-start: 1.5rem;
+    }
+  }
+  .hero-stats-actions {
+    margin-block-start: 2.5rem;
+  }
+
+  .hero-stats-tiles {
+    --cols-md: 2;
+    --cols: 2;
+    margin: 0;
+  }
+  .hero-stats-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 1.5rem;
+    @media (width >= 48rem) {
+      padding: 2rem;
+    }
+    > dd {
+      margin: 0;
+    }
+  }
+  .hero-stats-value {
+    margin-block-start: auto;
+    padding-block-start: 1.5rem;
+    font-size: var(--text-5xl);
+    line-height: 1;
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-tighter);
+    font-variant-numeric: tabular-nums;
+  }
+  .hero-stats-unit {
+    margin-inline-start: 0.25rem;
+    font-size: var(--text-xl);
+    letter-spacing: 0;
+    color: var(--color-muted);
+  }
+}

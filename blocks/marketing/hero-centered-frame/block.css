@@ -1,0 +1,96 @@
+@layer components {
+  .hero-frame-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 48rem;
+    margin-inline: auto;
+    text-align: center;
+    > .display {
+      margin-block-start: 2rem;
+    }
+    > .lead {
+      max-width: 38rem;
+      text-wrap: pretty;
+      margin-block-start: 1.5rem;
+    }
+  }
+  .hero-frame-actions {
+    justify-content: center;
+    margin-block-start: 2.5rem;
+  }
+  .hero-frame-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    max-width: 100%;
+    padding: 0.3125rem 0.75rem;
+    border: var(--border) solid var(--color-border);
+    border-radius: var(--radius-field);
+    font-size: var(--text-ui);
+    line-height: var(--text-ui--line-height);
+    color: var(--color-muted);
+    transition: border-color var(--dur-1) var(--ease-standard);
+    > .eyebrow-mono {
+      padding-inline-end: 0.75rem;
+      border-inline-end: var(--border) solid var(--color-border);
+    }
+    &:hover {
+      border-color: var(--color-border-strong);
+      color: var(--color-base-content);
+    }
+  }
+
+  .hero-frame-shot {
+    --fade: 22%;
+    margin-block-start: clamp(3.5rem, 2rem + 5vw, 5.5rem);
+  }
+  .hero-frame-app {
+    display: flex;
+    min-width: 0;
+  }
+  .hero-frame-side {
+    display: none;
+    width: 13rem;
+    flex-shrink: 0;
+    border-inline-end: var(--border) solid var(--color-border-soft);
+    background-color: color-mix(in oklch, var(--color-base-content) 1.5%, transparent);
+    @media (width >= 64rem) {
+      display: flex;
+    }
+  }
+  .hero-frame-main {
+    display: grid;
+    gap: 1.25rem;
+    flex: 1;
+    min-width: 0;
+    padding: 1rem;
+    @media (width >= 48rem) {
+      padding: 1.5rem;
+    }
+  }
+  .hero-frame-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .hero-frame-stats {
+    --cols-sm: 2;
+    --cols-md: 4;
+    --cols: 4;
+    --stat-pad: 1rem 1.25rem;
+    background-color: var(--color-border-soft);
+  }
+  .hero-frame-charts {
+    display: grid;
+    gap: 1.25rem;
+    .column-chart {
+      margin-block-start: 0.5rem;
+    }
+    @media (width >= 48rem) {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+  }
+}

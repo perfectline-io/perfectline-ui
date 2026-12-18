@@ -1,0 +1,20 @@
+{
+  "id": "hero-centered-frame",
+  "group": "marketing",
+  "family": "hero",
+  "title": "Centred hero with framed dashboard",
+  "description": "Centred changelog pill, headline, lead and two buttons above a wide framed dashboard (sidebar, stat tiles, a column and a bar chart) that fades into the page. For analytics and app products.",
+  "uses": [
+    "button",
+    "frame",
+    "decor",
+    "sidebar",
+    "tabs",
+    "stat",
+    "chart-card",
+    "chart-column",
+    "chart-bar",
+    "motion-enter"
+  ],
+  "tags": ["centered", "with-screenshot", "dashboard", "analytics"]
+}

@@ -1,0 +1,34 @@
+<section class="section hero-dark bg-grid bg-glow" data-theme="dark">
+  <div class="contain">
+    <div class="hero-dark-copy enter-stagger">
+      <p class="eyebrow-mono">Wharf CLI 3.0</p>
+      <h1 class="display">Production is one command away</h1>
+      <p class="lead">Link a repository, add your secrets and deploy from the terminal. The CLI streams the same logs, checks and rollbacks you see in the dashboard.</p>
+      <div class="code-block beam hero-dark-cmd" data-theme="dark">
+        <button class="code-copy" type="button" data-copy aria-label="Copy install command">{{icon:copy}}{{icon:check}}</button>
+        <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling code block must take focus -->
+        <pre tabindex="0"><code><span class="line line-prompt">curl -fsSL wharf.dev/install | sh</span></code></pre>
+      </div>
+      <div class="cluster hero-dark-actions">
+        <a class="btn btn-primary" href="/docs/cli">Read the CLI guide</a>
+        <a class="link-arrow" href="/docs/cli/install">Other ways to install</a>
+      </div>
+    </div>
+
+    <div class="hero-dark-peek" role="img" aria-label="A terminal following live request logs across four regions.">
+      <div class="window">
+        <div class="window-bar"><span>wharf logs storefront --follow</span></div>
+        <ol class="hero-dark-log">
+          <li><span>14:02:11.204</span><span>GET</span><span>200</span><span>/products/linen-throw</span><span>38 ms</span><span>fra</span></li>
+          <li><span>14:02:11.317</span><span>GET</span><span>200</span><span>/api/cart</span><span>12 ms</span><span>fra</span></li>
+          <li><span>14:02:11.902</span><span>POST</span><span>201</span><span>/api/checkout</span><span>214 ms</span><span>iad</span></li>
+          <li><span>14:02:12.040</span><span>GET</span><span>304</span><span>/assets/app-4f2c9e1.js</span><span>3 ms</span><span>sin</span></li>
+          <li><span>14:02:12.481</span><span>GET</span><span>200</span><span>/products/stoneware-mug</span><span>41 ms</span><span>gru</span></li>
+          <li class="hero-dark-warn"><span>14:02:12.730</span><span>POST</span><span>422</span><span>/api/newsletter</span><span>19 ms</span><span>fra</span></li>
+          <li><span>14:02:13.016</span><span>GET</span><span>200</span><span>/</span><span>29 ms</span><span>iad</span></li>
+          <li><span>14:02:13.244</span><span>GET</span><span>200</span><span>/products/oak-tray</span><span>36 ms</span><span>sin</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,9 @@
+{
+  "id": "hero-dark-band",
+  "group": "marketing",
+  "family": "hero",
+  "title": "Dark hero with install command",
+  "description": "A dark band with a faded grid: mono eyebrow, headline, an install command with a travelling light on its border, and a live log window cut off by the bottom edge. For CLIs and developer platforms.",
+  "uses": ["button", "code", "frame", "decor", "motion-beam", "motion-enter"],
+  "tags": ["dark-band", "centered", "dev-tool", "cli"]
+}

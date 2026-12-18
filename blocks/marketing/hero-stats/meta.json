@@ -1,0 +1,9 @@
+{
+  "id": "hero-stats",
+  "group": "marketing",
+  "family": "hero",
+  "title": "Split hero with stat tiles",
+  "description": "Headline, lead and actions beside four large numbers in a hairline tile grid with corner marks. For infrastructure and performance claims you can back with figures.",
+  "uses": ["button", "decor", "motion-enter"],
+  "tags": ["two-column", "stats", "tiles", "dev-tool"]
+}

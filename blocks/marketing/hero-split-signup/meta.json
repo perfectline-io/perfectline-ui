@@ -1,0 +1,9 @@
+{
+  "id": "hero-split-signup",
+  "group": "marketing",
+  "family": "hero",
+  "title": "Split hero with email signup",
+  "description": "Headline, lead and an inline email form beside a funnel chart card overlapped by a stat card with a sparkline. For analytics and SaaS products that sign people up on the first screen.",
+  "uses": ["button", "input", "card", "stat", "chart-card", "chart-bar", "chart-sparkline", "motion-enter"],
+  "tags": ["two-column", "form", "signup", "analytics", "chart"]
+}

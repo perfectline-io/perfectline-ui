@@ -1,0 +1,61 @@
+<section class="section hero-code">
+  <div class="contain hero-code-grid">
+    <div class="hero-code-copy enter-stagger">
+      <a class="hero-code-pill" href="/changelog/preview-comments">
+        <span class="badge badge-accent">New</span>
+        <span>Preview comments on pull requests</span>
+        {{icon:arrow-right icon-sm}}
+      </a>
+      <h1 class="display">Deploy on push, to every region at once</h1>
+      <p class="lead">Wharf builds each commit, runs your checks and rolls it out to 18 regions in under a minute. Every branch gets its own preview URL.</p>
+      <div class="cluster hero-code-actions">
+        <a class="btn btn-primary btn-lg" href="/signup">Start deploying</a>
+        <a class="link-arrow" href="/docs/quickstart">Read the quickstart</a>
+      </div>
+      <p class="text-ui subtle">Free for personal projects. No card needed.</p>
+    </div>
+
+    <div class="hero-code-media bg-grid bg-center">
+      <figure class="code-block hero-code-config" data-theme="dark">
+        <div class="code-header">
+          <div class="code-tabs" role="tablist" aria-label="Project files">
+            <button class="code-tab" type="button" role="tab" id="hero-code-tab-toml" aria-controls="hero-code-panel-toml" aria-selected="true">wharf.toml</button>
+            <button class="code-tab" type="button" role="tab" id="hero-code-tab-env" aria-controls="hero-code-panel-env" aria-selected="false" tabindex="-1">.env.production</button>
+          </div>
+          <button class="code-copy" type="button" data-copy aria-label="Copy code">{{icon:copy}}{{icon:check}}</button>
+        </div>
+        <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling code block must take focus -->
+        <pre role="tabpanel" id="hero-code-panel-toml" aria-labelledby="hero-code-tab-toml" tabindex="0"><code><span class="line"><span class="tok-punct">[</span><span class="tok-type">app</span><span class="tok-punct">]</span></span>
+<span class="line"><span class="tok-property">name</span>    <span class="tok-operator">=</span> <span class="tok-string">"storefront"</span></span>
+<span class="line"><span class="tok-property">runtime</span> <span class="tok-operator">=</span> <span class="tok-string">"bun@1.3"</span></span>
+<span class="line"></span>
+<span class="line"><span class="tok-punct">[</span><span class="tok-type">build</span><span class="tok-punct">]</span></span>
+<span class="line"><span class="tok-property">command</span> <span class="tok-operator">=</span> <span class="tok-string">"bun run build"</span></span>
+<span class="line"><span class="tok-property">output</span>  <span class="tok-operator">=</span> <span class="tok-string">"dist"</span></span>
+<span class="line"></span>
+<span class="line"><span class="tok-punct">[</span><span class="tok-type">regions</span><span class="tok-punct">]</span></span>
+<span class="line"><span class="tok-property">primary</span>  <span class="tok-operator">=</span> <span class="tok-string">"fra"</span></span>
+<span class="line"><span class="tok-property">replicas</span> <span class="tok-operator">=</span> <span class="tok-punct">[</span><span class="tok-string">"iad"</span><span class="tok-punct">,</span> <span class="tok-string">"sin"</span><span class="tok-punct">,</span> <span class="tok-string">"gru"</span><span class="tok-punct">]</span></span>
+<span class="line"></span>
+<span class="line"><span class="tok-punct">[</span><span class="tok-type">previews</span><span class="tok-punct">]</span></span>
+<span class="line"><span class="tok-property">branches</span> <span class="tok-operator">=</span> <span class="tok-string">"*"</span></span>
+<span class="line"><span class="tok-property">comment</span>  <span class="tok-operator">=</span> <span class="tok-constant">true</span></span></code></pre>
+        <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling code block must take focus -->
+        <pre role="tabpanel" id="hero-code-panel-env" aria-labelledby="hero-code-tab-env" tabindex="0" hidden><code><span class="line"><span class="tok-comment"># Encrypted at rest, injected at build and run time</span></span>
+<span class="line"><span class="tok-property">DATABASE_URL</span><span class="tok-operator">=</span><span class="tok-string">wharf://secrets/storefront/db</span></span>
+<span class="line"><span class="tok-property">STRIPE_KEY</span><span class="tok-operator">=</span><span class="tok-string">wharf://secrets/storefront/stripe</span></span></code></pre>
+      </figure>
+
+      <div class="window hero-code-term">
+        <div class="window-bar"><span>storefront: zsh</span></div>
+        <ol class="hero-code-log">
+          <li><span class="subtle">$</span> wharf deploy --prod</li>
+          <li><span class="hero-code-ok">{{icon:check}}</span>Built storefront@4f2c9e1 in 23.8s</li>
+          <li><span class="hero-code-ok">{{icon:check}}</span>Checks passed: lint, types, 212 tests</li>
+          <li><span class="hero-code-ok">{{icon:check}}</span>Live in fra, iad, sin, gru and 14 more</li>
+          <li><span class="subtle">{{icon:corner-down-right}}</span>https://storefront.wharf.app</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>

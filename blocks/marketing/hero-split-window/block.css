@@ -1,0 +1,118 @@
+@layer components {
+  .hero-window {
+    overflow-x: clip;
+  }
+  .hero-window-grid {
+    display: grid;
+    gap: 4rem;
+    align-items: center;
+    @media (width >= 64rem) {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
+    }
+  }
+  .hero-window-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    > .display {
+      margin-block-start: 0.75rem;
+    }
+    > .lead {
+      max-width: 34rem;
+      margin-block-start: 1.5rem;
+    }
+  }
+  .hero-window-actions {
+    margin-block-start: 2.5rem;
+  }
+  .hero-window-points {
+    display: grid;
+    align-self: stretch;
+    max-width: 34rem;
+    gap: 0.5rem;
+    margin: 2.5rem 0 0;
+    padding: 1.5rem 0 0;
+    border-block-start: var(--border) solid var(--color-border-soft);
+    list-style: none;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    > li {
+      display: flex;
+      gap: 0.625rem;
+      align-items: center;
+    }
+  }
+
+  /* Wide screens: the shot is wider than its column and runs off the right edge. */
+  .hero-window-media > .frame {
+    @media (width >= 64rem) {
+      width: calc(100% + 10rem);
+      mask-image: linear-gradient(to right, var(--color-base-content) 78%, transparent);
+    }
+  }
+  .hero-window-app {
+    padding: 1.25rem;
+    font-size: var(--text-sm);
+  }
+  .hero-window-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block-end: 1rem;
+  }
+  .hero-window-rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: var(--border) solid var(--color-border);
+    border-radius: var(--radius-box);
+  }
+  .hero-window-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) 1.5rem;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.625rem 1rem;
+    & + & {
+      border-block-start: var(--border) solid var(--color-border-soft);
+    }
+    @media (width >= 40rem) {
+      grid-template-columns: 6rem minmax(0, 1fr) 2.5rem 1.5rem;
+    }
+  }
+  .hero-window-state {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    font-size: var(--text-ui);
+    > span:last-child {
+      display: none;
+      @media (width >= 40rem) {
+        display: inline;
+      }
+    }
+  }
+  .hero-window-msg {
+    display: grid;
+    min-width: 0;
+    > span {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      line-height: 1.375rem;
+    }
+    > .mono {
+      font-size: var(--text-xs);
+      line-height: 1.125rem;
+    }
+  }
+  .hero-window-age {
+    display: none;
+    font-size: var(--text-ui);
+    text-align: end;
+    @media (width >= 40rem) {
+      display: block;
+    }
+  }
+}
