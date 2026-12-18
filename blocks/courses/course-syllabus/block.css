@@ -1,0 +1,110 @@
+@layer components {
+  .course-syllabus-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem 3rem;
+    > .course-syllabus-sum {
+      margin-block-start: 0;
+    }
+  }
+  .course-syllabus-sum {
+    display: flex;
+    gap: 2rem;
+    > div {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    dt {
+      color: var(--color-subtle);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    dd {
+      font-size: var(--text-lg);
+      font-weight: var(--font-weight-semibold);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+  .course-syllabus {
+    margin-block-start: clamp(2.5rem, 2rem + 2vw, 4rem);
+  }
+  .course-syllabus-num {
+    align-self: flex-start;
+    inline-size: 1.5rem;
+    padding-block-start: 0.25rem;
+    color: var(--color-subtle);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+  .course-syllabus-mod {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    font-weight: var(--font-weight-semibold);
+    > span {
+      color: var(--color-muted);
+      font-size: var(--text-sm);
+      font-weight: var(--font-weight-normal);
+    }
+  }
+  .course-syllabus-state {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    color: var(--color-muted);
+    font-size: var(--text-ui);
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    > .icon {
+      --icon-size: 1rem;
+    }
+  }
+  .course-syllabus-lessons {
+    @media (width >= 40rem) {
+      padding-inline-start: 2.5rem;
+    }
+    a {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-block-size: 2.5rem;
+      margin-inline: -0.5rem;
+      padding-inline: 0.5rem;
+      border-radius: var(--radius-field);
+      color: var(--color-base-content);
+      font-size: var(--text-sm);
+      transition: background-color var(--dur-1) var(--ease-standard);
+      &:hover {
+        background-color: var(--color-hover);
+      }
+      > .icon {
+        --icon-size: 1rem;
+        color: var(--color-subtle);
+      }
+      &[aria-current] {
+        font-weight: var(--font-weight-medium);
+        > .icon {
+          color: var(--color-accent-text);
+        }
+      }
+    }
+    [data-state="done"] a {
+      color: var(--color-muted);
+      > .icon {
+        color: var(--color-base-content);
+      }
+    }
+  }
+  .course-syllabus-time {
+    margin-inline-start: auto;
+    color: var(--color-subtle);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-variant-numeric: tabular-nums;
+  }
+}

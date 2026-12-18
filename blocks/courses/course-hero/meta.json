@@ -1,0 +1,9 @@
+{
+  "id": "course-hero",
+  "group": "courses",
+  "family": "course",
+  "title": "Course hero with player",
+  "description": "Course title, lead, enroll and free-lesson buttons, rating and enrolment count beside a drawn video player in a frame, with a row of course facts below. The top of a course sales page.",
+  "uses": ["button", "rating", "avatar", "frame", "progress"],
+  "tags": ["course", "hero", "video", "two-column", "frame"]
+}

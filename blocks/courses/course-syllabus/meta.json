@@ -1,0 +1,9 @@
+{
+  "id": "course-syllabus",
+  "group": "courses",
+  "family": "course",
+  "title": "Course syllabus",
+  "description": "Modules as folding rows with a mono number, lesson count and length, each opening to its lessons with done marks, the next lesson and durations. Totals and progress sit beside the heading.",
+  "uses": ["accordion", "badge"],
+  "tags": ["course", "syllabus", "accordion", "progress", "list"]
+}
