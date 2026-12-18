@@ -93,3 +93,34 @@ if (view instanceof HTMLIFrameElement) {
     setTimeout(() => fit(false), 280);
   });
 }
+
+// Copy config: the settings popover shows the switches as a perfectline.config.json (built from the package's
+// src/config/switches.ts), refreshed whenever a switch is pressed or the popover opens.
+const configCode = document.getElementById("site-config-json");
+if (configCode) {
+  import("./config-switches.js").then(({ configJson }) => {
+    const read = (key, attr, fallback) => {
+      try {
+        const v = localStorage.getItem(key);
+        if (v) return v;
+      } catch {}
+      return document.documentElement.getAttribute(attr) || fallback;
+    };
+    const show = () => {
+      configCode.textContent = configJson({
+        theme: read("pl-theme", "data-theme", "system"),
+        accent: read("pl-accent", "data-accent", "iris"),
+        corners: read("pl-corners", "data-corners", "sharp"),
+      })
+        .trimEnd()
+        // Short arrays on one line, so the panel stays small: "themes": ["dark", "light", "dim"].
+        .replace(/\[\s+([^[\]{}]*?)\s+\]/g, (_, items) => `[${items.split(/,\s+/).join(", ")}]`);
+    };
+    show();
+    document.addEventListener("click", (e) => {
+      if (e.target instanceof Element && e.target.closest("[data-set-theme], [data-set-accent], [data-set-corners]"))
+        setTimeout(show);
+    });
+    document.getElementById("site-settings")?.addEventListener("toggle", show);
+  });
+}

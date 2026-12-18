@@ -266,6 +266,9 @@ function layout(o: {
         ${switchGroup("theme", "Theme", ["light", "dark", "dim", "system"])}
         ${switchGroup("accent", "Accent", ["iris", "ember", "jade", "mono"])}
         ${switchGroup("corners", "Corners", ["sharp", "balanced", "soft"])}
+        <p class="site-settings-label" id="site-set-config">perfectline.config.json</p>
+        <figure class="code-block code-wrap site-config" data-theme="dark" aria-labelledby="site-set-config"><button class="code-copy" type="button" data-copy aria-label="Copy config">{{icon:copy}}{{icon:check}}</button><pre><code id="site-config-json">{}</code></pre></figure>
+        <p class="site-config-note">Save it in your project and run <code>pl-ui theme</code>. <a class="link" href="/guides/theming/">Theming guide</a></p>
       </div>
     </div>
   </div>
@@ -485,6 +488,9 @@ export function buildSite(): void {
   cpSync(DIST, join(OUT, "dist"), { recursive: true });
   if (existsSync(join(DIST, "registry"))) cpSync(join(DIST, "registry"), join(OUT, "r"), { recursive: true });
   cpSync(ASSETS, join(OUT, "assets"), { recursive: true });
+  // The settings popover's "Copy config" panel turns the switches into a config with the package's own code.
+  const switches = readFileSync(join(ROOT, "src/config/switches.ts"), "utf8");
+  writeFileSync(join(OUT, "assets/config-switches.js"), new Bun.Transpiler({ loader: "ts" }).transformSync(switches));
 
   const registry = existsSync(join(DIST, "registry/index.json"))
     ? (JSON.parse(readFileSync(join(DIST, "registry/index.json"), "utf8")) as { items: { name: string }[] })
