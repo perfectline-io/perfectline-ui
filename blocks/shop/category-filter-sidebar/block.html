@@ -1,0 +1,101 @@
+<section class="section-sm">
+  <div class="contain category-layout">
+    <details class="category-filters">
+      <summary class="btn btn-block">{{icon:sliders-horizontal}}Filters<span class="badge tabular">4</span></summary>
+      <form class="category-filter-form" action="/shop/ceramics" aria-label="Filters">
+        <fieldset class="category-group">
+          <legend>Kind</legend>
+          <label class="field-row"><input class="checkbox" type="checkbox" name="kind" value="mugs" checked><span>Mugs</span><span class="category-n">6</span></label>
+          <label class="field-row"><input class="checkbox" type="checkbox" name="kind" value="bowls" checked><span>Bowls</span><span class="category-n">5</span></label>
+          <label class="field-row"><input class="checkbox" type="checkbox" name="kind" value="plates"><span>Plates</span><span class="category-n">4</span></label>
+          <label class="field-row"><input class="checkbox" type="checkbox" name="kind" value="vases"><span>Vases</span><span class="category-n">3</span></label>
+          <label class="field-row"><input class="checkbox" type="checkbox" name="kind" value="serveware"><span>Serveware</span><span class="category-n">2</span></label>
+        </fieldset>
+        <fieldset class="category-group">
+          <legend>Colour</legend>
+          <label class="field-row"><input class="checkbox" type="checkbox" name="colour" value="chalk" checked><span class="category-colour"><span class="swatch swatch-sm" style="--swatch: var(--color-neutral-content)"></span>Chalk</span><span class="category-n">11</span></label>
+          <label class="field-row"><input class="checkbox" type="checkbox" name="colour" value="oat"><span class="category-colour"><span class="swatch swatch-sm" style="--swatch: color-mix(in oklab, var(--color-warning) 25%, var(--color-neutral-content))"></span>Oat</span><span class="category-n">7</span></label>
+          <label class="field-row"><input class="checkbox" type="checkbox" name="colour" value="clay"><span class="category-colour"><span class="swatch swatch-sm" style="--swatch: color-mix(in oklab, var(--color-chart-ember) 70%, var(--color-neutral))"></span>Clay</span><span class="category-n">6</span></label>
+          <label class="field-row"><input class="checkbox" type="checkbox" name="colour" value="moss"><span class="category-colour"><span class="swatch swatch-sm" style="--swatch: color-mix(in oklab, var(--color-chart-jade) 55%, var(--color-neutral))"></span>Moss</span><span class="category-n">4</span></label>
+          <label class="field-row"><input class="checkbox" type="checkbox" name="colour" value="charcoal"><span class="category-colour"><span class="swatch swatch-sm" style="--swatch: var(--color-neutral)"></span>Charcoal</span><span class="category-n">3</span></label>
+        </fieldset>
+        <fieldset class="category-group">
+          <legend>Price</legend>
+          <label class="category-price" for="ceramics-price-max"><span class="muted">Up to</span><span class="tabular">$150</span></label>
+          <input class="range" id="ceramics-price-max" type="range" name="max" min="0" max="300" step="10" value="150">
+          <div class="range-labels" aria-hidden="true"><span>$0</span><span>$100</span><span>$200</span><span>$300</span></div>
+        </fieldset>
+        <fieldset class="category-group">
+          <legend>Availability</legend>
+          <label class="field-row"><input class="checkbox" type="checkbox" name="in-stock"><span>In stock only</span></label>
+        </fieldset>
+        <button class="btn btn-block" type="submit">Show 11 pieces</button>
+      </form>
+    </details>
+    <div>
+      <div class="category-active">
+        <p class="category-active-count"><span class="tabular">11</span> pieces</p>
+        <span class="chip">Mugs<button type="button" aria-label="Remove filter: Mugs">{{icon:x}}</button></span>
+        <span class="chip">Bowls<button type="button" aria-label="Remove filter: Bowls">{{icon:x}}</button></span>
+        <span class="chip">Chalk<button type="button" aria-label="Remove filter: Chalk">{{icon:x}}</button></span>
+        <span class="chip">Up to $150<button type="button" aria-label="Remove filter: Up to $150">{{icon:x}}</button></span>
+        <button class="btn btn-ghost btn-sm" type="button">Clear all</button>
+      </div>
+      <ul class="category-grid">
+        <li class="category-card">
+          <div class="ph" style="--ratio: 1"></div>
+          <div class="category-card-row">
+            <h3 class="category-card-name"><a class="card-link" href="/products/ridge-stoneware-mug">Ridge stoneware mug</a></h3>
+            <p class="category-card-price">$28</p>
+          </div>
+          <p class="category-card-note">Chalk, 12 oz</p>
+        </li>
+        <li class="category-card">
+          <div class="ph" style="--ratio: 1"></div>
+          <div class="category-card-row">
+            <h3 class="category-card-name"><a class="card-link" href="/products/ridge-pasta-bowl">Ridge pasta bowl</a></h3>
+            <p class="category-card-price">$32</p>
+          </div>
+          <p class="category-card-note">Chalk, 8 in</p>
+        </li>
+        <li class="category-card">
+          <div class="ph" style="--ratio: 1"></div>
+          <div class="category-card-row">
+            <h3 class="category-card-name"><a class="card-link" href="/products/tide-serving-bowl">Tide serving bowl</a></h3>
+            <p class="category-card-price">$64</p>
+          </div>
+          <p class="category-card-note">Chalk, 10 in</p>
+        </li>
+        <li class="category-card">
+          <div class="ph" style="--ratio: 1"></div>
+          <div class="category-card-row">
+            <h3 class="category-card-name"><a class="card-link" href="/products/footed-rice-bowl">Footed rice bowl</a></h3>
+            <p class="category-card-price">$24</p>
+          </div>
+          <p class="category-card-note">Chalk</p>
+        </li>
+        <li class="category-card">
+          <div class="ph" style="--ratio: 1"></div>
+          <div class="category-card-row">
+            <h3 class="category-card-name"><a class="card-link" href="/products/espresso-cups-pair">Espresso cups, pair</a></h3>
+            <p class="category-card-price">$36</p>
+          </div>
+          <p class="category-card-note">Chalk, 3 oz</p>
+        </li>
+        <li class="category-card">
+          <div class="ph" style="--ratio: 1"></div>
+          <div class="category-card-row">
+            <h3 class="category-card-name"><a class="card-link" href="/products/low-cereal-bowl">Low cereal bowl</a></h3>
+            <p class="category-card-price">$26</p>
+          </div>
+          <p class="category-card-note">Chalk</p>
+        </li>
+      </ul>
+      <nav class="pagination category-pages" aria-label="Pages">
+        <p class="pagination-info">Showing 1–6 of 11</p>
+        <span class="page-link" aria-disabled="true">{{icon:chevron-left}}Previous</span>
+        <a class="page-link" href="/shop/ceramics?page=2">Next{{icon:chevron-right}}</a>
+      </nav>
+    </div>
+  </div>
+</section>

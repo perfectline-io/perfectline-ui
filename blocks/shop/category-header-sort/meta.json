@@ -1,0 +1,9 @@
+{
+  "id": "category-header-sort",
+  "group": "shop",
+  "family": "category",
+  "title": "Category header with sort",
+  "description": "Top of a category page: breadcrumbs, title and lead, subcategory tabs that scroll on phones, then the product count, a sort select and a filters button with a count. Put a product grid straight after it.",
+  "uses": ["breadcrumbs", "tabs", "input", "button", "badge"],
+  "tags": ["category", "page-header", "sort", "breadcrumbs", "tabs"]
+}

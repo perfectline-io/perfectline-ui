@@ -1,0 +1,9 @@
+{
+  "id": "category-filter-sidebar",
+  "group": "shop",
+  "family": "category",
+  "title": "Filter sidebar with results",
+  "description": "A filter column (kind and colour checkboxes with counts, a price slider, an in-stock switch) beside the results: removable chips for the active filters, a three-up product grid and previous/next paging. On phones the filters fold into one button above the results.",
+  "uses": ["checkbox", "swatch", "range", "field", "badge", "button", "card", "pagination", "frame"],
+  "tags": ["category", "filters", "sidebar", "chips", "grid"]
+}

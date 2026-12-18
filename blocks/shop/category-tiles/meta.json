@@ -1,0 +1,9 @@
+{
+  "id": "category-tiles",
+  "group": "shop",
+  "family": "category",
+  "title": "Category tiles",
+  "description": "One large and four small picture tiles, each with a solid corner label (name, count, arrow) whose link covers the tile. Two columns on phones, a 2×2 feature tile on wide screens. For the home page or the top of the shop.",
+  "uses": ["frame"],
+  "tags": ["categories", "tiles", "home", "browse", "with-image"]
+}
