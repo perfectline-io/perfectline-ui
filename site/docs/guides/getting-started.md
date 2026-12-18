@@ -57,7 +57,7 @@ To let visitors choose, load `dist/js/theme.js` and give buttons `data-set-theme
 <button class="btn btn-sm" data-set-theme="dark">Dark</button>
 ```
 
-The Theming guide covers your own accent colour, radius and fonts.
+The [Theming guide](/guides/theming/) covers your own accent colour, radius and fonts.
 
 ## Add pieces with the CLI
 

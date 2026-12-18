@@ -237,6 +237,12 @@
     display: table;
     overflow: visible;
   }
+  /* Reference tables wrap their text instead of scrolling; the scroll stays for phones. */
+  :is(th, td) {
+    min-inline-size: 9rem;
+    white-space: normal;
+    vertical-align: top;
+  }
 }
 
 /* Examples: the live preview, its code right below. */
@@ -274,6 +280,9 @@
     content: "…";
     color: var(--color-muted);
   }
+}
+.site-motion {
+  padding-block-start: 3.5rem;
 }
 .site-replay {
   position: absolute;
