@@ -1,4 +1,4 @@
-<div class="page contain-narrow empty-page">
+<div class="page contain-narrow no-results-page">
   <div class="page-head">
     <div class="page-head-text">
       <h2 class="page-title">Deployments</h2>
@@ -6,8 +6,8 @@
     </div>
   </div>
 
-  <div class="empty-results">
-    <div class="empty-toolbar">
+  <div class="no-results">
+    <div class="no-results-toolbar">
       <label class="input">{{icon:search}}<input type="search" value="checkout-v2" aria-label="Search deployments by branch, commit or author"></label>
       <select class="select" aria-label="Date range">
         <option>Last 24 hours</option>
@@ -16,7 +16,7 @@
         <option>All time</option>
       </select>
     </div>
-    <div class="cluster empty-filters">
+    <div class="cluster no-results-filters">
       <span class="chip">Status: Failed<button type="button" aria-label="Remove filter Status: Failed">{{icon:x}}</button></span>
       <span class="chip">Environment: Production<button type="button" aria-label="Remove filter Environment: Production">{{icon:x}}</button></span>
       <button class="btn btn-ghost btn-sm" type="button">Clear all</button>

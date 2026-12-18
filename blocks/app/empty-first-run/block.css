@@ -1,8 +1,8 @@
 @layer components {
-  .empty-page {
+  .first-run {
     --page-gap: 2rem;
   }
-  .empty-starts {
+  .first-run-starts {
     display: grid;
     gap: 0.75rem;
     > ul {
@@ -12,7 +12,7 @@
     }
   }
   /* The whole tile is the link; its focus ring sits inside so the tile grid doesn't clip it. */
-  .empty-start {
+  .first-run-start {
     display: grid;
     align-content: start;
     gap: 0.25rem;
@@ -31,10 +31,10 @@
       outline-offset: calc(var(--focus-width) * -1);
     }
   }
-  .empty-start-title {
+  .first-run-start-title {
     font-weight: var(--font-weight-semibold);
   }
-  .empty-cli {
+  .first-run-cli {
     text-align: center;
   }
 }
