@@ -128,7 +128,7 @@ export async function build(): Promise<void> {
   // JS helpers: small, dependency-free ES modules.
   const js = list("src/js", ".ts").map((f) => join(ROOT, f));
   if (js.length) {
-    const r = await Bun.build({ entrypoints: js, outdir: join(DIST, "js"), minify: true, target: "browser", format: "esm" });
+    const r = await Bun.build({ entrypoints: js, root: join(ROOT, "src/js"), outdir: join(DIST, "js"), minify: true, target: "browser", format: "esm" });
     if (!r.success) throw new AggregateError(r.logs, "JS build failed");
   }
 
