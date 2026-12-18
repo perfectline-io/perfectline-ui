@@ -1,0 +1,9 @@
+{
+  "id": "store-footer-newsletter",
+  "group": "shop",
+  "family": "store",
+  "title": "Store footer with newsletter",
+  "description": "Shop footer on a tinted band: brand and a newsletter sign-up beside three link columns (shop, help, studio), then copyright, legal links and a currency select. For every page of a small shop.",
+  "uses": ["button", "input"],
+  "tags": ["footer", "newsletter", "links", "currency", "band"]
+}

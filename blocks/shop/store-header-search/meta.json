@@ -1,0 +1,9 @@
+{
+  "id": "store-header-search",
+  "group": "shop",
+  "family": "store",
+  "title": "Store header with search",
+  "description": "Sticky shop header: a shipping note that scrolls away, brand, a search field, account, saved and cart with a count, and a category row that scrolls sideways on phones. For any shop page.",
+  "uses": ["navbar", "button", "input"],
+  "tags": ["header", "sticky", "search", "categories", "cart"]
+}
