@@ -1,0 +1,9 @@
+{
+  "id": "docs-feedback",
+  "group": "docs",
+  "family": "docs",
+  "title": "Page feedback",
+  "description": "\"Was this page helpful?\" with yes and no beside the edit link and date. Yes thanks the reader; no opens a short comment form, in CSS alone.",
+  "uses": ["button", "field", "input"],
+  "tags": ["docs", "feedback", "form", "footer", "no-js"]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "docs-params",
+  "group": "docs",
+  "family": "docs",
+  "title": "Parameter list",
+  "description": "Settings or properties as hairline rows: name, type and a required mark beside the description, defaults in mono, and child attributes folding open in a box. For reference pages and config files.",
+  "uses": ["code"],
+  "tags": ["docs", "reference", "api", "list", "mono"]
+}

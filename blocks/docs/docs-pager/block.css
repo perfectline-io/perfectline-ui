@@ -1,0 +1,53 @@
+@layer components {
+  .docs-pager {
+    display: grid;
+    gap: 1rem;
+    @media (width >= 40rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .docs-pager-link {
+    gap: 0.25rem;
+    padding: 1rem 1.25rem 1.125rem;
+    box-shadow: none;
+  }
+  .docs-pager-next {
+    align-items: flex-end;
+    text-align: end;
+    @media (width >= 40rem) {
+      grid-column: 2;
+    }
+  }
+  .docs-pager-dir {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    color: var(--color-subtle);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    > .icon {
+      --icon-size: 0.875rem;
+      @media (prefers-reduced-motion: no-preference) {
+        transition: translate var(--dur-2) var(--ease-out);
+      }
+    }
+  }
+  .docs-pager-link:hover .icon {
+    translate: -0.1875rem 0;
+  }
+  .docs-pager-next:hover .icon {
+    translate: 0.1875rem 0;
+  }
+  .docs-pager-title {
+    margin-block-start: 0.25rem;
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-snug);
+  }
+  .docs-pager-hint {
+    color: var(--color-muted);
+    font-size: var(--text-ui);
+    line-height: var(--text-ui--line-height);
+  }
+}

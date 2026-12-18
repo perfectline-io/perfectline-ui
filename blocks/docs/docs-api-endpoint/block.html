@@ -1,0 +1,96 @@
+<section class="section-sm">
+  <div class="contain docs-api">
+    <div class="docs-api-text">
+      <p class="eyebrow-mono">Jobs</p>
+      <h2 class="docs-api-title" id="create-a-job">Create a job</h2>
+      <p class="docs-api-route"><span class="badge badge-info mono">POST</span><span><span class="subtle">https://api.copperline.dev</span>/v1/jobs</span></p>
+      <p class="docs-api-lead">Adds a job to a queue. It runs as soon as a worker is free, or once <code class="code">delay</code> or <code class="code">run_at</code> has passed. Returns the job with status <code class="code">queued</code> or <code class="code">scheduled</code>.</p>
+
+      <h3 class="docs-api-label">Body parameters</h3>
+      <ul class="docs-api-params">
+        <li>
+          <p class="docs-api-param"><code>queue</code><span class="docs-api-type">string</span><span class="docs-api-req">required</span></p>
+          <p>Name of the queue to add the job to. The queue must already exist.</p>
+        </li>
+        <li>
+          <p class="docs-api-param"><code>data</code><span class="docs-api-type">object</span><span class="docs-api-req">required</span></p>
+          <p>Any JSON your worker needs, up to 256 KB. The worker receives it as <code class="code">job.data</code>.</p>
+        </li>
+        <li>
+          <p class="docs-api-param"><code>delay</code><span class="docs-api-type">integer</span></p>
+          <p>Seconds to wait before the job can run, up to 30 days. Can't be combined with <code class="code">run_at</code>.</p>
+        </li>
+        <li>
+          <p class="docs-api-param"><code>run_at</code><span class="docs-api-type">timestamp</span></p>
+          <p>When the job can run, as an ISO 8601 time in UTC. Defaults to now.</p>
+        </li>
+        <li>
+          <p class="docs-api-param"><code>max_attempts</code><span class="docs-api-type">integer</span></p>
+          <p>Attempts before the job moves to the dead-letter list, from 1 to 25. Defaults to the queue's setting.</p>
+        </li>
+        <li>
+          <p class="docs-api-param"><code>idempotency_key</code><span class="docs-api-type">string</span></p>
+          <p>A key you choose. Another request with the same key in the next 24 hours returns the first job instead of creating a second one.</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="docs-api-examples">
+      <figure class="code-block" data-theme="dark">
+        <div class="code-header">
+          <div class="code-tabs" role="tablist" aria-label="Request example">
+            <button class="code-tab" type="button" role="tab" id="api-curl" aria-controls="api-curl-panel" aria-selected="true">cURL</button>
+            <button class="code-tab" type="button" role="tab" id="api-ts" aria-controls="api-ts-panel" aria-selected="false" tabindex="-1">TypeScript</button>
+            <button class="code-tab" type="button" role="tab" id="api-py" aria-controls="api-py-panel" aria-selected="false" tabindex="-1">Python</button>
+          </div>
+          <button class="code-copy" type="button" data-copy aria-label="Copy request">{{icon:copy}}{{icon:check}}</button>
+        </div>
+        <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling code block must take focus -->
+        <pre role="tabpanel" id="api-curl-panel" aria-labelledby="api-curl" tabindex="0"><code><span class="line line-prompt">curl https://api.copperline.dev/v1/jobs \</span>
+<span class="line">  -H <span class="tok-string">"Authorization: Bearer $COPPER_KEY"</span> \</span>
+<span class="line">  -H <span class="tok-string">"Content-Type: application/json"</span> \</span>
+<span class="line">  -d <span class="tok-string">'{</span></span>
+<span class="line"><span class="tok-string">    "queue": "emails",</span></span>
+<span class="line"><span class="tok-string">    "data": { "order_id": "ord_5521", "to": "ana@example.com" },</span></span>
+<span class="line"><span class="tok-string">    "delay": 30,</span></span>
+<span class="line"><span class="tok-string">    "max_attempts": 5</span></span>
+<span class="line"><span class="tok-string">  }'</span></span></code></pre>
+        <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling code block must take focus -->
+        <pre role="tabpanel" id="api-ts-panel" aria-labelledby="api-ts" tabindex="0" hidden><code><span class="line"><span class="tok-keyword">const</span> job <span class="tok-operator">=</span> <span class="tok-keyword">await</span> copper.jobs.<span class="tok-function">create</span>({</span>
+<span class="line">  <span class="tok-property">queue</span>: <span class="tok-string">"emails"</span>,</span>
+<span class="line">  <span class="tok-property">data</span>: { <span class="tok-property">order_id</span>: <span class="tok-string">"ord_5521"</span>, <span class="tok-property">to</span>: <span class="tok-string">"ana@example.com"</span> },</span>
+<span class="line">  <span class="tok-property">delay</span>: <span class="tok-number">30</span>,</span>
+<span class="line">  <span class="tok-property">max_attempts</span>: <span class="tok-number">5</span>,</span>
+<span class="line">})<span class="tok-punct">;</span></span></code></pre>
+        <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling code block must take focus -->
+        <pre role="tabpanel" id="api-py-panel" aria-labelledby="api-py" tabindex="0" hidden><code><span class="line">job <span class="tok-operator">=</span> copper.jobs.<span class="tok-function">create</span>(</span>
+<span class="line">    queue<span class="tok-operator">=</span><span class="tok-string">"emails"</span>,</span>
+<span class="line">    data<span class="tok-operator">=</span>{<span class="tok-string">"order_id"</span>: <span class="tok-string">"ord_5521"</span>, <span class="tok-string">"to"</span>: <span class="tok-string">"ana@example.com"</span>},</span>
+<span class="line">    delay<span class="tok-operator">=</span><span class="tok-number">30</span>,</span>
+<span class="line">    max_attempts<span class="tok-operator">=</span><span class="tok-number">5</span>,</span>
+<span class="line">)</span></code></pre>
+      </figure>
+
+      <figure class="code-block" data-theme="dark">
+        <figcaption class="code-header">
+          <span class="code-title">Response</span>
+          <span class="badge badge-success mono">201 Created</span>
+          <button class="code-copy" type="button" data-copy aria-label="Copy response">{{icon:copy}}{{icon:check}}</button>
+        </figcaption>
+        <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling code block must take focus -->
+        <pre tabindex="0"><code><span class="line">{</span>
+<span class="line">  <span class="tok-property">"id"</span>: <span class="tok-string">"job_2x7Kq9fRb4"</span>,</span>
+<span class="line">  <span class="tok-property">"object"</span>: <span class="tok-string">"job"</span>,</span>
+<span class="line">  <span class="tok-property">"queue"</span>: <span class="tok-string">"emails"</span>,</span>
+<span class="line line-hl">  <span class="tok-property">"status"</span>: <span class="tok-string">"scheduled"</span>,</span>
+<span class="line">  <span class="tok-property">"data"</span>: { <span class="tok-property">"order_id"</span>: <span class="tok-string">"ord_5521"</span>, <span class="tok-property">"to"</span>: <span class="tok-string">"ana@example.com"</span> },</span>
+<span class="line">  <span class="tok-property">"attempts"</span>: <span class="tok-number">0</span>,</span>
+<span class="line">  <span class="tok-property">"max_attempts"</span>: <span class="tok-number">5</span>,</span>
+<span class="line">  <span class="tok-property">"idempotency_key"</span>: <span class="tok-constant">null</span>,</span>
+<span class="line">  <span class="tok-property">"run_at"</span>: <span class="tok-string">"2026-12-18T09:30:00Z"</span>,</span>
+<span class="line">  <span class="tok-property">"created_at"</span>: <span class="tok-string">"2026-12-18T09:29:30Z"</span></span>
+<span class="line">}</span></code></pre>
+      </figure>
+    </div>
+  </div>
+</section>

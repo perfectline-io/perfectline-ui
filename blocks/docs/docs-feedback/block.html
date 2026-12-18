@@ -1,0 +1,29 @@
+<section class="section-sm">
+  <div class="contain-prose">
+    <form class="docs-feedback" action="#" method="post">
+      <div class="docs-feedback-ask">
+        <p class="docs-feedback-q" id="docs-feedback-q">Was this page helpful?</p>
+        <div class="join" role="radiogroup" aria-labelledby="docs-feedback-q">
+          <label class="btn btn-sm"><input class="sr-only" type="radio" name="helpful" value="yes">{{icon:thumbs-up}}Yes</label>
+          <label class="btn btn-sm"><input class="sr-only" type="radio" name="helpful" value="no">{{icon:thumbs-down}}No</label>
+        </div>
+      </div>
+      <p class="docs-feedback-meta">
+        <span>Updated <time class="mono" datetime="2026-12-12">Dec 12, 2026</time></span>
+        <a href="https://git.copperline.dev/docs/edit/main/queues/retries.md">{{icon:square-pen}}Edit this page</a>
+      </p>
+      <p class="docs-feedback-thanks">{{icon:check}}Thanks, that helps us decide what to improve next.</p>
+      <div class="docs-feedback-more">
+        <div class="field">
+          <label class="label" for="docs-feedback-text">What were you looking for?</label>
+          <textarea class="textarea" id="docs-feedback-text" name="comment" rows="3" placeholder="A missing example, a step that didn't work, a term that wasn't explained"></textarea>
+          <p class="hint">We read every reply. Please leave out API keys and customer data.</p>
+        </div>
+        <div class="cluster">
+          <button class="btn btn-primary btn-sm" type="submit">Send feedback</button>
+          <a class="link" href="https://git.copperline.dev/docs/issues/new">Or open an issue</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
