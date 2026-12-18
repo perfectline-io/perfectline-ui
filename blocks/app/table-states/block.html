@@ -6,7 +6,9 @@
         <p class="muted text-ui">Northwind · Pro plan, billed on the 1st</p>
       </div>
     </div>
-    <div class="table-wrap">
+    <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: the table scrolls sideways, so its frame must take focus -->
+    <!-- biome-ignore lint/a11y/useSemanticElements: a named region around the table, not a page section -->
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Invoices table">
       <table class="table" aria-busy="true">
         <caption class="sr-only">Loading invoices</caption>
         <thead>
@@ -36,7 +38,9 @@
       <span class="table-states-count" role="status">0 of 214 deployments</span>
     </div>
     <div class="table-states-frame">
-      <div class="table-wrap">
+      <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: the table scrolls sideways, so its frame must take focus -->
+      <!-- biome-ignore lint/a11y/useSemanticElements: a named region around the table, not a page section -->
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Deployments table">
         <table class="table">
           <caption class="sr-only">Deployments that match the filters</caption>
           <thead>

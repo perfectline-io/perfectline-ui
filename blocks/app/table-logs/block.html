@@ -21,7 +21,9 @@
         <button class="chip" type="button" aria-pressed="false"><span class="status status-error"></span>Errors <span class="tabular">3</span></button>
       </fieldset>
     </search>
-    <div class="table-wrap">
+    <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: the table scrolls sideways, so its frame must take focus -->
+    <!-- biome-ignore lint/a11y/useSemanticElements: a named region around the table, not a page section -->
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Request logs">
       <table class="table table-compact table-pin-head">
         <caption class="sr-only">Request logs for northwind-api, newest first</caption>
         <thead>
