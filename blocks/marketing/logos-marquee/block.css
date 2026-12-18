@@ -37,19 +37,32 @@
     margin-block-start: 2.5rem;
     text-align: center;
   }
-  /* With motion off the rows are plain wrapped grids, centred. */
+  /* With motion off the two rows become one still wall: four to a row (eight marks make two full rows each),
+     two to a row with six of each group on narrow screens, so no mark is left alone on a line. */
   @media (prefers-reduced-motion: reduce) {
-    .logos-marquee-rows .marquee-group {
-      flex: 1 1 auto;
-      justify-content: center;
+    .logos-marquee-rows {
       gap: 0.75rem;
+      max-inline-size: 56rem;
+      margin-inline: auto;
+      > .marquee {
+        padding-block: 0;
+      }
+    }
+    .logos-marquee-rows .marquee-group:not([aria-hidden="true"]) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      @media (width >= 48rem) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
     }
     .logos-marquee-mark {
-      min-inline-size: 9rem;
+      min-inline-size: 0;
       block-size: 3.75rem;
+      padding-inline: 1rem;
     }
     .logos-marquee-rows .marquee-group > :nth-child(n + 7) {
-      @media (width < 40rem) {
+      @media (width < 48rem) {
         display: none;
       }
     }
