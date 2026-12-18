@@ -1,0 +1,66 @@
+@layer components {
+  .notification-page {
+    display: grid;
+    gap: 1rem;
+    padding-block: 2.5rem;
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+  }
+  /* Sized like a popover; drop it into a dropdown panel anchored to a bell button. */
+  .notification-panel {
+    justify-self: end;
+    width: 100%;
+    max-width: 25rem;
+    > .card-footer {
+      justify-content: space-between;
+    }
+  }
+  /* Ink underline, so the unread dots are the only accent. */
+  .notification-tabs {
+    --tab-mark: var(--color-base-content);
+    padding-inline: var(--card-pad);
+  }
+  .notification-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .notification-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) 0.5rem;
+    align-items: start;
+    gap: 0.75rem;
+    padding: 0.875rem var(--card-pad);
+    & + & {
+      border-block-start: var(--border) solid var(--color-border-soft);
+    }
+    > .status {
+      margin-block-start: 0.375rem;
+    }
+  }
+  .notification-body {
+    display: grid;
+    justify-items: start;
+    gap: 0.125rem;
+    p {
+      margin: 0;
+    }
+    strong {
+      font-weight: var(--font-weight-semibold);
+    }
+    > .btn {
+      margin-block-start: 0.5rem;
+    }
+  }
+  .notification-quote {
+    padding-inline-start: 0.625rem;
+    border-inline-start: 2px solid var(--color-border);
+    color: var(--color-muted);
+  }
+  .notification-error {
+    color: var(--color-error-text);
+  }
+  .notification-success {
+    color: var(--color-success-text);
+  }
+}

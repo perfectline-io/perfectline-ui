@@ -1,0 +1,9 @@
+{
+  "id": "notification-banners",
+  "group": "app",
+  "family": "notification",
+  "title": "Inline banners",
+  "description": "The notices an app stacks at the top of a page, one per hue: a failed payment with its fix, a usage warning, scheduled maintenance, a success to dismiss, and a quiet changelog bar.",
+  "uses": ["alert", "button"],
+  "tags": ["notification", "alert", "banner", "status"]
+}

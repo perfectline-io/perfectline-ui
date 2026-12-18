@@ -1,0 +1,61 @@
+<div class="notification-page contain">
+  <section class="card notification-panel" aria-labelledby="np-title">
+    <div class="card-header">
+      <h2 class="card-title" id="np-title">Notifications</h2>
+      <button class="btn btn-ghost btn-sm" type="button">{{icon:check-check}}Mark all as read</button>
+    </div>
+    <div class="tabs notification-tabs" role="tablist" aria-label="Show">
+      <button class="tab" type="button" role="tab" aria-selected="true">All</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1">Deploys</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1">Mentions</button>
+    </div>
+
+    <ul class="notification-list">
+      <li class="notification-item">
+        <span class="icon-tile icon-tile-sm notification-error">{{icon:circle-x}}</span>
+        <div class="notification-body">
+          <p><strong>Deploy failed</strong> on northwind-api, branch <span class="mono">checkout-v2</span></p>
+          <p class="muted text-ui">Step “build” exited with code 1 · 2 min ago</p>
+          <a class="btn btn-sm" href="/northwind/northwind-api/deployments/dpl_Q4mZ7rTa">View log</a>
+        </div>
+        <span class="status status-accent"><span class="sr-only">Unread</span></span>
+      </li>
+      <li class="notification-item">
+        <span class="avatar">JL</span>
+        <div class="notification-body">
+          <p><strong>Jonas Lindqvist</strong> mentioned you on <span class="mono">dpl_8KfQ2xLm</span></p>
+          <p class="notification-quote">@maya the tax rounding looks right now. Ship it?</p>
+          <p class="muted text-ui">12 min ago</p>
+        </div>
+        <span class="status status-accent"><span class="sr-only">Unread</span></span>
+      </li>
+      <li class="notification-item">
+        <span class="icon-tile icon-tile-sm notification-success">{{icon:globe}}</span>
+        <div class="notification-body">
+          <p><strong>docs.northwind.dev</strong> is live with its certificate</p>
+          <p class="muted text-ui">1 hour ago</p>
+        </div>
+        <span class="status status-accent"><span class="sr-only">Unread</span></span>
+      </li>
+      <li class="notification-item">
+        <span class="avatar">TF</span>
+        <div class="notification-body">
+          <p><strong>Tomás Ferreira</strong> joined Northwind as Member</p>
+          <p class="muted text-ui">Yesterday</p>
+        </div>
+      </li>
+      <li class="notification-item">
+        <span class="icon-tile icon-tile-sm">{{icon:receipt}}</span>
+        <div class="notification-body">
+          <p>Your November invoice is ready: <strong class="tabular">$112.00</strong></p>
+          <p class="muted text-ui">Dec 1</p>
+        </div>
+      </li>
+    </ul>
+
+    <div class="card-footer">
+      <a class="btn btn-ghost btn-sm" href="/settings/notifications">{{icon:settings}}Settings</a>
+      <a class="btn btn-sm" href="/notifications">View all</a>
+    </div>
+  </section>
+</div>

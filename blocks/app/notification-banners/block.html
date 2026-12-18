@@ -1,0 +1,44 @@
+<div class="notification-page contain-narrow">
+  <h2 class="sr-only">Account notices</h2>
+  <div class="alert alert-error" role="alert">
+    {{icon:circle-alert}}
+    <div class="alert-content">
+      <p class="alert-title">Payment failed</p>
+      <p>We couldn't charge the card ending in 0417 for $112.00. We'll try again on Dec 21; your projects keep running until Jan 4.</p>
+    </div>
+    <div class="alert-actions"><a class="btn btn-sm" href="/northwind/settings/billing">Update card</a></div>
+  </div>
+  <div class="alert alert-warning" role="status">
+    {{icon:triangle-alert}}
+    <div class="alert-content">
+      <p class="alert-title">82% of this month's build minutes used</p>
+      <p>8,200 of 10,000 minutes. New builds wait in a queue once you reach the limit, until it resets on Jan 1.</p>
+    </div>
+    <div class="alert-actions">
+      <a class="btn btn-sm" href="/northwind/settings/billing/plan">Upgrade plan</a>
+      <button class="btn btn-ghost btn-square btn-sm" type="button" aria-label="Dismiss">{{icon:x}}</button>
+    </div>
+  </div>
+  <div class="alert alert-info" role="status">
+    {{icon:info}}
+    <div class="alert-content">
+      <p class="alert-title">Maintenance on Sunday, Dec 20</p>
+      <p>Builds may queue for up to 15 minutes between 02:00 and 02:30 UTC. Sites keep serving as usual.</p>
+    </div>
+    <div class="alert-actions"><button class="btn btn-ghost btn-square btn-sm" type="button" aria-label="Dismiss">{{icon:x}}</button></div>
+  </div>
+  <div class="alert alert-success" role="status">
+    {{icon:circle-check}}
+    <div class="alert-content">
+      <p class="alert-title">docs.northwind.dev is verified</p>
+      <p>Traffic now goes to northwind-docs. The certificate renews on its own from Jan 17.</p>
+    </div>
+    <div class="alert-actions"><button class="btn btn-ghost btn-square btn-sm" type="button" aria-label="Dismiss">{{icon:x}}</button></div>
+  </div>
+  <div class="alert alert-bar" role="status">
+    {{icon:git-branch}}
+    <div class="alert-content">
+      <p>Preview builds now share the build cache with main, so most finish in under a minute. <a class="link" href="/changelog/shared-cache">Read the changelog</a></p>
+    </div>
+  </div>
+</div>

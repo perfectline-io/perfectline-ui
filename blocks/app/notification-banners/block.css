@@ -1,0 +1,9 @@
+@layer components {
+  .notification-page {
+    display: grid;
+    gap: 1rem;
+    padding-block: 2.5rem;
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "notification-panel",
+  "group": "app",
+  "family": "notification",
+  "title": "Notification panel",
+  "description": "A popover-sized panel of notifications: tabs, unread dots, a failed deploy with an action, a mention with its quote, and settings in the footer. Put it in a dropdown under a bell button.",
+  "uses": ["card", "tabs", "avatar", "status", "icon", "button"],
+  "tags": ["notification", "list", "popover", "inbox"]
+}
