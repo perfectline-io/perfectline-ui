@@ -1,0 +1,66 @@
+<div class="form-page contain-narrow">
+  <div class="form-head">
+    <div class="form-intro">
+      <p class="eyebrow-mono">northwind-web / Settings</p>
+      <h2 class="heading">Environment variables</h2>
+      <p class="muted">Encrypted at rest and read only by builds and functions. Changes apply to the next deploy.</p>
+    </div>
+    <button class="btn" type="button">{{icon:plus}}Add variable</button>
+  </div>
+
+  <ul class="form-vars" aria-label="Environment variables">
+    <li class="form-var">
+      <span class="form-var-key mono">DATABASE_URL</span>
+      <span class="form-var-value"><span class="sr-only">Hidden value</span><span class="mono subtle" aria-hidden="true">••••••••••••••••</span><button class="btn btn-ghost btn-square btn-xs" type="button" aria-label="Show DATABASE_URL">{{icon:eye}}</button></span>
+      <span class="form-var-envs"><span class="badge">Production</span><span class="badge">Preview</span></span>
+      <span class="form-var-date muted text-ui">Dec 2</span>
+      <button class="btn btn-ghost btn-square btn-sm" type="button" aria-label="More actions for DATABASE_URL">{{icon:ellipsis}}</button>
+    </li>
+    <li class="form-var">
+      <span class="form-var-key mono">SESSION_SECRET</span>
+      <span class="form-var-value"><span class="sr-only">Hidden value</span><span class="mono subtle" aria-hidden="true">••••••••••••••••</span><button class="btn btn-ghost btn-square btn-xs" type="button" aria-label="Show SESSION_SECRET">{{icon:eye}}</button></span>
+      <span class="form-var-envs"><span class="badge">Production</span></span>
+      <span class="form-var-date muted text-ui">Nov 28</span>
+      <button class="btn btn-ghost btn-square btn-sm" type="button" aria-label="More actions for SESSION_SECRET">{{icon:ellipsis}}</button>
+    </li>
+    <li class="form-var form-var-editing">
+      <form class="form-var-edit" aria-label="Edit PUBLIC_API_BASE">
+        <div class="form-grid">
+          <div class="field">
+            <label class="label" for="ev-key">Key</label>
+            <input class="input mono" id="ev-key" value="PUBLIC_API_BASE" autocomplete="off">
+          </div>
+          <div class="field">
+            <label class="label" for="ev-value">Value</label>
+            <input class="input mono" id="ev-value" value="https://api.northwind.dev/v2" autocomplete="off" aria-describedby="ev-value-hint">
+            <p class="hint" id="ev-value-hint">Starts with PUBLIC_, so it is also sent to the browser.</p>
+          </div>
+          <fieldset class="fieldset field-full form-var-envs-edit">
+            <legend class="label">Environments</legend>
+            <label class="field-row"><input class="checkbox" type="checkbox" checked><span class="label">Production</span></label>
+            <label class="field-row"><input class="checkbox" type="checkbox" checked><span class="label">Preview</span></label>
+            <label class="field-row"><input class="checkbox" type="checkbox"><span class="label">Development</span></label>
+          </fieldset>
+        </div>
+        <div class="form-var-actions">
+          <button class="btn btn-ghost" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save variable</button>
+        </div>
+      </form>
+    </li>
+    <li class="form-var">
+      <span class="form-var-key mono">PAYMENTS_SECRET_KEY</span>
+      <span class="form-var-value"><span class="sr-only">Hidden value</span><span class="mono subtle" aria-hidden="true">••••••••••••••••</span><button class="btn btn-ghost btn-square btn-xs" type="button" aria-label="Show PAYMENTS_SECRET_KEY">{{icon:eye}}</button></span>
+      <span class="form-var-envs"><span class="badge">Production</span></span>
+      <span class="form-var-date muted text-ui">Nov 14</span>
+      <button class="btn btn-ghost btn-square btn-sm" type="button" aria-label="More actions for PAYMENTS_SECRET_KEY">{{icon:ellipsis}}</button>
+    </li>
+    <li class="form-var">
+      <span class="form-var-key mono">LOG_LEVEL</span>
+      <span class="form-var-value"><span class="mono">info</span></span>
+      <span class="form-var-envs"><span class="badge">Production</span><span class="badge">Preview</span><span class="badge">Development</span></span>
+      <span class="form-var-date muted text-ui">Oct 30</span>
+      <button class="btn btn-ghost btn-square btn-sm" type="button" aria-label="More actions for LOG_LEVEL">{{icon:ellipsis}}</button>
+    </li>
+  </ul>
+</div>

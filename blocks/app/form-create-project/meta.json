@@ -1,0 +1,9 @@
+{
+  "id": "form-create-project",
+  "group": "app",
+  "family": "form",
+  "title": "Create project form",
+  "description": "A card form to import a repository as a new project: repository, name, team, build settings and region, with an invalid name shown. For the first step of a create flow.",
+  "uses": ["card", "field", "input", "button"],
+  "tags": ["form", "card", "two-column", "validation"]
+}

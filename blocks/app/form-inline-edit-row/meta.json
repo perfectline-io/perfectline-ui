@@ -1,0 +1,9 @@
+{
+  "id": "form-inline-edit-row",
+  "group": "app",
+  "family": "form",
+  "title": "Inline edit row",
+  "description": "A list of environment variables with hidden values, where one row opens in place into a small form with key, value, environments and save. For editing one record without leaving the list.",
+  "uses": ["field", "input", "checkbox", "badge", "button"],
+  "tags": ["form", "list", "inline-edit", "dense"]
+}

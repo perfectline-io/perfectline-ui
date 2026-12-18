@@ -1,0 +1,9 @@
+{
+  "id": "form-sections",
+  "group": "app",
+  "family": "form",
+  "title": "Form in sections",
+  "description": "A long settings form split into fieldsets by hairlines, each with its title and a line of why on the left from 48rem; text fields, radios and checkboxes, and one save bar at the end.",
+  "uses": ["field", "input", "radio", "checkbox", "button"],
+  "tags": ["form", "settings", "fieldset", "two-column"]
+}

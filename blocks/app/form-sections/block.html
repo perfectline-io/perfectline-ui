@@ -1,0 +1,81 @@
+<div class="form-page contain-narrow">
+  <div class="form-intro">
+    <p class="eyebrow-mono">northwind-web / Settings</p>
+    <h2 class="heading">Build and deploy</h2>
+    <p class="muted">These settings apply to the next deploy. Deploys already running finish with the old ones.</p>
+  </div>
+
+  <form class="form-sections" aria-label="Build and deploy settings">
+    <fieldset class="form-section" aria-describedby="fs-general-desc">
+      <legend class="subheading">General</legend>
+      <p class="muted" id="fs-general-desc">How the project shows up in the dashboard and which branch is production.</p>
+      <div class="form-grid">
+        <div class="field">
+          <label class="label" for="fs-name">Project name</label>
+          <input class="input" id="fs-name" value="northwind-web">
+        </div>
+        <div class="field">
+          <label class="label" for="fs-branch">Production branch</label>
+          <label class="input">{{icon:git-branch}}<input class="mono" id="fs-branch" value="main"></label>
+        </div>
+        <div class="field field-full">
+          <label class="label" for="fs-desc">Description <span class="muted">(optional)</span></label>
+          <textarea class="textarea" id="fs-desc" rows="2">Storefront and checkout for northwind.dev.</textarea>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="form-section" aria-describedby="fs-build-desc">
+      <legend class="subheading">Build</legend>
+      <p class="muted" id="fs-build-desc">Commands run from the root directory, in a clean container with the build cache restored.</p>
+      <div class="form-grid">
+        <div class="field">
+          <label class="label" for="fs-install">Install command</label>
+          <input class="input mono" id="fs-install" value="bun install --frozen-lockfile">
+        </div>
+        <div class="field">
+          <label class="label" for="fs-build">Build command</label>
+          <input class="input mono" id="fs-build" value="bun run build">
+        </div>
+        <div class="field">
+          <label class="label" for="fs-out">Output directory</label>
+          <input class="input mono" id="fs-out" value="dist">
+        </div>
+        <div class="field">
+          <label class="label" for="fs-runtime">Runtime</label>
+          <select class="select" id="fs-runtime">
+            <option>Node.js 22</option>
+            <option selected>Node.js 24</option>
+            <option>Bun 1.3</option>
+          </select>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="form-section" aria-describedby="fs-preview-desc">
+      <legend class="subheading">Preview deploys</legend>
+      <p class="muted" id="fs-preview-desc">Every preview gets its own link. Production is never touched.</p>
+      <div class="fieldset">
+        <label class="field-row"><input class="radio" type="radio" name="fs-preview" checked><span><span class="label">Every branch</span><span class="hint">Each push to any branch builds a preview.</span></span></label>
+        <label class="field-row"><input class="radio" type="radio" name="fs-preview"><span><span class="label">Branches with an open pull request</span><span class="hint">Fewer builds; drafts are skipped too.</span></span></label>
+        <label class="field-row"><input class="radio" type="radio" name="fs-preview"><span><span class="label">Off</span><span class="hint">Only the production branch deploys.</span></span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="form-section" aria-describedby="fs-notify-desc">
+      <legend class="subheading">Notifications</legend>
+      <p class="muted" id="fs-notify-desc">Sent to everyone with the Admin role on this project.</p>
+      <div class="fieldset">
+        <label class="field-row"><input class="checkbox" type="checkbox" checked><span><span class="label">Failed deploys</span><span class="hint">With the last 40 lines of the build log.</span></span></label>
+        <label class="field-row"><input class="checkbox" type="checkbox"><span><span class="label">Successful production deploys</span><span class="hint">One email per deploy to main.</span></span></label>
+        <label class="field-row"><input class="checkbox" type="checkbox" checked><span><span class="label">Comment preview links on pull requests</span><span class="hint">Posted by the Copperline bot, updated on each push.</span></span></label>
+      </div>
+    </fieldset>
+
+    <div class="form-actions">
+      <p class="muted text-ui">Last saved Dec 17 at 16:40 by Jonas Lindqvist</p>
+      <button class="btn btn-ghost" type="reset">Discard</button>
+      <button class="btn btn-primary" type="submit">Save changes</button>
+    </div>
+  </form>
+</div>

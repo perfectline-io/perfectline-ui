@@ -1,0 +1,70 @@
+<div class="form-page contain-prose">
+  <div class="form-intro">
+    <p class="eyebrow-mono">Northwind / New project</p>
+    <h2 class="heading">Create a project</h2>
+    <p class="muted">Import a repository and we build it on every push. Branches get their own preview link. You can change all of this later in the project's settings.</p>
+  </div>
+
+  <form class="card" aria-label="New project">
+    <div class="card-body">
+      <div class="form-grid">
+        <div class="field field-full">
+          <label class="label" for="cp-repo">Git repository</label>
+          <label class="input">{{icon:folder-git-2}}<input id="cp-repo" type="url" value="https://git.northwind.dev/web/storefront" aria-describedby="cp-repo-hint"></label>
+          <p class="hint" id="cp-repo-hint">We ask for read access the first time. Pushes to the production branch go live; other branches deploy as previews.</p>
+        </div>
+
+        <div class="field">
+          <label class="label" for="cp-name">Project name</label>
+          <input class="input" id="cp-name" value="storefront" aria-invalid="true" aria-describedby="cp-name-err">
+          <p class="field-error" id="cp-name-err">{{icon:circle-alert}}Northwind already has a project called storefront. Try storefront-web.</p>
+        </div>
+        <div class="field">
+          <label class="label" for="cp-team">Team</label>
+          <select class="select" id="cp-team">
+            <option selected>Northwind</option>
+            <option>Maya Okafor (personal)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="label" for="cp-preset">Framework preset</label>
+          <select class="select" id="cp-preset">
+            <option selected>Detect from repository</option>
+            <option>Static files</option>
+            <option>Node.js server</option>
+            <option>Container image</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="label" for="cp-root">Root directory</label>
+          <label class="input"><span class="muted">./</span><input id="cp-root" value="apps/web"></label>
+        </div>
+
+        <div class="field">
+          <label class="label" for="cp-build">Build command</label>
+          <input class="input mono" id="cp-build" value="bun run build">
+        </div>
+        <div class="field">
+          <label class="label" for="cp-out">Output directory</label>
+          <input class="input mono" id="cp-out" value="dist">
+        </div>
+
+        <div class="field field-full">
+          <label class="label" for="cp-region">Region</label>
+          <select class="select" id="cp-region" aria-describedby="cp-region-hint">
+            <option selected>Frankfurt (eu-central-1)</option>
+            <option>Virginia (us-east-1)</option>
+            <option>Oregon (us-west-2)</option>
+            <option>Singapore (ap-southeast-1)</option>
+          </select>
+          <p class="hint" id="cp-region-hint">Where functions run. Static files are served from every region.</p>
+        </div>
+      </div>
+    </div>
+    <div class="card-footer">
+      <a class="btn btn-ghost" href="/northwind/projects">Cancel</a>
+      <button class="btn btn-primary" type="submit">Create project</button>
+    </div>
+  </form>
+</div>
