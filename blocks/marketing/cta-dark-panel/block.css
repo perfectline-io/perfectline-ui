@@ -1,0 +1,21 @@
+@layer components {
+  .cta-panel {
+    padding: clamp(4rem, 3rem + 4vw, 6.5rem) var(--gutter);
+    border: var(--border) solid var(--color-border);
+    border-radius: var(--radius-panel);
+    @media (width >= 40rem) {
+      box-shadow: var(--shadow-xl);
+    }
+    /* Edge to edge on phones, like a band. */
+    @media (width < 40rem) {
+      margin-inline: calc(var(--gutter) * -1);
+      border-inline: 0;
+      border-radius: 0;
+    }
+  }
+  .cta-panel-actions {
+    justify-content: center;
+    --cluster-gap: 1rem 1.5rem;
+    margin-block-start: 2.5rem;
+  }
+}

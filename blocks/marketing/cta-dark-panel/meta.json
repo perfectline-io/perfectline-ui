@@ -1,0 +1,9 @@
+{
+  "id": "cta-dark-panel",
+  "group": "marketing",
+  "family": "cta",
+  "title": "Centred CTA on a dark panel",
+  "description": "A dark panel with a faint grid and one accent glow from below, holding a centred heading, a short lead, a button and an arrow link. The closing section of a landing page in a light theme.",
+  "uses": ["button", "decor"],
+  "tags": ["cta", "dark-panel", "centered", "glow"]
+}

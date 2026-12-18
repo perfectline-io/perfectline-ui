@@ -1,0 +1,10 @@
+@layer components {
+  .cta-terminal {
+    > * {
+      min-width: 0;
+    }
+  }
+  .cta-terminal-actions {
+    margin-block-start: 1rem;
+  }
+}

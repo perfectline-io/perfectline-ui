@@ -1,0 +1,30 @@
+@layer components {
+  .cta-row {
+    /* The dots gather behind the buttons and fade out before the text. */
+    --bg-mask: linear-gradient(to left, var(--color-base-content), transparent 70%);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+    padding: 2rem 1.5rem;
+    border: var(--border) solid var(--color-border);
+    @media (width >= 40rem) {
+      padding: 2.5rem;
+    }
+  }
+  .cta-row-text {
+    display: grid;
+    gap: 0.375rem;
+    max-width: 36rem;
+    @media (width >= 40rem) {
+      .heading {
+        font-size: var(--text-2xl);
+        line-height: var(--text-2xl--line-height);
+      }
+    }
+  }
+  .cta-row-actions {
+    --cluster-gap: 0.75rem;
+  }
+}

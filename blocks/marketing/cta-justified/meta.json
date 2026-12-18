@@ -1,0 +1,9 @@
+{
+  "id": "cta-justified",
+  "group": "marketing",
+  "family": "cta",
+  "title": "Justified CTA in a ruled box",
+  "description": "A short heading and one sentence on the left, two buttons on the right, in a hairline box with a dot pattern and corner marks. A compact closing line between other sections.",
+  "uses": ["button", "decor"],
+  "tags": ["cta", "compact", "justified", "corner-marks"]
+}

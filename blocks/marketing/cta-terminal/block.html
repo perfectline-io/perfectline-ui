@@ -1,0 +1,27 @@
+<section class="section">
+  <div class="contain split cta-terminal">
+    <div class="stack" style="--stack-gap: 1.25rem">
+      <p class="eyebrow-mono">Get started</p>
+      <h2 class="title">Deploy from your terminal in one command</h2>
+      <p class="lead">Install the CLI, sign in once, and deploy from any folder. It reads your framework, builds in the region nearest your users and prints the link.</p>
+      <div class="cluster cta-terminal-actions">
+        <a class="btn btn-primary" href="/signup">Create an account</a>
+        <a class="link-arrow" href="/docs/cli">Read the CLI guide</a>
+      </div>
+    </div>
+    <figure class="code-block" data-theme="dark">
+      <figcaption class="code-header">
+        <span class="code-title">{{icon:square-terminal}}~/projects/shop</span>
+        <button class="code-copy" type="button" data-copy aria-label="Copy commands">{{icon:copy}}{{icon:check}}</button>
+      </figcaption>
+      <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: the code scrolls sideways, so it must take keyboard focus -->
+      <pre tabindex="0"><code><span class="line line-prompt">npm install --global @larkspur/cli</span>
+<span class="line line-prompt">larkspur login</span>
+<span class="line line-prompt">larkspur deploy</span>
+<span class="line"><span class="tok-comment">  Detected Astro 5 · building in fra1</span></span>
+<span class="line"><span class="tok-comment">  Installed 412 packages        6.1s</span></span>
+<span class="line"><span class="tok-comment">  Built 38 pages                8.4s</span></span>
+<span class="line line-hl"><span class="tok-string">✓</span> Live at <span class="tok-function">https://shop-main.preview.example</span></span></code></pre>
+    </figure>
+  </div>
+</section>

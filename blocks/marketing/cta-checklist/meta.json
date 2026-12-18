@@ -1,0 +1,9 @@
+{
+  "id": "cta-checklist",
+  "group": "marketing",
+  "family": "cta",
+  "title": "Trial CTA with a checklist",
+  "description": "A wide card on a tinted band: heading, one paragraph and two buttons, beside a ruled-off list of what the trial includes. For pushing a free trial with specifics.",
+  "uses": ["card", "button"],
+  "tags": ["cta", "band", "trial", "checklist"]
+}

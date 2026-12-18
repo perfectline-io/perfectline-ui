@@ -1,0 +1,9 @@
+{
+  "id": "cta-terminal",
+  "group": "marketing",
+  "family": "cta",
+  "title": "CTA beside a terminal",
+  "description": "Heading, lead and actions on the left, a dark terminal with the install, login and deploy commands on the right. For developer tools with a CLI.",
+  "uses": ["button", "code"],
+  "tags": ["cta", "dev-tool", "two-column", "code"]
+}
