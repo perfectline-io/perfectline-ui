@@ -1,0 +1,26 @@
+/* requires: button, input */
+/* A quantity stepper: <div class="join qty"> holding a minus button, a number field and a plus button. The field
+   is narrow, centred and without the browser's spin arrows; it keeps the keyboard (type a number, or the arrow
+   keys). The buttons need a few lines of your own script to step the value. */
+@layer components {
+  .qty {
+    > .btn {
+      flex: none;
+    }
+    > .input {
+      inline-size: 3rem;
+      padding-inline: 0;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      appearance: textfield;
+      &::-webkit-inner-spin-button,
+      &::-webkit-outer-spin-button {
+        appearance: none;
+        margin: 0;
+      }
+    }
+  }
+  .qty-sm > .input {
+    inline-size: 2.5rem;
+  }
+}

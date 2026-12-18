@@ -4,6 +4,6 @@
   "family": "checkout",
   "title": "Checkout with order summary",
   "description": "One-page checkout: contact, shipping address, delivery method cards and card payment with autocomplete on every field, then a pay button with the total. The order summary (thumbnails with counts, a discount code, totals that add up) is a sticky column on wide screens and a folded bar above the form on phones.",
-  "uses": ["field", "input", "checkbox", "radio", "button", "badge", "frame"],
+  "uses": ["field", "input", "checkbox", "radio", "button", "badge", "frame", "choice", "totals", "fold"],
   "tags": ["checkout", "form", "summary", "payment", "collapsible"]
 }

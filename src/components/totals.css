@@ -1,0 +1,47 @@
+/* The money summary of a cart, checkout or order: label and amount on each row, hairlines between, the last row
+   (.totals-total) larger and in full ink. Markup: <dl class="totals"> with a <div> per row holding <dt> and <dd>. */
+@layer components {
+  .totals {
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    > div {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 0.625rem;
+      border-block-start: var(--border) solid var(--color-border-soft);
+    }
+    dt {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--color-muted);
+    }
+    dd {
+      font-weight: var(--font-weight-medium);
+      font-variant-numeric: tabular-nums;
+      text-align: end;
+    }
+  }
+  .totals > .totals-total {
+    padding-block-start: 1rem;
+    border-block-start-color: var(--color-border);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    dt {
+      color: var(--color-base-content);
+      font-weight: var(--font-weight-medium);
+    }
+    dd {
+      font-weight: var(--font-weight-semibold);
+    }
+  }
+  /* A currency code before the total: small and quiet. */
+  .totals-currency {
+    margin-inline-end: 0.25rem;
+    color: var(--color-subtle);
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-normal);
+  }
+}

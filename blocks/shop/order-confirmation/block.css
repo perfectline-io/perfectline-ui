@@ -73,28 +73,4 @@
     font-weight: var(--font-weight-medium);
     font-variant-numeric: tabular-nums;
   }
-  .order-totals {
-    font-size: var(--text-sm);
-    > div {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      padding-block: 0.625rem;
-      border-block-start: var(--border) solid var(--color-border);
-    }
-    dt {
-      color: var(--color-muted);
-    }
-    dd {
-      font-weight: var(--font-weight-medium);
-      font-variant-numeric: tabular-nums;
-    }
-  }
-  .order-totals > .order-total {
-    font-size: var(--text-base);
-    dt {
-      color: var(--color-base-content);
-      font-weight: var(--font-weight-medium);
-    }
-  }
 }

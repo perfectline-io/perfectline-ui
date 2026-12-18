@@ -8,22 +8,6 @@
       align-items: start;
     }
   }
-  .category-filters {
-    > summary {
-      list-style: none;
-      &::-webkit-details-marker {
-        display: none;
-      }
-    }
-    @media (width >= 64rem) {
-      > summary {
-        display: none;
-      }
-      &::details-content {
-        content-visibility: visible;
-      }
-    }
-  }
   .category-filter-form {
     display: grid;
     gap: 1.5rem;

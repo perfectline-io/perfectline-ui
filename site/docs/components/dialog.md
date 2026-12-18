@@ -80,6 +80,25 @@ The page behind an open dialog doesn't scroll. Focus moves into the dialog (to t
 | `<button commandfor="ID" command="close">` | Close it; `command="request-close"` lets a `cancel` handler stop it |
 | `closedby="any"` on the dialog | A click on the backdrop or Escape closes it |
 
+## Drawn in place
+
+To show a dialog open inside a page section, for a preview, a screenshot or docs, use a `<div class="modal">` with `role="dialog"` in a `modal-stage`: the scrim over the page colour, the panel centred on it, a bottom sheet on phones. A `<div class="drawer">` in a stage sits along its end.
+
+```html preview
+<div class="modal-stage">
+  <div class="modal modal-sm" role="dialog" aria-labelledby="stage-title">
+    <div class="modal-header">
+      <h2 class="modal-title" id="stage-title">Leave without saving?</h2>
+      <p>Your changes to this page will be lost.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" type="button">Keep editing</button>
+      <button class="btn btn-primary" type="button">Leave</button>
+    </div>
+  </div>
+</div>
+```
+
 ## Classes
 
 | Class | What it does |
@@ -90,3 +109,4 @@ The page behind an open dialog doesn't scroll. Focus moves into the dialog (to t
 | `modal-body` | The content; scrolls when the dialog is taller than the screen |
 | `modal-footer` | Actions at the end, on a faint band; stacked full width on phones |
 | `modal-close` | Puts a small ghost button in the top corner |
+| `modal-stage` | The page under an open dialog, drawn in place: scrim over the page colour, a `<div class="modal">` centred on it or a `<div class="drawer">` along its end |

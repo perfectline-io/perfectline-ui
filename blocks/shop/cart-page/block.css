@@ -74,15 +74,6 @@
       align-items: start;
     }
   }
-  .cart-qty > .input {
-    inline-size: 2.5rem;
-    padding-inline: 0;
-    text-align: center;
-    appearance: textfield;
-    &::-webkit-inner-spin-button {
-      appearance: none;
-    }
-  }
   .cart-page-total {
     min-inline-size: 5rem;
     margin-inline-start: auto;
@@ -107,31 +98,6 @@
     }
   }
   /* Totals: muted labels, ink values, hairlines between; only the total grows. */
-  .cart-totals {
-    font-size: var(--text-sm);
-    > div {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      padding-block: 0.75rem;
-      border-block-end: var(--border) solid var(--color-border);
-    }
-    dt {
-      color: var(--color-muted);
-    }
-    dd {
-      font-weight: var(--font-weight-medium);
-      font-variant-numeric: tabular-nums;
-    }
-  }
-  .cart-totals > .cart-totals-total {
-    font-size: var(--text-base);
-    border-block-end: 0;
-    dt {
-      color: var(--color-base-content);
-      font-weight: var(--font-weight-medium);
-    }
-  }
   .cart-page-notes {
     display: grid;
     gap: 0.5rem;

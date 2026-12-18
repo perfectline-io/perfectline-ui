@@ -47,6 +47,31 @@ Filter chips are buttons with `aria-pressed`. A chip with a remove button holds 
 </div>
 ```
 
+## HTTP methods and versions
+
+`badge-mono` sets the label in mono. For HTTP methods, use the hues most API docs use: GET success, POST info, PUT and PATCH warning, DELETE error.
+
+```html preview
+<div class="cluster">
+  <span class="badge badge-success badge-mono">GET</span>
+  <span class="badge badge-info badge-mono">POST</span>
+  <span class="badge badge-warning badge-mono">PATCH</span>
+  <span class="badge badge-error badge-mono">DELETE</span>
+  <span class="badge badge-outline badge-mono">v2.8.0</span>
+</div>
+```
+
+## On a picture
+
+`badge-overlay` gives the badge a solid backing and a small shadow so it reads on any image, and places it in the top start corner of the nearest positioned box. A `.ph` placeholder is positioned; for an `<img>`, wrap it in a box with `position: relative`.
+
+```html preview
+<div class="auto-grid">
+  <div class="ph" style="--ratio: 4 / 3"><span class="badge badge-accent badge-overlay">Sale</span></div>
+  <div class="ph" style="--ratio: 4 / 3"><span class="badge badge-overlay">Sold out</span></div>
+</div>
+```
+
 ## Classes
 
 | Class | What it does |
@@ -56,4 +81,6 @@ Filter chips are buttons with `aria-pressed`. A chip with a remove button holds 
 | `badge-outline` | Transparent with a hairline border |
 | `badge-dot` | A small dot before the label |
 | `badge-lg` | 28px tall, for headers |
+| `badge-mono` | The label in mono, a little smaller: methods, versions, codes |
+| `badge-overlay` | For a badge over a picture: a solid backing, a small shadow, placed in the top start corner of the nearest positioned box |
 | `chip` | A filter pill; `aria-pressed="true"` fills it, a `<button>` inside removes it |

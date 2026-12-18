@@ -4,6 +4,6 @@
   "family": "cart",
   "title": "Cart drawer",
   "description": "The cart as a side drawer, shown open over a scrim: progress toward free shipping, line items with picture, variant, line price, a quantity stepper and remove, then subtotal, a note and checkout. Open it from the header's cart button.",
-  "uses": ["drawer", "dialog", "progress", "button", "input", "frame"],
+  "uses": ["drawer", "dialog", "progress", "button", "input", "frame", "qty"],
   "tags": ["cart", "drawer", "quantity", "free-shipping", "overlay"]
 }

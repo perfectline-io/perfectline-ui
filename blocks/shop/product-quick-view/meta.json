@@ -4,6 +4,6 @@
   "family": "product",
   "title": "Product quick view",
   "description": "A product in a large dialog, shown open over a scrim: picture, name, price, rating, colour swatches, size boxes with a sold-out size, a low-stock note, add to cart and a link to the full page. A bottom sheet on phones. Open it from a product card.",
-  "uses": ["dialog", "rating", "swatch", "button", "frame"],
+  "uses": ["dialog", "rating", "swatch", "button", "frame", "qty", "choice"],
   "tags": ["dialog", "quick-view", "options", "mobile-sheet"]
 }

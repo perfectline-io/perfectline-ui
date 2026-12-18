@@ -1,10 +1,4 @@
 @layer components {
-  /* Drawn in place over a scrim; in a page, make the panel a <dialog class="drawer"> opened from the cart button. */
-  .cart-stage {
-    display: flex;
-    min-block-size: 46rem;
-    background: linear-gradient(var(--color-scrim) 0 0) var(--color-base-200);
-  }
   .cart-ship {
     display: grid;
     gap: 0.5rem;
@@ -46,15 +40,6 @@
     align-items: center;
     justify-content: space-between;
     margin-block-start: 0.625rem;
-  }
-  .cart-qty > .input {
-    inline-size: 2.5rem;
-    padding-inline: 0;
-    text-align: center;
-    appearance: textfield;
-    &::-webkit-inner-spin-button {
-      appearance: none;
-    }
   }
   .cart-drawer-foot {
     display: grid;

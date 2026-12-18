@@ -88,10 +88,6 @@
   .course-progress-count {
     text-align: end;
   }
-  .course-progress-next > .ph {
-    border: 0;
-    border-block-end: var(--border) solid var(--color-border-soft);
-  }
   .course-progress-time {
     display: inline-flex;
     align-items: center;

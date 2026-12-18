@@ -2,8 +2,8 @@
   <div class="contain">
     <h1 class="checkout-title">Checkout</h1>
     <div class="checkout-layout">
-      <details class="checkout-summary">
-        <summary class="checkout-toggle">{{icon:shopping-bag}}<span>Order summary</span><span class="checkout-toggle-total">$148.09</span>{{icon:chevron-down}}</summary>
+      <details class="fold checkout-summary">
+        <summary class="fold-bar">{{icon:shopping-bag}}<span>Order summary</span><span class="fold-bar-end">$148.09</span>{{icon:chevron-down}}</summary>
         <div class="checkout-panel">
           <h2 class="subheading checkout-panel-title">Order summary</h2>
           <ul class="checkout-items">
@@ -27,12 +27,12 @@
             <input class="input" type="text" name="code" placeholder="Discount or gift card code" aria-label="Discount or gift card code">
             <button class="btn" type="submit">Apply</button>
           </form>
-          <dl class="checkout-totals">
+          <dl class="totals">
             <div><dt>Subtotal</dt><dd>$152.00</dd></div>
             <div><dt>Discount <span class="chip">WELCOME10<button type="button" aria-label="Remove code WELCOME10">{{icon:x}}</button></span></dt><dd>−$15.20</dd></div>
             <div><dt>Shipping</dt><dd>Free</dd></div>
             <div><dt>Tax</dt><dd>$11.29</dd></div>
-            <div class="checkout-total"><dt>Total</dt><dd><span class="checkout-currency">USD</span> $148.09</dd></div>
+            <div class="totals-total"><dt>Total</dt><dd><span class="totals-currency">USD</span> $148.09</dd></div>
           </dl>
         </div>
       </details>
@@ -69,9 +69,9 @@
 
         <fieldset class="fieldset checkout-step">
           <legend class="legend">Delivery</legend>
-          <div class="checkout-options">
-            <label class="checkout-option"><input class="radio" type="radio" name="delivery" value="standard" checked><span><span class="label">Standard</span><span class="hint">4–6 business days</span></span><span class="checkout-option-price">Free</span></label>
-            <label class="checkout-option"><input class="radio" type="radio" name="delivery" value="express"><span><span class="label">Express</span><span class="hint">1–2 business days</span></span><span class="checkout-option-price">$18.00</span></label>
+          <div class="choices">
+            <label class="choice"><input class="radio" type="radio" name="delivery" value="standard" checked><span class="choice-body"><span>Standard</span><span>4–6 business days</span></span><span class="choice-aside">Free</span></label>
+            <label class="choice"><input class="radio" type="radio" name="delivery" value="express"><span class="choice-body"><span>Express</span><span>1–2 business days</span></span><span class="choice-aside">$18.00</span></label>
           </div>
         </fieldset>
 

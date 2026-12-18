@@ -73,6 +73,7 @@
 
   /* Placeholder for an image: hatch lines, an optional label, any aspect ratio via --ratio. */
   .ph {
+    position: relative;
     display: grid;
     place-items: center;
     aspect-ratio: var(--ratio, 16 / 9);
@@ -92,8 +93,20 @@
   .ph-plain {
     background-image: none;
   }
+  /* In a window, or as a card's picture, the placeholder takes its container's edges instead of a box of its own. */
   .window > .ph {
     border: 0;
     border-radius: 0;
+  }
+  .card > .ph {
+    border-width: 0 0 var(--border);
+    border-radius: 0;
+    &:first-child {
+      border-start-start-radius: calc(var(--radius-panel) - var(--border));
+      border-start-end-radius: calc(var(--radius-panel) - var(--border));
+    }
+    &:last-child {
+      border-block-end-width: 0;
+    }
   }
 }

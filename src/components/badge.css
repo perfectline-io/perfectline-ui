@@ -78,6 +78,24 @@
     padding-inline: 0.625rem;
     font-size: var(--text-ui);
   }
+  /* Laid over a picture: a solid backing under the tint and a small shadow, so it reads on any image. It sits in the
+     top start corner of the nearest positioned box (a .ph is one). */
+  .badge-overlay {
+    position: absolute;
+    inset-block-start: 0.625rem;
+    inset-inline-start: 0.625rem;
+    z-index: 1;
+    background: linear-gradient(var(--badge-bg) 0 0) var(--color-surface);
+    box-shadow: var(--shadow-sm);
+    font-family: var(--font-sans);
+  }
+  /* Mono: HTTP methods, versions, status codes. For methods use the hues the way most API docs do:
+     GET success, POST info, PUT and PATCH warning, DELETE error. */
+  .badge-mono {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.02em;
+  }
 
   .chip {
     display: inline-flex;
