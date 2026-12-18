@@ -46,6 +46,9 @@ function requiresOf(srcFile: string): string[] {
     : [];
 }
 
+/** True when markup holds an inline icon: an element whose class list has "icon". */
+export const usesIcons = (html: string) => /\bclass="(?:[^"]*\s)?icon(?:\s[^"]*)?"/.test(html);
+
 export function buildRegistry(distDir: string): void {
   const root = join(distDir, "..");
   const items: Item[] = [];
@@ -129,6 +132,8 @@ export function buildRegistry(distDir: string): void {
           uses: string[];
         };
         const files = [file(`blocks/${group}/${id}/block.html`, `perfectline/blocks/${id}.html`)];
+        // Inlined Lucide icons need icon.css; the block's meta doesn't have to say so.
+        const icons = usesIcons(files[0]!.content) ? ["icon"] : [];
         if (existsSync(join(idir, "block.css"))) {
           files.push(file(`blocks/${group}/${id}/block.css`, `styles/perfectline/blocks/${id}.css`));
         }
@@ -138,7 +143,7 @@ export function buildRegistry(distDir: string): void {
           type: "registry:block",
           title: meta.title,
           description: meta.description,
-          registryDependencies: [...new Set(["base", ...meta.uses])],
+          registryDependencies: [...new Set(["base", ...meta.uses, ...icons])],
           files,
           meta: { group },
         });

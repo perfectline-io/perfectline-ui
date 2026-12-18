@@ -2,6 +2,7 @@ import { beforeAll, describe, expect, test } from "bun:test";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { build } from "../../scripts/build.ts";
+import { usesIcons } from "../../scripts/registry.ts";
 
 const DIST = join(import.meta.dir, "../../dist");
 const REG = join(DIST, "registry");
@@ -74,6 +75,21 @@ describe("registry", () => {
     for (const item of index.items) {
       expect(item).toEqual(byName.get(item.name));
       for (const file of item.files) expect(file).not.toHaveProperty("content");
+    }
+  });
+
+  test("a block that inlines an icon depends on icon", () => {
+    expect(usesIcons('<svg class="icon" viewBox="0 0 24 24"></svg>')).toBe(true);
+    expect(usesIcons('<svg class="icon icon-sm"></svg><span class="x icon"></span>')).toBe(true);
+    expect(usesIcons('<span class="icon-tile"></span><span class="lexicon"></span>')).toBe(false);
+    const blocks = readdirSync(REG)
+      .filter((f) => f.endsWith(".json") && f !== "index.json")
+      .map((f) => parse(join(REG, f)))
+      .filter((item) => item.type === "registry:block");
+    expect(blocks.length).toBeGreaterThan(0);
+    for (const item of blocks) {
+      const html = item.files.find((f: { path: string }) => f.path.endsWith(".html")).content;
+      if (usesIcons(html)) expect(item.registryDependencies).toContain("icon");
     }
   });
 });
