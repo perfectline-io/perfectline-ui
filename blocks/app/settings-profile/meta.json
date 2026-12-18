@@ -1,0 +1,9 @@
+{
+  "id": "settings-profile",
+  "group": "app",
+  "family": "settings",
+  "title": "Profile settings",
+  "description": "A settings page with underline tabs and a profile card: photo with upload and remove, name, email, username with a prefix and time zone, saved from the card footer.",
+  "uses": ["tabs", "card", "avatar", "field", "input", "button"],
+  "tags": ["settings", "form", "tabs", "card"]
+}

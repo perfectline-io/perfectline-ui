@@ -1,0 +1,63 @@
+<div class="settings-page contain-prose">
+  <h2 class="heading">Settings</h2>
+  <nav class="tabs" aria-label="Settings">
+    <a class="tab" href="/settings/profile" aria-current="page">Profile</a>
+    <a class="tab" href="/settings/account">Account</a>
+    <a class="tab" href="/settings/notifications">Notifications</a>
+    <a class="tab" href="/settings/billing">Billing</a>
+  </nav>
+
+  <form class="card" aria-labelledby="sp-title">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title" id="sp-title">Profile</h3>
+        <p class="muted text-ui">Your name and photo appear on deployments, comments and invites.</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="settings-avatar">
+        <span class="avatar avatar-xl">MO</span>
+        <div class="settings-avatar-actions">
+          <div class="cluster">
+            <button class="btn btn-sm" type="button">{{icon:upload}}Upload photo</button>
+            <button class="btn btn-ghost btn-sm" type="button">Remove</button>
+          </div>
+          <p class="hint">PNG or JPG, at least 256 × 256 pixels.</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label class="label" for="sp-first">First name</label>
+          <input class="input" id="sp-first" value="Maya" autocomplete="given-name">
+        </div>
+        <div class="field">
+          <label class="label" for="sp-last">Last name</label>
+          <input class="input" id="sp-last" value="Okafor" autocomplete="family-name">
+        </div>
+        <div class="field field-full">
+          <label class="label" for="sp-email">Email</label>
+          <input class="input" id="sp-email" type="email" value="maya@northwind.dev" autocomplete="email" aria-describedby="sp-email-hint">
+          <p class="hint" id="sp-email-hint">Verified. Sign-in links and deploy alerts go here.</p>
+        </div>
+        <div class="field">
+          <label class="label" for="sp-user">Username</label>
+          <label class="input"><span class="muted">copperline.app/</span><input id="sp-user" value="maya" autocomplete="username"></label>
+        </div>
+        <div class="field">
+          <label class="label" for="sp-tz">Time zone</label>
+          <select class="select" id="sp-tz">
+            <option>(UTC+00:00) London</option>
+            <option selected>(UTC+01:00) Berlin</option>
+            <option>(UTC−05:00) New York</option>
+            <option>(UTC+08:00) Singapore</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="card-footer">
+      <button class="btn btn-ghost" type="reset">Cancel</button>
+      <button class="btn btn-primary" type="submit">Save profile</button>
+    </div>
+  </form>
+</div>

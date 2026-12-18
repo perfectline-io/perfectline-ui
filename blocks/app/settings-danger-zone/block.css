@@ -1,0 +1,48 @@
+@layer components {
+  .settings-page {
+    display: grid;
+    gap: 1.5rem;
+    padding-block: 2.5rem;
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+  }
+  .settings-head {
+    display: grid;
+    gap: 0.375rem;
+    max-width: 40rem;
+  }
+  /* One panel ruled in the error hue; each row is a title, a line of what happens, and its button. */
+  .settings-danger {
+    --danger-line: color-mix(in oklch, var(--color-error) 35%, transparent);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: var(--border) solid var(--danger-line);
+    border-radius: var(--radius-panel);
+    background-color: var(--color-surface);
+    > li {
+      display: grid;
+      align-items: center;
+      justify-items: start;
+      gap: 0.75rem 2rem;
+      padding: 1.25rem;
+      @media (width >= 40rem) {
+        grid-template-columns: minmax(0, 1fr) auto;
+        justify-items: stretch;
+      }
+    }
+    > li + li {
+      border-block-start: var(--border) solid var(--color-border-soft);
+    }
+    p {
+      max-width: 36rem;
+      margin: 0.125rem 0 0;
+    }
+  }
+  .settings-danger-title {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    font-weight: var(--font-weight-semibold);
+  }
+}

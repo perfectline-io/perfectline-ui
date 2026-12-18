@@ -1,0 +1,110 @@
+<div class="settings-page contain-narrow">
+  <div class="settings-head">
+    <h2 class="heading">Members</h2>
+    <p class="muted">Everyone in Northwind can see every project. Roles decide who can deploy to production and who sees billing.</p>
+  </div>
+
+  <section class="card" aria-label="Team members">
+    <div class="card-body">
+      <form class="settings-invite" aria-label="Invite people">
+        <div class="field">
+          <label class="label" for="tm-email">Invite by email</label>
+          <input class="input" id="tm-email" type="email" placeholder="name@northwind.dev" autocomplete="off">
+        </div>
+        <div class="field">
+          <label class="label" for="tm-role">Role</label>
+          <select class="select" id="tm-role">
+            <option>Admin</option>
+            <option selected>Member</option>
+            <option>Viewer</option>
+            <option>Billing</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" type="submit">{{icon:send}}Send invite</button>
+      </form>
+    </div>
+
+    <ul class="settings-members">
+      <li class="settings-member">
+        <div class="settings-person">
+          <span class="avatar">MO</span>
+          <div>
+            <p class="settings-name">Maya Okafor <span class="badge">You</span></p>
+            <p class="muted text-ui">maya@northwind.dev</p>
+          </div>
+        </div>
+        <span class="settings-role muted">Owner</span>
+        <button class="btn btn-ghost btn-square btn-sm" type="button" aria-label="More actions for Maya Okafor">{{icon:ellipsis}}</button>
+      </li>
+      <li class="settings-member">
+        <div class="settings-person">
+          <span class="avatar">JL</span>
+          <div>
+            <p class="settings-name">Jonas Lindqvist</p>
+            <p class="muted text-ui">jonas@northwind.dev</p>
+          </div>
+        </div>
+        <select class="select settings-role" aria-label="Role for Jonas Lindqvist">
+          <option selected>Admin</option>
+          <option>Member</option>
+          <option>Viewer</option>
+          <option>Billing</option>
+        </select>
+        <button class="btn btn-ghost btn-square btn-sm" type="button" aria-label="More actions for Jonas Lindqvist">{{icon:ellipsis}}</button>
+      </li>
+      <li class="settings-member">
+        <div class="settings-person">
+          <span class="avatar">PR</span>
+          <div>
+            <p class="settings-name">Priya Raman</p>
+            <p class="muted text-ui">priya@northwind.dev</p>
+          </div>
+        </div>
+        <select class="select settings-role" aria-label="Role for Priya Raman">
+          <option>Admin</option>
+          <option selected>Member</option>
+          <option>Viewer</option>
+          <option>Billing</option>
+        </select>
+        <button class="btn btn-ghost btn-square btn-sm" type="button" aria-label="More actions for Priya Raman">{{icon:ellipsis}}</button>
+      </li>
+      <li class="settings-member">
+        <div class="settings-person">
+          <span class="avatar">TF</span>
+          <div>
+            <p class="settings-name">Tomás Ferreira</p>
+            <p class="muted text-ui">tomas@northwind.dev</p>
+          </div>
+        </div>
+        <select class="select settings-role" aria-label="Role for Tomás Ferreira">
+          <option>Admin</option>
+          <option selected>Member</option>
+          <option>Viewer</option>
+          <option>Billing</option>
+        </select>
+        <button class="btn btn-ghost btn-square btn-sm" type="button" aria-label="More actions for Tomás Ferreira">{{icon:ellipsis}}</button>
+      </li>
+      <li class="settings-member">
+        <div class="settings-person">
+          <span class="avatar">EV</span>
+          <div>
+            <p class="settings-name">elena.varga@northwind.dev <span class="badge badge-warning">Pending</span></p>
+            <p class="muted text-ui">Invited by Jonas on Dec 16, expires Dec 23</p>
+          </div>
+        </div>
+        <select class="select settings-role" aria-label="Role for elena.varga@northwind.dev">
+          <option>Admin</option>
+          <option>Member</option>
+          <option selected>Viewer</option>
+          <option>Billing</option>
+        </select>
+        <button class="btn btn-ghost btn-square btn-sm" type="button" aria-label="More actions for the invite to elena.varga@northwind.dev">{{icon:ellipsis}}</button>
+      </li>
+    </ul>
+
+    <div class="card-footer">
+      <p class="settings-seats muted text-ui">5 of 10 seats used, including 1 pending invite. Pro plan, $20 per seat a month.</p>
+      <a class="btn btn-sm" href="/northwind/settings/billing">Add seats</a>
+    </div>
+  </section>
+</div>

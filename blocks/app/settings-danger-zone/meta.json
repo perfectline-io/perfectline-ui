@@ -1,0 +1,9 @@
+{
+  "id": "settings-danger-zone",
+  "group": "app",
+  "family": "settings",
+  "title": "Danger zone",
+  "description": "A panel ruled in the error hue with three destructive actions (transfer, archive, delete), each with a plain line of what happens. For the end of a project or account settings page.",
+  "uses": ["button"],
+  "tags": ["settings", "destructive", "list"]
+}

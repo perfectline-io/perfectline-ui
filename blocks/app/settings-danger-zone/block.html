@@ -1,0 +1,30 @@
+<div class="settings-page contain-narrow">
+  <div class="settings-head">
+    <h2 class="heading">Danger zone</h2>
+    <p class="muted">These change northwind-web for everyone on the Northwind team. Each one asks you to confirm first.</p>
+  </div>
+
+  <ul class="settings-danger">
+    <li>
+      <div>
+        <h3 class="settings-danger-title">Transfer project</h3>
+        <p class="muted">Move northwind-web to another team you own. Deployments, domains and environment variables go with it, and every URL stays the same.</p>
+      </div>
+      <button class="btn" type="button">{{icon:arrow-right-left}}Transfer</button>
+    </li>
+    <li>
+      <div>
+        <h3 class="settings-danger-title">Archive project</h3>
+        <p class="muted">Stop building new commits and serve a paused page on both domains. You can restore it from the archive for 30 days.</p>
+      </div>
+      <button class="btn" type="button">{{icon:archive}}Archive</button>
+    </li>
+    <li>
+      <div>
+        <h3 class="settings-danger-title">Delete project</h3>
+        <p class="muted">Removes northwind-web with its 214 deployments, 2 domains and 5 environment variables. This can't be undone.</p>
+      </div>
+      <button class="btn btn-error" type="button">{{icon:trash-2}}Delete project</button>
+    </li>
+  </ul>
+</div>

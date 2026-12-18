@@ -1,0 +1,21 @@
+@layer components {
+  .settings-page {
+    display: grid;
+    gap: 1.5rem;
+    padding-block: 2.5rem;
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+  }
+  .settings-avatar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.25rem;
+    margin-block-end: 1.25rem;
+  }
+  .settings-avatar-actions {
+    display: grid;
+    gap: 0.5rem;
+    --cluster-gap: 0.5rem;
+  }
+}
