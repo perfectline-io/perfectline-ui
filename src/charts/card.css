@@ -1,0 +1,75 @@
+/* The frame every chart sits in: a <figure> with a head (title, one line of context, actions), the plot, an
+   optional legend and a <details class="chart-data"> holding the same numbers as a table, the accessible twin
+   of the picture. Shared axis parts (tick labels, gridlines) live here too. */
+@layer components {
+  .chart-card {
+    --chart-bg: var(--color-surface);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 0;
+    padding: 1.25rem;
+    border: var(--border) solid var(--color-border);
+    border-radius: var(--radius-box);
+    background-color: var(--chart-bg);
+    box-shadow: var(--shadow-card);
+    min-width: 0;
+  }
+  .chart-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+  }
+  .chart-title {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    font-weight: var(--font-weight-semibold);
+  }
+  .chart-sub {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+  }
+
+  /* Tick labels beside a plot: <ol class="chart-ticks" style="--ticks: 4"><li>400</li>…<li>0</li></ol>
+     (ticks + 1 labels, top to bottom). They sit on the gridlines the plot draws. */
+  .chart-ticks {
+    display: grid;
+    grid-template-rows: repeat(var(--ticks, 4), 1fr) 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--color-subtle);
+    font-size: var(--text-xs);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+    > li {
+      translate: 0 -50%;
+    }
+  }
+  .chart-grid {
+    background:
+      linear-gradient(to top, var(--color-chart-grid) 1px, transparent 1px) bottom / 100% calc(100% / var(--ticks, 4));
+    box-shadow: inset 0 1px var(--color-chart-grid);
+  }
+
+  .chart-data {
+    font-size: var(--text-ui);
+    > summary {
+      width: fit-content;
+      color: var(--color-muted);
+      cursor: pointer;
+    }
+    > summary:hover {
+      color: var(--color-base-content);
+    }
+    &[open] > summary {
+      margin-block-end: 0.75rem;
+    }
+  }
+}

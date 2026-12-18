@@ -1,0 +1,58 @@
+/* requires: chart-card */
+/* Horizontal bars for ranked categories. One series in ink; the row that matters (aria-current="true" or
+   .bar-row-accent) in the accent. Thin bars (1rem at most), a 0.25rem rounded data end, square at the baseline,
+   the value just past the tip. <ul class="bar-chart" style="--max: 1200"><li class="bar-row" style="--value: 980">
+   <span class="bar-label">us-east</span><span class="bar-track"><span class="bar"></span><span class="bar-value">980</span></span></li></ul> */
+@layer components {
+  .bar-chart {
+    --bar-size: 0.875rem;
+    --bar-room: 3.5rem;
+    display: grid;
+    grid-template-columns: minmax(4rem, max-content) 1fr;
+    gap: 0.25rem 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-ui);
+  }
+  .bar-row {
+    --bar-color: var(--color-chart-ink);
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: center;
+    min-height: 1.75rem;
+    &:hover {
+      --bar-color: color-mix(in oklab, var(--color-chart-ink) 85%, var(--color-base-content));
+    }
+    &[aria-current="true"],
+    &.bar-row-accent {
+      --bar-color: var(--color-chart-1);
+    }
+  }
+  .bar-label {
+    overflow: hidden;
+    color: var(--color-muted);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .bar-track {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .bar {
+    flex: none;
+    width: calc((100% - var(--bar-room)) * var(--value, 0) / var(--max, 100));
+    height: var(--bar-size);
+    border-start-end-radius: 0.25rem;
+    border-end-end-radius: 0.25rem;
+    background-color: var(--bar-color);
+    transition: background-color var(--dur-1) var(--ease-standard);
+  }
+  .bar-value {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+}

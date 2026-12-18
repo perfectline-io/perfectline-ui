@@ -1,0 +1,35 @@
+/* A small trend line drawn as inline SVG, for stat tiles and table rows. The line is the muted ink, the
+   last point an accent dot with a ring in the card's colour. Keep the viewBox the shape of the box so the dot
+   stays round: <svg class="sparkline" viewBox="0 0 120 32" aria-hidden="true"><path class="sparkline-area" d="…"/>
+   <path class="sparkline-line" d="…"/><circle class="sparkline-dot" cx="120" cy="6" r="3"/></svg> */
+@layer components {
+  .sparkline {
+    display: block;
+    width: var(--sparkline-width, 7.5rem);
+    height: var(--sparkline-height, 2rem);
+    overflow: visible;
+  }
+  .sparkline-line {
+    fill: none;
+    stroke: var(--sparkline-color, var(--color-chart-ink));
+    stroke-width: 1.5px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .sparkline-area {
+    fill: var(--sparkline-color, var(--color-chart-ink));
+    fill-opacity: 0.1;
+    stroke: none;
+  }
+  .sparkline-dot {
+    fill: var(--color-chart-1);
+    stroke: var(--chart-bg, var(--color-surface));
+    stroke-width: 2px;
+    paint-order: stroke;
+    vector-effect: non-scaling-stroke;
+  }
+  .sparkline-accent {
+    --sparkline-color: var(--color-chart-1);
+  }
+}

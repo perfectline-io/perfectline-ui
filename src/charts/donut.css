@@ -1,0 +1,51 @@
+/* A share of one whole, up to five parts, from a conic gradient. --p1…--p5 are where each part ends, as running
+   totals in percent (46%, 78%, 100%); parts are separated by a thin gap in the card's colour. Always pair it
+   with a .legend and a .chart-data table, and give it role="img" with the numbers in aria-label.
+   <div class="donut" role="img" aria-label="…" style="--p1: 46%; --p2: 78%; --p3: 100%"><span class="donut-value">1,284</span><span class="donut-label">seats</span></div> */
+@layer components {
+  .donut {
+    --donut-size: 9rem;
+    --donut-thickness: 1.125rem;
+    --g: 0.5%;
+    position: relative;
+    display: inline-grid;
+    place-content: center;
+    width: var(--donut-size);
+    aspect-ratio: 1;
+    text-align: center;
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-full);
+      background: conic-gradient(
+        var(--color-chart-1) 0 calc(var(--p1, 0%) - var(--g)),
+        var(--chart-bg, var(--color-surface)) 0 var(--p1, 0%),
+        var(--color-chart-2) 0 calc(var(--p2, 0%) - var(--g)),
+        var(--chart-bg, var(--color-surface)) 0 var(--p2, 0%),
+        var(--color-chart-3) 0 calc(var(--p3, 0%) - var(--g)),
+        var(--chart-bg, var(--color-surface)) 0 var(--p3, 0%),
+        var(--color-chart-4) 0 calc(var(--p4, 0%) - var(--g)),
+        var(--chart-bg, var(--color-surface)) 0 var(--p4, 0%),
+        var(--color-chart-5) 0 calc(var(--p5, 0%) - var(--g)),
+        var(--chart-bg, var(--color-surface)) 0 var(--p5, 0%),
+        var(--color-chart-track) 0
+      );
+      mask: radial-gradient(
+        farthest-side,
+        transparent calc(100% - var(--donut-thickness)),
+        var(--color-base-content) calc(100% - var(--donut-thickness) + 1px)
+      );
+    }
+  }
+  .donut-value {
+    font-size: var(--text-2xl);
+    line-height: 1.1;
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-tight);
+  }
+  .donut-label {
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+  }
+}

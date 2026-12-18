@@ -1,0 +1,62 @@
+/* Names the series: a key in the series colour beside text in the normal text colour (never coloured text).
+   Items take chart-1…5 in order; set --key on an item for anything else (ink, muted, a status).
+   <ul class="chart-legend"><li>Team</li><li>Pro</li></ul>, .chart-legend-line for line charts, .chart-legend-stack for a column. */
+@layer components {
+  .chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+    > li {
+      --key: var(--color-chart-1);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      &::before {
+        content: "";
+        flex: none;
+        width: 0.625rem;
+        height: 0.625rem;
+        border-radius: 0.125rem;
+        background-color: var(--key);
+      }
+      &:nth-child(2) {
+        --key: var(--color-chart-2);
+      }
+      &:nth-child(3) {
+        --key: var(--color-chart-3);
+      }
+      &:nth-child(4) {
+        --key: var(--color-chart-4);
+      }
+      &:nth-child(5) {
+        --key: var(--color-chart-5);
+      }
+    }
+  }
+  /* li.x beats li:nth-child(n) only by coming later at equal weight, so these stay last. */
+  .chart-legend > li.chart-legend-ink {
+    --key: var(--color-chart-ink);
+  }
+  .chart-legend > li.chart-legend-muted {
+    --key: var(--color-chart-muted);
+  }
+  .chart-legend-line > li::before {
+    height: 2px;
+    border-radius: 1px;
+  }
+  .chart-legend-stack {
+    flex-direction: column;
+  }
+  .chart-legend-value {
+    margin-inline-start: auto;
+    padding-inline-start: 1rem;
+    color: var(--color-base-content);
+    font-variant-numeric: tabular-nums;
+  }
+}

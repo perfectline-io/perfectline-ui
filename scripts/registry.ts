@@ -109,7 +109,8 @@ export function buildRegistry(distDir: string): void {
     type: "registry:ui",
     title: sentenceCase(`chart-${name}`),
     description: "",
-    registryDependencies: ["base"],
+    // Chart files name other registry items in their `requires:` comment (chart-card, icon).
+    registryDependencies: [...new Set(["base", ...requiresOf(join(root, "src", "charts", `${name}.css`))])],
     files: [file(`charts/${name}.css`, `styles/perfectline/charts/${name}.css`)],
   }));
 
