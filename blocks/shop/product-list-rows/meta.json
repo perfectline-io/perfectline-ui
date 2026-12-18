@@ -1,0 +1,9 @@
+{
+  "id": "product-list-rows",
+  "group": "shop",
+  "family": "product",
+  "title": "Product list in rows",
+  "description": "Products as hairline rows: square picture, name, rating, a line of description and specs, then price, stock (in stock, made to order, sale, sold out) and add-to-cart. A grid/list switch in the header. For lighting, furniture and anything people compare by specs.",
+  "uses": ["button", "badge", "rating", "tabs", "frame"],
+  "tags": ["list", "rows", "products", "stock", "specs"]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "product-detail-gallery",
+  "group": "shop",
+  "family": "product",
+  "title": "Product page with gallery",
+  "description": "Product page top: breadcrumbs, a large picture with four thumbnails that switch it without a script, then name, price, rating, colour swatches, size boxes with a sold-out size, quantity stepper, add to cart, stock, shipping and returns notes and folding details. For any single product.",
+  "uses": ["breadcrumbs", "rating", "swatch", "button", "input", "accordion", "frame"],
+  "tags": ["product-page", "gallery", "options", "add-to-cart", "accordion"]
+}

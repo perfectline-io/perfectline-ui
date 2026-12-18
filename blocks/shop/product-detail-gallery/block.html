@@ -1,0 +1,86 @@
+<section class="section-sm">
+  <div class="contain">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/shop">Shop</a></li>
+        <li><a href="/shop/ceramics">Ceramics</a></li>
+        <li><a href="/shop/mugs">Mugs</a></li>
+        <li aria-current="page">Ridge stoneware mug</li>
+      </ol>
+    </nav>
+    <div class="product-page">
+      <div class="product-gallery">
+        <div class="product-stage">
+          <div class="ph" style="--ratio: 1" role="img" aria-label="Ridge mug in chalk, from the front">Front</div>
+          <div class="ph" style="--ratio: 1" role="img" aria-label="The handle side, wide enough for three fingers">Handle</div>
+          <div class="ph" style="--ratio: 1" role="img" aria-label="Close-up of the speckled glaze and the ridged foot">Speckle</div>
+          <div class="ph" style="--ratio: 1" role="img" aria-label="The mug on a linen napkin beside a pour-over carafe">In use</div>
+        </div>
+        <div class="product-thumbs" role="radiogroup" aria-label="Pictures">
+          <label class="product-thumb"><input type="radio" name="ridge-picture" aria-label="Front" checked><span class="ph" style="--ratio: 1"></span></label>
+          <label class="product-thumb"><input type="radio" name="ridge-picture" aria-label="Handle"><span class="ph" style="--ratio: 1"></span></label>
+          <label class="product-thumb"><input type="radio" name="ridge-picture" aria-label="Speckle"><span class="ph" style="--ratio: 1"></span></label>
+          <label class="product-thumb"><input type="radio" name="ridge-picture" aria-label="In use"><span class="ph" style="--ratio: 1"></span></label>
+        </div>
+      </div>
+      <div class="product-buy">
+        <div class="product-buy-head">
+          <h1 class="product-title">Ridge stoneware mug</h1>
+          <p class="product-price-lg"><span class="sr-only">Price</span>$28</p>
+          <p class="product-rating"><span class="rating rating-sm" style="--value: 4.8" role="img" aria-label="Rated 4.8 out of 5"></span><span class="tabular" aria-hidden="true">4.8</span><a class="link" href="#reviews">212 reviews</a></p>
+        </div>
+        <p class="product-note">Thrown on the wheel in our Portland studio from a speckled stoneware clay, with a ridged foot that sits steady and a handle wide enough for three fingers.</p>
+        <form class="product-form" action="/cart" method="post">
+          <fieldset class="product-opt">
+            <legend class="label">Colour</legend>
+            <div class="product-swatches">
+              <input class="swatch" type="radio" name="ridge-colour" value="chalk" aria-label="Chalk" style="--swatch: var(--color-neutral-content)" checked>
+              <input class="swatch" type="radio" name="ridge-colour" value="oat" aria-label="Oat" style="--swatch: color-mix(in oklab, var(--color-warning) 25%, var(--color-neutral-content))">
+              <input class="swatch" type="radio" name="ridge-colour" value="clay" aria-label="Clay" style="--swatch: color-mix(in oklab, var(--color-chart-ember) 70%, var(--color-neutral))">
+              <input class="swatch" type="radio" name="ridge-colour" value="moss" aria-label="Moss, sold out" style="--swatch: color-mix(in oklab, var(--color-chart-jade) 55%, var(--color-neutral))" disabled>
+              <input class="swatch" type="radio" name="ridge-colour" value="charcoal" aria-label="Charcoal" style="--swatch: var(--color-neutral)">
+            </div>
+            <p class="hint product-opt-note">Moss is sold out until January.</p>
+          </fieldset>
+          <fieldset class="product-opt">
+            <legend class="label">Size</legend>
+            <a class="product-opt-help" href="/help/size-guide">Size guide</a>
+            <div class="product-sizes">
+              <label class="product-size"><input type="radio" name="ridge-size" value="8">8 oz<span>$26</span></label>
+              <label class="product-size"><input type="radio" name="ridge-size" value="12" checked>12 oz<span>$28</span></label>
+              <label class="product-size"><input type="radio" name="ridge-size" value="16" disabled>16 oz<span>Sold out</span></label>
+            </div>
+          </fieldset>
+          <div class="product-actions">
+            <div class="join product-qty">
+              <button class="btn btn-square" type="button" aria-label="Decrease quantity">{{icon:minus}}</button>
+              <input class="input" type="number" name="quantity" value="1" min="1" max="12" inputmode="numeric" aria-label="Quantity">
+              <button class="btn btn-square" type="button" aria-label="Increase quantity">{{icon:plus}}</button>
+            </div>
+            <button class="btn btn-primary product-cta" type="submit">Add to cart</button>
+            <button class="btn btn-square" type="button" aria-label="Save for later">{{icon:heart}}</button>
+          </div>
+          <p class="product-stock">{{icon:check icon-sm}}In stock, ships in 1–2 business days</p>
+        </form>
+        <ul class="tiles product-perks" style="--cols: 2; --cols-md: 2; --cols-sm: 2">
+          <li>{{icon:truck}}<span><strong>Free shipping</strong> on orders over $120</span></li>
+          <li>{{icon:rotate-ccw}}<span><strong>30-day returns</strong> on unused pieces</span></li>
+        </ul>
+        <div>
+          <details class="accordion" name="ridge-info" open>
+            <summary>Materials and care</summary>
+            <div class="accordion-body">Speckled stoneware with a satin glaze inside and a bare, sanded foot. Safe in the dishwasher and the microwave. Every mug is thrown by hand, so the speckle and the ridges change a little from one to the next.</div>
+          </details>
+          <details class="accordion" name="ridge-info">
+            <summary>Dimensions</summary>
+            <div class="accordion-body">12 oz size: 9 cm tall, 8.5 cm across the rim, 340 g. Holds 355 ml to the brim.</div>
+          </details>
+          <details class="accordion" name="ridge-info">
+            <summary>Shipping and returns</summary>
+            <div class="accordion-body">Orders over $120 ship free; under that, shipping is a flat $8. Packed in paper and moulded pulp, no plastic. Send back unused pieces within 30 days for a full refund.</div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

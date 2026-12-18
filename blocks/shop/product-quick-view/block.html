@@ -1,0 +1,37 @@
+<div class="product-qv">
+  <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="throw-qv-title">
+    <button class="btn btn-ghost btn-square btn-sm modal-close" type="button" aria-label="Close">{{icon:x}}</button>
+    <div class="modal-body product-qv-body">
+      <div class="ph" role="img" aria-label="Stonewashed linen throw in moss, folded over the arm of a chair"></div>
+      <div class="product-buy">
+        <div class="product-buy-head">
+          <h2 class="product-title" id="throw-qv-title">Stonewashed linen throw</h2>
+          <p class="product-price-lg"><span class="sr-only">Price</span>$129</p>
+          <p class="product-rating"><span class="rating rating-sm" style="--value: 4.6" role="img" aria-label="Rated 4.6 out of 5"></span><span class="tabular" aria-hidden="true">4.6</span><span>158 reviews</span></p>
+        </div>
+        <form class="product-form" action="/cart" method="post">
+          <fieldset class="product-opt">
+            <legend class="label">Colour</legend>
+            <div class="product-swatches">
+              <input class="swatch" type="radio" name="throw-colour" value="slate" aria-label="Slate" style="--swatch: color-mix(in oklab, var(--color-chart-sky) 40%, var(--color-neutral))">
+              <input class="swatch" type="radio" name="throw-colour" value="moss" aria-label="Moss" style="--swatch: color-mix(in oklab, var(--color-chart-jade) 55%, var(--color-neutral))" checked>
+              <input class="swatch" type="radio" name="throw-colour" value="oat" aria-label="Oat" style="--swatch: color-mix(in oklab, var(--color-warning) 25%, var(--color-neutral-content))">
+              <input class="swatch" type="radio" name="throw-colour" value="clay" aria-label="Clay" style="--swatch: color-mix(in oklab, var(--color-chart-ember) 70%, var(--color-neutral))">
+            </div>
+          </fieldset>
+          <fieldset class="product-opt">
+            <legend class="label">Size</legend>
+            <div class="product-sizes">
+              <label class="product-size"><input type="radio" name="throw-size" value="lap" checked>Lap<span>$129</span></label>
+              <label class="product-size"><input type="radio" name="throw-size" value="sofa">Sofa<span>$159</span></label>
+              <label class="product-size"><input type="radio" name="throw-size" value="bed" disabled>Bed<span>Sold out</span></label>
+            </div>
+          </fieldset>
+          <p class="product-qv-left">Only 3 left in moss</p>
+          <button class="btn btn-primary btn-block" type="submit">Add to cart</button>
+        </form>
+        <a class="link-arrow" href="/products/stonewashed-linen-throw">See sizes and full details</a>
+      </div>
+    </div>
+  </div>
+</div>

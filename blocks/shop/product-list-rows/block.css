@@ -1,0 +1,102 @@
+@layer components {
+  .product-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    margin-block-end: 2rem;
+  }
+  .product-name {
+    flex: 1 1 9rem;
+    font-weight: var(--font-weight-medium);
+  }
+  .product-price {
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    > s {
+      margin-inline-start: 0.25rem;
+      color: var(--color-subtle);
+      font-weight: var(--font-weight-normal);
+    }
+  }
+  .product-note {
+    color: var(--color-muted);
+  }
+  .product-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    color: var(--color-muted);
+    font-size: var(--text-ui);
+  }
+
+  /* A row: picture, what it is, then price and actions (under the text on phones, a column on the right from 48rem). */
+  .product-list {
+    border-block-start: var(--border) solid var(--color-border);
+  }
+  .product-line {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    gap: 1rem 1.25rem;
+    padding-block: 1.5rem;
+    border-block-end: var(--border) solid var(--color-border);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    @media (width >= 48rem) {
+      grid-template-columns: 10rem minmax(0, 1fr) 16rem;
+      gap: 2rem;
+    }
+  }
+  .product-line-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    max-inline-size: 36rem;
+    > .product-name {
+      flex: none;
+      font-size: var(--text-base);
+    }
+  }
+  .product-line-meta {
+    color: var(--color-subtle);
+    font-size: var(--text-ui);
+  }
+  /* Phones: price and stock on the left, actions on the right. From 48rem: a right-aligned column. */
+  .product-line-buy {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    > .product-price {
+      font-size: var(--text-base);
+    }
+    @media (width >= 48rem) {
+      grid-column: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: end;
+    }
+  }
+  .product-stock {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    color: var(--color-success-text);
+    font-size: var(--text-ui);
+  }
+  .product-stock-wait,
+  .product-stock-out {
+    color: var(--color-muted);
+  }
+  .product-line-actions {
+    grid-area: 1 / 2 / 3;
+    display: flex;
+    gap: 0.25rem;
+    @media (width >= 48rem) {
+      margin-block-start: 0.5rem;
+    }
+  }
+}

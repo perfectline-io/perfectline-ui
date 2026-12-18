@@ -1,0 +1,9 @@
+{
+  "id": "product-grid-quick-add",
+  "group": "shop",
+  "family": "product",
+  "title": "Product grid with quick add",
+  "description": "Four-up grid of square product pictures with name, price and note, an add-to-cart button under each, and sale and sold-out states in words. Two columns on phones. For new arrivals and collection pages.",
+  "uses": ["card", "button", "badge", "frame"],
+  "tags": ["grid", "products", "quick-add", "sale", "sold-out"]
+}

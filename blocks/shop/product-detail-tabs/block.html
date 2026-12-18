@@ -1,0 +1,78 @@
+<section class="section-sm">
+  <div class="contain">
+    <div class="product-page">
+      <div class="product-mosaic">
+        <div class="ph" style="--ratio: 4 / 5" role="img" aria-label="Halden lamp in brass with a natural linen shade, lit on a side table">Lit, on a side table</div>
+        <div class="ph" style="--ratio: 1" role="img" aria-label="The turned brass base up close">Base</div>
+        <div class="ph" style="--ratio: 1" role="img" aria-label="The inline dimmer on the cloth cord">Dimmer</div>
+      </div>
+      <div class="product-buy">
+        <div class="product-buy-head">
+          <h1 class="product-title">Halden table lamp</h1>
+          <p class="product-price-lg"><span class="sr-only">Price</span>$185</p>
+          <p class="product-rating"><span class="rating rating-sm" style="--value: 4.8" role="img" aria-label="Rated 4.8 out of 5"></span><span class="tabular" aria-hidden="true">4.8</span><span>96 reviews</span></p>
+        </div>
+        <p class="product-note">A turned base under a drum of washed linen. The light comes through the shade warm and even, and a dimmer on the cord takes it down to a glow.</p>
+        <form class="product-form" action="/cart" method="post">
+          <fieldset class="product-opt">
+            <legend class="label">Finish</legend>
+            <div class="product-swatches">
+              <input class="swatch" type="radio" name="halden-finish" value="brass" aria-label="Brass" style="--swatch: color-mix(in oklab, var(--color-warning) 70%, var(--color-neutral))" checked>
+              <input class="swatch" type="radio" name="halden-finish" value="steel" aria-label="Blackened steel" style="--swatch: var(--color-neutral)">
+              <input class="swatch" type="radio" name="halden-finish" value="chalk" aria-label="Chalk" style="--swatch: var(--color-neutral-content)">
+            </div>
+          </fieldset>
+          <fieldset class="product-opt">
+            <legend class="label">Shade</legend>
+            <div class="product-sizes">
+              <label class="product-size"><input type="radio" name="halden-shade" value="natural" checked>Natural linen<span>Included</span></label>
+              <label class="product-size"><input type="radio" name="halden-shade" value="oat">Oat linen<span>Included</span></label>
+              <label class="product-size"><input type="radio" name="halden-shade" value="paper">Rice paper<span>+$12</span></label>
+            </div>
+          </fieldset>
+          <button class="btn btn-primary btn-lg" type="submit">Add to cart</button>
+        </form>
+        <ul class="product-facts">
+          <li>{{icon:truck}}Ships in 3–5 business days, free over $120</li>
+          <li>{{icon:shield-check}}Two-year warranty on the wiring and dimmer</li>
+          <li>{{icon:lamp-desk}}E26 socket, a 2700K LED bulb is in the box</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="product-tabs">
+      <div class="tabs" role="tablist" aria-label="About the Halden lamp">
+        <button class="tab" type="button" role="tab" id="halden-tab-details" aria-controls="halden-details" aria-selected="true">Details</button>
+        <button class="tab" type="button" role="tab" id="halden-tab-shipping" aria-controls="halden-shipping" aria-selected="false" tabindex="-1">Shipping and returns</button>
+        <button class="tab" type="button" role="tab" id="halden-tab-reviews" aria-controls="halden-reviews" aria-selected="false" tabindex="-1">Reviews <span class="badge">96</span></button>
+      </div>
+      <div class="tab-panel product-panel" role="tabpanel" id="halden-details" aria-labelledby="halden-tab-details">
+        <div class="product-panel-text">
+          <h2 class="subheading">Made to be left on</h2>
+          <p>We turn each base from solid brass or steel on a lathe in Portland, then wire it by hand and test it twice. The shade is washed linen on a steel frame, stitched with one seam that faces the wall.</p>
+          <p>Brass darkens slowly where it is touched. Leave it to age, or bring the shine back with a soft cloth and a little polish.</p>
+        </div>
+        <dl class="dl dl-ruled">
+          <div><dt>Height</dt><dd class="tabular">46 cm</dd></div>
+          <div><dt>Shade</dt><dd class="tabular">35 cm across, 22 cm tall</dd></div>
+          <div><dt>Base</dt><dd>Solid brass or blackened steel, 1.9 kg</dd></div>
+          <div><dt>Cord</dt><dd class="tabular">2.4 m cloth cord with an inline dimmer</dd></div>
+          <div><dt>Bulb</dt><dd>E26, up to 60 W; 2700K LED included</dd></div>
+        </dl>
+      </div>
+      <div class="tab-panel product-panel" role="tabpanel" id="halden-shipping" aria-labelledby="halden-tab-shipping" hidden>
+        <div class="product-panel-text">
+          <h2 class="subheading">Shipping and returns</h2>
+          <p>Lamps leave the studio in 3–5 business days, packed in moulded pulp. Shipping is free on orders over $120 and $8 below that.</p>
+          <p>Changed your mind? Send it back unused within 30 days and we refund the full price.</p>
+        </div>
+      </div>
+      <div class="tab-panel product-panel" role="tabpanel" id="halden-reviews" aria-labelledby="halden-tab-reviews" hidden>
+        <div class="product-panel-text">
+          <h2 class="subheading">96 reviews, 4.8 on average</h2>
+          <p>“The dimmer is the best part. We keep it on the lowest setting through dinner.” Noor A., Seattle</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
