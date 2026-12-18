@@ -12,8 +12,10 @@
     line-height: var(--text-ui--line-height);
     font-weight: var(--font-weight-medium);
   }
+  /* The current step's medium weight is for its title, not the field typed into. */
   .onboarding-form {
     margin-block-start: 0.75rem;
+    font-weight: var(--font-weight-normal);
     > .join {
       display: flex;
       max-width: 26rem;
