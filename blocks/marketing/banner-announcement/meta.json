@@ -3,7 +3,7 @@
   "group": "marketing",
   "family": "banner",
   "title": "Announcement bar",
-  "description": "A slim dark bar above the header with a New badge, the release name, one line about it and a link to the notes. The line about it hides on phones so the bar stays one row.",
-  "uses": ["badge"],
+  "description": "A slim dark bar above the header with a New badge, the release name, one line about it, a link to the notes and a close button that works without a script. The line about it hides on phones so the bar stays one row.",
+  "uses": ["banner", "badge", "button"],
   "tags": ["banner", "announcement", "dark-band", "slim"]
 }

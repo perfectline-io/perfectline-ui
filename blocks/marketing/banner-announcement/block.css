@@ -1,24 +1,6 @@
 @layer components {
-  .banner-note {
-    border-block-end: var(--border) solid var(--color-border);
-    padding: 0.625rem var(--gutter);
-  }
-  .banner-note-text {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 0.25rem 0.75rem;
-    font-size: var(--text-sm);
-    line-height: 1.5rem;
-    color: var(--color-muted);
-    text-align: center;
-    strong {
-      font-weight: var(--font-weight-semibold);
-      color: var(--color-base-content);
-    }
-  }
-  .banner-note-more {
+  /* One row on phones: the line about the release waits for wider screens. */
+  .banner-announcement-more {
     @media (width < 40rem) {
       display: none;
     }

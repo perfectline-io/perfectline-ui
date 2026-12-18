@@ -1,0 +1,52 @@
+/* A slim strip across the top of the page for one announcement, its text centred. On a non-modal
+   <dialog open class="banner"> with the close button in a <form method="dialog">, it can be dismissed without a
+   script (until the next page load: remember the choice in your own code if it should stay closed). On any other
+   element it stays. */
+@layer components {
+  .banner {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    inline-size: auto;
+    max-inline-size: none;
+    margin: 0;
+    padding: 0.5rem var(--gutter);
+    border: 0;
+    border-block-end: var(--border) solid var(--color-border);
+    background-color: var(--color-base-100);
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+    line-height: 1.5rem;
+    &:is(dialog):not([open]) {
+      display: none;
+    }
+    /* The close button sits at the end; the same room on both sides keeps the text centred on the page. */
+    &:has(> form) {
+      padding-inline: calc(var(--gutter) + var(--h-sm) + 0.5rem);
+    }
+    > form {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: var(--gutter);
+      display: flex;
+      align-items: center;
+    }
+    strong {
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-base-content);
+    }
+  }
+  .banner-text {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem 0.75rem;
+    text-align: center;
+  }
+  /* Accent fill: for the rare announcement that must not be missed. */
+  .banner-accent {
+    border-block-end-color: var(--color-accent-line);
+    background-color: var(--color-accent-soft);
+  }
+}
