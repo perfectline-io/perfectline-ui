@@ -1,4 +1,12 @@
 @layer components {
+  /* In a docs layout's main column: no section padding or gutter, the width of the article below it. */
+  .doc-main > .docs-page-header {
+    padding-block: 0 2.5rem;
+    > .contain-prose {
+      margin-inline: 0;
+      padding-inline: 0;
+    }
+  }
   .docs-page-header-top {
     display: flex;
     flex-wrap: wrap;

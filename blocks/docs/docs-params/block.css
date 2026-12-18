@@ -12,4 +12,7 @@
     font-size: var(--text-sm);
     line-height: 1.65;
   }
+  .docs-params-list {
+    margin-block-start: 1.5rem;
+  }
 }

@@ -3,7 +3,7 @@
   "group": "docs",
   "family": "docs",
   "title": "Page feedback",
-  "description": "\"Was this page helpful?\" with yes and no beside the edit link and date. Yes thanks the reader; no opens a short comment form, in CSS alone.",
+  "description": "\"Was this page helpful?\" with yes and no beside the edit link and date. Yes thanks the reader; no opens a short comment form, in CSS alone. Works as its own section, or in a docs layout inside `.doc-main` after the article (and the pager): there it drops the section padding and gutter and takes the article's width.",
   "uses": ["button", "field", "input"],
   "tags": ["docs", "feedback", "form", "footer", "no-js"]
 }

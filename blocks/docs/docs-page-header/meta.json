@@ -3,7 +3,7 @@
   "group": "docs",
   "family": "docs",
   "title": "Docs page header",
-  "description": "Eyebrow beside copy-page and edit actions, then the title, a lead and a line of page facts in mono. Tops an article in a docs shell.",
+  "description": "Eyebrow beside copy-page and edit actions, then the title, a lead and a line of page facts in mono. Works as its own section, or in a docs layout as the first child of `.doc-main`, before the `<article class=\"prose\">` (which then starts at its first h2): there it drops the section padding and gutter and takes the article's width.",
   "uses": ["button"],
   "tags": ["docs", "page-header", "mono", "actions"]
 }

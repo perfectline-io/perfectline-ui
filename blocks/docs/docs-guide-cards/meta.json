@@ -4,6 +4,6 @@
   "family": "docs",
   "title": "Guide cards",
   "description": "A heading with an all-guides link over a hairline grid of six linked guides: icon, title, one line and reading time in mono. For a docs home or a section index.",
-  "uses": ["icon", "badge"],
+  "uses": ["badge"],
   "tags": ["docs", "grid", "tiles", "linked-cards", "index"]
 }

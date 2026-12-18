@@ -4,21 +4,30 @@
     font-weight: var(--font-weight-normal);
   }
 
-  /* The search trigger reads as a field: wide, muted, keys at the end. Square below 48rem. */
+  /* The search trigger reads as a field: wide, muted, keys at the end. Square below 64rem, where the section
+     links need the room; its label stays for screen readers. */
   .docs-shell-search {
     justify-content: flex-start;
     color: var(--color-muted);
     font-weight: var(--font-weight-normal);
-    @media (width >= 48rem) {
+    @media (width >= 64rem) {
       inline-size: 15rem;
       margin-inline-end: 0.5rem;
     }
-    @media (width < 48rem) {
+    @media (width < 64rem) {
       inline-size: var(--h-sm);
       padding-inline: 0;
       justify-content: center;
-      > :not(.icon) {
+      > .docs-shell-search-keys {
         display: none;
+      }
+      > .docs-shell-search-label {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
       }
     }
   }
@@ -30,6 +39,8 @@
     margin-block-start: 1.5rem;
     padding-block-start: 1rem;
     border-block-start: var(--border) solid var(--color-border-soft);
-    font-size: var(--text-ui);
+    > a {
+      font-size: var(--text-ui);
+    }
   }
 }

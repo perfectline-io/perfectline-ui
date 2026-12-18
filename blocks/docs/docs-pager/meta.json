@@ -3,7 +3,7 @@
   "group": "docs",
   "family": "docs",
   "title": "Previous and next links",
-  "description": "Two linked panels at the foot of an article: direction in mono, the page title and one line about it. The next link keeps to the right even when there is no previous page.",
+  "description": "Two linked panels at the foot of an article: direction in mono, the page title and one line about it. The next link keeps to the right even when there is no previous page. Works as its own section, or in a docs layout inside `.doc-main` after the `<article class=\"prose\">`: there it drops the section padding and gutter and takes the article's width.",
   "uses": ["card"],
   "tags": ["docs", "navigation", "pager", "footer"]
 }

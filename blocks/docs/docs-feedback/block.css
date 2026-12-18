@@ -1,6 +1,15 @@
 @layer components {
+  /* In a docs layout's main column, after the article: no section padding or gutter, the article's width. */
+  .doc-main > .docs-feedback {
+    margin-block-start: 3rem;
+    padding-block: 0;
+    > .contain-prose {
+      margin-inline: 0;
+      padding-inline: 0;
+    }
+  }
   /* Picking an answer is enough: "yes" shows a thank-you, "no" opens a short form. No script. */
-  .docs-feedback {
+  .docs-feedback-form {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -65,13 +74,13 @@
     border-radius: var(--radius-box);
     background-color: var(--color-surface);
   }
-  .docs-feedback:has([value="yes"]:checked) .docs-feedback-thanks {
+  .docs-feedback-form:has([value="yes"]:checked) .docs-feedback-thanks {
     display: flex;
     align-items: center;
     gap: 0.5rem;
     color: var(--color-muted);
   }
-  .docs-feedback:has([value="no"]:checked) .docs-feedback-more {
+  .docs-feedback-form:has([value="no"]:checked) .docs-feedback-more {
     display: grid;
   }
 }

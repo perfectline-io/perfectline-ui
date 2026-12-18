@@ -1,5 +1,14 @@
 @layer components {
-  .docs-pager {
+  /* In a docs layout's main column, after the article: no section padding or gutter, the article's width. */
+  .doc-main > .docs-pager {
+    margin-block-start: 3rem;
+    padding-block: 0;
+    > .contain-prose {
+      margin-inline: 0;
+      padding-inline: 0;
+    }
+  }
+  .docs-pager-links {
     display: grid;
     gap: 1rem;
     @media (width >= 40rem) {

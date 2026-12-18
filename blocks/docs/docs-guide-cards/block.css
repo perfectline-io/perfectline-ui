@@ -1,17 +1,4 @@
 @layer components {
-  .docs-guides-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1.5rem 3rem;
-    > .link-arrow {
-      margin-block-start: 0;
-    }
-  }
-  .docs-guides {
-    margin-block-start: clamp(2.5rem, 2rem + 2vw, 4rem);
-  }
   /* A tile whose title link covers it; hover lays a tint over the tile's own fill. */
   .docs-guide {
     position: relative;
