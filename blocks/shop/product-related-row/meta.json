@@ -4,6 +4,6 @@
   "family": "product",
   "title": "Related products row",
   "description": "Five products under a heading and a see-more link: tall pictures, name, price and a note. Scrolls sideways with snap points on phones and tablets, five columns on wide screens. For the foot of a product page or the cart.",
-  "uses": ["card", "frame"],
+  "uses": ["card", "frame", "product"],
   "tags": ["products", "related", "scroll-snap", "row"]
 }

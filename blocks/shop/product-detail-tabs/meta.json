@@ -4,6 +4,6 @@
   "family": "product",
   "title": "Product page with tabs",
   "description": "Product page top with a three-picture mosaic, name, price, rating, finish swatches and shade choices, add to cart and three short facts, then tabs for details (text and a spec list), shipping and reviews. For products with specs worth reading, such as lighting or furniture.",
-  "uses": ["rating", "swatch", "button", "tabs", "badge", "description-list", "frame", "qty", "choice"],
+  "uses": ["rating", "swatch", "button", "tabs", "badge", "description-list", "frame", "choice", "product"],
   "tags": ["product-page", "tabs", "specs", "mosaic", "options"]
 }

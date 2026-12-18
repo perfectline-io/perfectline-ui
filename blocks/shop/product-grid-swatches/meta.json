@@ -4,6 +4,6 @@
   "family": "product",
   "title": "Product tiles with swatches and ratings",
   "description": "Products in hairline tiles: tall pictures, name and price, star rating with review count, colour swatches with names, and sale or low-stock notes. Four, three, then two columns. For a category with many colourways.",
-  "uses": ["card", "rating", "swatch", "badge", "frame"],
+  "uses": ["card", "rating", "swatch", "badge", "frame", "product"],
   "tags": ["grid", "products", "swatches", "ratings", "hairline-tiles"]
 }

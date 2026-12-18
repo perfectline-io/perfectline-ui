@@ -1,38 +1,5 @@
 @layer components {
-  .product-note {
-    color: var(--color-muted);
-  }
-  .product-rating {
-    display: flex;
-    align-items: center;
-    gap: 0.375rem;
-    color: var(--color-muted);
-    font-size: var(--text-ui);
-  }
-  .product-rating {
-    display: flex;
-    align-items: center;
-    gap: 0.375rem;
-    color: var(--color-muted);
-    font-size: var(--text-ui);
-  }
-  .product-stock {
-    display: flex;
-    align-items: center;
-    gap: 0.375rem;
-    color: var(--color-success-text);
-    font-size: var(--text-ui);
-  }
-  /* Gallery wide, buying narrow; the gallery stays in view beside the long column from 64rem. */
-  .product-page {
-    display: grid;
-    gap: 2rem 4rem;
-    margin-block-start: 1.5rem;
-    @media (width >= 64rem) {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      align-items: start;
-    }
-  }
+  /* The gallery stays in view beside the long buying column from 64rem. */
   .product-gallery {
     display: grid;
     gap: 0.75rem;
@@ -80,60 +47,6 @@
     }
   }
 
-  .product-buy {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    min-inline-size: 0;
-  }
-  .product-buy-head {
-    display: grid;
-    gap: 0.5rem;
-  }
-  .product-title {
-    font-size: var(--text-2xl);
-    line-height: var(--text-2xl--line-height);
-    font-weight: var(--font-weight-semibold);
-    letter-spacing: var(--tracking-tight);
-    @media (width >= 64rem) {
-      font-size: var(--text-3xl);
-      line-height: var(--text-3xl--line-height);
-    }
-  }
-  .product-price-lg {
-    font-size: var(--text-2xl);
-    line-height: var(--text-2xl--line-height);
-    font-variant-numeric: tabular-nums;
-  }
-  .product-form {
-    display: grid;
-    gap: 1.5rem;
-  }
-  /* Option groups: the legend floats so a help link can sit across from it. */
-  .product-opt {
-    display: flow-root;
-    min-inline-size: 0;
-    > legend {
-      float: inline-start;
-      margin-block-end: 0.75rem;
-    }
-  }
-  .product-opt-help {
-    float: inline-end;
-    color: var(--color-muted);
-    font-size: var(--text-ui);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-    &:hover {
-      color: var(--color-base-content);
-    }
-  }
-  .product-swatches {
-    clear: both;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-  }
   .product-actions {
     display: flex;
     gap: 0.5rem;
@@ -165,8 +78,5 @@
       margin-block-start: 0.125rem;
       color: var(--color-base-content);
     }
-  }
-  .product-sizes {
-    clear: both;
   }
 }

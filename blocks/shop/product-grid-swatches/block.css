@@ -1,54 +1,4 @@
 @layer components {
-  .product-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.5rem 1.5rem;
-    margin-block-end: 2rem;
-  }
-  /* A product: picture, name and price on one row (the price wraps under a long name), a short note.
-     The name's .card-link covers the card; the picture dims on hover. */
-  .product-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    min-inline-size: 0;
-    font-size: var(--text-sm);
-    line-height: var(--text-sm--line-height);
-    > .ph {
-      margin-block-end: 0.75rem;
-      transition: opacity var(--dur-2) var(--ease-standard);
-    }
-    &:has(.card-link:hover) > .ph {
-      opacity: 0.7;
-    }
-    &:has(.card-link:focus-visible) {
-      outline: var(--focus-width) solid var(--color-focus);
-      outline-offset: var(--focus-offset);
-    }
-  }
-  .product-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0 0.75rem;
-  }
-  .product-name {
-    flex: 1 1 9rem;
-    font-weight: var(--font-weight-medium);
-  }
-  .product-price {
-    font-weight: var(--font-weight-medium);
-    font-variant-numeric: tabular-nums;
-    > s {
-      margin-inline-start: 0.25rem;
-      color: var(--color-subtle);
-      font-weight: var(--font-weight-normal);
-    }
-  }
   /* Hairline tiles: the focus ring sits inside, where .tiles doesn't clip it. */
   .product-tile {
     padding: 0.75rem 0.75rem 1rem;
@@ -59,30 +9,13 @@
       outline-offset: calc(var(--focus-width) * -2);
     }
   }
-  .product-rating {
-    display: flex;
-    align-items: center;
-    gap: 0.375rem;
-    color: var(--color-muted);
-    font-size: var(--text-ui);
-  }
   .product-tile-foot {
     align-items: center;
     margin-block-start: auto;
     padding-block-start: 0.5rem;
   }
-  .product-swatches {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.375rem;
-  }
-  .product-more,
-  .product-low {
+  .product-more {
     color: var(--color-muted);
     font-size: var(--text-ui);
-  }
-  .product-low {
-    color: var(--color-warning-text);
   }
 }
