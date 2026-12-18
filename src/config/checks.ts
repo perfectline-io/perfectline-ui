@@ -13,6 +13,21 @@ import { contentFor, type ResolvedConfig, type ResolvedTheme, STATUS_ROLES, type
 export const AA = 4.5;
 export const UI = 3;
 
+/** The ink tints (base-content at this alpha) that components lay over a background and put text on:
+ *  footer 2.5% (card and dialog footers, table heads, frames), hover 5% (hovered rows, code), selected 8%
+ *  (selected rows, current links, segmented fills), pressed 11%. */
+export const TEXT_TINTS = { footer: 0.025, hover: 0.05, selected: 0.08, pressed: 0.11 } as const;
+export type TextTint = keyof typeof TEXT_TINTS;
+/** Where subtle text may sit besides the plain backgrounds: footers everywhere, hover on the page and on cards.
+ *  On selected and pressed fills components use muted instead. */
+export const SUBTLE_TINTS: readonly (readonly [ColorRole, TextTint])[] = [
+  ["base-100", "footer"],
+  ["base-200", "footer"],
+  ["surface", "footer"],
+  ["base-100", "hover"],
+  ["surface", "hover"],
+];
+
 export interface Warning {
   theme: string;
   /** What failed, e.g. "muted text" or "chart series 1 and 2". */
@@ -60,16 +75,23 @@ function themeWarnings(t: ResolvedTheme, configured: Set<StatusRole>): Warning[]
       ...(fix ? { fix: `nearest passing ${fixWhat ?? subject}: ${show(fix)}` } : {}),
     });
 
-  // Text on the backgrounds.
-  const textBgs: Record<string, ColorRole[]> = {
-    "base-content": ["base-100", "base-200", "surface"],
-    muted: ["base-100", "base-200", "surface"],
-    subtle: ["base-100", "surface"],
+  // Text on the backgrounds, plain and under the ink tints components lay over them (TEXT_TINTS, SUBTLE_TINTS).
+  const plain: ColorRole[] = ["base-100", "base-200", "surface"];
+  const tinted = (tints: TextTint[], bgs = plain) => bgs.flatMap((bg) => tints.map((tint) => `${bg} + ${tint} tint`));
+  const textBgs: Record<string, string[]> = {
+    "base-content": [...plain, ...tinted(["pressed"])],
+    muted: [...plain, ...tinted(["footer", "hover", "selected", "pressed"])],
+    subtle: [...plain, ...SUBTLE_TINTS.map(([bg, tint]) => `${bg} + ${tint} tint`)],
   };
-  for (const [role, bgs] of Object.entries(textBgs) as [ColorRole, ColorRole[]][]) {
-    const w = worst(bgs.map((bg) => [bg, ratio(c(role), c(bg))]));
+  const bgRgb = (label: string): Rgb => {
+    const [bg, tint] = label.replace(" tint", "").split(" + ") as [ColorRole, TextTint | undefined];
+    return tint ? (over(c("base-content"), TEXT_TINTS[tint], c(bg)) as Rgb) : toRgb(c(bg));
+  };
+  const on = (x: Oklch, bg: string) => contrast(toRgb(x), bgRgb(bg));
+  for (const [role, bgs] of Object.entries(textBgs) as [ColorRole, string[]][]) {
+    const w = worst(bgs.map((bg) => [bg, on(c(role), bg)]));
     if (w.r >= AA) continue;
-    const passes = (x: Oklch) => bgs.every((bg) => ratio(x, c(bg)) >= AA);
+    const passes = (x: Oklch) => bgs.every((bg) => on(x, bg) >= AA);
     warn(
       `${role} text on ${w.label}`,
       fmt(w.r),

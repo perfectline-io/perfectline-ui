@@ -154,7 +154,8 @@ describe("status colours, tint and overrides", () => {
   test("a per-theme colour override is written as given, and low contrast is caught", () => {
     const g = generateTheme({ overrides: { light: { colors: { muted: "#b0b0b0" } } } });
     expect(block(g.css, "@layer theme > :root,[data-theme=light]")["--color-muted"]).toBe("#b0b0b0");
-    expect(g.warnings.map((x) => x.subject)).toContain("muted text on base-200");
+    // The worst background is named: base-200, plain or under an ink tint (pressed is the darkest).
+    expect(g.warnings.map((x) => x.subject).some((x) => x.startsWith("muted text on base-200"))).toBe(true);
   });
 });
 

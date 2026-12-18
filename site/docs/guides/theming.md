@@ -116,7 +116,7 @@ write   styles/perfectline/theme.css (themes light, dark, dim; load it after the
 
 | Check | Bar |
 |---|---|
-| Body, muted and subtle text on the backgrounds | 4.5:1 (WCAG AA) |
+| Body, muted and subtle text on the backgrounds, and under the ink tints components lay over them: footers and table heads (2.5%), hover (5%), selected (8%) and pressed (11%) for body and muted text; footers and hover for subtle | 4.5:1 (WCAG AA) |
 | Text on filled colours (primary, neutral, status, accent) | 4.5:1 |
 | The accent as a control edge against the page | 3:1 |
 | The accent as link text, and on its own soft fill | 4.5:1 |

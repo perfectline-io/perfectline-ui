@@ -1,5 +1,8 @@
 import { describe, expect, test } from "bun:test";
-import { contrast, inGamut, mixOklab, mixOklch, over, toRgb } from "../../src/tokens/color-math.ts";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { SUBTLE_TINTS, TEXT_TINTS, type TextTint } from "../../src/config/checks.ts";
+import { contrast, inGamut, mixOklab, over, toRgb } from "../../src/tokens/color-math.ts";
 import { ACCENTS, COLOR_ROLES, type ColorRole, type Oklch, THEMES, type Theme } from "../../src/tokens/colors.ts";
 
 const AA = 4.5;
@@ -23,6 +26,28 @@ for (const t of THEMES) {
         expect(ratio(c(t, "base-content"), c(t, bg))).toBeGreaterThanOrEqual(11);
         expect(ratio(c(t, "muted"), c(t, bg))).toBeGreaterThanOrEqual(AA);
         if (bg !== "base-300") expect(ratio(c(t, "subtle"), c(t, bg))).toBeGreaterThanOrEqual(AA);
+      });
+    }
+
+    // Components lay ink tints over the backgrounds and put text on them: footers and table heads (2.5%), hover
+    // and code (5%), selected rows, current links and segmented fills (8%), pressed (11%). Subtle text sits on
+    // footers and hovered rows (SUBTLE_TINTS); on selected and pressed fills components use muted.
+    const every = (tints: TextTint[]) =>
+      (["base-100", "base-200", "surface"] as const).flatMap((bg) => tints.map((tint) => [bg, tint] as const));
+    const onTints: Record<"base-content" | "muted" | "subtle", (readonly [ColorRole, TextTint])[]> = {
+      "base-content": every(["footer", "hover", "selected", "pressed"]),
+      muted: every(["footer", "hover", "selected", "pressed"]),
+      subtle: [...SUBTLE_TINTS],
+    };
+    for (const [role, pairs] of Object.entries(onTints) as [
+      keyof typeof onTints,
+      (readonly [ColorRole, TextTint])[],
+    ][]) {
+      test(`${role} text on tinted surfaces`, () => {
+        for (const [bg, tint] of pairs) {
+          const r = contrast(toRgb(c(t, role)), over(c(t, "base-content"), TEXT_TINTS[tint], c(t, bg)));
+          expect({ bg, tint, pass: r >= AA, r: Number(r.toFixed(2)) }).toMatchObject({ bg, tint, pass: true });
+        }
       });
     }
 
@@ -65,3 +90,28 @@ for (const t of THEMES) {
     });
   });
 }
+
+test("the ink tints in the CSS are the ones measured above", () => {
+  const allowed = new Set(Object.values(TEXT_TINTS).map((a) => `${+(a * 100).toFixed(1)}%`));
+  const root = join(import.meta.dir, "../..");
+  const files = ["src/components", "src/base"].flatMap((d) =>
+    readdirSync(join(root, d))
+      .filter((f) => f.endsWith(".css"))
+      .map((f) => join(d, f))
+  );
+  files.push("src/tokens/theme-css.ts");
+  const found: string[] = [];
+  for (const f of files) {
+    const text = readFileSync(join(root, f), "utf8");
+    for (const m of text.matchAll(
+      /background(?:-color)?: color-mix\(in oklch, var\(--color-base-content\) ([\d.]+%), transparent\)/g
+    ))
+      found.push(`${f} ${m[1]}`);
+    for (const m of text.matchAll(
+      /"--color-(?:hover|selected|pressed)": "color-mix\(in oklch, var\(--color-base-content\) ([\d.]+%), transparent\)"/g
+    ))
+      found.push(`${f} ${m[1]}`);
+  }
+  expect(found.length).toBeGreaterThan(5);
+  expect(found.filter((x) => !allowed.has(x.split(" ")[1] as string))).toEqual([]);
+});
