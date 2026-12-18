@@ -1,0 +1,47 @@
+@layer components {
+  .docs-page-header-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+  }
+  .docs-page-header-actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .docs-page-header-title {
+    margin-block-start: 0.75rem;
+    font-size: clamp(1.875rem, 1.6rem + 1vw, 2.25rem);
+    line-height: 1.15;
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-tight);
+  }
+  .docs-page-header-lead {
+    margin-block-start: 1rem;
+    color: var(--color-muted);
+    font-size: var(--text-lg);
+    line-height: var(--text-lg--line-height);
+  }
+  .docs-page-header-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    margin-block-start: 2rem;
+    padding-block: 0.75rem;
+    border-block: var(--border) solid var(--color-border);
+    font-size: var(--text-ui);
+    line-height: var(--text-ui--line-height);
+    > div {
+      display: flex;
+      gap: 0.5rem;
+    }
+    dt {
+      color: var(--color-subtle);
+    }
+    dd {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+    }
+  }
+}

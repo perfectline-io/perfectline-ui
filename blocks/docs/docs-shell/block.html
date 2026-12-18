@@ -1,0 +1,112 @@
+<div class="docs-shell">
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a class="navbar-brand" href="/docs">{{icon:boxes}}Copperline <span class="docs-shell-tag">Docs</span></a>
+      <nav class="navbar-links" aria-label="Sections">
+        <a href="/docs/guides" aria-current="page">Guides</a>
+        <a href="/docs/api">API</a>
+        <a href="/docs/cli">CLI</a>
+        <a href="/changelog">Changelog</a>
+      </nav>
+      <div class="navbar-end">
+        <button class="btn btn-sm docs-shell-search" type="button" aria-label="Search docs" aria-keyshortcuts="Meta+K">{{icon:search}}<span>Search docs</span><span class="docs-shell-search-keys"><kbd class="kbd">⌘</kbd><kbd class="kbd">K</kbd></span></button>
+        <a class="btn btn-sm navbar-wide" href="https://app.copperline.dev">Dashboard</a>
+        <button class="btn btn-ghost btn-sm btn-square navbar-toggle" type="button" popovertarget="docs-shell-nav" aria-label="Open the docs menu">{{icon:menu}}</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="docs-shell-body">
+    <nav class="sidebar docs-shell-nav" id="docs-shell-nav" popover aria-label="Documentation">
+      <details class="sidebar-group" open>
+        <summary class="sidebar-link">Get started</summary>
+        <a class="sidebar-link" href="/docs">Introduction</a>
+        <a class="sidebar-link" href="/docs/quickstart">Quickstart</a>
+        <a class="sidebar-link" href="/docs/concepts">Core concepts</a>
+      </details>
+      <details class="sidebar-group" open>
+        <summary class="sidebar-link">Queues</summary>
+        <a class="sidebar-link" href="/docs/queues/create">Create a queue</a>
+        <a class="sidebar-link" href="/docs/queues/enqueue">Enqueue jobs</a>
+        <a class="sidebar-link" href="/docs/queues/retries" aria-current="page">Retries and backoff</a>
+        <a class="sidebar-link" href="/docs/queues/rate-limits">Rate limits</a>
+        <a class="sidebar-link" href="/docs/queues/dead-letter">Dead-letter queue</a>
+      </details>
+      <details class="sidebar-group" open>
+        <summary class="sidebar-link">Workers</summary>
+        <a class="sidebar-link" href="/docs/workers/run">Run a worker</a>
+        <a class="sidebar-link" href="/docs/workers/concurrency">Concurrency</a>
+        <a class="sidebar-link" href="/docs/workers/shutdown">Graceful shutdown</a>
+      </details>
+      <details class="sidebar-group">
+        <summary class="sidebar-link">Schedules</summary>
+        <a class="sidebar-link" href="/docs/schedules/cron">Cron syntax</a>
+        <a class="sidebar-link" href="/docs/schedules/time-zones">Time zones</a>
+      </details>
+      <details class="sidebar-group">
+        <summary class="sidebar-link">Reference</summary>
+        <a class="sidebar-link" href="/docs/api">REST API</a>
+        <a class="sidebar-link" href="/docs/cli">CLI</a>
+        <a class="sidebar-link" href="/docs/reference/copper-toml">copper.toml</a>
+      </details>
+    </nav>
+
+    <main class="docs-shell-main">
+      <article class="prose">
+        <p class="eyebrow-mono">Queues</p>
+        <h1>Retries and backoff</h1>
+        <p class="lead">When a job throws or times out, Copperline puts it back on the queue and tries again later. This page covers how many times, how long it waits between attempts, and where a job goes when it runs out.</p>
+
+        <h2 id="how-retries-work">How a retry is scheduled</h2>
+        <p>Every job counts its attempts against a limit, <code>max_attempts</code>, which comes from the queue unless you set it on the job. After a failed attempt the job goes back to <code>scheduled</code> with a new <code>run_at</code>. After the last attempt it moves to the <a href="#dead-letter">dead-letter queue</a>.</p>
+        <figure class="code-block" data-theme="dark">
+          <figcaption class="code-header">
+            <span class="code-title">{{icon:file-code}}copper.toml</span>
+            <button class="code-copy" type="button" data-copy aria-label="Copy code">{{icon:copy}}{{icon:check}}</button>
+          </figcaption>
+          <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling code block must take focus -->
+          <pre tabindex="0"><code><span class="line"><span class="tok-type">[queues.emails]</span></span>
+<span class="line"><span class="tok-property">max_attempts</span> <span class="tok-operator">=</span> <span class="tok-number">5</span></span>
+<span class="line line-hl"><span class="tok-property">backoff</span> <span class="tok-operator">=</span> <span class="tok-string">"exponential"</span></span>
+<span class="line"><span class="tok-property">backoff_base</span> <span class="tok-operator">=</span> <span class="tok-string">"10s"</span></span>
+<span class="line"><span class="tok-property">backoff_max</span> <span class="tok-operator">=</span> <span class="tok-string">"1h"</span></span></code></pre>
+        </figure>
+
+        <h2 id="strategies">Backoff strategies</h2>
+        <p>The strategy sets how long a job waits before each retry. The examples use a base of 10 seconds.</p>
+        <table>
+          <thead>
+            <tr><th>Strategy</th><th>Wait before retry <em>n</em></th><th>First four waits</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>fixed</code></td><td>base</td><td class="mono">10s, 10s, 10s, 10s</td></tr>
+            <tr><td><code>linear</code></td><td>base × <em>n</em></td><td class="mono">10s, 20s, 30s, 40s</td></tr>
+            <tr><td><code>exponential</code></td><td>base × 2<sup><em>n</em>−1</sup></td><td class="mono">10s, 20s, 40s, 80s</td></tr>
+          </tbody>
+        </table>
+        <p>Exponential waits get up to 20% random jitter, so a burst of failures doesn't come back at the same moment. No wait is ever longer than <code>backoff_max</code>.</p>
+        <div class="alert" role="note">{{icon:info}}<div class="alert-content"><p class="alert-title">Timeouts count as failures</p><p>A job that runs past the queue's <code>timeout</code> is stopped and retried like any other failed attempt.</p></div></div>
+
+        <h3 id="permanent-errors">Stop retrying from the worker</h3>
+        <p>Some errors will never go away on their own, such as a deleted customer or a malformed address. Throw a <code>PermanentError</code> and the job skips its remaining attempts.</p>
+
+        <h2 id="dead-letter">The dead-letter queue</h2>
+        <p>Jobs that run out of attempts wait in the queue's dead-letter list for 14 days. List them with <code>copper jobs list --status dead</code>, fix the cause, then send them back with <code>copper jobs retry</code>.</p>
+      </article>
+    </main>
+
+    <aside class="docs-shell-toc" aria-labelledby="docs-shell-toc-title">
+      <p class="eyebrow-mono" id="docs-shell-toc-title">On this page</p>
+      <ul>
+        <li><a href="#how-retries-work" aria-current="location">How a retry is scheduled</a></li>
+        <li><a href="#strategies">Backoff strategies</a>
+          <ul>
+            <li><a href="#permanent-errors">Stop retrying from the worker</a></li>
+          </ul>
+        </li>
+        <li><a href="#dead-letter">The dead-letter queue</a></li>
+      </ul>
+      <a class="link-arrow docs-shell-edit" href="https://git.copperline.dev/docs/edit/main/queues/retries.md">Edit this page</a>
+    </aside>
+  </div>
+</div>

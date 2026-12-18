@@ -1,0 +1,9 @@
+{
+  "id": "docs-page-header",
+  "group": "docs",
+  "family": "docs",
+  "title": "Docs page header",
+  "description": "Eyebrow beside copy-page and edit actions, then the title, a lead and a line of page facts in mono. Tops an article in a docs shell.",
+  "uses": ["button"],
+  "tags": ["docs", "page-header", "mono", "actions"]
+}

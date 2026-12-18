@@ -1,0 +1,50 @@
+<section class="section-sm">
+  <div class="contain-prose prose">
+    <h2>Send a receipt from a queue</h2>
+    <p>The checkout handler enqueues a job and returns at once; a worker sends the email when it gets to it. Both files import the same SDK, and <code>copper.toml</code> sets how the queue behaves.</p>
+    <figure class="code-block code-numbers" data-theme="dark">
+      <div class="code-header">
+        <div class="code-tabs" role="tablist" aria-label="Files">
+          <button class="code-tab" type="button" role="tab" id="cg-worker" aria-controls="cg-worker-panel" aria-selected="true">src/worker.ts</button>
+          <button class="code-tab" type="button" role="tab" id="cg-enqueue" aria-controls="cg-enqueue-panel" aria-selected="false" tabindex="-1">src/checkout.ts</button>
+          <button class="code-tab" type="button" role="tab" id="cg-config" aria-controls="cg-config-panel" aria-selected="false" tabindex="-1">copper.toml</button>
+        </div>
+        <button class="code-copy" type="button" data-copy aria-label="Copy code">{{icon:copy}}{{icon:check}}</button>
+      </div>
+      <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling code block must take focus -->
+      <pre role="tabpanel" id="cg-worker-panel" aria-labelledby="cg-worker" tabindex="0"><code><span class="line"><span class="tok-keyword">import</span> { worker, PermanentError } <span class="tok-keyword">from</span> <span class="tok-string">"@copperline/sdk"</span><span class="tok-punct">;</span></span>
+<span class="line"><span class="tok-keyword">import</span> { db } <span class="tok-keyword">from</span> <span class="tok-string">"./db"</span><span class="tok-punct">;</span></span>
+<span class="line"><span class="tok-keyword">import</span> { sendReceipt } <span class="tok-keyword">from</span> <span class="tok-string">"./mail"</span><span class="tok-punct">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="tok-keyword">export default</span> <span class="tok-function">worker</span>(<span class="tok-string">"emails"</span>, <span class="tok-keyword">async</span> (job) <span class="tok-operator">=&gt;</span> {</span>
+<span class="line">  <span class="tok-keyword">const</span> order <span class="tok-operator">=</span> <span class="tok-keyword">await</span> db.orders.<span class="tok-function">find</span>(job.data.<span class="tok-property">orderId</span>)<span class="tok-punct">;</span></span>
+<span class="line line-hl">  <span class="tok-keyword">if</span> (<span class="tok-operator">!</span>order) <span class="tok-keyword">throw new</span> <span class="tok-type">PermanentError</span>(<span class="tok-string">"order was deleted"</span>)<span class="tok-punct">;</span></span>
+<span class="line"></span>
+<span class="line">  <span class="tok-keyword">await</span> <span class="tok-function">sendReceipt</span>(order, job.data.<span class="tok-property">to</span>)<span class="tok-punct">;</span></span>
+<span class="line">  <span class="tok-keyword">return</span> { <span class="tok-property">sentAt</span>: <span class="tok-keyword">new</span> <span class="tok-type">Date</span>().<span class="tok-function">toISOString</span>() }<span class="tok-punct">;</span></span>
+<span class="line">})<span class="tok-punct">;</span></span></code></pre>
+      <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling code block must take focus -->
+      <pre role="tabpanel" id="cg-enqueue-panel" aria-labelledby="cg-enqueue" tabindex="0" hidden><code><span class="line"><span class="tok-keyword">import</span> { Copperline } <span class="tok-keyword">from</span> <span class="tok-string">"@copperline/sdk"</span><span class="tok-punct">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="tok-keyword">const</span> copper <span class="tok-operator">=</span> <span class="tok-keyword">new</span> <span class="tok-type">Copperline</span>({ <span class="tok-property">apiKey</span>: process.env.<span class="tok-property">COPPER_KEY</span> })<span class="tok-punct">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="tok-keyword">export async function</span> <span class="tok-function">afterCheckout</span>(orderId: <span class="tok-type">string</span>, email: <span class="tok-type">string</span>) {</span>
+<span class="line">  <span class="tok-keyword">await</span> copper.jobs.<span class="tok-function">create</span>({</span>
+<span class="line">    <span class="tok-property">queue</span>: <span class="tok-string">"emails"</span>,</span>
+<span class="line">    <span class="tok-property">data</span>: { orderId, <span class="tok-property">to</span>: email },</span>
+<span class="line line-hl">    <span class="tok-property">delay</span>: <span class="tok-number">30</span>, <span class="tok-comment">// seconds: gives the order time to commit</span></span>
+<span class="line">  })<span class="tok-punct">;</span></span>
+<span class="line">}</span></code></pre>
+      <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling code block must take focus -->
+      <pre role="tabpanel" id="cg-config-panel" aria-labelledby="cg-config" tabindex="0" hidden><code><span class="line"><span class="tok-type">[project]</span></span>
+<span class="line"><span class="tok-property">name</span> <span class="tok-operator">=</span> <span class="tok-string">"storefront"</span></span>
+<span class="line"><span class="tok-property">region</span> <span class="tok-operator">=</span> <span class="tok-string">"eu-west"</span></span>
+<span class="line"></span>
+<span class="line"><span class="tok-type">[queues.emails]</span></span>
+<span class="line"><span class="tok-property">concurrency</span> <span class="tok-operator">=</span> <span class="tok-number">10</span></span>
+<span class="line line-hl"><span class="tok-property">max_attempts</span> <span class="tok-operator">=</span> <span class="tok-number">5</span></span>
+<span class="line"><span class="tok-property">timeout</span> <span class="tok-operator">=</span> <span class="tok-string">"2m"</span></span></code></pre>
+    </figure>
+    <p>Run both locally with <code>copper dev</code>: it starts the worker, watches <code>src/</code> for changes and serves the dashboard on <code>localhost:4410</code>.</p>
+  </div>
+</section>

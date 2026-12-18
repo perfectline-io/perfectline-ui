@@ -1,0 +1,10 @@
+<section class="section-sm">
+  <div class="contain-prose prose">
+    <h2>Before you deploy</h2>
+    <p><code>copper deploy</code> uploads your workers and applies <code>copper.toml</code> to the project. Most changes take effect within a few seconds; the notes below cover the ones that don't.</p>
+    <div class="alert" role="note">{{icon:info}}<div class="alert-content"><p class="alert-title">Note</p><p>Jobs enqueued with a <code>cl_test_</code> key only run on workers started with <code>copper dev</code>. They never reach production workers, even on a queue with the same name.</p></div></div>
+    <div class="alert alert-success" role="note">{{icon:lightbulb}}<div class="alert-content"><p class="alert-title">Tip</p><p>Run <code>copper deploy --dry-run</code> to list the queues and schedules that would change before anything does.</p></div></div>
+    <div class="alert alert-warning" role="note">{{icon:triangle-alert}}<div class="alert-content"><p class="alert-title">Warning</p><p>Lowering <code>concurrency</code> applies at once, but jobs already running keep their slot until they finish. Expect the old limit for up to one <code>timeout</code>.</p></div></div>
+    <div class="alert alert-error" role="note">{{icon:octagon-alert}}<div class="alert-content"><p class="alert-title">Danger</p><p><code>copper queues delete</code> removes the queue and every job in it, dead-letter list included, and can't be undone. Export failed jobs first with <code>copper jobs export --status dead</code>. <a href="/docs/cli/jobs-export">How exports work</a></p></div></div>
+  </div>
+</section>

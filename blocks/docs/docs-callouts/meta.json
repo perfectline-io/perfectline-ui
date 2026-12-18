@@ -1,0 +1,9 @@
+{
+  "id": "docs-callouts",
+  "group": "docs",
+  "family": "docs",
+  "title": "Docs callouts",
+  "description": "Note, tip, warning and danger callouts in running prose, built on the alert component. Use one where the reader would otherwise make a mistake, not for emphasis.",
+  "uses": ["alert"],
+  "tags": ["docs", "prose", "callout", "alert"]
+}

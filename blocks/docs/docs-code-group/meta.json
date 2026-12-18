@@ -1,0 +1,9 @@
+{
+  "id": "docs-code-group",
+  "group": "docs",
+  "family": "docs",
+  "title": "Code group with file tabs",
+  "description": "One dark code block with a tab per file, line numbers, a highlighted line and a copy button, between two paragraphs of prose. For examples that span several files.",
+  "uses": ["code", "tabs"],
+  "tags": ["docs", "code", "tabs", "dark-panel"]
+}
