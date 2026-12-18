@@ -232,3 +232,19 @@ describe("the site's switches as a config", () => {
     ).toEqual([]);
   });
 });
+
+describe("the theming guide", () => {
+  test("its example config is valid and passes every check", () => {
+    const md = readFileSync(join(ROOT, "site/docs/guides/theming.md"), "utf8");
+    const example = JSON.parse(/```json\n([\s\S]*?)\n```/.exec(md)?.[1] ?? "{}");
+    expect(validate(example, CONFIG_SCHEMA)).toEqual([]);
+    expect(generateTheme(example).warnings).toEqual([]);
+  });
+
+  test("teal and cyan accents, narrow in sRGB, still get chart marks that pass", () => {
+    for (const accent of ["#0b7a75", "#06b6d4", "#14b8a6"]) {
+      const chart = generateTheme({ accent }).warnings.filter((w) => w.subject.startsWith("chart"));
+      expect({ accent, chart }).toEqual({ accent, chart: [] });
+    }
+  });
+});

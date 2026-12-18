@@ -137,12 +137,30 @@ export function stepFor(base: Oklch, theme: ThemeName, steps: { dark: number; di
 }
 
 /** The chart mark of a custom accent: inside the theme's lightness band, with enough chroma to read as a hue. */
-export function markFor(fill: Oklch, scheme: "light" | "dark", theme: ThemeName): Oklch {
+export function markFor(fill: Oklch, scheme: "light" | "dark", theme: ThemeName, surface: Oklch): Oklch {
   const [l, c, h] = fill;
-  const L = scheme === "light" ? Math.min(66, Math.max(48, l)) : theme === "dim" ? 67 : 65;
+  const start = scheme === "light" ? Math.min(66, Math.max(48, l)) : theme === "dim" ? 67 : 65;
   const cap = scheme === "light" ? 0.2 : theme === "dim" ? 0.14 : 0.15;
-  return fit([L, Math.max(0.1, Math.min(c, cap)), h]);
+  const C = Math.max(MARK_CHROMA, Math.min(c, cap));
+  // Some hues (teal, cyan) can't reach the chroma floor at every lightness inside sRGB: move to the nearest
+  // lightness in the band where they can, so the mark still reads as a colour.
+  const [lo, hi] = scheme === "light" ? [46, 74] : [52, 68];
+  let L = start;
+  for (let d = 0.5; maxChroma(L, h) < MARK_CHROMA && d <= hi - lo; d += 0.5) {
+    const down = start - d;
+    const up = start + d;
+    if (down >= lo && maxChroma(down, h) >= MARK_CHROMA) L = down;
+    else if (up <= hi && maxChroma(up, h) >= MARK_CHROMA) L = up;
+  }
+  // And 3:1 on the surface: light hues (cyan, yellow) need a darker mark than their lightness suggests.
+  let mark = fit([L, C, h]);
+  while (ratio(mark, surface) < 3 && mark[0] > lo && mark[0] < hi) {
+    L += scheme === "light" ? -0.5 : 0.5;
+    mark = fit([L, C, h]);
+  }
+  return mark;
 }
+const MARK_CHROMA = 0.1;
 
 /** The built-in accent whose hue is nearest, so a custom accent borrows a chart order that was validated. */
 function nearestAccent(h: number): (typeof ACCENTS)[number] {
@@ -261,12 +279,13 @@ export function resolveConfig(user: unknown = {}): ResolvedConfig {
         : name === "light"
           ? (cfg.accent ?? "").trim()
           : css(fill);
+      const mark = markFor(fill, base.scheme, name, colors.surface.oklch);
       accent = {
         kind: "custom",
         fill: { css: fillCss, oklch: fill },
         content: color(contentFor(fill, name)),
-        mark: markFor(fill, base.scheme, name),
-        order: ["custom", ...chartTail(given, markFor(fill, base.scheme, name), base)],
+        mark,
+        order: ["custom", ...chartTail(given, mark, base)],
       };
     } else {
       accent = { kind: "name", name: cfg.accent as AccentName };

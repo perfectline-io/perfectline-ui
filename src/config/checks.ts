@@ -160,7 +160,9 @@ function themeWarnings(t: ResolvedTheme, configured: Set<StatusRole>): Warning[]
       return s.normal >= CHART_RULES.normalMin && s.cvd >= CHART_RULES.cvdMin;
     };
     const markOk = (m: Oklch) => markProblems(m, t.scheme, t.colors.surface.oklch).length === 0 && neighboursOk(m);
-    const fixMark = () => nearestPassing(a.mark, markOk, t.scheme === "light");
+    // The search keeps chroma, so start from at least the floor; it is clipped to what sRGB holds at each lightness.
+    const start: Oklch = [a.mark[0], Math.max(a.mark[1], CHART_RULES.chromaFloor), a.mark[2]];
+    const fixMark = () => nearestPassing(start, markOk, t.scheme === "light");
     const own = markProblems(a.mark, t.scheme, t.colors.surface.oklch);
     if (own.length) {
       const [lo, hi] = CHART_RULES.band[t.scheme];
