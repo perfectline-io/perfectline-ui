@@ -30,8 +30,8 @@ interface Item {
 
 const read = (p: string) => readFileSync(p, "utf8");
 
-/** Sentence case of a kebab-case name: first letter up, the rest untouched. */
-const sentenceCase = (name: string) => name.charAt(0).toUpperCase() + name.slice(1);
+/** Sentence case of a kebab-case name: "motion-reveal" -> "Motion reveal". */
+const sentenceCase = (name: string) => name.charAt(0).toUpperCase() + name.slice(1).replaceAll("-", " ");
 
 /** The names in a source file's first-line "requires: a, b" block comment, when it has one. */
 function requiresOf(srcFile: string): string[] {

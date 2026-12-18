@@ -89,4 +89,19 @@ describe("pl-ui", () => {
     expect(existsSync(fresh)).toBe(false);
     expect(lines.at(-1)).toBe("4 written, 0 skipped, 0 conflicts");
   });
+
+  test("a target outside the project is refused before anything is written", async () => {
+    for (const target of ["../escape.css", "/etc/escape.css", "styles/../../escape.css"]) {
+      const bad = item("bad", "registry:ui", ["base"], target, "x");
+      writeFileSync(join(registryDir, "bad.json"), JSON.stringify(bad));
+      const dir = join(root, "guarded");
+      await expect(add(reg(), ["bad"], { dir, log: () => {} })).rejects.toThrow("outside the project");
+      expect(existsSync(dir)).toBe(false);
+    }
+    rmSync(join(registryDir, "bad.json"));
+  });
+
+  test("an item name that is not kebab-case is refused", async () => {
+    await expect(resolve(reg(), ["../tokens"])).rejects.toThrow("invalid item name");
+  });
 });

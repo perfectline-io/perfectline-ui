@@ -4,7 +4,7 @@
  * Node built-ins only: node:fs, node:path, node:util, fetch.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join, relative, resolve as resolvePath } from "node:path";
+import { dirname, isAbsolute, join, relative, resolve as resolvePath } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
@@ -55,6 +55,8 @@ export async function loadIndex(registry: Registry): Promise<Index> {
 }
 
 async function loadItem(registry: Registry, name: string): Promise<Item> {
+  // Names become file names and URL paths, so only registry-style names are accepted.
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name)) throw new Error(`invalid item name "${name}"`);
   if (registry.kind === "url") {
     const res = await fetch(new URL(`${name}.json`, registry.url));
     if (!res.ok) throw new Error(`could not fetch ${name}.json (${res.status})`);
@@ -98,9 +100,20 @@ export async function add(registry: Registry, names: string[], options: AddOptio
   const dir = resolvePath(options.dir ?? ".");
   const result: AddResult = { written: [], skipped: [], conflicts: [] };
   const items = await resolve(registry, names);
+  // A registry can come from any URL: every target must land inside the project folder. Check all
+  // of them before writing anything, so a bad item never leaves a half-done install behind.
   for (const item of items) {
     for (const file of item.files) {
       if (file.content === undefined) throw new Error(`registry item "${item.name}" has no content for "${file.path}"`);
+      const rel = relative(dir, resolvePath(dir, file.target));
+      if (isAbsolute(file.target) || rel === "" || rel.startsWith("..") || isAbsolute(rel)) {
+        throw new Error(`registry item "${item.name}" has a target outside the project: "${file.target}"`);
+      }
+    }
+  }
+  for (const item of items) {
+    for (const file of item.files) {
+      if (file.content === undefined) continue;
       const target = resolvePath(dir, file.target);
       const shown = relative(dir, target);
       const existed = existsSync(target);
