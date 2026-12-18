@@ -1,0 +1,97 @@
+@layer components {
+  .blog-list-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+    margin-block-end: clamp(2.5rem, 2rem + 2vw, 4rem);
+    /* The link sits beside the intro, not under it as the section's content. */
+    > .link-arrow {
+      margin-block-start: 0;
+    }
+  }
+  .blog-list {
+    border-block-start: var(--border) solid var(--color-border);
+    > li {
+      border-block-end: var(--border) solid var(--color-border-soft);
+    }
+  }
+  .blog-list-post {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+    padding-block: 1.75rem;
+    @media (width >= 64rem) {
+      grid-template-columns: 11rem minmax(0, 1fr) 13rem;
+      gap: 2.5rem;
+      padding-block: 2.25rem;
+    }
+  }
+  .blog-list-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.5rem;
+    color: var(--color-subtle);
+    @media (width >= 64rem) {
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+  }
+  /* The tag and the title link stay clickable on their own; the title link covers the row. */
+  .blog-list-tag {
+    position: relative;
+    z-index: 1;
+    color: var(--color-muted);
+    &:hover {
+      color: var(--color-base-content);
+    }
+  }
+  .blog-list-body {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 42rem;
+    > p {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+      font-size: var(--text-sm);
+      line-height: 1.5rem;
+      color: var(--color-muted);
+    }
+  }
+  .blog-list-link {
+    transition: color var(--dur-1) var(--ease-standard);
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+    &:focus-visible {
+      outline: none;
+    }
+  }
+  .blog-list-post:hover .blog-list-link {
+    color: var(--color-muted);
+  }
+  .blog-list-post:has(.blog-list-link:focus-visible) {
+    outline: var(--focus-width) solid var(--color-focus);
+    outline-offset: var(--focus-offset);
+  }
+  .blog-list-author {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--text-ui);
+    line-height: 1.5rem;
+    @media (width >= 64rem) {
+      align-self: start;
+      justify-content: flex-end;
+    }
+  }
+}

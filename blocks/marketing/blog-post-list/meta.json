@@ -1,0 +1,9 @@
+{
+  "id": "blog-post-list",
+  "group": "marketing",
+  "family": "blog",
+  "title": "Blog post list with dates",
+  "description": "Four posts as ruled rows: a mono date and category, the title and a two-line excerpt, and the author with reading time. Each whole row is one link. For a blog index or a latest-posts section.",
+  "uses": ["avatar"],
+  "tags": ["blog", "list", "rows", "dates"]
+}
