@@ -1,0 +1,21 @@
+@layer components {
+  /* Equal outer columns keep the links centred on the page, whatever the logo and actions measure. */
+  .header-centered {
+    @media (width >= 48rem) {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      > .navbar-end {
+        justify-content: flex-end;
+        gap: 1.25rem;
+      }
+    }
+  }
+  .header-centered-new {
+    width: 0.375rem;
+    height: 0.375rem;
+    margin-inline-start: 0.375rem;
+    border-radius: var(--radius-full);
+    background-color: var(--color-accent);
+    box-shadow: 0 0 0 0.1875rem var(--color-accent-soft);
+  }
+}

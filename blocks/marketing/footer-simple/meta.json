@@ -1,0 +1,9 @@
+{
+  "id": "footer-simple",
+  "group": "marketing",
+  "family": "footer",
+  "title": "One-row footer with a theme switch",
+  "description": "Logo and year, six links and a light, dark or system switch on one ruled row that stacks and centres on phones. The switch works with js/theme. For docs, small products and app marketing pages.",
+  "uses": ["button"],
+  "tags": ["footer", "compact", "theme-switch", "one-row"]
+}

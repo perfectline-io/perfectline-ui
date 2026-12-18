@@ -1,0 +1,6 @@
+@layer components {
+  .header-simple-links {
+    padding-inline-start: 1rem;
+    border-inline-start: var(--border) solid var(--color-border);
+  }
+}

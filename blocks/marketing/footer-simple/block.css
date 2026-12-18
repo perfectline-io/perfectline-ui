@@ -1,0 +1,72 @@
+@layer components {
+  .footer-simple {
+    padding-block: 2rem;
+    border-block-start: var(--border) solid var(--color-border);
+    font-size: var(--text-sm);
+    line-height: 1.375rem;
+  }
+  .footer-simple-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    /* Equal outer columns keep the links centred on the page. */
+    @media (width >= 64rem) {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      > :last-child {
+        justify-self: end;
+      }
+    }
+  }
+  .footer-simple-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--color-subtle);
+    font-size: var(--text-ui);
+  }
+  .footer-simple-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-base-content);
+    > .icon {
+      --icon-size: 1.125rem;
+    }
+  }
+  .footer-simple-links {
+    --cluster-gap: 0.5rem 1.5rem;
+    justify-content: center;
+    /* Three by two on phones instead of a ragged wrap. */
+    @media (width < 40rem) {
+      display: grid;
+      grid-template-columns: repeat(3, auto);
+      text-align: center;
+    }
+    a {
+      color: var(--color-muted);
+      transition: color var(--dur-1) var(--ease-standard);
+      &:hover {
+        color: var(--color-base-content);
+      }
+    }
+  }
+  .footer-simple-theme {
+    display: inline-flex;
+    gap: 0.125rem;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0.125rem;
+    border: var(--border) solid var(--color-border);
+    border-radius: var(--radius-field);
+    > .btn {
+      border-radius: max(0px, calc(var(--radius-field) - 0.1875rem));
+    }
+    > [aria-pressed="true"] {
+      --btn-bg: var(--color-selected);
+    }
+  }
+}

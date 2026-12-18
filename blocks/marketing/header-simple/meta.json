@@ -1,0 +1,9 @@
+{
+  "id": "header-simple",
+  "group": "marketing",
+  "family": "header",
+  "title": "Site header with links on the left",
+  "description": "The sticky translucent navbar: logo, five links set off by a short rule, Sign in and a Start free button. Below 48rem the links move into a drop-down sheet. The default header for a marketing site.",
+  "uses": ["navbar", "button"],
+  "tags": ["header", "navbar", "sticky", "mobile-sheet"]
+}

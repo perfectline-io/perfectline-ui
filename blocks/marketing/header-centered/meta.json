@@ -1,0 +1,9 @@
+{
+  "id": "header-centered",
+  "group": "marketing",
+  "family": "header",
+  "title": "Site header with centred links",
+  "description": "The sticky navbar with the logo on the left, links truly centred on the page, an accent dot on Changelog, and a Log in link beside the main button. Phones get the drop-down sheet.",
+  "uses": ["navbar", "button"],
+  "tags": ["header", "navbar", "centered", "mobile-sheet"]
+}

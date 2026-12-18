@@ -1,0 +1,9 @@
+{
+  "id": "footer-columns",
+  "group": "marketing",
+  "family": "footer",
+  "title": "Footer with four link columns",
+  "description": "Logo, one-line mission and a live status badge beside four groups of links, then a ruled bottom row with the copyright and icon links. Columns fold to two on phones. The full sitemap footer for a product site.",
+  "uses": ["badge", "button"],
+  "tags": ["footer", "sitemap", "columns", "status"]
+}
