@@ -2,6 +2,7 @@ import { afterAll, describe, expect, test } from "bun:test";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { check, collapseIcons, findIcons, iconSvg, inlineIconsInFiles, search, show } from "../../src/cli/agent.ts";
 import { add, loadIndex, parseRegistry, resolve } from "../../src/cli/pl-ui.ts";
 
 let root = "";
@@ -188,5 +189,159 @@ describe("pl-ui theme", () => {
     expect(readFileSync(join(dir, "styles/perfectline/theme.css"), "utf8")).toContain(
       "--color-accent: var(--accent-ember);"
     );
+  });
+});
+
+describe("pl-ui show, search, icon and check", () => {
+  // A tiny fake dist: one stylesheet, one block with an inlined icon, one docs page, two icons.
+  const dist = join(root, "dist");
+  const SUN = '<circle cx="12" cy="12" r="4" />';
+  const svg = (inner: string, extra?: string) => iconSvg(inner, extra);
+  mkdirSync(join(dist, "blocks/marketing/hero-test"), { recursive: true });
+  mkdirSync(join(dist, "docs/components"), { recursive: true });
+  mkdirSync(join(dist, "icons"), { recursive: true });
+  writeFileSync(join(dist, "perfectline-ui.css"), ".btn{}.btn-primary{}.card{}.icon{}.section{}.hero-test-copy{}");
+  writeFileSync(
+    join(dist, "blocks/marketing/hero-test/block.html"),
+    `<section class="section hero-test"><p class="hero-test-copy">${svg(SUN, "icon-sm")}Hello</p></section>\n`
+  );
+  writeFileSync(
+    join(dist, "blocks/marketing/hero-test/meta.json"),
+    JSON.stringify({ id: "hero-test", uses: ["button"], tags: ["test"] })
+  );
+  writeFileSync(join(dist, "docs/components/button.md"), "---\ntitle: Button\n---\n\nUse {{icon:sun}} buttons.\n");
+  writeFileSync(join(dist, "icons/lucide.json"), JSON.stringify({ sun: SUN, moon: '<path d="M1 1" />' }));
+  const entry = (name: string, kind: string, title: string, path: string, words: string) => ({
+    name,
+    kind,
+    title,
+    description: `${title}.`,
+    path,
+    words,
+  });
+  writeFileSync(
+    join(dist, "docs/index.json"),
+    JSON.stringify([
+      entry("button", "component", "Button", "components/button.md", "button actions btn btn-primary"),
+      entry("hero-test", "block:marketing", "Test hero", "blocks/marketing/hero-test", "hero-test marketing hero test"),
+    ])
+  );
+  const page = (name: string, html: string) => {
+    const f = join(root, name);
+    writeFileSync(f, html);
+    return f;
+  };
+  const HEAD = '<link rel="stylesheet" href="node_modules/@perfectline-io/ui/dist/perfectline-ui.css">';
+
+  test("iconSvg matches what the build inlines", async () => {
+    const { iconSvg: buildSvg } = await import("../../scripts/icons.ts");
+    const lucide = readFileSync(join(import.meta.dir, "../../node_modules/lucide-static/icons/sun.svg"), "utf8");
+    const inner = lucide
+      .slice(lucide.indexOf(">", lucide.indexOf("<svg")) + 1, lucide.lastIndexOf("</svg>"))
+      .replace(/<!--[\s\S]*?-->/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    expect(iconSvg(inner, "icon-sm")).toBe(buildSvg("sun", "icon-sm"));
+  });
+
+  test("show prints a block with its header and icons as placeholders, or inlined", () => {
+    const text = show(dist, "hero-test") ?? "";
+    expect(text).toContain("<!-- hero-test (marketing block): Test hero");
+    expect(text).toContain("Uses: button");
+    expect(text).toContain("{{icon:sun icon-sm}}Hello");
+    expect(show(dist, "blocks/marketing/hero-test", { inline: true })).toContain(svg(SUN, "icon-sm"));
+  });
+
+  test("show prints a docs page, by name or path, and null for an unknown name", () => {
+    expect(show(dist, "button")).toContain("Use {{icon:sun}} buttons.");
+    expect(show(dist, "components/button.md", { inline: true })).toContain(`Use ${svg(SUN)} buttons.`);
+    expect(show(dist, "nothing-here")).toBeNull();
+  });
+
+  test("search needs every word when it can, and ranks name hits first", () => {
+    expect(search(dist, "hero").map((e) => e.name)).toEqual(["hero-test"]);
+    expect(search(dist, "btn-primary").map((e) => e.name)).toEqual(["button"]);
+    expect(search(dist, "hero nothing").map((e) => e.name)).toEqual(["hero-test"]);
+    expect(search(dist, "zzz")).toEqual([]);
+  });
+
+  test("icon placeholders inline in files; unknown names are reported and left", () => {
+    const f = page("icons.html", "<p>{{icon:sun}} {{icon:moon icon-lg}} {{icon:nope}}</p>");
+    const [r] = inlineIconsInFiles(dist, [f]);
+    expect(r?.count).toBe(2);
+    expect(r?.unknown).toEqual(["nope"]);
+    const out = readFileSync(f, "utf8");
+    expect(out).toContain(svg(SUN));
+    expect(out).toContain(svg('<path d="M1 1" />', "icon-lg"));
+    expect(collapseIcons(out, dist)).toBe("<p>{{icon:sun}} {{icon:moon icon-lg}} {{icon:nope}}</p>");
+    expect(findIcons(dist, "su")).toEqual(["sun"]);
+  });
+
+  test("check is silent on a clean page", () => {
+    const f = page(
+      "clean.html",
+      `<html><head>${HEAD}<style>.mine { gap: var(--space-2); color: var(--color-muted); }</style></head>
+<body><section class="section hero-test mine"><button class="btn" aria-label="Light">${svg(SUN)}</button>
+<a class="btn btn-primary" href="/start">Start</a><img src="a.svg" alt=""></section></body></html>`
+    );
+    expect(check(dist, [f])).toEqual([]);
+  });
+
+  test("check reports unknown classes, colours, a missing stylesheet and markup slips, with lines", () => {
+    const f = page(
+      "messy.html",
+      `<html><head><style>
+.mine { color: #ff0000; border-color: rgb(0 0 0); white-space: nowrap; }
+</style></head>
+<body class="btn-primry mine" style="background: white">
+<button class="btn">${svg(SUN)}</button>
+<a href="/x"><svg class="icon"></svg></a>
+<img src="a.png">
+<p id="dup">{{icon:sun}}</p><p id="dup"></p>
+</body></html>`
+    );
+    const lines = check(dist, [f]).map((p) => `${p.line}: ${p.message}`);
+    expect(lines).toContain(
+      "1: no PerfectLine stylesheet: link node_modules/@perfectline-io/ui/dist/perfectline-ui.css in <head>"
+    );
+    expect(lines.some((l) => l.startsWith("2: colour value in your CSS (color: #ff0000)"))).toBe(true);
+    expect(lines.some((l) => l.startsWith("2: colour value in your CSS (border-color: rgb(0 0 0))"))).toBe(true);
+    expect(lines.some((l) => l.includes("white-space"))).toBe(false);
+    expect(lines).toContain('4: class "btn-primry" is not in the package or your CSS; did you mean "btn-primary"?');
+    expect(lines.some((l) => l.startsWith("4: colour value in a style attribute (background: white)"))).toBe(true);
+    expect(lines.some((l) => l.startsWith("5: <button> has no accessible name"))).toBe(true);
+    expect(lines.some((l) => l.startsWith("6: <a> has no accessible name"))).toBe(true);
+    expect(lines.some((l) => l.startsWith("7: <img> without alt"))).toBe(true);
+    expect(lines.some((l) => l.startsWith('8: id "dup" is used twice'))).toBe(true);
+    expect(lines.some((l) => l.startsWith("8: icons not inlined ({{icon:sun}})"))).toBe(true);
+  });
+
+  test("check reads linked stylesheets of the page and CSS files given directly", () => {
+    writeFileSync(join(root, "site.css"), ".own-thing {\n  color: oklch(0.5 0.1 200);\n}\n");
+    const f = page("linked.html", `${HEAD}<link rel="stylesheet" href="site.css"><div class="own-thing"></div>`);
+    const problems = check(dist, [f]);
+    expect(problems.map((p) => [p.file.endsWith("site.css"), p.line])).toEqual([[true, 2]]);
+    expect(check(dist, [join(root, "site.css")]).length).toBe(1);
+  });
+
+  test("the CLI prints check problems as file:line and exits 1, and 0 with nothing when clean", () => {
+    const CLI = join(import.meta.dir, "../../src/cli/pl-ui.ts");
+    const run = (...args: string[]) => {
+      const p = Bun.spawnSync(["bun", CLI, ...args], {
+        stdout: "pipe",
+        stderr: "pipe",
+        env: { ...process.env, PL_UI_DIST: dist },
+      });
+      return { code: p.exitCode, out: p.stdout.toString() + p.stderr.toString() };
+    };
+    const clean = page("cli-clean.html", `${HEAD}<p class="btn">x</p>`);
+    expect(run("check", clean)).toEqual({ code: 0, out: "" });
+    const bad = page("cli-bad.html", `${HEAD}\n<p class="nope-x">x</p>`);
+    const r = run("check", bad);
+    expect(r.code).toBe(1);
+    expect(r.out).toContain(`${bad}:2: class "nope-x" is not in the package or your CSS`);
+    expect(run("show", "hero-test").out).toContain("{{icon:sun icon-sm}}");
+    expect(run("search", "hero").out).toContain("hero-test");
+    expect(run("icon", "sun").out.trim()).toBe(svg(SUN));
   });
 });

@@ -1,6 +1,7 @@
 /**
- * pl-ui: list, info and add for the PerfectLine registry (the shadcn-format one in dist/registry/), and theme,
- * which turns a project's perfectline.config.json into styles/perfectline/theme.css.
+ * pl-ui: list, info and add for the PerfectLine registry (the shadcn-format one in dist/registry/); theme,
+ * which turns a project's perfectline.config.json into styles/perfectline/theme.css; and show, search, icon
+ * and check (src/cli/agent.ts), which let a person or an agent build pages without browsing the package.
  * scripts/build.ts bundles this file to dist/cli/pl-ui.js; package.json exposes it as `pl-ui`.
  * Node built-ins only: node:fs, node:path, node:util, fetch.
  */
@@ -9,6 +10,7 @@ import { dirname, isAbsolute, join, relative, resolve as resolvePath } from "nod
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { ConfigError, formatWarning, generateTheme, SCHEMA_PATH } from "../config/index.ts";
+import { check, findIcons, iconSvg, inlineIconsInFiles, loadIcons, search, show } from "./agent.ts";
 
 interface RegistryFile {
   path: string;
@@ -201,9 +203,16 @@ export function initConfig(dir = "."): string {
   return path;
 }
 
-const USAGE = `pl-ui — install PerfectLine UI modules and blocks, and theme them
+const USAGE = `pl-ui — build pages with PerfectLine UI: show and find its parts, check pages, install and theme
 
 Usage:
+  pl-ui show NAME [--inline]  a block's markup, or a component's, motion's, chart's or guide's docs page
+                              (icons print as {{icon:NAME}}; --inline puts the SVGs in)
+  pl-ui search WORDS…         components and blocks that match, best first
+  pl-ui check FILE…           problems in your pages: unknown classes, colour values, missing stylesheet,
+                              unnamed icon buttons, images without alt, duplicate ids (silent when clean)
+  pl-ui icon NAME…            Lucide icons as inline SVG (--inline FILE… swaps {{icon:NAME}} in files,
+                              --find WORD lists names)
   pl-ui list [GROUP]          one line per registry item (GROUP: a type like "ui", or a block group)
   pl-ui info NAME             the item as JSON, without file contents
   pl-ui add NAME… [options]   write items and their dependencies into a project
@@ -219,7 +228,11 @@ Options:
   --out PATH            theme: where theme.css goes (default: styles/perfectline/theme.css)
   --strict              theme: exit 1 when a check fails (contrast, accent, chart palette)
   --init                theme: write a starter perfectline.config.json first
+  --inline              show: icons as SVG; icon: swap {{icon:NAME}} in the given files
+  --find WORD           icon: list icon names containing WORD
   -h, --help            this help
+
+Agents: read node_modules/@perfectline-io/ui/dist/AGENTS.md first.
 `;
 
 async function run(argv: string[]): Promise<number> {
@@ -234,6 +247,8 @@ async function run(argv: string[]): Promise<number> {
       out: { type: "string" },
       strict: { type: "boolean" },
       init: { type: "boolean" },
+      inline: { type: "boolean" },
+      find: { type: "string" },
       help: { type: "boolean", short: "h" },
     },
     allowPositionals: true,
@@ -248,6 +263,80 @@ async function run(argv: string[]): Promise<number> {
     return 1;
   }
   const registry = parseRegistry(values.registry ?? fileURLToPath(new URL("../registry/", import.meta.url)));
+  // The package's dist/ (this file is dist/cli/pl-ui.js); PL_UI_DIST points elsewhere, for tests.
+  const dist = process.env.PL_UI_DIST ?? fileURLToPath(new URL("../", import.meta.url));
+
+  if (command === "show") {
+    if (rest.length !== 1 || rest[0] === undefined) {
+      console.error("show needs exactly one name; `pl-ui search WORDS` finds names");
+      return 1;
+    }
+    const text = show(dist, rest[0], { inline: values.inline });
+    if (text === null) {
+      const near = search(dist, rest[0].replace(/[-/]/g, " ")).slice(0, 5);
+      console.error(
+        `nothing called "${rest[0]}"${near.length ? `; close: ${near.map((e) => e.name).join(", ")}` : ""}`
+      );
+      return 1;
+    }
+    process.stdout.write(text);
+    return 0;
+  }
+  if (command === "search") {
+    const found = search(dist, rest.join(" ")).slice(0, 20);
+    if (!found.length) {
+      console.error("nothing matches; try fewer or other words");
+      return 1;
+    }
+    const width = Math.max(...found.map((e) => e.name.length));
+    for (const e of found) console.log(`${e.name.padEnd(width)}  ${e.kind.padEnd(16)}  ${e.title}`);
+    return 0;
+  }
+  if (command === "check") {
+    if (rest.length === 0) {
+      console.error("check needs at least one file");
+      return 1;
+    }
+    const problems = check(dist, rest);
+    for (const p of problems) console.log(`${p.file}:${p.line}: ${p.message}`);
+    if (problems.length) {
+      const files = new Set(problems.map((p) => p.file)).size;
+      console.log(`${problems.length} problem(s) in ${files} file(s)`);
+      return 1;
+    }
+    return 0;
+  }
+  if (command === "icon") {
+    if (values.find !== undefined) {
+      console.log(findIcons(dist, values.find).join("\n"));
+      return 0;
+    }
+    if (rest.length === 0) {
+      console.error("icon needs names (or --inline FILE…, or --find WORD)");
+      return 1;
+    }
+    if (values.inline) {
+      let failed = false;
+      for (const r of inlineIconsInFiles(dist, rest)) {
+        console.log(
+          `${r.file}: ${r.count} icon(s) inlined${r.unknown.length ? `; unknown: ${r.unknown.join(", ")}` : ""}`
+        );
+        if (r.unknown.length) failed = true;
+      }
+      return failed ? 1 : 0;
+    }
+    const icons = loadIcons(dist);
+    for (const name of rest) {
+      const inner = icons[name];
+      if (inner === undefined) {
+        const near = findIcons(dist, name.split("-")[0] ?? name).slice(0, 8);
+        console.error(`no icon "${name}"${near.length ? `; close: ${near.join(", ")}` : ""}`);
+        return 1;
+      }
+      console.log(iconSvg(inner));
+    }
+    return 0;
+  }
 
   if (command === "list") {
     const index = await loadIndex(registry);
