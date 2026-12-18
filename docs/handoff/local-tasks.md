@@ -167,3 +167,59 @@ Files: `src/js/tabs.ts`, `tests/unit/js-tabs.test.ts`. The markup contract is th
 - Export the pure parts and test them: `nextIndex(current: number, count: number, key: string, vertical: boolean, rtl: boolean): number | null` (null for keys it doesn't handle; skip-disabled is done by the caller by trying again) and `isSelectKey(key: string): boolean`.
 
 Commit: `feat(js): keyboard and click handling for ARIA tabs`.
+
+## T10: copy buttons
+
+Files: `src/js/copy.ts`, `tests/unit/js-copy.test.ts`. Markup: `site/docs/components/code.md`.
+
+- Delegated `click` on `[data-copy]`. The text to copy: if the attribute has a non-empty value, it is a selector and the text is `document.querySelector(value)?.textContent`; otherwise the `textContent` of the first `pre:not([hidden])` inside `button.closest(".code-block")`. No text: do nothing.
+- Copy with `navigator.clipboard.writeText(text)`. On success set `data-copied` on the button, and remove it after 1500 ms (restart the timer on a second click). Keep the button's `aria-label`, but announce the result: put "Copied" into a visually hidden `aria-live="polite"` span (create one `span.sr-only[aria-live=polite]` at the end of `<body>` the first time; clear it before writing so the same text is read again). On failure, announce "Copy failed" and don't set `data-copied`.
+- Strip one trailing newline from the copied text.
+- Export and test the pure part: `textToCopy(text: string): string` (trailing newline handling).
+
+Commit: `feat(js): copy buttons for code blocks`.
+
+## T11: dialog fallback
+
+Files: `src/js/dialog.ts`, `tests/unit/js-dialog.test.ts`. Markup: the "Markup" section of `site/docs/components/dialog.md`.
+
+- Invoker commands: only when `!("commandForElement" in HTMLButtonElement.prototype)`, a delegated `click` on `button[commandfor]` looks up `document.getElementById(attr)`; if that is a `<dialog>`, `command="show-modal"` calls `showModal()` (unless already open), `"close"` calls `close()`, `"request-close"` calls `requestClose()` when it exists, else `close()`. Other commands: ignore.
+- Light dismiss: only when `!("closedBy" in HTMLDialogElement.prototype)`, a delegated `click` whose target is an open `dialog[closedby="any"]` itself (a click on the backdrop lands on the dialog element), and whose point is outside the dialog's `getBoundingClientRect()`, closes it (`requestClose` when it exists, else `close`).
+- Export and test the pure part: `outside(rect: { left: number; top: number; right: number; bottom: number }, x: number, y: number): boolean`.
+
+Commit: `feat(js): invoker command and light-dismiss fallback for dialogs`.
+
+## T12: popover anchor fallback
+
+Files: `src/js/popover-anchor.ts`, `tests/unit/js-popover-anchor.test.ts`. Markup: the "Markup" section of `site/docs/components/dropdown.md`.
+
+- Does nothing at all when `CSS.supports("position-area: block-end")` is true.
+- Otherwise listens for `toggle` events in the capture phase on the root (they don't bubble). For a `[popover].dropdown` whose `newState` is `"open"`: its button is `document.querySelector('[popovertarget="ID"]')`; place the panel, and while it is open re-place it on `scroll` (capture, passive) and `resize`. Stop listening when it closes.
+- Placing: set inline `margin: 0`, `top` and `left` in px (`position: fixed` is already the popover default). Below the button with a 4px gap, its start edge on the button's start edge (`.dropdown-end`: its end edge on the button's end edge; in `rtl`, start and end swap). `.dropdown-top` opens above instead. If it doesn't fit on the chosen side and fits on the other, flip. Then clamp so the panel stays 8px inside the viewport.
+- Export and test the pure part: `place(button: Rect, panel: { width: number; height: number }, viewport: { width: number; height: number }, opts: { end: boolean; top: boolean; rtl: boolean }): { top: number; left: number }` with `Rect = { top; left; right; bottom; width; height }`. Test: below/start, end-aligned, flip up near the bottom, clamp at the right edge, rtl.
+
+Commit: `feat(js): place dropdowns where anchor positioning is missing`.
+
+## T13: toasts
+
+Files: `src/js/toast.ts`, `tests/unit/js-toast.test.ts`. Markup: the "Markup" section of `site/docs/components/toast.md`.
+
+- Export `toast(opts: { title: string; text?: string; tone?: "success" | "warning" | "error" | "info"; action?: { label: string; onClick: () => void }; duration?: number }): () => void`. It builds the toast exactly as the docs show (title and text via `textContent`, never `innerHTML` from the options), appends it to the first `.toaster` (or a new `<section class="toaster" aria-live="polite" aria-label="Notifications">` at the end of `<body>`), and returns a function that dismisses it.
+- Icons: inline SVG strings for `circle-check` (success), `triangle-alert` (warning), `circle-x` (error), `info` (info and no tone), and `x` for the close button, in the same form `scripts/icons.ts` produces (`class="icon"`, `aria-hidden="true"`). Copy the path data from `node_modules/lucide-static/icons/NAME.svg` into a small map in the file.
+- Timing: `duration` defaults to 5000 ms (8000 when there is an action); `0` means it stays until dismissed. The timer pauses while the pointer is over the toast or focus is inside it, and resumes with the time that was left.
+- Dismissing: set `data-leaving`, then remove the element on its `transitionend` or after 300 ms, whichever comes first (once). The action button calls `onClick` and then dismisses. The close button has `aria-label="Dismiss"`.
+- At most 3 toasts at once: adding a fourth dismisses the oldest.
+- Export and test the pure parts: `remaining(total: number, startedAt: number, pausedAt: number): number` and `iconFor(tone?: string): string` (the icon name).
+
+Commit: `feat(js): toasts`.
+
+## T14: command palette
+
+Files: `src/js/command.ts`, `tests/unit/js-command.test.ts`. Markup: the "Markup" section of `site/docs/components/command.md`.
+
+- For each `dialog.command` (delegated): `input` events on its `[role="combobox"]` filter the `[role="option"]` items of the list named by the input's `aria-controls`: an option stays visible when every word of the query (lower-cased, split on spaces) appears in its `textContent` (lower-cased); others get `hidden`. `.command-empty` is shown (remove `hidden`) when nothing matches, hidden otherwise. After filtering, the first visible option becomes the active one.
+- Keys on the input: ArrowDown/ArrowUp move the active option among the visible ones (wrapping); Enter activates the active option (`.click()`); `preventDefault()` for these three. The active option gets `aria-selected="true"` (all others `"false"`), the input's `aria-activedescendant` is set to its id, and it is scrolled into view with `block: "nearest"`.
+- A global `keydown` for Cmd+K / Ctrl+K opens the first `dialog.command` with `showModal()` (and `preventDefault()`), unless a dialog is already open. When a palette opens, clear the input and reset the filter.
+- Export and test the pure parts: `matches(query: string, text: string): boolean` and `step(current: number, count: number, key: string): number | null`.
+
+Commit: `feat(js): command palette filtering and keys`.
