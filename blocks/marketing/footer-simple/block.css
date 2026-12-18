@@ -26,17 +26,6 @@
     color: var(--color-subtle);
     font-size: var(--text-ui);
   }
-  .footer-simple-logo {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-    font-size: var(--text-sm);
-    font-weight: var(--font-weight-semibold);
-    color: var(--color-base-content);
-    > .icon {
-      --icon-size: 1.125rem;
-    }
-  }
   .footer-simple-links {
     --cluster-gap: 0.5rem 1.5rem;
     justify-content: center;

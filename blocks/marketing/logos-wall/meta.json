@@ -4,6 +4,6 @@
   "family": "logos",
   "title": "Customer logo wall beside intro",
   "description": "An intro with a button and a link beside a hairline grid of eight wordmarks and one tile with the customer count. For a customers section that deserves its own heading.",
-  "uses": ["button"],
+  "uses": ["button", "logo"],
   "tags": ["logos", "social-proof", "tiles", "two-column"]
 }

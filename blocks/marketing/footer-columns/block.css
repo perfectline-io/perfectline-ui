@@ -23,17 +23,6 @@
       color: var(--color-muted);
     }
   }
-  .footer-cols-logo {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: var(--text-base);
-    font-weight: var(--font-weight-semibold);
-    letter-spacing: var(--tracking-snug);
-    > .icon {
-      --icon-size: 1.25rem;
-    }
-  }
   .footer-cols-nav {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

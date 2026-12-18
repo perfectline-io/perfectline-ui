@@ -4,6 +4,6 @@
   "family": "footer",
   "title": "Dark footer with a closing CTA",
   "description": "A dark footer that opens with a last call to action, then a sitemap in hairline tiles and a bottom row with the copyright and legal links. Ends a landing page without a separate CTA section.",
-  "uses": ["button"],
+  "uses": ["button", "logo"],
   "tags": ["footer", "dark-band", "cta", "tiles"]
 }

@@ -1,0 +1,45 @@
+/* Wordmarks: an icon and a name on one line. In logo rows and walls they stand for customers, in muted ink;
+   .logo-ink is the product's own mark in full ink. Light, bold and mono voices make a row read as several brands.
+   Use invented names and Lucide icons, never real companies' logos. */
+@layer components {
+  .logo {
+    --logo-size: var(--text-lg);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    font-size: var(--logo-size);
+    line-height: 1;
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-tight);
+    white-space: nowrap;
+    color: color-mix(in oklch, var(--color-base-content) 58%, transparent);
+    text-decoration: none;
+    > .icon {
+      --icon-size: 1.2em;
+    }
+  }
+  .logo-sm {
+    --logo-size: var(--text-sm);
+  }
+  .logo-md {
+    --logo-size: var(--text-base);
+  }
+  .logo-ink {
+    color: var(--color-base-content);
+  }
+  .logo-light {
+    font-weight: var(--font-weight-normal);
+  }
+  .logo-bold {
+    font-size: calc(var(--logo-size) * 0.875);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.06em;
+  }
+  .logo-mono {
+    font-family: var(--font-mono);
+    font-size: calc(var(--logo-size) * 0.78);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}

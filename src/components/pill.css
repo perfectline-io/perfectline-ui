@@ -1,0 +1,41 @@
+/* An announcement link, usually above a hero title: one short line in a hairline capsule, often led by a badge or
+   a mono label and ended by an arrow. Hover strengthens the line and the text. */
+@layer components {
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    max-width: 100%;
+    padding: 0.25rem 0.75rem;
+    border: var(--border) solid var(--color-border);
+    border-radius: var(--radius-field);
+    font-size: var(--text-ui);
+    line-height: var(--text-ui--line-height);
+    color: var(--color-muted);
+    text-decoration: none;
+    transition-property: border-color, color;
+    transition-duration: var(--dur-1);
+    transition-timing-function: var(--ease-standard);
+    /* A leading badge sits close to the edge, as if the capsule were wrapped around it. */
+    > .badge:first-child {
+      margin-inline-start: -0.5rem;
+    }
+    > .icon {
+      --icon-size: 0.875rem;
+    }
+    &:is(a):hover {
+      border-color: var(--color-border-strong);
+      color: var(--color-base-content);
+    }
+  }
+  /* A mono label set off by a hairline, before the line itself. */
+  .pill-label {
+    padding-inline-end: 0.625rem;
+    border-inline-end: var(--border) solid var(--color-border);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+}

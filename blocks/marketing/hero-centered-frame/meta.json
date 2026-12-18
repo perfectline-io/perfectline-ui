@@ -14,7 +14,8 @@
     "chart-card",
     "chart-column",
     "chart-bar",
-    "motion-enter"
+    "motion-enter",
+    "pill"
   ],
   "tags": ["centered", "with-screenshot", "dashboard", "analytics"]
 }

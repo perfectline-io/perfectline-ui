@@ -4,6 +4,6 @@
   "family": "hero",
   "title": "Offset hero with logo row",
   "description": "A large headline on the left with the lead and buttons set low on the right, then a ruled row of six customer marks. For a confident first screen without a product shot.",
-  "uses": ["button", "motion-enter"],
+  "uses": ["button", "motion-enter", "logo"],
   "tags": ["offset", "logos", "text-only", "social-proof"]
 }

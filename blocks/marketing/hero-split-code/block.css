@@ -29,23 +29,6 @@
   .hero-code-actions {
     margin-block-start: 2.5rem;
   }
-  .hero-code-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.625rem;
-    max-width: 100%;
-    padding: 0.25rem 0.75rem 0.25rem 0.25rem;
-    border: var(--border) solid var(--color-border);
-    border-radius: var(--radius-field);
-    font-size: var(--text-ui);
-    line-height: var(--text-ui--line-height);
-    color: var(--color-muted);
-    transition: border-color var(--dur-1) var(--ease-standard);
-    &:hover {
-      border-color: var(--color-border-strong);
-      color: var(--color-base-content);
-    }
-  }
 
   .hero-code-media.bg-grid {
     display: grid;

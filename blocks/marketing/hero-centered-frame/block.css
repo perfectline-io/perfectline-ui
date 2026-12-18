@@ -19,27 +19,6 @@
     justify-content: center;
     margin-block-start: 2.5rem;
   }
-  .hero-frame-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.75rem;
-    max-width: 100%;
-    padding: 0.3125rem 0.75rem;
-    border: var(--border) solid var(--color-border);
-    border-radius: var(--radius-field);
-    font-size: var(--text-ui);
-    line-height: var(--text-ui--line-height);
-    color: var(--color-muted);
-    transition: border-color var(--dur-1) var(--ease-standard);
-    > .eyebrow-mono {
-      padding-inline-end: 0.75rem;
-      border-inline-end: var(--border) solid var(--color-border);
-    }
-    &:hover {
-      border-color: var(--color-border-strong);
-      color: var(--color-base-content);
-    }
-  }
 
   .hero-frame-shot {
     --fade: 22%;
