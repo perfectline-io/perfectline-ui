@@ -1,0 +1,139 @@
+/* Quiet structure behind content: grid lines, dots, hatch, an accent glow, "+" corner marks, and fades.
+   Patterns and the glow are drawn on ::before (behind the content, masked to fade out); "+" marks use ::after.
+   Ink stays at 5% of the text colour, so the patterns read as paper, not as content. */
+@layer components {
+  .bg-grid,
+  .bg-dots,
+  .bg-hatch,
+  .bg-glow {
+    --decor-ink: color-mix(in oklch, var(--color-base-content) 5%, transparent);
+    position: relative;
+    isolation: isolate;
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image: var(--bg-glow, none), var(--bg-pattern, none);
+      background-size:
+        100% 100%,
+        var(--bg-size, auto);
+      background-repeat: no-repeat, repeat;
+      background-position:
+        0 0,
+        50% 0;
+      mask-image: var(
+        --bg-mask,
+        radial-gradient(ellipse 90% 100% at 50% 0%, var(--color-base-content) 35%, transparent 100%)
+      );
+    }
+  }
+  .bg-grid {
+    --bg-size: var(--grid-size, 3rem) var(--grid-size, 3rem);
+    --bg-pattern:
+      linear-gradient(to right, var(--decor-ink) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--decor-ink) 1px, transparent 1px);
+    &::before {
+      /* Two pattern layers here, so the list is spelled out. */
+      background-image: var(--bg-glow, none), var(--bg-pattern);
+      background-size:
+        100% 100%,
+        var(--bg-size),
+        var(--bg-size);
+      background-repeat: no-repeat, repeat, repeat;
+      background-position:
+        0 0,
+        50% 0,
+        50% 0;
+    }
+  }
+  .bg-dots {
+    /* Dots are tiny, so each one takes more ink than a line; the area they cover stays under 1%. */
+    --bg-size: var(--grid-size, 1.25rem) var(--grid-size, 1.25rem);
+    --bg-pattern: radial-gradient(
+      circle,
+      color-mix(in oklch, var(--color-base-content) 14%, transparent) 1px,
+      transparent 1.5px
+    );
+  }
+  .bg-hatch {
+    --bg-pattern: repeating-linear-gradient(-45deg, var(--decor-ink) 0 1px, transparent 1px 0.5rem);
+  }
+  .bg-glow {
+    --bg-glow: radial-gradient(
+      ellipse 55% 70% at var(--glow-at, 50% 0%),
+      color-mix(in oklch, var(--glow-color, var(--color-accent)) 16%, transparent),
+      transparent
+    );
+  }
+  /* Where the pattern fades: from the top (default), from the centre, or not at all. */
+  .bg-center {
+    --bg-mask: radial-gradient(ellipse 65% 65% at 50% 50%, var(--color-base-content) 20%, transparent 100%);
+    --glow-at: 50% 50%;
+  }
+  .bg-full {
+    --bg-mask: none;
+  }
+
+  /* "+" marks centred on the four corners of a box, half outside it. */
+  .rule-cross {
+    --cross: 0.875rem;
+    --cross-ink: var(--color-border-strong);
+    position: relative;
+    &::after {
+      --l: linear-gradient(var(--cross-ink), var(--cross-ink));
+      --c: calc(var(--cross) / 2 - 0.5px);
+      content: "";
+      position: absolute;
+      inset: calc(var(--cross) / -2);
+      pointer-events: none;
+      background-image: var(--l), var(--l), var(--l), var(--l), var(--l), var(--l), var(--l), var(--l);
+      background-repeat: no-repeat;
+      background-size:
+        var(--cross) 1px,
+        1px var(--cross),
+        var(--cross) 1px,
+        1px var(--cross),
+        var(--cross) 1px,
+        1px var(--cross),
+        var(--cross) 1px,
+        1px var(--cross);
+      background-position:
+        left 0 top var(--c),
+        left var(--c) top 0,
+        right 0 top var(--c),
+        right var(--c) top 0,
+        left 0 bottom var(--c),
+        left var(--c) bottom 0,
+        right 0 bottom var(--c),
+        right var(--c) bottom 0;
+    }
+  }
+
+  /* Fades: the element itself melts into the page at one or both edges. --fade sets how far. */
+  .fade-b {
+    mask-image: linear-gradient(to bottom, var(--color-base-content) calc(100% - var(--fade, 35%)), transparent);
+  }
+  .fade-t {
+    mask-image: linear-gradient(to top, var(--color-base-content) calc(100% - var(--fade, 35%)), transparent);
+  }
+  .fade-y {
+    mask-image: linear-gradient(
+      transparent,
+      var(--color-base-content) var(--fade, 15%) calc(100% - var(--fade, 15%)),
+      transparent
+    );
+  }
+  .fade-x {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      var(--color-base-content) var(--fade, 10%) calc(100% - var(--fade, 10%)),
+      transparent
+    );
+  }
+  .fade-radial {
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, var(--color-base-content) 40%, transparent 100%);
+  }
+}

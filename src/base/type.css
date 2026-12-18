@@ -41,6 +41,18 @@
     color: var(--color-accent-text);
   }
 
+  /* The mono second voice: dev-tool and docs eyebrows, section labels, metadata. */
+  .eyebrow-mono {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1rem;
+    font-weight: var(--font-weight-medium);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-muted);
+  }
+
   .lead {
     font-size: var(--text-lg);
     line-height: var(--text-lg--line-height);

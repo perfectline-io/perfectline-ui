@@ -1,0 +1,55 @@
+---
+title: Prose
+description: Long-form text from Markdown or a CMS, with headings, lists, code, quotes and tables spaced for reading.
+module: base/prose
+---
+
+Wrap rendered Markdown in `.prose` (or `.prose prose-sm` for dense docs) inside a `.contain-prose`; components placed inside keep their own look.
+
+## Article
+
+```html preview
+<article class="prose">
+  <h2>Deploying a preview</h2>
+  <p>Every pull request gets its own preview. The build runs once, the result is stored, and the link appears on the request within a minute. Read <a href="#">how previews are built</a> if one is slow.</p>
+  <ul>
+    <li>Previews use the same environment variables as staging.</li>
+    <li>They are removed a week after the request closes.</li>
+    <li>Set <code>PREVIEW=off</code> in the request to skip one.</li>
+  </ul>
+  <h3>Choosing a region</h3>
+  <p>Previews run in the region closest to the person who opened the request.</p>
+  <blockquote><p>Keep previews cheap: they should start in seconds and cost nothing while idle.</p></blockquote>
+  <pre><code>bun run build --preview</code></pre>
+  <table>
+    <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>region</code></td><td>auto</td><td>Where the preview runs</td></tr>
+      <tr><td><code>ttl</code></td><td>7d</td><td>How long it is kept after the request closes</td></tr>
+    </tbody>
+  </table>
+  <hr>
+  <p>Questions go in the team channel.</p>
+</article>
+```
+
+## Small
+
+```html preview
+<div class="prose prose-sm">
+  <h2>Install</h2>
+  <p>Add the package, then import the stylesheet once at the root of your app.</p>
+  <ol>
+    <li>Install <code>@perfectline-io/ui</code>.</li>
+    <li>Import <code>perfectline-ui.css</code>.</li>
+    <li>Set <code>data-theme</code> on the root element.</li>
+  </ol>
+</div>
+```
+
+## Classes
+
+| Class | What it does |
+|---|---|
+| `prose` | 16px body, 24px between blocks, 64px above `h2`, 40px above `h3`, headings close to their text |
+| `prose-sm` | 14px body with tighter gaps, for dense docs |

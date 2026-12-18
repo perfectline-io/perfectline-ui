@@ -1,0 +1,220 @@
+/* Code. Inline `.code`, and `.code-block`: a figure that is always dark (markup sets data-theme="dark" on it, so
+   the tokens inside are the dark theme's), with an optional header (file name or tabs) and a copy button.
+   Lines may be wrapped in <span class="line"> for highlights, diff marks, numbers and prompts. */
+@layer components {
+  .code {
+    padding: 0.0625rem 0.3125rem;
+    border: var(--border) solid var(--color-border-soft);
+    border-radius: var(--radius-selector);
+    background-color: color-mix(in oklch, var(--color-base-content) 5%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    overflow-wrap: break-word;
+    box-decoration-break: clone;
+  }
+
+  .code-block {
+    position: relative;
+    min-width: 0;
+    border: var(--border) solid var(--color-border);
+    border-radius: var(--radius-box);
+    background-color: var(--color-base-300);
+    color: var(--color-base-content);
+    box-shadow: var(--shadow-card), var(--shadow-sm);
+    font-size: var(--text-ui);
+    line-height: 1.7;
+
+    pre {
+      max-block-size: var(--code-max, none);
+      margin: 0;
+      padding-block: 1rem;
+      overflow: auto;
+      tab-size: 2;
+      scrollbar-width: thin;
+      &:focus-visible {
+        outline-offset: -2px;
+      }
+    }
+    pre > code {
+      display: block;
+      inline-size: max-content;
+      min-inline-size: 100%;
+      padding-inline: 1rem;
+      counter-reset: line;
+    }
+    /* Without a header the copy button sits in the top corner. */
+    > .code-copy {
+      position: absolute;
+      inset-block-start: 0.5rem;
+      inset-inline-end: 0.5rem;
+      z-index: 1;
+    }
+  }
+
+  .code-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-block-size: 2.5rem;
+    padding-inline: 1rem 0.375rem;
+    border-block-end: var(--border) solid var(--color-border);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+    > .code-copy {
+      margin-inline-start: auto;
+    }
+  }
+  .code-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    > .icon {
+      --icon-size: 0.875rem;
+    }
+  }
+
+  /* Tabs in the header (npm / pnpm / bun): role="tab" buttons, one <pre role="tabpanel"> each. */
+  .code-tabs {
+    display: flex;
+    align-self: stretch;
+    gap: 1.25rem;
+    margin-block-end: calc(var(--border) * -1);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .code-tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    color: var(--color-muted);
+    white-space: nowrap;
+    transition: color var(--dur-1) var(--ease-standard);
+    &:hover {
+      color: var(--color-base-content);
+    }
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+    &[aria-selected="true"] {
+      color: var(--color-base-content);
+      &::after {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        inset-block-end: 0;
+        block-size: 1px;
+        background-color: currentColor;
+      }
+    }
+  }
+
+  /* Copy button: holds two icons, copy then check; copy.ts sets data-copied for a moment after copying. */
+  .code-copy {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    border: var(--border) solid transparent;
+    border-radius: var(--radius-field);
+    color: var(--color-muted);
+    cursor: pointer;
+    transition:
+      opacity var(--dur-1) var(--ease-standard),
+      background-color var(--dur-1) var(--ease-standard),
+      color var(--dur-1) var(--ease-standard);
+    &:hover {
+      background-color: var(--color-hover);
+      color: var(--color-base-content);
+    }
+    > .icon {
+      --icon-size: 0.875rem;
+      grid-area: 1 / 1;
+    }
+    > .icon + .icon,
+    &[data-copied] > .icon:first-child {
+      visibility: hidden;
+    }
+    &[data-copied] > .icon + .icon {
+      visibility: visible;
+      color: var(--color-success-text);
+    }
+  }
+  /* Hidden until the block is hovered or focused; always shown on touch screens. */
+  @media (hover: hover) {
+    .code-block:not(:hover, :focus-within) .code-copy:not([data-copied]) {
+      opacity: 0;
+    }
+  }
+
+  /* Whole-line marks. They run under the 1rem side padding and keep the text where it was. */
+  .code-block :is(.line-hl, .line-add, .line-del) {
+    display: inline-block;
+    min-inline-size: calc(100% + 2rem);
+    margin-inline: -1rem;
+    padding-inline: calc(1rem - 2px) 1rem;
+    border-inline-start: 2px solid var(--line-mark);
+    background-color: var(--line-bg);
+  }
+  .line-hl {
+    --line-mark: var(--color-accent);
+    --line-bg: var(--color-accent-soft);
+  }
+  .line-add {
+    --line-mark: var(--color-success);
+    --line-bg: color-mix(in oklch, var(--color-success) 12%, transparent);
+  }
+  .line-del {
+    --line-mark: var(--color-error);
+    --line-bg: color-mix(in oklch, var(--color-error) 12%, transparent);
+  }
+  /* Shell lines: the prompt is drawn, so it is never selected or copied. */
+  .line-prompt::before {
+    content: "$ ";
+    color: var(--color-subtle);
+  }
+  .code-numbers .line::before {
+    counter-increment: line;
+    content: counter(line);
+    display: inline-block;
+    inline-size: 2ch;
+    margin-inline-end: 1.5ch;
+    text-align: end;
+    color: var(--color-subtle);
+  }
+
+  /* Highlight classes for any tokenizer (Shiki with a class transformer, Prism, by hand). */
+  .tok-comment {
+    color: var(--color-subtle);
+  }
+  .tok-keyword {
+    color: var(--color-accent-text);
+  }
+  .tok-string {
+    color: var(--color-success-text);
+  }
+  .tok-number,
+  .tok-constant,
+  .tok-attr {
+    color: var(--color-warning-text);
+  }
+  .tok-function,
+  .tok-property {
+    color: var(--color-info-text);
+  }
+  .tok-type {
+    color: color-mix(in oklch, var(--color-info-text) 50%, var(--color-success-text));
+  }
+  .tok-tag {
+    color: var(--color-error-text);
+  }
+  .tok-punct,
+  .tok-operator {
+    color: var(--color-muted);
+  }
+}
