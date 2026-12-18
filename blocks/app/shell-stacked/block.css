@@ -71,7 +71,8 @@
     gap: 0.25rem;
     margin-inline-start: auto;
   }
-  .shell-stack-search {
+  /* Nested under the root so these win over .btn in any load order. */
+  .shell-stack .shell-stack-search {
     justify-content: flex-start;
     width: 14rem;
     margin-inline-end: 0.5rem;
@@ -86,12 +87,12 @@
     border-radius: var(--radius-full);
     cursor: pointer;
   }
-  .shell-stack-wide {
+  .shell-stack .shell-stack-wide {
     @media (width < 48rem) {
       display: none;
     }
   }
-  .shell-stack-toggle {
+  .shell-stack .shell-stack-toggle {
     @media (width >= 48rem) {
       display: none;
     }

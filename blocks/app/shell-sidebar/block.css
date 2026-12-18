@@ -156,13 +156,14 @@
     gap: 0.25rem;
     margin-inline-start: auto;
   }
-  .shell-side-open,
-  .shell-side-close {
+  /* Nested under the root so they win over .btn in any load order. */
+  .shell-side .shell-side-open,
+  .shell-side .shell-side-close {
     @media (width >= 48rem) {
       display: none;
     }
   }
-  .shell-side-wide {
+  .shell-side .shell-side-wide {
     @media (width < 40rem) {
       display: none;
     }
