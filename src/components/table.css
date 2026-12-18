@@ -2,6 +2,8 @@
    so a wide table never widens the page. Cells don't wrap. .num right-aligns tabular numbers. */
 @layer components {
   .table-wrap {
+    /* Contains absolutely positioned children (sr-only text) so they scroll with the table, not widen the page. */
+    position: relative;
     max-width: 100%;
     overflow-x: auto;
     overscroll-behavior-x: contain;
