@@ -19,6 +19,11 @@
   .icon-xl {
     --icon-size: 1.5rem;
   }
+  /* In a row aligned to the start (a list item, an alert, a note), centre the icon on the first line of the text
+     beside it, however many lines that text wraps to. */
+  .icon-top {
+    margin-block-start: calc((1lh - var(--icon-size, 1em)) / 2);
+  }
 
   /* A square tile holding an icon: features, empty states, settings rows. */
   .icon-tile {

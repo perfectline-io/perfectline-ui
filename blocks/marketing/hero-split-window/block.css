@@ -26,21 +26,12 @@
     margin-block-start: 2.5rem;
   }
   .hero-window-points {
-    display: grid;
     align-self: stretch;
     max-width: 34rem;
     gap: 0.5rem;
-    margin: 2.5rem 0 0;
-    padding: 1.5rem 0 0;
+    margin-block-start: 2.5rem;
+    padding-block-start: 1.5rem;
     border-block-start: var(--border) solid var(--color-border-soft);
-    list-style: none;
-    font-size: var(--text-sm);
-    color: var(--color-muted);
-    > li {
-      display: flex;
-      gap: 0.625rem;
-      align-items: center;
-    }
   }
 
   /* Wide screens: the shot is wider than its column and runs off the right edge. */

@@ -3,18 +3,7 @@
     align-items: start;
   }
   .course-pricing-notes {
-    display: grid;
-    gap: 1.5rem;
     margin-block-start: 2.5rem;
-    color: var(--color-muted);
-    > li {
-      display: flex;
-      gap: 1rem;
-      > .icon {
-        margin-block-start: calc((1lh - 1em) / 2);
-        color: var(--color-base-content);
-      }
-    }
   }
   .course-pricing-note-title {
     color: var(--color-base-content);

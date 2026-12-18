@@ -7,11 +7,6 @@
     padding-block-start: 1.5rem;
     border-block-start: var(--border) solid var(--color-border);
   }
-  .pricing-pair-columns {
-    @media (width >= 40rem) {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
   .pricing-pair-tiles {
     margin-block-start: 0;
     box-shadow: var(--shadow-md);
@@ -58,21 +53,7 @@
     color: var(--color-muted);
   }
   .pricing-pair-features {
-    display: grid;
-    gap: 0.625rem;
     margin-block: 1rem 2rem;
-    font-size: var(--text-sm);
-    line-height: 1.375rem;
-    color: var(--color-muted);
-    > li {
-      display: flex;
-      gap: 0.625rem;
-    }
-    .icon {
-      --icon-size: 1rem;
-      margin-block-start: 0.1875rem;
-      color: var(--color-base-content);
-    }
   }
   .pricing-pair-shared > .pricing-pair-features {
     margin: 0;

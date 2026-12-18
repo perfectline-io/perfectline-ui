@@ -4,6 +4,6 @@
   "family": "hero",
   "title": "Split hero with app window",
   "description": "Eyebrow, headline, two buttons and a short checklist beside a framed app window (a deployments list) that runs off the right edge on wide screens. For products whose list view sells itself.",
-  "uses": ["button", "badge", "frame", "status", "avatar", "motion-enter"],
+  "uses": ["button", "badge", "frame", "status", "avatar", "motion-enter", "checklist"],
   "tags": ["two-column", "with-screenshot", "bleed", "dev-tool"]
 }

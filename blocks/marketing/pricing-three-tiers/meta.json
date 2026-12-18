@@ -4,6 +4,6 @@
   "family": "pricing",
   "title": "Three tiers with a featured plan",
   "description": "Free, Pro and Team cards with a monthly or yearly switch that needs no script, and a travelling light on the featured plan. The default pricing section for a SaaS or developer tool.",
-  "uses": ["card", "button", "badge", "tabs", "motion-beam"],
+  "uses": ["card", "button", "badge", "tabs", "motion-beam", "checklist"],
   "tags": ["pricing", "three-column", "billing-toggle", "featured"]
 }

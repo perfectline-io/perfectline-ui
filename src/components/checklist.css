@@ -1,0 +1,54 @@
+/* requires: icon */
+/* A list whose items start with an icon, usually a check, centred on the first line of the item's text however
+   far it wraps. The text is muted; <strong> inside it is full ink, and so is the icon. */
+@layer components {
+  .checklist {
+    display: grid;
+    gap: 0.75rem 2rem;
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    color: var(--color-muted);
+    > li {
+      display: flex;
+      gap: 0.625rem;
+      > .icon {
+        --icon-size: 1rem;
+        margin-block-start: calc((1lh - var(--icon-size)) / 2);
+        color: var(--color-base-content);
+      }
+    }
+    strong {
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-base-content);
+    }
+  }
+  /* Body-size text with a larger icon, for a list that is the main content of a section. */
+  .checklist-lg {
+    gap: 1.5rem 2.5rem;
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    > li {
+      gap: 0.875rem;
+      > .icon {
+        --icon-size: 1.25rem;
+      }
+    }
+  }
+  /* Two columns from 40rem. */
+  .checklist-cols {
+    @media (width >= 40rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  /* A hairline above each item. */
+  .checklist-ruled > li {
+    padding-block-start: 1.25rem;
+    border-block-start: var(--border) solid var(--color-border-soft);
+  }
+  .checklist-accent > li > .icon {
+    color: var(--color-accent-text);
+  }
+  .checklist-success > li > .icon {
+    color: var(--color-success-text);
+  }
+}

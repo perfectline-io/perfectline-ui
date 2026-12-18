@@ -26,20 +26,8 @@
     }
   }
   .feature-code-checks {
-    display: grid;
     gap: 0.75rem;
-    margin: 2rem 0 0;
-    padding: 0;
-    list-style: none;
-    > li {
-      display: flex;
-      gap: 0.75rem;
-      align-items: center;
-      > .icon {
-        --icon-size: 1.125rem;
-        color: var(--color-success-text);
-      }
-    }
+    margin-block-start: 2rem;
   }
 
   .feature-code-media {

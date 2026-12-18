@@ -4,6 +4,6 @@
   "family": "feature",
   "title": "Split feature with code diff",
   "description": "A dark config diff with line numbers, overlapped by a small plan card, beside an intro, a three-item checklist and a link. The code sits on the left, for alternating with a right-hand screenshot section.",
-  "uses": ["code", "card", "badge", "avatar"],
+  "uses": ["code", "card", "badge", "avatar", "checklist"],
   "tags": ["two-column", "code", "diff", "dev-tool"]
 }

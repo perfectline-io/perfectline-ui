@@ -50,21 +50,9 @@
     text-align: center;
   }
   .pricing-tiers-features {
-    display: grid;
-    gap: 0.625rem;
     margin-block-start: 1rem;
     padding-block-start: 1.25rem;
     border-block-start: var(--border) solid var(--color-border-soft);
-    color: var(--color-muted);
-    > li {
-      display: flex;
-      gap: 0.625rem;
-    }
-    .icon {
-      --icon-size: 1rem;
-      margin-block-start: 0.1875rem;
-      color: var(--color-base-content);
-    }
   }
   .pricing-tiers [data-period="year"],
   .pricing-tiers:has([value="year"]:checked) [data-period="month"] {
