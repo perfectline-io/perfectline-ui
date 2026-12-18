@@ -154,14 +154,18 @@
     --page-gap: 1rem;
     --page-y: 2rem;
   }
+  /* A placeholder with a ratio and a min-height would take its width from that height (3 × 8rem) and widen the
+     page on a phone; a set width keeps it in its column. */
   .shell-stack-grid {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
     > .ph {
+      inline-size: 100%;
       min-height: 8rem;
     }
     @media (width >= 64rem) {
-      grid-template-columns: 2fr 1fr;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     }
   }
 }
