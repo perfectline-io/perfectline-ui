@@ -1,0 +1,9 @@
+{
+  "id": "auth-verify-code",
+  "group": "app",
+  "family": "auth",
+  "title": "Verify code (two-factor)",
+  "description": "A centred two-factor step: icon, one spaced-out code field that accepts paste and autofill, a trust-this-browser checkbox, and links to a recovery code and back to sign in.",
+  "uses": ["icon", "field", "input", "checkbox", "button"],
+  "tags": ["auth", "centered", "two-factor", "otp"]
+}

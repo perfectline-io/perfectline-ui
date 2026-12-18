@@ -1,0 +1,9 @@
+{
+  "id": "auth-sign-up",
+  "group": "app",
+  "family": "auth",
+  "title": "Sign up in a card",
+  "description": "A sign-up card centred on a tinted band: name, work email, password with its rule, an opt-in checkbox, SSO and the terms line, with a sign-in link below.",
+  "uses": ["card", "field", "input", "checkbox", "button", "divider"],
+  "tags": ["auth", "centered", "card", "form", "signup"]
+}

@@ -1,0 +1,22 @@
+<div class="auth-screen">
+  <div class="auth-panel">
+    <span class="icon-tile icon-tile-lg auth-mark">{{icon:smartphone}}</span>
+    <div class="auth-intro">
+      <h2 class="heading">Two-factor authentication</h2>
+      <p class="muted">Enter the 6-digit code from your authenticator app to finish signing in as maya@northwind.dev.</p>
+    </div>
+
+    <form class="auth-form" aria-label="Verify sign-in">
+      <div class="field">
+        <label class="label" for="vc-code">Authentication code</label>
+        <input class="input input-lg auth-code" id="vc-code" value="482913" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" aria-describedby="vc-code-hint">
+        <p class="hint" id="vc-code-hint">The code changes every 30 seconds.</p>
+      </div>
+      <label class="field-row"><input class="checkbox" type="checkbox" checked><span class="label">Trust this browser for 30 days</span></label>
+      <button class="btn btn-primary btn-block" type="submit">Verify and sign in</button>
+    </form>
+
+    <p class="auth-foot">Lost your phone? <a class="link" href="/sign-in/recovery">Use a recovery code</a></p>
+    <a class="btn btn-ghost btn-sm auth-back" href="/sign-in">{{icon:arrow-left}}Back to sign in</a>
+  </div>
+</div>

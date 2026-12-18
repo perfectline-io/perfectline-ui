@@ -1,0 +1,33 @@
+<div class="auth-screen bg-grid bg-center">
+  <div class="auth-panel">
+    <a class="auth-brand" href="/">{{icon:orbit}}Copperline</a>
+    <div class="auth-intro">
+      <h2 class="heading">Sign in to Copperline</h2>
+      <p class="muted">Welcome back. Use the email you signed up with.</p>
+    </div>
+
+    <form class="auth-form" aria-label="Sign in">
+      <div class="field">
+        <label class="label" for="si-email">Email</label>
+        <input class="input" id="si-email" type="email" autocomplete="email" placeholder="you@company.com">
+      </div>
+      <div class="field">
+        <div class="auth-label-row">
+          <label class="label" for="si-password">Password</label>
+          <a class="link text-ui" href="/reset-password">Forgot password?</a>
+        </div>
+        <input class="input" id="si-password" type="password" autocomplete="current-password">
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+    </form>
+
+    <p class="divider-label">or</p>
+
+    <div class="auth-form">
+      <a class="btn btn-block" href="/sso">{{icon:key-round}}Continue with SSO</a>
+      <button class="btn btn-block" type="button">{{icon:fingerprint}}Sign in with a passkey</button>
+    </div>
+
+    <p class="auth-foot">New to Copperline? <a class="link" href="/sign-up">Create an account</a></p>
+  </div>
+</div>

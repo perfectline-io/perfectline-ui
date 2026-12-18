@@ -1,0 +1,9 @@
+{
+  "id": "auth-sign-in",
+  "group": "app",
+  "family": "auth",
+  "title": "Sign in",
+  "description": "A quiet, centred sign-in on a faint grid: wordmark, email and password with a reset link, then SSO and passkey options and a link to sign up. For the login page of any app.",
+  "uses": ["field", "input", "button", "divider", "decor"],
+  "tags": ["auth", "centered", "form", "login"]
+}

@@ -1,0 +1,41 @@
+<div class="auth-screen section-band">
+  <div class="auth-panel auth-panel-wide">
+    <a class="auth-brand" href="/">{{icon:orbit}}Copperline</a>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="auth-card">
+          <div class="auth-intro">
+            <h2 class="heading">Create your account</h2>
+            <p class="muted">Free for personal projects. No card needed until you start a team.</p>
+          </div>
+
+          <form class="auth-form" aria-label="Create an account">
+            <div class="field">
+              <label class="label" for="su-name">Full name</label>
+              <input class="input" id="su-name" autocomplete="name">
+            </div>
+            <div class="field">
+              <label class="label" for="su-email">Work email</label>
+              <input class="input" id="su-email" type="email" autocomplete="email" placeholder="you@company.com">
+            </div>
+            <div class="field">
+              <label class="label" for="su-password">Password</label>
+              <input class="input" id="su-password" type="password" autocomplete="new-password" minlength="12" aria-describedby="su-password-hint">
+              <p class="hint" id="su-password-hint">At least 12 characters. A short sentence works well.</p>
+            </div>
+            <label class="field-row"><input class="checkbox" type="checkbox"><span class="hint">Email me product updates, about once a month.</span></label>
+            <button class="btn btn-primary btn-block" type="submit">Create account</button>
+          </form>
+
+          <p class="divider-label">or</p>
+          <a class="btn btn-block" href="/sso">{{icon:key-round}}Continue with SSO</a>
+
+          <p class="auth-terms">By creating an account you agree to the <a class="link" href="/terms">terms of service</a> and the <a class="link" href="/privacy">privacy policy</a>.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="auth-foot">Already have an account? <a class="link" href="/sign-in">Sign in</a></p>
+  </div>
+</div>
