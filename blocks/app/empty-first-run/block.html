@@ -1,0 +1,40 @@
+<div class="empty-page contain-narrow">
+  <div class="empty">
+    <span class="icon-tile icon-tile-lg icon-tile-accent">{{icon:rocket}}</span>
+    <h2 class="heading">Deploy your first project</h2>
+    <p class="empty-text">Import a repository and every push to main goes live on a copperline.app address. Other branches get their own preview links.</p>
+    <div class="empty-actions">
+      <a class="btn btn-primary" href="/new">{{icon:folder-git-2}}Import a repository</a>
+      <a class="btn" href="/new/templates">{{icon:layout-template}}Browse templates</a>
+    </div>
+  </div>
+
+  <section class="empty-starts" aria-labelledby="fr-templates">
+    <h3 class="eyebrow-mono" id="fr-templates">Or start from a template</h3>
+    <ul class="tiles" style="--cols-md: 3">
+      <li>
+        <a class="empty-start" href="/new/templates/static-site">
+          <span class="icon-tile icon-tile-sm">{{icon:file-code}}</span>
+          <span class="empty-start-title">Static site</span>
+          <span class="muted">HTML, CSS and one build step. Live in about 20 seconds.</span>
+        </a>
+      </li>
+      <li>
+        <a class="empty-start" href="/new/templates/api-postgres">
+          <span class="icon-tile icon-tile-sm">{{icon:database}}</span>
+          <span class="empty-start-title">API with Postgres</span>
+          <span class="muted">A small HTTP server, a database and a health check, already wired up.</span>
+        </a>
+      </li>
+      <li>
+        <a class="empty-start" href="/new/templates/docs">
+          <span class="icon-tile icon-tile-sm">{{icon:book-open}}</span>
+          <span class="empty-start-title">Docs with search</span>
+          <span class="muted">Markdown pages with versions and full-text search built in.</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <p class="empty-cli muted">Prefer the terminal? Run <code class="code">bunx copperline deploy</code> in any folder.</p>
+</div>

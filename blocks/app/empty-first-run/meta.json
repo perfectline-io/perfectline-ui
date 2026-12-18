@@ -1,0 +1,9 @@
+{
+  "id": "empty-first-run",
+  "group": "app",
+  "family": "empty",
+  "title": "First-run empty state",
+  "description": "What a new team sees before its first project: an accent icon, one sentence, two actions, three template tiles in a hairline grid and a terminal command. For any empty dashboard on day one.",
+  "uses": ["empty", "icon", "button", "code"],
+  "tags": ["empty", "onboarding", "tiles", "centered"]
+}

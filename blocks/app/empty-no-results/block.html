@@ -1,0 +1,35 @@
+<div class="empty-page contain-narrow">
+  <div class="empty-head">
+    <h2 class="heading">Deployments</h2>
+    <p class="muted">northwind-web, 0 of 214 shown</p>
+  </div>
+
+  <div class="empty-results">
+    <div class="empty-toolbar">
+      <label class="input">{{icon:search}}<input type="search" value="checkout-v2" aria-label="Search deployments by branch, commit or author"></label>
+      <select class="select" aria-label="Date range">
+        <option>Last 24 hours</option>
+        <option>Last 7 days</option>
+        <option selected>Last 30 days</option>
+        <option>All time</option>
+      </select>
+    </div>
+    <div class="cluster empty-filters">
+      <span class="chip">Status: Failed<button type="button" aria-label="Remove filter Status: Failed">{{icon:x}}</button></span>
+      <span class="chip">Environment: Production<button type="button" aria-label="Remove filter Environment: Production">{{icon:x}}</button></span>
+      <button class="btn btn-ghost btn-sm" type="button">Clear all</button>
+    </div>
+
+    <div class="card">
+      <div class="empty">
+        {{icon:search-x}}
+        <h3 class="empty-title">No deployments match “checkout-v2”</h3>
+        <p class="empty-text">Nothing on that branch failed in Production in the last 30 days. Its 6 preview deploys are filtered out.</p>
+        <div class="empty-actions">
+          <button class="btn" type="button">Clear filters</button>
+          <button class="btn btn-ghost" type="button">Include Preview</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

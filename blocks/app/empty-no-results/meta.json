@@ -1,0 +1,9 @@
+{
+  "id": "empty-no-results",
+  "group": "app",
+  "family": "empty",
+  "title": "No results",
+  "description": "A search and filter bar with applied filter chips above a card that says why nothing matched and offers to clear or widen the filters. For any list or table that can be searched.",
+  "uses": ["empty", "input", "badge", "card", "button"],
+  "tags": ["empty", "search", "filters", "list"]
+}
