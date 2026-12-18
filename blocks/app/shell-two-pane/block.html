@@ -1,0 +1,102 @@
+<div class="shell-panes">
+  <header class="shell-panes-top">
+    <button class="btn btn-ghost btn-sm btn-square" type="button" popovertarget="shell-panes-rail" aria-label="Open navigation">{{icon:menu}}</button>
+    <span class="shell-panes-top-title">Deployments</span>
+    <button class="btn btn-ghost btn-sm btn-square" type="button" aria-label="Notifications, none unread">{{icon:bell}}</button>
+  </header>
+
+  <nav class="shell-panes-rail" id="shell-panes-rail" popover aria-label="Main">
+    <a class="shell-panes-brand" href="/northwind">{{icon:hexagon}}<span>Northwind</span></a>
+    <a href="/northwind">{{icon:layout-dashboard}}<span>Overview</span></a>
+    <a href="/northwind/projects">{{icon:folder}}<span>Projects</span></a>
+    <a href="/northwind/deployments" aria-current="page">{{icon:rocket}}<span>Deployments</span></a>
+    <a href="/northwind/domains">{{icon:globe}}<span>Domains</span></a>
+    <a href="/northwind/logs">{{icon:scroll-text}}<span>Logs</span></a>
+    <a href="/northwind/usage">{{icon:gauge}}<span>Usage</span></a>
+    <a href="/northwind/settings">{{icon:settings}}<span>Settings</span></a>
+    <a class="shell-panes-end" href="/docs">{{icon:circle-help}}<span>Help and docs</span></a>
+    <a href="/account"><span class="avatar avatar-sm">MO</span><span>Maya Okafor</span></a>
+  </nav>
+
+  <main class="shell-panes-main">
+    <section class="shell-panes-list" aria-labelledby="shell-panes-list-title">
+      <div class="shell-panes-list-head">
+        <div class="shell-panes-row">
+          <h1 class="subheading" id="shell-panes-list-title">Deployments</h1>
+          <span class="badge">486</span>
+          <button class="btn btn-ghost btn-sm btn-square" type="button" aria-label="Filter deployments">{{icon:list-filter}}</button>
+        </div>
+        <label class="input input-sm">{{icon:search}}<input type="search" placeholder="Commit, branch or author" aria-label="Search deployments"></label>
+      </div>
+      <ul class="shell-panes-items">
+        <li>
+          <a href="/northwind/deployments/dpl_6Rt4WnZe">
+            <span class="shell-panes-line"><strong>Retry webhooks on 502 responses</strong><span class="tabular">41s</span></span>
+            <span class="shell-panes-meta"><span class="status status-warning status-pulse"></span><span>Building · northwind-api · <span class="mono">main</span></span></span>
+            <span class="shell-panes-meta shell-panes-by">Jonas Lindqvist · 1 min ago</span>
+          </a>
+        </li>
+        <li>
+          <a href="/northwind/deployments/dpl_Q7m2Hx4c" aria-current="true">
+            <span class="shell-panes-line"><strong>Show delivery dates in the cart</strong><span class="tabular">1m 12s</span></span>
+            <span class="shell-panes-meta"><span class="status status-success"></span><span>Ready · northwind-web · <span class="mono">feat/delivery-dates</span></span></span>
+            <span class="shell-panes-meta shell-panes-by">Tomás Ferreira · 4 min ago</span>
+          </a>
+        </li>
+        <li>
+          <a href="/northwind/deployments/dpl_8KfQ2xLm">
+            <span class="shell-panes-line"><strong>Round totals before tax in checkout</strong><span class="tabular">52s</span></span>
+            <span class="shell-panes-meta"><span class="status status-success"></span><span>Ready · northwind-web · <span class="mono">main</span></span></span>
+            <span class="shell-panes-meta shell-panes-by">Priya Raman · 14 min ago</span>
+          </a>
+        </li>
+        <li>
+          <a href="/northwind/deployments/dpl_2Lp9cVsa">
+            <span class="shell-panes-line"><strong>Add search filters to the catalog</strong><span class="tabular">2m 03s</span></span>
+            <span class="shell-panes-meta"><span class="status status-error"></span><span>Error · northwind-web · <span class="mono">feat/search-filters</span></span></span>
+            <span class="shell-panes-meta shell-panes-by">Tomás Ferreira · 32 min ago</span>
+          </a>
+        </li>
+        <li>
+          <a href="/northwind/deployments/dpl_Hd3sK8pw">
+            <span class="shell-panes-line"><strong>Update image codecs</strong><span class="tabular">36s</span></span>
+            <span class="shell-panes-meta"><span class="status status-success"></span><span>Ready · image-proxy · <span class="mono">chore/deps</span></span></span>
+            <span class="shell-panes-meta shell-panes-by">deps-bot · 1 hour ago</span>
+          </a>
+        </li>
+        <li>
+          <a href="/northwind/deployments/dpl_Vb5nT2rq">
+            <span class="shell-panes-line"><strong>Fix broken links in the setup guide</strong><span class="tabular">24s</span></span>
+            <span class="shell-panes-meta"><span class="status status-success"></span><span>Ready · northwind-docs · <span class="mono">main</span></span></span>
+            <span class="shell-panes-meta shell-panes-by">Priya Raman · 2 hours ago</span>
+          </a>
+        </li>
+        <li>
+          <a href="/northwind/deployments/dpl_Mx8eJ1fu">
+            <span class="shell-panes-line"><strong>Split invoice emails into a queue</strong><span class="tabular">–</span></span>
+            <span class="shell-panes-meta"><span class="status"></span><span>Canceled · billing-worker · <span class="mono">feat/invoice-queue</span></span></span>
+            <span class="shell-panes-meta shell-panes-by">Jonas Lindqvist · 3 hours ago</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <article class="shell-panes-detail" aria-labelledby="shell-panes-detail-title">
+      <div class="shell-panes-detail-head">
+        <div>
+          <p class="eyebrow-mono">northwind-web · 4e09b7d</p>
+          <h2 class="heading" id="shell-panes-detail-title">Show delivery dates in the cart</h2>
+          <p class="shell-panes-facts"><span><span class="status status-success"></span>Ready</span><span>Preview</span><span class="mono">northwind-web-q7m2hx4c.copperline.app</span></p>
+        </div>
+        <div class="cluster" style="--cluster-gap: 0.5rem">
+          <button class="btn btn-sm" type="button">{{icon:rotate-ccw}}Redeploy</button>
+          <button class="btn btn-primary btn-sm" type="button">Promote to production</button>
+        </div>
+      </div>
+      <div class="shell-panes-detail-body">
+        <div class="ph" style="--ratio: 16 / 5">Deployment summary</div>
+        <div class="ph" style="--ratio: 16 / 7">Build log</div>
+      </div>
+    </article>
+  </main>
+</div>

@@ -1,0 +1,9 @@
+{
+  "id": "shell-two-pane",
+  "group": "app",
+  "family": "shell",
+  "title": "Two-pane list and detail shell",
+  "description": "A full app frame with an icon rail, a searchable list of deployments and the selected one's detail, each pane scrolling on its own. On phones the rail opens as a sheet and the list fills the screen.",
+  "uses": ["button", "input", "badge", "status", "avatar", "frame"],
+  "tags": ["app-shell", "icon-rail", "list-detail", "full-page", "mobile-sheet", "dense"]
+}

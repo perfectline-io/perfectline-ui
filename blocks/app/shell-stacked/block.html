@@ -1,0 +1,86 @@
+<div class="shell-stack">
+  <header class="shell-stack-head">
+    <div class="shell-stack-bar">
+      <nav class="breadcrumbs shell-stack-path" aria-label="Breadcrumb">
+        <ol>
+          <li><a class="shell-stack-mark" href="/" aria-label="Copperline home">{{icon:hexagon}}</a></li>
+          <li class="shell-stack-team"><a href="/northwind"><span class="avatar avatar-xs avatar-square">NW</span>Northwind</a></li>
+          <li aria-current="page">
+            <button class="shell-stack-switch" type="button" popovertarget="shell-stack-projects"><span class="avatar avatar-xs avatar-square">W</span>northwind-web{{icon:chevrons-up-down}}<span class="sr-only">Switch project</span></button>
+          </li>
+        </ol>
+      </nav>
+      <div class="dropdown" id="shell-stack-projects" popover>
+        <div class="menu" role="menu" aria-label="Switch project">
+          <p class="menu-label">Projects</p>
+          <a class="menu-item" href="/northwind/northwind-web" role="menuitemradio" aria-checked="true"><span class="avatar avatar-xs avatar-square">W</span>northwind-web</a>
+          <a class="menu-item" href="/northwind/northwind-api" role="menuitemradio" aria-checked="false"><span class="avatar avatar-xs avatar-square">A</span>northwind-api</a>
+          <a class="menu-item" href="/northwind/northwind-docs" role="menuitemradio" aria-checked="false"><span class="avatar avatar-xs avatar-square">D</span>northwind-docs</a>
+          <a class="menu-item" href="/northwind/billing-worker" role="menuitemradio" aria-checked="false"><span class="avatar avatar-xs avatar-square">B</span>billing-worker</a>
+          <hr class="menu-divider">
+          <a class="menu-item" href="/new" role="menuitem">{{icon:plus}}New project</a>
+        </div>
+      </div>
+      <div class="shell-stack-end">
+        <button class="btn btn-sm shell-stack-search shell-stack-wide" type="button">{{icon:search}}Search<span class="shell-stack-keys"><kbd class="kbd">⌘</kbd><kbd class="kbd">K</kbd></span></button>
+        <a class="btn btn-ghost btn-sm shell-stack-wide" href="/docs">Docs</a>
+        <button class="btn btn-ghost btn-sm btn-square" type="button" aria-label="Notifications, none unread">{{icon:bell}}</button>
+        <button class="shell-stack-me shell-stack-wide" type="button" popovertarget="shell-stack-account" aria-label="Account: Maya Okafor"><span class="avatar avatar-sm">MO</span></button>
+        <button class="btn btn-ghost btn-sm btn-square shell-stack-toggle" type="button" popovertarget="shell-stack-sheet" aria-label="Open menu">{{icon:menu}}</button>
+      </div>
+      <div class="dropdown dropdown-end" id="shell-stack-account" popover>
+        <div class="menu" role="menu" aria-label="Account">
+          <p class="menu-label">maya@northwind.dev</p>
+          <a class="menu-item" href="/account" role="menuitem">{{icon:user}}Profile</a>
+          <a class="menu-item" href="/northwind/settings" role="menuitem">{{icon:users}}Team settings</a>
+          <a class="menu-item" href="/feedback" role="menuitem">{{icon:message-square}}Send feedback</a>
+          <hr class="menu-divider">
+          <a class="menu-item" href="/logout" role="menuitem">{{icon:log-out}}Sign out</a>
+        </div>
+      </div>
+    </div>
+    <nav class="tabs shell-stack-tabs" aria-label="Project">
+      <a class="tab" href="/northwind/northwind-web" aria-current="page">Overview</a>
+      <a class="tab" href="/northwind/northwind-web/deployments">Deployments</a>
+      <a class="tab" href="/northwind/northwind-web/analytics">Analytics</a>
+      <a class="tab" href="/northwind/northwind-web/logs">Logs</a>
+      <a class="tab" href="/northwind/northwind-web/domains">Domains</a>
+      <a class="tab" href="/northwind/northwind-web/environment">Environment</a>
+      <a class="tab" href="/northwind/northwind-web/settings">Settings</a>
+    </nav>
+  </header>
+
+  <div class="shell-stack-sheet" id="shell-stack-sheet" popover>
+    <div class="shell-stack-who">
+      <span class="avatar">MO</span>
+      <span><strong>Maya Okafor</strong><span class="subtle">maya@northwind.dev</span></span>
+      <button class="btn btn-ghost btn-sm btn-square" type="button" popovertarget="shell-stack-sheet" popovertargetaction="hide" aria-label="Close menu">{{icon:x}}</button>
+    </div>
+    <nav class="menu" aria-label="Account and help">
+      <a class="menu-item" href="/search">{{icon:search}}Search</a>
+      <a class="menu-item" href="/northwind/settings">{{icon:users}}Team settings</a>
+      <a class="menu-item" href="/docs">{{icon:book-open}}Docs</a>
+      <a class="menu-item" href="/feedback">{{icon:message-square}}Send feedback</a>
+      <hr class="menu-divider">
+      <a class="menu-item" href="/logout">{{icon:log-out}}Sign out</a>
+    </nav>
+  </div>
+
+  <main class="shell-stack-main">
+    <div class="shell-stack-title">
+      <div>
+        <h1 class="heading">Overview</h1>
+        <p class="muted text-ui">Production at northwind.dev, deployed 14 minutes ago</p>
+      </div>
+      <div class="cluster" style="--cluster-gap: 0.5rem">
+        <a class="btn btn-sm" href="https://northwind.dev">{{icon:external-link}}Visit</a>
+        <button class="btn btn-primary btn-sm" type="button">{{icon:rocket}}Deploy</button>
+      </div>
+    </div>
+    <div class="shell-stack-grid">
+      <div class="ph" style="--ratio: 3 / 1">Production deployment</div>
+      <div class="ph" style="--ratio: auto">Domains</div>
+    </div>
+    <div class="ph" style="--ratio: 4 / 1">Recent deployments</div>
+  </main>
+</div>

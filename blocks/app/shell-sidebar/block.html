@@ -1,0 +1,84 @@
+<div class="shell-side">
+  <nav class="sidebar shell-side-nav" id="shell-side-nav" popover aria-label="Main">
+    <div class="shell-side-top">
+      <button class="shell-side-switch" type="button" popovertarget="shell-side-teams">
+        <span class="avatar avatar-sm avatar-square shell-side-mark">NW</span>
+        <span class="shell-side-who"><strong>Northwind</strong><span>Pro plan</span></span>
+        {{icon:chevrons-up-down}}
+      </button>
+      <button class="btn btn-ghost btn-sm btn-square shell-side-close" type="button" popovertarget="shell-side-nav" popovertargetaction="hide" aria-label="Close navigation">{{icon:x}}</button>
+    </div>
+    <div class="dropdown" id="shell-side-teams" popover>
+      <div class="menu" role="menu" aria-label="Switch team">
+        <p class="menu-label">Teams</p>
+        <button class="menu-item" type="button" role="menuitemradio" aria-checked="true"><span class="avatar avatar-xs avatar-square">NW</span>Northwind</button>
+        <button class="menu-item" type="button" role="menuitemradio" aria-checked="false"><span class="avatar avatar-xs">MO</span>Maya Okafor (personal)</button>
+        <hr class="menu-divider">
+        <button class="menu-item" type="button" role="menuitem">{{icon:plus}}Create a team</button>
+      </div>
+    </div>
+    <label class="input input-sm shell-side-search">{{icon:search}}<input type="search" placeholder="Search" aria-label="Search projects and deployments"><kbd class="kbd">⌘</kbd><kbd class="kbd">K</kbd></label>
+    <a class="sidebar-link" href="/northwind">{{icon:layout-dashboard}}Overview</a>
+    <a class="sidebar-link" href="/northwind/projects" aria-current="page">{{icon:folder}}Projects<span class="sidebar-count">8</span></a>
+    <a class="sidebar-link" href="/northwind/deployments">{{icon:rocket}}Deployments</a>
+    <a class="sidebar-link" href="/northwind/domains">{{icon:globe}}Domains</a>
+    <a class="sidebar-link" href="/northwind/logs">{{icon:scroll-text}}Logs</a>
+    <a class="sidebar-link" href="/northwind/usage">{{icon:gauge}}Usage</a>
+    <p class="sidebar-label">Pinned</p>
+    <a class="sidebar-link" href="/northwind/northwind-web"><span class="avatar avatar-xs avatar-square">W</span>northwind-web</a>
+    <a class="sidebar-link" href="/northwind/northwind-api"><span class="avatar avatar-xs avatar-square">A</span>northwind-api</a>
+    <a class="sidebar-link" href="/northwind/northwind-docs"><span class="avatar avatar-xs avatar-square">D</span>northwind-docs</a>
+    <p class="sidebar-label">Team</p>
+    <a class="sidebar-link" href="/northwind/settings/members">{{icon:users}}Members<span class="sidebar-count">4</span></a>
+    <a class="sidebar-link" href="/northwind/settings">{{icon:settings}}Settings</a>
+    <div class="sidebar-footer">
+      <a class="sidebar-link" href="/docs">{{icon:circle-help}}Help and docs</a>
+      <button class="shell-side-switch" type="button" popovertarget="shell-side-account">
+        <span class="avatar avatar-sm">MO</span>
+        <span class="shell-side-who"><strong>Maya Okafor</strong><span>maya@northwind.dev</span></span>
+        {{icon:chevrons-up-down}}
+      </button>
+    </div>
+    <div class="dropdown dropdown-top" id="shell-side-account" popover>
+      <div class="menu" role="menu" aria-label="Account">
+        <a class="menu-item" href="/account" role="menuitem">{{icon:user}}Profile</a>
+        <a class="menu-item" href="/account/tokens" role="menuitem">{{icon:key-round}}Access tokens</a>
+        <hr class="menu-divider">
+        <a class="menu-item" href="/logout" role="menuitem">{{icon:log-out}}Sign out</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="shell-side-sheet">
+    <header class="shell-side-head">
+      <button class="btn btn-ghost btn-sm btn-square shell-side-open" type="button" popovertarget="shell-side-nav" aria-label="Open navigation">{{icon:menu}}</button>
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/northwind">Northwind</a></li>
+          <li aria-current="page">Projects</li>
+        </ol>
+      </nav>
+      <div class="shell-side-actions">
+        <a class="btn btn-ghost btn-sm shell-side-wide" href="/docs">{{icon:book-open}}Docs</a>
+        <button class="btn btn-ghost btn-sm shell-side-wide" type="button">{{icon:message-square}}Feedback</button>
+        <button class="btn btn-ghost btn-sm btn-square shell-side-bell" type="button" aria-label="Notifications, 3 unread">{{icon:bell}}</button>
+      </div>
+    </header>
+    <main class="shell-side-main">
+      <div class="shell-side-title">
+        <div>
+          <h1 class="heading">Projects</h1>
+          <p class="muted text-ui">8 projects, 1 deploying right now</p>
+        </div>
+        <a class="btn btn-primary btn-sm" href="/new">{{icon:plus}}New project</a>
+      </div>
+      <div class="shell-side-grid">
+        <div class="ph" style="--ratio: 16 / 9">Stat</div>
+        <div class="ph" style="--ratio: 16 / 9">Stat</div>
+        <div class="ph" style="--ratio: 16 / 9">Stat</div>
+        <div class="ph" style="--ratio: 16 / 9">Stat</div>
+      </div>
+      <div class="ph" style="--ratio: 21 / 8">Page content</div>
+    </main>
+  </div>
+</div>

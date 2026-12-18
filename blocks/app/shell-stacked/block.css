@@ -1,0 +1,177 @@
+/* Stacked shell: a context row (team / project switcher, actions) over the project's tabs, both sticky. Below 48rem
+   the wide actions move into a popover sheet and the tabs scroll sideways. */
+@layer components {
+  .shell-stack {
+    min-height: 100dvh;
+  }
+
+  .shell-stack-head {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    border-block-end: var(--border) solid var(--color-border);
+    background-color: color-mix(in oklch, var(--color-base-100) 88%, transparent);
+    backdrop-filter: blur(12px);
+  }
+  .shell-stack-bar,
+  .shell-stack-tabs,
+  .shell-stack-main {
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .shell-stack-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: var(--header-height);
+  }
+  .shell-stack-tabs {
+    box-shadow: none;
+  }
+
+  .shell-stack-path {
+    min-width: 0;
+    a,
+    button {
+      gap: 0.5rem;
+      color: var(--color-base-content);
+      font-weight: var(--font-weight-medium);
+    }
+  }
+  .shell-stack-mark > .icon {
+    --icon-size: 1.25rem;
+  }
+  .shell-stack-path .shell-stack-team {
+    @media (width < 40rem) {
+      display: none;
+    }
+  }
+  .shell-stack-switch {
+    display: inline-flex;
+    align-items: center;
+    height: var(--h-sm);
+    margin-inline: -0.375rem;
+    padding-inline: 0.375rem;
+    border-radius: var(--radius-field);
+    cursor: pointer;
+    transition: background-color var(--dur-1) var(--ease-standard);
+    &:hover {
+      background-color: var(--color-hover);
+    }
+    > .icon {
+      --icon-size: 0.875rem;
+      color: var(--color-subtle);
+    }
+  }
+
+  .shell-stack-end {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-inline-start: auto;
+  }
+  .shell-stack-search {
+    justify-content: flex-start;
+    width: 14rem;
+    margin-inline-end: 0.5rem;
+    color: var(--color-muted);
+    font-weight: var(--font-weight-normal);
+  }
+  .shell-stack-keys {
+    margin-inline-start: auto;
+  }
+  .shell-stack-me {
+    margin-inline-start: 0.25rem;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+  }
+  .shell-stack-wide {
+    @media (width < 48rem) {
+      display: none;
+    }
+  }
+  .shell-stack-toggle {
+    @media (width >= 48rem) {
+      display: none;
+    }
+  }
+
+  /* The phone menu: a panel that drops from the top edge. */
+  .shell-stack-sheet {
+    position: fixed;
+    inset: 0 0 auto;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0.75rem var(--gutter) 1.25rem;
+    border-block-end: var(--border) solid var(--color-border);
+    background-color: var(--color-base-100);
+    color: inherit;
+    box-shadow: var(--shadow-lg);
+    &::backdrop {
+      background-color: var(--color-scrim);
+    }
+    > .menu {
+      padding: 0;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        opacity var(--dur-2) var(--ease-out),
+        translate var(--dur-2) var(--ease-out),
+        display var(--dur-2) allow-discrete,
+        overlay var(--dur-2) allow-discrete;
+      &:not(:popover-open) {
+        opacity: 0;
+        translate: 0 -0.5rem;
+      }
+      @starting-style {
+        &:popover-open {
+          opacity: 0;
+          translate: 0 -0.5rem;
+        }
+      }
+    }
+  }
+  .shell-stack-who {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-block-end: 0.75rem;
+    margin-block-end: 0.5rem;
+    border-block-end: var(--border) solid var(--color-border-soft);
+    font-size: var(--text-sm);
+    > span:nth-child(2) {
+      display: grid;
+      line-height: 1.25rem;
+    }
+    > .btn {
+      margin-inline-start: auto;
+    }
+  }
+
+  .shell-stack-main {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-block: 2rem 3rem;
+  }
+  .shell-stack-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-block-end: 0.5rem;
+  }
+  .shell-stack-grid {
+    display: grid;
+    gap: 1rem;
+    > .ph {
+      min-height: 8rem;
+    }
+    @media (width >= 64rem) {
+      grid-template-columns: 2fr 1fr;
+    }
+  }
+}
