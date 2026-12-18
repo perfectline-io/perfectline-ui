@@ -26,7 +26,7 @@ export interface DocPage {
 /** Front matter (title, description) and every fenced block whose info string is `html preview`. */
 export function parseDoc(md: string): DocPage {
   const fm = /^---\n([\s\S]*?)\n---\n/.exec(md);
-  const field = (k: string) => fm?.[1].match(new RegExp(`^${k}:\\s*(.*)$`, "m"))?.[1].trim() ?? "";
+  const field = (k: string) => fm?.[1]?.match(new RegExp(`^${k}:\\s*(.*)$`, "m"))?.[1]?.trim() ?? "";
   const previews = [...md.matchAll(/^```html preview[^\n]*\n([\s\S]*?)^```$/gm)].map((m) => m[1] ?? "");
   return { title: field("title"), description: field("description"), previews };
 }
