@@ -20,7 +20,11 @@ for (const f of readdirSync(DIR).filter((n) => n.endsWith(".json"))) {
     const m = /^(\d+): (?:axe (\S+)|(page is))/.exec(p);
     const kind = m?.[2] ? `axe ${m[2]}` : m?.[3] ? "overflow" : p;
     const set = groups.get(kind) ?? new Set<string>();
-    set.add(full ? `${r.theme} ${p.split(":")[0]} ${r.path} — ${p.slice(p.indexOf(":") + 2)}` : `${r.path} (${r.theme} ${m?.[1]})`);
+    set.add(
+      full
+        ? `${r.theme} ${p.split(":")[0]} ${r.path} — ${p.slice(p.indexOf(":") + 2)}`
+        : `${r.path} (${r.theme} ${m?.[1]})`
+    );
     groups.set(kind, set);
   }
 }
