@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { contrast, inGamut, mixOklch, over, toRgb } from "../../src/tokens/color-math.ts";
+import { contrast, inGamut, mixOklab, mixOklch, over, toRgb } from "../../src/tokens/color-math.ts";
 import { ACCENTS, COLOR_ROLES, type ColorRole, type Oklch, THEMES, type Theme } from "../../src/tokens/colors.ts";
 
 const AA = 4.5;
@@ -43,11 +43,11 @@ for (const t of THEMES) {
         expect(ratio(content, fill)).toBeGreaterThanOrEqual(AA);
         for (const bg of ["base-100", "surface", "base-200"] as const) {
           expect(ratio(fill, c(t, bg))).toBeGreaterThanOrEqual(UI);
-          const linkText = mixOklch(fill, c(t, "base-content"), 85);
+          const linkText = mixOklab(fill, c(t, "base-content"), 85);
           expect(ratio(linkText, c(t, bg))).toBeGreaterThanOrEqual(AA);
         }
         // Accent text on its own soft badge fill.
-        const text = mixOklch(fill, c(t, "base-content"), 85);
+        const text = mixOklab(fill, c(t, "base-content"), 85);
         expect(onSoft(text, fill, 0.12, c(t, "base-100"))).toBeGreaterThanOrEqual(AA);
       });
     }
@@ -56,7 +56,7 @@ for (const t of THEMES) {
       const mixes = { info: 62, success: 62, warning: 50, error: 62 } as const;
       const alphas = { info: 0.12, success: 0.12, warning: 0.16, error: 0.12 } as const;
       for (const s of ["info", "success", "warning", "error"] as const) {
-        const text = mixOklch(c(t, s), c(t, "base-content"), mixes[s]);
+        const text = mixOklab(c(t, s), c(t, "base-content"), mixes[s]);
         for (const bg of ["base-100", "surface"] as const) {
           const r = onSoft(text, c(t, s), alphas[s], c(t, bg));
           expect({ s, bg, pass: r >= AA, r: Number(r.toFixed(2)) }).toMatchObject({ s, bg, pass: true });
