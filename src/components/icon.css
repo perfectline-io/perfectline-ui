@@ -1,0 +1,55 @@
+/* Icons are inline SVG (Lucide, 1.5px stroke) with class="icon". They take the text colour. */
+@layer components {
+  .icon {
+    width: var(--icon-size, 1em);
+    height: var(--icon-size, 1em);
+    flex-shrink: 0;
+    display: inline-block;
+    vertical-align: -0.125em;
+  }
+  .icon-sm {
+    --icon-size: var(--icon-sm);
+  }
+  .icon-md {
+    --icon-size: var(--icon-md);
+  }
+  .icon-lg {
+    --icon-size: var(--icon-lg);
+  }
+  .icon-xl {
+    --icon-size: 1.5rem;
+  }
+
+  /* A square tile holding an icon: features, empty states, settings rows. */
+  .icon-tile {
+    display: inline-grid;
+    place-items: center;
+    width: var(--tile-size, 2.5rem);
+    height: var(--tile-size, 2.5rem);
+    flex-shrink: 0;
+    border: var(--border) solid var(--color-border);
+    border-radius: var(--radius-box);
+    background-color: var(--color-surface);
+    color: var(--color-base-content);
+    box-shadow: var(--shadow-card);
+    > .icon {
+      --icon-size: calc(var(--tile-size, 2.5rem) * 0.45);
+    }
+  }
+  .icon-tile-accent {
+    background-color: var(--color-accent-soft);
+    border-color: var(--color-accent-line);
+    color: var(--color-accent-text);
+  }
+  .icon-tile-solid {
+    background-color: var(--color-primary);
+    border-color: transparent;
+    color: var(--color-primary-content);
+  }
+  .icon-tile-sm {
+    --tile-size: 2rem;
+  }
+  .icon-tile-lg {
+    --tile-size: 3rem;
+  }
+}

@@ -3,6 +3,7 @@ import { ACCENTS, type AccentName, COLOR_ROLES, css, DEFAULT_ACCENT, type Theme,
 
 const SHADOWS = {
   light: {
+    "--shadow-card": "0 1px 2px 0 oklch(20% 0.01 255 / 0.04)",
     "--shadow-xs": "0 1px 2px 0 oklch(20% 0.01 255 / 0.05)",
     "--shadow-sm": "0 1px 3px 0 oklch(20% 0.01 255 / 0.08), 0 1px 2px -1px oklch(20% 0.01 255 / 0.06)",
     "--shadow-md": "0 4px 10px -2px oklch(20% 0.01 255 / 0.08), 0 2px 4px -2px oklch(20% 0.01 255 / 0.05)",
@@ -13,6 +14,7 @@ const SHADOWS = {
     "--glow": "oklch(100% 0 0 / 0)",
   },
   dark: {
+    "--shadow-card": "inset 0 1px 0 0 oklch(100% 0 0 / 0.035)",
     "--shadow-xs": "0 1px 2px 0 oklch(0% 0 0 / 0.35)",
     "--shadow-sm": "0 1px 3px 0 oklch(0% 0 0 / 0.4), 0 1px 2px -1px oklch(0% 0 0 / 0.35)",
     "--shadow-md": "0 4px 12px -2px oklch(0% 0 0 / 0.45), 0 2px 4px -2px oklch(0% 0 0 / 0.3)",
@@ -47,6 +49,13 @@ const DERIVED: Record<string, string> = {
   "--color-warning-text": "color-mix(in oklch, var(--color-warning) 50%, var(--color-base-content))",
   "--color-error-soft": "color-mix(in oklch, var(--color-error) 12%, transparent)",
   "--color-error-text": "color-mix(in oklch, var(--color-error) 62%, var(--color-base-content))",
+  "--color-chart-1": "color-mix(in oklch, var(--color-base-content) 82%, transparent)",
+  "--color-chart-2": "var(--color-accent)",
+  "--color-chart-3": "color-mix(in oklch, var(--color-base-content) 42%, transparent)",
+  "--color-chart-4": "color-mix(in oklch, var(--color-accent) 50%, transparent)",
+  "--color-chart-5": "color-mix(in oklch, var(--color-base-content) 22%, transparent)",
+  "--color-chart-grid": "color-mix(in oklch, var(--color-base-content) 7%, transparent)",
+  "--color-chart-track": "color-mix(in oklch, var(--color-base-content) 8%, transparent)",
 };
 
 const decl = (props: Record<string, string>, pad = "    ") =>
