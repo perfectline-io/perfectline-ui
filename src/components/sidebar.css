@@ -47,6 +47,10 @@
       background-color: var(--color-selected);
       color: var(--color-base-content);
     }
+    /* On the selected fill, subtle text drops below AA: counts and meta step up to muted. */
+    &:is([aria-current="page"], [aria-current="true"]) :is(.sidebar-count, .subtle) {
+      color: var(--color-muted);
+    }
     > .icon {
       --icon-size: 1rem;
     }

@@ -56,7 +56,7 @@ Add `sidebar-sheet`, an id and `popover`: below 48rem the sidebar leaves the pag
 | `sidebar-sticky` | Sticks to the top and scrolls on its own when taller than the screen |
 | `sidebar-label` | A small muted section heading |
 | `sidebar-link` | A link with an optional icon; `aria-current="page"` gives it the selected fill |
-| `sidebar-count` | A number at the end of a link, in mono |
+| `sidebar-count` | A number at the end of a link, in mono; on the current link it steps up to muted so it keeps AA on the selected fill (so does `.subtle` text there) |
 | `sidebar-group` | On `<details>`: its `<summary class="sidebar-link">` folds the links under it, which hang off a hairline; the current one marks the line in the accent |
 | `sidebar-sheet` | With `popover` and an id: a sheet from the start edge below 48rem, in the page from 48rem |
 | `sidebar-sheet-toggle` | On the `popovertarget` buttons that open and close it; hidden from 48rem |
