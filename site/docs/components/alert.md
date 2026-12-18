@@ -14,7 +14,7 @@ Use an alert for something the reader should know before going on, next to what 
   <div class="alert alert-info" role="status">{{icon:info}}<div class="alert-content"><p class="alert-title">Maintenance on Sunday</p><p>Builds will queue for up to 20 minutes between 02:00 and 03:00 UTC.</p></div></div>
   <div class="alert alert-success" role="status">{{icon:circle-check}}<div class="alert-content"><p class="alert-title">Domain verified</p><p>Traffic to docs.example.com now goes to this project.</p></div></div>
   <div class="alert alert-warning" role="alert">{{icon:triangle-alert}}<div class="alert-content"><p class="alert-title">Two environment variables are unset</p><p>The next deploy will fail until both have a value.</p></div></div>
-  <div class="alert alert-error" role="alert">{{icon:circle-alert}}<div class="alert-content"><p class="alert-title">Build failed</p><p>The step "install" exited with code 1.</p></div><div class="alert-actions"><button class="btn btn-sm">View log</button></div></div>
+  <div class="alert alert-error" role="alert">{{icon:circle-alert}}<div class="alert-content"><p class="alert-title">Build failed</p><p>The step "install" exited with code 1.</p></div><div class="alert-actions"><button class="btn btn-sm" type="button">View log</button></div></div>
 </div>
 ```
 

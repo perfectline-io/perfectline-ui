@@ -16,14 +16,14 @@ Use a toast to confirm something that just happened away from where the person i
       <p class="toast-title">Changes saved</p>
       <p class="toast-text">Your billing details are up to date.</p>
     </div>
-    <button class="btn btn-ghost btn-square btn-xs toast-close" aria-label="Dismiss">{{icon:x}}</button>
+    <button class="btn btn-ghost btn-square btn-xs toast-close" aria-label="Dismiss" type="button">{{icon:x}}</button>
   </div>
   <div class="toast">
     {{icon:archive}}
     <div class="toast-body">
       <p class="toast-title">3 projects archived</p>
     </div>
-    <button class="btn btn-sm">Undo</button>
+    <button class="btn btn-sm" type="button">Undo</button>
   </div>
   <div class="toast toast-error">
     {{icon:circle-x}}
@@ -31,7 +31,7 @@ Use a toast to confirm something that just happened away from where the person i
       <p class="toast-title">Couldn't sync</p>
       <p class="toast-text">The server didn't answer. We'll try again in 30 seconds.</p>
     </div>
-    <button class="btn btn-ghost btn-square btn-xs toast-close" aria-label="Dismiss">{{icon:x}}</button>
+    <button class="btn btn-ghost btn-square btn-xs toast-close" aria-label="Dismiss" type="button">{{icon:x}}</button>
   </div>
 </div>
 ```
@@ -53,8 +53,8 @@ A toast it adds looks like this. It has no role of its own (the toaster announce
     <p class="toast-title">Changes saved</p>
     <p class="toast-text">Your billing details are up to date.</p>
   </div>
-  <button class="btn btn-sm">Undo</button>
-  <button class="btn btn-ghost btn-square btn-xs toast-close" aria-label="Dismiss">…</button>
+  <button class="btn btn-sm" type="button">Undo</button>
+  <button class="btn btn-ghost btn-square btn-xs toast-close" aria-label="Dismiss" type="button">…</button>
 </div>
 ```
 

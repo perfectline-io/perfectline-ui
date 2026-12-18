@@ -4,7 +4,7 @@ description: A switch for settings that apply at once.
 module: toggle
 ---
 
-Put `role="switch"` on the checkbox so screen readers announce on and off. The track takes the selector radius, so it is square in the sharp preset and a pill in the soft one.
+Put `role="switch"` on the checkbox so screen readers announce on and off; its own `checked` carries the state, so it needs no `aria-checked`. The track takes the selector radius, so it is square in the sharp preset and a pill in the soft one.
 
 ## States
 

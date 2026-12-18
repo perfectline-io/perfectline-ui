@@ -13,7 +13,7 @@ Say what will be here and give the one action that adds it. Keep it to a title a
   <span class="icon-tile icon-tile-lg">{{icon:folder-plus}}</span>
   <h3 class="empty-title">No projects yet</h3>
   <p class="empty-text">Projects hold your deployments, domains and environment variables.</p>
-  <div class="empty-actions"><button class="btn btn-primary">{{icon:plus}}New project</button><button class="btn btn-ghost">Import</button></div>
+  <div class="empty-actions"><button class="btn btn-primary" type="button">{{icon:plus}}New project</button><button class="btn btn-ghost" type="button">Import</button></div>
 </div>
 ```
 
@@ -33,4 +33,4 @@ Say what will be here and give the one action that adds it. Keep it to a title a
 |---|---|
 | `empty` | A centred column with 48px padding |
 | `empty-title`, `empty-text`, `empty-actions` | Title, one muted sentence, buttons |
-| `empty-dashed` | A dashed outline; on `<a>` or `<button>` the outline darkens on hover |
+| `empty-dashed` | A dashed outline; on `<a>` or `<button type="button">` the outline darkens on hover |

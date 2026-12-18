@@ -13,26 +13,26 @@ Below 48rem the links and any `.navbar-wide` action hide, and the menu button op
 ```html preview
 <header class="navbar">
   <div class="navbar-inner">
-    <a class="navbar-brand" href="#">{{icon:triangle}}PerfectLine</a>
+    <a class="navbar-brand" href="/perfectline">{{icon:triangle}}PerfectLine</a>
     <nav class="navbar-links" aria-label="Main">
-      <a href="#" aria-current="page">Product</a>
-      <a href="#">Docs</a>
-      <a href="#">Pricing</a>
-      <a href="#">Changelog</a>
+      <a href="/product" aria-current="page">Product</a>
+      <a href="/docs">Docs</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/changelog">Changelog</a>
     </nav>
     <div class="navbar-end">
-      <a class="btn btn-ghost btn-sm navbar-wide" href="#">Sign in</a>
-      <a class="btn btn-primary btn-sm" href="#">Start free</a>
-      <button class="btn btn-ghost btn-sm btn-square navbar-toggle" popovertarget="nav-sheet" aria-label="Open menu">{{icon:menu}}</button>
+      <a class="btn btn-ghost btn-sm navbar-wide" href="/sign-in">Sign in</a>
+      <a class="btn btn-primary btn-sm" href="/start-free">Start free</a>
+      <button class="btn btn-ghost btn-sm btn-square navbar-toggle" popovertarget="nav-sheet" aria-label="Open menu" type="button">{{icon:menu}}</button>
     </div>
   </div>
   <div class="navbar-sheet" id="nav-sheet" popover>
     <nav aria-label="Main">
-      <a href="#">Product</a>
-      <a href="#">Docs</a>
-      <a href="#">Pricing</a>
-      <a href="#">Changelog</a>
-      <a href="#">Sign in</a>
+      <a href="/product">Product</a>
+      <a href="/docs">Docs</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/changelog">Changelog</a>
+      <a href="/sign-in">Sign in</a>
     </nav>
   </div>
 </header>
@@ -45,14 +45,14 @@ Below 48rem the links and any `.navbar-wide` action hide, and the menu button op
 ```html preview
 <header class="navbar navbar-transparent">
   <div class="navbar-inner">
-    <a class="navbar-brand" href="#">{{icon:triangle}}PerfectLine</a>
+    <a class="navbar-brand" href="/perfectline">{{icon:triangle}}PerfectLine</a>
     <nav class="navbar-links" aria-label="Main">
-      <a href="#">Product</a>
-      <a href="#">Docs</a>
-      <a href="#">Pricing</a>
+      <a href="/product">Product</a>
+      <a href="/docs">Docs</a>
+      <a href="/pricing">Pricing</a>
     </nav>
     <div class="navbar-end">
-      <a class="btn btn-sm" href="#">Sign in</a>
+      <a class="btn btn-sm" href="/sign-in">Sign in</a>
     </div>
   </div>
 </header>

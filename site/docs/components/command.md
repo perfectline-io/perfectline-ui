@@ -18,11 +18,11 @@ A `<div class="modal command">` draws it in place; this is how it looks when ope
   </label>
   <div class="command-list menu" role="listbox" aria-label="Results">
     <p class="menu-label">Projects</p>
-    <a class="menu-item" role="option" href="#" aria-selected="true">{{icon:folder}}deploy-hooks</a>
-    <a class="menu-item" role="option" href="#">{{icon:folder}}docs-deploy</a>
+    <a class="menu-item" role="option" href="/deploy-hooks" aria-selected="true">{{icon:folder}}deploy-hooks</a>
+    <a class="menu-item" role="option" href="/docs-deploy">{{icon:folder}}docs-deploy</a>
     <p class="menu-label">Actions</p>
-    <button class="menu-item" role="option">{{icon:arrow-right}}Open deployments<span class="menu-kbd">G D</span></button>
-    <button class="menu-item" role="option">{{icon:plus}}New deployment</button>
+    <button class="menu-item" role="option" type="button">{{icon:arrow-right}}Open deployments<span class="menu-kbd">G D</span></button>
+    <button class="menu-item" role="option" type="button">{{icon:plus}}New deployment</button>
   </div>
   <div class="command-footer">
     <span><kbd>↑↓</kbd>move</span>
@@ -37,7 +37,7 @@ A `<div class="modal command">` draws it in place; this is how it looks when ope
 The palette is a `<dialog class="modal command">`, opened like any dialog. The list follows the combobox pattern: the input controls the list, the option under the keyboard has `aria-selected="true"`, and the input's `aria-activedescendant` points to it. Filtering and arrow keys need a few lines of script of your own; the classes only draw it.
 
 ```html preview
-<button class="btn btn-ghost" commandfor="palette" command="show-modal">{{icon:search}}Search<span class="menu-kbd">⌘K</span></button>
+<button class="btn btn-ghost" commandfor="palette" command="show-modal" type="button">{{icon:search}}Search<span class="menu-kbd">⌘K</span></button>
 
 <dialog class="modal command" id="palette" closedby="any" aria-label="Command palette">
   <label class="command-search">
@@ -45,8 +45,8 @@ The palette is a `<dialog class="modal command">`, opened like any dialog. The l
     <input type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-activedescendant="palette-1" placeholder="Search projects and actions" aria-label="Search projects and actions" autofocus>
   </label>
   <div class="command-list menu" id="palette-list" role="listbox" aria-label="Results">
-    <a class="menu-item" role="option" id="palette-1" href="#" aria-selected="true">{{icon:folder}}deploy-hooks</a>
-    <a class="menu-item" role="option" id="palette-2" href="#">{{icon:folder}}docs-deploy</a>
+    <a class="menu-item" role="option" id="palette-1" href="/deploy-hooks" aria-selected="true">{{icon:folder}}deploy-hooks</a>
+    <a class="menu-item" role="option" id="palette-2" href="/docs-deploy">{{icon:folder}}docs-deploy</a>
   </div>
   <p class="command-empty" hidden>No results for that search.</p>
 </dialog>

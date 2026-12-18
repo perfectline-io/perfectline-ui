@@ -11,7 +11,7 @@ Wrap rendered Markdown in `.prose` (or `.prose prose-sm` for dense docs) inside 
 ```html preview
 <article class="prose">
   <h2>Deploying a preview</h2>
-  <p>Every pull request gets its own preview. The build runs once, the result is stored, and the link appears on the request within a minute. Read <a href="#">how previews are built</a> if one is slow.</p>
+  <p>Every pull request gets its own preview. The build runs once, the result is stored, and the link appears on the request within a minute. Read <a href="/how-previews-are-built">how previews are built</a> if one is slow.</p>
   <ul>
     <li>Previews use the same environment variables as staging.</li>
     <li>They are removed a week after the request closes.</li>

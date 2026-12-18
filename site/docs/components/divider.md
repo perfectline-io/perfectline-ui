@@ -22,9 +22,9 @@ Prefer space to rules; use a divider when two groups would otherwise run togethe
 
 ```html preview
 <div style="max-width: 22rem">
-  <button class="btn btn-block">Continue with a passkey</button>
-  <div class="divider-label" role="separator">or</div>
-  <button class="btn btn-primary btn-block">Continue with email</button>
+  <button class="btn btn-block" type="button">Continue with a passkey</button>
+  <div class="divider-label">or</div>
+  <button class="btn btn-primary btn-block" type="button">Continue with email</button>
 </div>
 ```
 
@@ -32,11 +32,11 @@ Prefer space to rules; use a divider when two groups would otherwise run togethe
 
 ```html preview
 <div class="cluster" style="--cluster-gap: 0.75rem">
-  <button class="btn btn-ghost btn-sm">Bold</button>
-  <button class="btn btn-ghost btn-sm">Italic</button>
+  <button class="btn btn-ghost btn-sm" type="button">Bold</button>
+  <button class="btn btn-ghost btn-sm" type="button">Italic</button>
   <hr class="divider divider-vertical">
-  <button class="btn btn-ghost btn-sm">Link</button>
-  <button class="btn btn-ghost btn-sm">Quote</button>
+  <button class="btn btn-ghost btn-sm" type="button">Link</button>
+  <button class="btn btn-ghost btn-sm" type="button">Quote</button>
 </div>
 ```
 

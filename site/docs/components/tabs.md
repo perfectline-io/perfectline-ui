@@ -10,10 +10,10 @@ Use tabs for sibling views of one object (a project's overview, activity and set
 
 ```html preview
 <div class="tabs" role="tablist" aria-label="Project">
-  <button class="tab" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Overview</button>
-  <button class="tab" role="tab" id="tab-activity" aria-controls="panel-activity" aria-selected="false" tabindex="-1">Activity</button>
-  <button class="tab" role="tab" id="tab-deploys" aria-controls="panel-deploys" aria-selected="false" tabindex="-1">{{icon:rocket}}Deployments</button>
-  <button class="tab" role="tab" id="tab-settings" aria-controls="panel-settings" aria-selected="false" tabindex="-1">Settings</button>
+  <button class="tab" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" type="button">Overview</button>
+  <button class="tab" role="tab" id="tab-activity" aria-controls="panel-activity" aria-selected="false" tabindex="-1" type="button">Activity</button>
+  <button class="tab" role="tab" id="tab-deploys" aria-controls="panel-deploys" aria-selected="false" tabindex="-1" type="button">{{icon:rocket}}Deployments</button>
+  <button class="tab" role="tab" id="tab-settings" aria-controls="panel-settings" aria-selected="false" tabindex="-1" type="button">Settings</button>
 </div>
 <div class="tab-panel" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
   <p class="muted">Three services, last deployed 14 minutes ago.</p>
@@ -27,10 +27,10 @@ Use tabs for sibling views of one object (a project's overview, activity and set
 
 ```html preview
 <div class="tabs tabs-segmented" role="tablist" aria-label="Range">
-  <button class="tab" role="tab" aria-selected="false" tabindex="-1">24h</button>
-  <button class="tab" role="tab" aria-selected="true">7 days</button>
-  <button class="tab" role="tab" aria-selected="false" tabindex="-1">30 days</button>
-  <button class="tab" role="tab" aria-selected="false" tabindex="-1">Year</button>
+  <button class="tab" role="tab" aria-selected="false" tabindex="-1" type="button">24h</button>
+  <button class="tab" role="tab" aria-selected="true" type="button">7 days</button>
+  <button class="tab" role="tab" aria-selected="false" tabindex="-1" type="button">30 days</button>
+  <button class="tab" role="tab" aria-selected="false" tabindex="-1" type="button">Year</button>
 </div>
 ```
 
@@ -38,9 +38,9 @@ Use tabs for sibling views of one object (a project's overview, activity and set
 
 ```html preview
 <nav class="tabs" aria-label="Account">
-  <a class="tab" href="#" aria-current="page">Profile</a>
-  <a class="tab" href="#">Billing</a>
-  <a class="tab" href="#">Notifications</a>
+  <a class="tab" href="/profile" aria-current="page">Profile</a>
+  <a class="tab" href="/billing">Billing</a>
+  <a class="tab" href="/notifications">Notifications</a>
 </nav>
 ```
 

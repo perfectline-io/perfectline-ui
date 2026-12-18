@@ -15,7 +15,7 @@ Use cards for things the reader compares or picks from: projects, plans, posts. 
     <div class="card-body">
       <p>You have used 7,420 of 10,000 build minutes. Minutes reset on the first of the month.</p>
     </div>
-    <div class="card-footer"><button class="btn btn-ghost btn-sm">View invoices</button><button class="btn btn-sm">Upgrade</button></div>
+    <div class="card-footer"><button class="btn btn-ghost btn-sm" type="button">View invoices</button><button class="btn btn-sm" type="button">Upgrade</button></div>
   </div>
   <div class="card">
     <div class="card-body">
@@ -36,7 +36,7 @@ A `.card-link` stretches over the whole card; the border darkens on hover and th
     <div class="card-media" style="background-color: var(--color-base-200)"></div>
     <div class="card-body">
       <p class="eyebrow">Guide</p>
-      <h3 class="card-title"><a class="card-link" href="#">Ship your first preview build</a></h3>
+      <h3 class="card-title"><a class="card-link" href="/ship-your-first-preview-build">Ship your first preview build</a></h3>
       <p>From a pushed branch to a link you can send, in four steps.</p>
     </div>
   </article>
@@ -44,7 +44,7 @@ A `.card-link` stretches over the whole card; the border darkens on hover and th
     <div class="card-media" style="background-color: var(--color-base-200)"></div>
     <div class="card-body">
       <p class="eyebrow">Changelog</p>
-      <h3 class="card-title"><a class="card-link" href="#">Faster cold starts</a></h3>
+      <h3 class="card-title"><a class="card-link" href="/faster-cold-starts">Faster cold starts</a></h3>
       <p>Functions now start in half the time on every plan.</p>
     </div>
   </article>

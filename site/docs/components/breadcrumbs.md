@@ -11,9 +11,9 @@ Use breadcrumbs on pages more than two levels deep. The last item is the current
 ```html preview
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
-    <li><a href="#">{{icon:house}}<span class="sr-only">Home</span></a></li>
-    <li><a href="#">Projects</a></li>
-    <li><a href="#">Marketing site</a></li>
+    <li><a href="/">{{icon:house}}<span class="sr-only">Home</span></a></li>
+    <li><a href="/projects">Projects</a></li>
+    <li><a href="/marketing-site">Marketing site</a></li>
     <li aria-current="page">Settings</li>
   </ol>
 </nav>
@@ -24,8 +24,8 @@ Use breadcrumbs on pages more than two levels deep. The last item is the current
 ```html preview
 <nav class="breadcrumbs breadcrumbs-mono" aria-label="Path">
   <ol>
-    <li><a href="#">src</a></li>
-    <li><a href="#">components</a></li>
+    <li><a href="/src">src</a></li>
+    <li><a href="/components">components</a></li>
     <li aria-current="page">button.css</li>
   </ol>
 </nav>
