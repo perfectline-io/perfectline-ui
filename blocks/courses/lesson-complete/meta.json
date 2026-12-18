@@ -4,6 +4,6 @@
   "family": "lesson",
   "title": "Lesson complete",
   "description": "The card shown when a lesson ends: a check, what was done (time, quiz score, streak), the course's progress, the next lesson with a button, and quiet links to rewatch, open notes or go back.",
-  "uses": ["card", "icon", "progress", "button", "frame"],
+  "uses": ["card", "progress", "button", "frame"],
   "tags": ["course", "lesson", "completion", "progress", "centered"]
 }
