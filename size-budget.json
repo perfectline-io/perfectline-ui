@@ -11,6 +11,7 @@
     "motion/*.css": 1200,
     "charts/*.css": 1500,
     "blocks/*/*/block.css": 1500,
+    "js/toast.js": 1500,
     "js/*.js": 1200
   }
 }
