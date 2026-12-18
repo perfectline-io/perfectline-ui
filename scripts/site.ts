@@ -60,6 +60,10 @@ function layout(title: string, current: string, body: string, nav: string): stri
 .gl-block { margin-block-start: 1.25rem; border-block: 1px solid var(--color-border); }
 .gl-code { margin-block-start: 0.75rem; } .gl-code > summary { cursor: pointer; color: var(--color-muted); font-size: var(--text-ui); }
 .gl-code .code-block { margin-block-start: 0.5rem; max-height: 28rem; overflow: auto; }
+.gl-motion { position: relative; } .gl-replay { position: absolute; inset-block-start: 0.75rem; inset-inline-end: 0.75rem; z-index: 1; }
+/* While replaying, scroll-driven motion runs on a clock instead, so it plays without scrolling. */
+.gl-replaying :is(.reveal, .reveal-stagger > *) { animation-timeline: auto; animation-range: normal; animation-duration: 900ms; animation-timing-function: var(--ease-out); }
+.gl-replaying .ticker { animation-timeline: auto; animation-range: normal; }
 @media (min-width: 64rem) { .gl { grid-template-columns: 15rem 1fr; } .gl-side { display: block; } }
 </style>
 </head>
@@ -72,6 +76,15 @@ function layout(title: string, current: string, body: string, nav: string): stri
 </div>
 </div>
 <section class="toaster" aria-live="polite" aria-label="Notifications"></section>
+<script>
+document.addEventListener("click", (e) => {
+  const b = e.target.closest(".gl-replay");
+  if (!b) return;
+  const stage = b.parentElement.querySelector(".gl-stage");
+  stage.classList.add("gl-replaying");
+  stage.innerHTML = stage.innerHTML; // re-parsed nodes start their animations again
+});
+</script>
 ${JS.map((j) => `<script type="module" src="dist/js/${j}.js"></script>`).join("\n")}
 </body>
 </html>
@@ -95,6 +108,11 @@ function docsPage(kind: string, title: string): string {
       const examples = d.previews
         .map((p, i) => {
           const html = uniqueIds(expandIcons(p, file), `-${slug(n)}-${i}`);
+          // Motion examples get a Replay button: entrances play once on load, so the page needs a way to see them again.
+          if (kind === "motion") {
+            const replay = `<button class="btn btn-sm gl-replay" type="button">{{icon:rotate-ccw}}Replay</button>`;
+            return `<div class="gl-ex gl-motion">${replay}<div class="gl-stage">${html}</div></div>${codeBlock(p)}`;
+          }
           return `<div class="gl-ex">${html}</div>${codeBlock(p)}`;
         })
         .join("");
