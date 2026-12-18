@@ -1,0 +1,80 @@
+/* Accordion: native <details class="accordion"><summary>…</summary><div class="accordion-body">…</div></details>.
+   Give several the same name="" to keep one open. The height animates where the browser can (::details-content
+   with interpolate-size); elsewhere it opens at once. .accordion-boxed draws each item as its own box. */
+@layer components {
+  .accordion {
+    border-block: var(--border) solid var(--color-border);
+    & + & {
+      border-block-start: 0;
+    }
+    > summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 1rem;
+      font-weight: var(--font-weight-medium);
+      list-style: none;
+      &::-webkit-details-marker {
+        display: none;
+      }
+      &::after {
+        content: "";
+        flex-shrink: 0;
+        width: 0.5rem;
+        height: 0.5rem;
+        border-inline-end: 1.5px solid var(--color-muted);
+        border-block-end: 1.5px solid var(--color-muted);
+        translate: 0 -25%;
+        rotate: 45deg;
+        transition:
+          rotate var(--dur-2) var(--ease-standard),
+          translate var(--dur-2) var(--ease-standard),
+          border-color var(--dur-1) var(--ease-standard);
+      }
+      &:hover::after {
+        border-color: var(--color-base-content);
+      }
+    }
+    &[open] > summary::after {
+      translate: 0 25%;
+      rotate: 225deg;
+    }
+  }
+
+  .accordion-body {
+    padding-block-end: 1.25rem;
+    color: var(--color-muted);
+  }
+
+  .accordion-boxed {
+    padding-inline: 1rem;
+    border: var(--border) solid var(--color-border);
+    border-radius: var(--radius-box);
+    background-color: var(--color-surface);
+    & + & {
+      margin-block-start: 0.5rem;
+      border-block-start: var(--border) solid var(--color-border);
+    }
+  }
+
+  @supports (interpolate-size: allow-keywords) {
+    .accordion {
+      interpolate-size: allow-keywords;
+      &::details-content {
+        height: 0;
+        overflow: clip;
+      }
+      &[open]::details-content {
+        height: auto;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        &::details-content {
+          transition:
+            height var(--dur-3) var(--ease-out),
+            content-visibility var(--dur-3) allow-discrete;
+        }
+      }
+    }
+  }
+}

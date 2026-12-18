@@ -1,0 +1,102 @@
+/* App sidebar navigation. Top-level current link: a selected fill. Links in a <details class="sidebar-group">
+   hang off a hairline, and the current one marks that line in the accent. Put .sidebar in a drawer on phones. */
+@layer components {
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    width: var(--sidebar-width);
+    padding: 0.75rem;
+    font-size: var(--text-sm);
+  }
+
+  .sidebar-sticky {
+    position: sticky;
+    top: 0;
+    max-height: 100dvh;
+    overflow-y: auto;
+  }
+
+  .sidebar-label {
+    padding: 1.25rem 0.5rem 0.375rem;
+    color: var(--color-subtle);
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-medium);
+    &:first-child {
+      padding-block-start: 0.25rem;
+    }
+  }
+
+  .sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2rem;
+    padding-inline: 0.5rem;
+    border-radius: var(--radius-field);
+    color: var(--color-muted);
+    font-weight: var(--font-weight-medium);
+    transition:
+      background-color var(--dur-1) var(--ease-standard),
+      color var(--dur-1) var(--ease-standard);
+    &:hover {
+      background-color: var(--color-hover);
+      color: var(--color-base-content);
+    }
+    &[aria-current="page"] {
+      background-color: var(--color-selected);
+      color: var(--color-base-content);
+    }
+    > .icon {
+      --icon-size: 1rem;
+    }
+  }
+
+  .sidebar-count {
+    margin-inline-start: auto;
+    color: var(--color-subtle);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sidebar-group {
+    > summary {
+      list-style: none;
+      &::-webkit-details-marker {
+        display: none;
+      }
+      /* A drawn chevron: points right when closed, down when open. */
+      &::after {
+        content: "";
+        width: 0.375rem;
+        height: 0.375rem;
+        margin-inline: auto 0.25rem;
+        border-inline-end: 1.5px solid;
+        border-block-end: 1.5px solid;
+        rotate: -45deg;
+        transition: rotate var(--dur-2) var(--ease-standard);
+      }
+    }
+    &[open] > summary::after {
+      rotate: 45deg;
+    }
+    > :not(summary) {
+      margin-inline-start: 1rem;
+      border-inline-start: var(--border) solid var(--color-border);
+      border-start-start-radius: 0;
+      border-end-start-radius: 0;
+      padding-inline-start: 0.875rem;
+      &[aria-current="page"] {
+        border-inline-start-color: var(--color-accent);
+        background-color: transparent;
+      }
+    }
+  }
+
+  .sidebar-footer {
+    margin-block-start: auto;
+    padding-block-start: 0.75rem;
+    border-block-start: var(--border) solid var(--color-border);
+  }
+}

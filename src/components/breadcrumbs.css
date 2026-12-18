@@ -1,0 +1,49 @@
+/* Breadcrumbs: <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a>…</a></li><li aria-current="page">…</li></ol></nav>.
+   The slash is a drawn hairline, so screen readers don't read it. .breadcrumbs-mono for file paths. */
+@layer components {
+  .breadcrumbs > ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 0.25rem;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  .breadcrumbs li {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    & + li::before {
+      content: "";
+      width: var(--border);
+      height: 0.875rem;
+      margin-inline: 0.625rem;
+      background-color: var(--color-border-strong);
+      rotate: 20deg;
+    }
+    &[aria-current="page"],
+    > [aria-current="page"] {
+      color: var(--color-base-content);
+      font-weight: var(--font-weight-medium);
+    }
+  }
+
+  .breadcrumbs a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    transition: color var(--dur-1) var(--ease-standard);
+    &:hover {
+      color: var(--color-base-content);
+    }
+    > .icon {
+      --icon-size: 1rem;
+    }
+  }
+
+  .breadcrumbs-mono > ol {
+    font-family: var(--font-mono);
+    font-size: var(--text-ui);
+  }
+}

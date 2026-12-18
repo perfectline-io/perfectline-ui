@@ -1,0 +1,72 @@
+/* Data tables with hairlines. Wrap them in .table-wrap: it draws the frame and scrolls sideways inside itself,
+   so a wide table never widens the page. Cells don't wrap. .num right-aligns tabular numbers. */
+@layer components {
+  .table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    border: var(--border) solid var(--color-border);
+    border-radius: var(--radius-box);
+    background-color: var(--color-surface);
+    > .table tbody > tr:last-child > * {
+      border-block-end: 0;
+    }
+  }
+
+  .table {
+    --table-head-bg: var(--color-surface);
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: var(--text-sm);
+    line-height: 1.25rem;
+    :is(th, td) {
+      padding: 0.75rem 1rem;
+      border-block-end: var(--border) solid var(--color-border-soft);
+      text-align: start;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    thead th {
+      border-block-end-color: var(--color-border);
+      color: var(--color-muted);
+      font-size: var(--text-ui);
+      font-weight: var(--font-weight-medium);
+    }
+    tbody th {
+      font-weight: var(--font-weight-medium);
+    }
+    :is(th, td).num {
+      text-align: end;
+      font-variant-numeric: tabular-nums;
+    }
+    tr[aria-selected="true"] {
+      background-color: var(--color-selected);
+    }
+  }
+
+  .table-zebra tbody tr:nth-child(even) {
+    background-color: color-mix(in oklch, var(--color-base-content) 2.5%, transparent);
+  }
+
+  .table-hover tbody tr {
+    transition: background-color var(--dur-1) var(--ease-standard);
+    &:hover {
+      background-color: var(--color-hover);
+    }
+  }
+
+  .table-compact {
+    font-size: var(--text-ui);
+    :is(th, td) {
+      padding: 0.4375rem 0.75rem;
+    }
+  }
+
+  .table-pin-head thead th {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+    background-color: var(--table-head-bg);
+  }
+}
