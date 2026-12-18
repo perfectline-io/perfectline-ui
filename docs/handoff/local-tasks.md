@@ -156,3 +156,14 @@ Sets `--x` and `--y` (in px, relative to the element's border box) on `.spotligh
 - Tests: `localPoint` with a few rects and points (negative values allowed when the pointer is outside the element, which is what makes the group spill work).
 
 Commit: `feat(js): pointer spotlight`.
+
+## T9: tabs
+
+Files: `src/js/tabs.ts`, `tests/unit/js-tabs.test.ts`. The markup contract is the "Markup" section of `site/docs/components/tabs.md`; read it first.
+
+- Delegated `click` and `keydown` on the root. A tab is `target.closest('[role="tab"]')` inside a `[role="tablist"]`; skip tabs with `aria-disabled="true"` or `disabled`.
+- Selecting a tab: in its tablist, the chosen tab gets `aria-selected="true"` and loses `tabindex`; every other tab gets `aria-selected="false"` and `tabindex="-1"`. The panel named by each tab's `aria-controls` gets `hidden` removed (chosen) or set (others). Then dispatch `new CustomEvent("pl:tab", { bubbles: true, detail: { tab, panel } })` on the tablist.
+- Click selects. Keys move focus only (manual activation): ArrowRight/ArrowLeft (ArrowDown/ArrowUp when the tablist has `aria-orientation="vertical"`), wrapping round, plus Home and End; Enter and Space select the focused tab and `preventDefault()`. In a right-to-left context (`getComputedStyle(tablist).direction === "rtl"`) left and right swap.
+- Export the pure parts and test them: `nextIndex(current: number, count: number, key: string, vertical: boolean, rtl: boolean): number | null` (null for keys it doesn't handle; skip-disabled is done by the caller by trying again) and `isSelectKey(key: string): boolean`.
+
+Commit: `feat(js): keyboard and click handling for ARIA tabs`.
