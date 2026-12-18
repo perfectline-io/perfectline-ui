@@ -1,0 +1,9 @@
+{
+  "id": "promo-band",
+  "group": "shop",
+  "family": "promo",
+  "title": "Sale band with code",
+  "description": "A dark band for a time-limited offer: eyebrow, headline with the discount and end date, a line on what it covers, a button and the code in a dashed box, beside two tall pictures set a step apart. For the home page or above a category grid.",
+  "uses": ["button", "frame"],
+  "tags": ["promo", "sale", "dark-band", "code", "with-image"]
+}

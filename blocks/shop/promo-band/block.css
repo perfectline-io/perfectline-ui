@@ -1,0 +1,57 @@
+@layer components {
+  .promo-band {
+    overflow: hidden;
+    border-block: var(--border) solid var(--color-border);
+  }
+  .promo-band-inner {
+    display: grid;
+    gap: 3rem 4rem;
+    align-items: center;
+    @media (width >= 64rem) {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    }
+  }
+  .promo-band-text {
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
+    max-inline-size: 36rem;
+    > .title {
+      margin-block-start: -0.75rem;
+    }
+  }
+  .promo-band-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-block-start: 0.75rem;
+  }
+  .promo-band-code {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.375rem 0.75rem;
+    border: var(--border) dashed var(--color-border-strong);
+    border-radius: var(--radius-field);
+    font-size: var(--text-sm);
+    > .mono {
+      letter-spacing: 0.08em;
+    }
+  }
+  /* Two tall pictures, the second dropped a step; the drop flattens on phones. */
+  .promo-band-pics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    > :last-child {
+      margin-block-start: 2rem;
+    }
+    @media (width >= 64rem) {
+      gap: 1.5rem;
+      > :last-child {
+        margin-block: 4rem -4rem;
+      }
+    }
+  }
+}

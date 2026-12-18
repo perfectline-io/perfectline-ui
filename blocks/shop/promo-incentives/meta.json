@@ -1,0 +1,9 @@
+{
+  "id": "promo-incentives",
+  "group": "shop",
+  "family": "promo",
+  "title": "Shipping, returns and warranty",
+  "description": "Three promises in hairline tiles, each an icon, a short title and a line: free shipping over a threshold, 30-day returns and a two-year lamp warranty with a link. Rows on phones. Put it above the footer or under a product grid.",
+  "uses": ["frame"],
+  "tags": ["incentives", "trust", "shipping", "returns", "hairline-tiles"]
+}

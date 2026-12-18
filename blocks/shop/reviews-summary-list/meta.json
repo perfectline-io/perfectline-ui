@@ -1,0 +1,9 @@
+{
+  "id": "reviews-summary-list",
+  "group": "shop",
+  "family": "reviews",
+  "title": "Review summary and list",
+  "description": "Average rating with stars and a five-to-one distribution in bars with percentages, a write-a-review prompt, then filter chips, a sort select and reviews with initials, verified-buyer marks, dates, titles, a shop reply and helpful counts. For the foot of a product page.",
+  "uses": ["rating", "progress", "avatar", "badge", "button", "input"],
+  "tags": ["reviews", "ratings", "distribution", "product-page", "two-column"]
+}
