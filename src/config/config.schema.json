@@ -1,0 +1,192 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PerfectLine UI config (perfectline.config.json)",
+  "description": "Theme settings for @perfectline-io/ui. Run `pl-ui theme` after a change: it writes styles/perfectline/theme.css, which you load after the package's CSS. Every field is optional; what you leave out keeps the built-in default.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Path or URL of this schema, for editor autocomplete: ./node_modules/@perfectline-io/ui/dist/config.schema.json"
+    },
+    "accent": {
+      "description": "The one colour of the system: links, focus ring, selected marks, chart series 1. A built-in name, or your own colour as it should look on light backgrounds (hex, rgb(), hsl() or oklch()); the dark and dim steps, soft fills and text tints are derived from it.",
+      "default": "iris",
+      "anyOf": [{ "enum": ["iris", "ember", "jade", "mono"] }, { "$ref": "#/definitions/color" }]
+    },
+    "colors": {
+      "description": "Status colours, one each, as they should look on light backgrounds. Dark and dim steps and the text on top are derived.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "info": { "$ref": "#/definitions/color" },
+        "success": { "$ref": "#/definitions/color" },
+        "warning": { "$ref": "#/definitions/color" },
+        "error": { "$ref": "#/definitions/color" }
+      }
+    },
+    "tint": {
+      "description": "The faint colour in the greys (backgrounds, lines, text). Graphite is hue 255 at strength 1.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hue": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 360,
+          "default": 255,
+          "description": "OKLCH hue in degrees."
+        },
+        "strength": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3,
+          "default": 1,
+          "description": "0 is pure grey, 1 is Graphite's faint tint, 3 is the most allowed."
+        }
+      }
+    },
+    "themes": {
+      "description": "Which themes ship. The first is the one pages show when nothing else decides.",
+      "default": ["light", "dark", "dim"],
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": ["light", "dark", "dim"] }
+    },
+    "followSystem": {
+      "description": "A page without data-theme follows the operating system: the first light theme in `themes` in light mode, the first dark one in dark mode. false: it always shows the first theme.",
+      "type": "boolean",
+      "default": true
+    },
+    "radius": {
+      "description": "Corners: a preset, or your own values (any you leave out come from `preset`, sharp unless given).",
+      "default": "sharp",
+      "anyOf": [
+        { "$ref": "#/definitions/radiusPreset" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "preset": { "$ref": "#/definitions/radiusPreset" },
+            "selector": {
+              "$ref": "#/definitions/length",
+              "description": "Checkboxes, toggles, small badges (--radius-selector)."
+            },
+            "field": { "$ref": "#/definitions/length", "description": "Buttons, inputs, selects (--radius-field)." },
+            "box": { "$ref": "#/definitions/length", "description": "Cards, alerts, menus (--radius-box)." },
+            "panel": { "$ref": "#/definitions/length", "description": "Dialogs, large frames (--radius-panel)." }
+          }
+        }
+      ]
+    },
+    "density": {
+      "description": "Control heights: comfortable (36px buttons and inputs) or compact (32px), for dense app screens.",
+      "default": "comfortable",
+      "enum": ["comfortable", "compact"]
+    },
+    "spacing": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "$ref": "#/definitions/length",
+          "description": "--spacing, the step of every calc(var(--spacing) * n). Default 0.25rem."
+        },
+        "gutter": { "$ref": "#/definitions/length", "description": "--gutter, the page's side padding." },
+        "section": { "$ref": "#/definitions/length", "description": "--section-y, space above and below a section." },
+        "stack": { "$ref": "#/definitions/length", "description": "--stack, the default gap of .stack." }
+      }
+    },
+    "fonts": {
+      "description": "Font stacks (CSS font-family values). The package bundles Geist and Geist Mono; with your own fonts, load them yourself.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sans": { "$ref": "#/definitions/value" },
+        "mono": { "$ref": "#/definitions/value" },
+        "display": { "$ref": "#/definitions/value", "description": "Headings; default var(--font-sans)." }
+      }
+    },
+    "overrides": {
+      "description": "Exact values for one theme, over everything derived.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "light": { "$ref": "#/definitions/themeOverride" },
+        "dark": { "$ref": "#/definitions/themeOverride" },
+        "dim": { "$ref": "#/definitions/themeOverride" }
+      }
+    },
+    "vars": {
+      "$ref": "#/definitions/vars",
+      "description": "Any custom property, set on every theme (the escape hatch). Names start with --."
+    }
+  },
+  "definitions": {
+    "color": {
+      "description": "A colour: #rgb, #rrggbb, rgb(…), hsl(…) or oklch(…).",
+      "type": "string",
+      "pattern": "^\\s*(#[0-9a-fA-F]{3}|#[0-9a-fA-F]{6}|(rgb|rgba|hsl|hsla|oklch)\\([^;{}()]*\\))\\s*$"
+    },
+    "length": {
+      "description": "A CSS length or expression, e.g. 0.5rem or clamp(1rem, 2vw, 2rem).",
+      "type": "string",
+      "pattern": "^[^;{}]+$"
+    },
+    "value": {
+      "description": "A CSS value.",
+      "type": "string",
+      "pattern": "^[^;{}]+$"
+    },
+    "radiusPreset": {
+      "enum": ["sharp", "balanced", "soft"]
+    },
+    "vars": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^--[a-zA-Z0-9_-]+$": { "$ref": "#/definitions/value" }
+      }
+    },
+    "themeOverride": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "accent": {
+          "$ref": "#/definitions/color",
+          "description": "This theme's exact accent, instead of the derived one."
+        },
+        "colors": {
+          "description": "Exact colours for this theme's roles (daisyUI names).",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "base-100": { "$ref": "#/definitions/color", "description": "Page background." },
+            "base-200": { "$ref": "#/definitions/color", "description": "Bands, wells, sunken areas." },
+            "base-300": { "$ref": "#/definitions/color", "description": "The deepest background step." },
+            "surface": { "$ref": "#/definitions/color", "description": "Cards and raised panels." },
+            "base-content": { "$ref": "#/definitions/color", "description": "Body text." },
+            "muted": { "$ref": "#/definitions/color", "description": "Secondary text." },
+            "subtle": { "$ref": "#/definitions/color", "description": "Tertiary text: captions, placeholders." },
+            "primary": { "$ref": "#/definitions/color", "description": "Primary buttons (ink by default)." },
+            "primary-content": { "$ref": "#/definitions/color" },
+            "secondary": { "$ref": "#/definitions/color" },
+            "secondary-content": { "$ref": "#/definitions/color" },
+            "neutral": { "$ref": "#/definitions/color" },
+            "neutral-content": { "$ref": "#/definitions/color" },
+            "info": { "$ref": "#/definitions/color" },
+            "info-content": { "$ref": "#/definitions/color" },
+            "success": { "$ref": "#/definitions/color" },
+            "success-content": { "$ref": "#/definitions/color" },
+            "warning": { "$ref": "#/definitions/color" },
+            "warning-content": { "$ref": "#/definitions/color" },
+            "error": { "$ref": "#/definitions/color" },
+            "error-content": { "$ref": "#/definitions/color" }
+          }
+        },
+        "vars": { "$ref": "#/definitions/vars", "description": "Any custom property, for this theme only." }
+      }
+    }
+  }
+}

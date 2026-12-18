@@ -21,6 +21,8 @@
     "./charts.css": "./dist/charts.css",
     "./tailwind.css": "./dist/tailwind.css",
     "./tokens.json": "./dist/tokens.json",
+    "./config.schema.json": "./dist/config.schema.json",
+    "./perfectline.config.default.json": "./dist/perfectline.config.default.json",
     "./components/*": "./dist/components/*",
     "./motion/*": "./dist/motion/*",
     "./charts/*": "./dist/charts/*",

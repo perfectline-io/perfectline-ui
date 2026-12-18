@@ -1,6 +1,6 @@
 /**
- * Builds dist/: every module on its own and the bundles, the Tailwind adapter, tokens.json, fonts, JS helpers,
- * blocks (icons inlined), the registry and the CLI. Run with `bun scripts/build.ts`.
+ * Builds dist/: every module on its own and the bundles, the Tailwind adapter, tokens.json, the config schema
+ * and defaults, fonts, JS helpers, blocks (icons inlined), the registry and the CLI. Run with `bun scripts/build.ts`.
  */
 import {
   cpSync,
@@ -98,15 +98,20 @@ export async function build(): Promise<void> {
   }
 }
 
+/** tokens.css in parts: the fonts, the fixed scale, and what the built-in perfectline.config.json generates. */
+export function tokenSources(): { name: string; css: string }[] {
+  return [
+    { name: "fonts", css: read("src/tokens/fonts.css") },
+    { name: "scale", css: read("src/tokens/scale.css") },
+    { name: "themes", css: themeCss() },
+  ];
+}
+
 async function buildInto(): Promise<void> {
   mkdirSync(DIST, { recursive: true });
 
   const sources = {
-    tokens: [
-      { name: "fonts", css: read("src/tokens/fonts.css") },
-      { name: "scale", css: read("src/tokens/scale.css") },
-      { name: "themes", css: themeCss() },
-    ],
+    tokens: tokenSources(),
     base: [
       "src/base/core.css",
       "src/base/reset.css",
@@ -156,6 +161,12 @@ async function buildInto(): Promise<void> {
   // Tailwind v4 adapter: theme mapping plus our layers (without our reset: Tailwind brings preflight).
   write("tailwind.css", tailwindCss());
 
+  // perfectline.config.json: its JSON Schema (editor autocomplete) and the built-in defaults, in the same format.
+  write("config.schema.json", read("src/config/config.schema.json"));
+  write(
+    "perfectline.config.default.json",
+    read("src/tokens/perfectline.config.json").replace(/"\$schema": "[^"]*"/, '"$schema": "./config.schema.json"')
+  );
   write("tokens.json", `${JSON.stringify(tokensJson(read("src/tokens/scale.css")), null, 2)}\n`);
   cpSync(join(ROOT, "fonts"), join(DIST, "fonts"), { recursive: true });
 

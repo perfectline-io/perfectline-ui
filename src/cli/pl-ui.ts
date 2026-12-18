@@ -1,5 +1,6 @@
 /**
- * pl-ui: list, info and add for the PerfectLine registry (the shadcn-format one in dist/registry/).
+ * pl-ui: list, info and add for the PerfectLine registry (the shadcn-format one in dist/registry/), and theme,
+ * which turns a project's perfectline.config.json into styles/perfectline/theme.css.
  * scripts/build.ts bundles this file to dist/cli/pl-ui.js; package.json exposes it as `pl-ui`.
  * Node built-ins only: node:fs, node:path, node:util, fetch.
  */
@@ -7,6 +8,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, join, relative, resolve as resolvePath } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { ConfigError, formatWarning, generateTheme, SCHEMA_PATH } from "../config/index.ts";
 
 interface RegistryFile {
   path: string;
@@ -137,18 +139,86 @@ export async function add(registry: Registry, names: string[], options: AddOptio
   return result;
 }
 
-const USAGE = `pl-ui — install PerfectLine UI modules and blocks
+export const CONFIG_FILE = "perfectline.config.json";
+export const THEME_OUT = "styles/perfectline/theme.css";
+
+export interface ThemeOptions {
+  dir?: string | undefined;
+  config?: string | undefined;
+  out?: string | undefined;
+  strict?: boolean | undefined;
+  log?: ((line: string) => void) | undefined;
+}
+
+/**
+ * Writes theme.css from the config and prints the checks' warnings. Returns the exit code: 1 when the config
+ * can't be read, or with --strict when a check fails (theme.css is written either way, so the page still works).
+ */
+export function theme(options: ThemeOptions = {}): number {
+  const log = options.log ?? ((line: string) => console.log(line));
+  const dir = resolvePath(options.dir ?? ".");
+  const configPath = resolvePath(dir, options.config ?? CONFIG_FILE);
+  const outPath = resolvePath(dir, options.out ?? THEME_OUT);
+  if (!existsSync(configPath)) {
+    log(`no ${relative(dir, configPath) || configPath}; \`pl-ui theme --init\` writes a starter config`);
+    return 1;
+  }
+  let user: unknown;
+  try {
+    user = JSON.parse(readFileSync(configPath, "utf8"));
+  } catch (e) {
+    log(`${relative(dir, configPath)}: not valid JSON (${(e as Error).message})`);
+    return 1;
+  }
+  let generated: ReturnType<typeof generateTheme>;
+  try {
+    generated = generateTheme(user, relative(dir, configPath) || CONFIG_FILE);
+  } catch (e) {
+    if (!(e instanceof ConfigError)) throw e;
+    log(`${relative(dir, configPath)} has ${e.problems.length} problem(s):`);
+    for (const p of e.problems) log(`  ${p}`);
+    return 1;
+  }
+  mkdirSync(dirname(outPath), { recursive: true });
+  writeFileSync(outPath, generated.css);
+  const themes = generated.resolved.themes.map((t) => t.name).join(", ");
+  log(`write   ${relative(dir, outPath)} (themes ${themes}; load it after the package's CSS)`);
+  if (generated.warnings.length) {
+    log(`${generated.warnings.length} check(s) failed:`);
+    for (const w of generated.warnings) log(`  ${formatWarning(w)}`);
+    return options.strict ? 1 : 0;
+  }
+  log("checks passed: text contrast, accent, status colours and chart palette");
+  return 0;
+}
+
+/** A starter config: the $schema line (editor autocomplete) and the fields most projects change. */
+export function initConfig(dir = "."): string {
+  const path = resolvePath(dir, CONFIG_FILE);
+  if (existsSync(path)) throw new Error(`${CONFIG_FILE} already exists`);
+  const starter = { $schema: SCHEMA_PATH, accent: "iris", themes: ["light", "dark", "dim"], radius: "sharp" };
+  writeFileSync(path, `${JSON.stringify(starter, null, 2)}\n`);
+  return path;
+}
+
+const USAGE = `pl-ui — install PerfectLine UI modules and blocks, and theme them
 
 Usage:
   pl-ui list [GROUP]          one line per registry item (GROUP: a type like "ui", or a block group)
   pl-ui info NAME             the item as JSON, without file contents
   pl-ui add NAME… [options]   write items and their dependencies into a project
+                              (and theme.css, when the project has a perfectline.config.json)
+  pl-ui theme [options]       write styles/perfectline/theme.css from perfectline.config.json and check it
 
 Options:
-  --dir PATH            project folder to add into (default: the current folder)
-  --dry-run             print what would happen, write nothing
-  --force               overwrite existing files that differ
-  --registry DIR|URL   registry folder or URL (default: the registry next to the CLI)
+  --dir PATH            project folder (default: the current folder)
+  --dry-run             add: print what would happen, write nothing
+  --force               add: overwrite existing files that differ
+  --registry DIR|URL    add: registry folder or URL (default: the registry next to the CLI)
+  --config PATH         theme: the config file (default: perfectline.config.json)
+  --out PATH            theme: where theme.css goes (default: styles/perfectline/theme.css)
+  --strict              theme: exit 1 when a check fails (contrast, accent, chart palette)
+  --init                theme: write a starter perfectline.config.json first
   -h, --help            this help
 `;
 
@@ -160,6 +230,10 @@ async function run(argv: string[]): Promise<number> {
       "dry-run": { type: "boolean" },
       force: { type: "boolean" },
       registry: { type: "string" },
+      config: { type: "string" },
+      out: { type: "string" },
+      strict: { type: "boolean" },
+      init: { type: "boolean" },
       help: { type: "boolean", short: "h" },
     },
     allowPositionals: true,
@@ -201,7 +275,15 @@ async function run(argv: string[]): Promise<number> {
       return 1;
     }
     await add(registry, rest, { dir: values.dir, dryRun: values["dry-run"], force: values.force });
+    // A project with a config gets its theme.css with every add, so new pieces and the theme stay in step.
+    if (!values["dry-run"] && existsSync(resolvePath(values.dir ?? ".", values.config ?? CONFIG_FILE))) {
+      return theme({ dir: values.dir, config: values.config, out: values.out, strict: values.strict });
+    }
     return 0;
+  }
+  if (command === "theme") {
+    if (values.init) console.log(`write   ${relative(process.cwd(), initConfig(values.dir ?? "."))}`);
+    return theme({ dir: values.dir, config: values.config, out: values.out, strict: values.strict });
   }
   console.error(`unknown command "${command}"; run pl-ui --help`);
   return 1;

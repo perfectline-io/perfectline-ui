@@ -1,12 +1,11 @@
-/* Everything but colour: type, space, size, radius, depth, motion, layers, layout.
+/* Everything but colour and the configurable part (see perfectline.config.json): type, size, depth, motion, layers, layout.
    Names follow Tailwind v4 and daisyUI 5 where they overlap, so the Tailwind adapter maps them one to one. */
 @layer theme {
   :root {
     /* Type */
-    --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-    --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-    --font-display: var(--font-sans);
-
+    /* Fonts (--font-sans, --font-mono, --font-display), spacing (--spacing, --gutter, --section-y, --stack),
+       control heights (--h-sm, --h-md, --h-lg) and corners (--radius-selector, -field, -box, -panel) come from
+       perfectline.config.json, through theme-css.ts, with the corner and density switches. */
     --text-xs: 0.75rem;
     --text-xs--line-height: 1rem;
     --text-ui: 0.8125rem;
@@ -48,12 +47,6 @@
     --tracking-normal: 0;
     --tracking-wide: 0.04em;
 
-    /* Space: Tailwind's 0.25rem step. calc(var(--spacing) * 6) = 1.5rem. */
-    --spacing: 0.25rem;
-    --gutter: clamp(1rem, 0.5rem + 2vw, 2rem);
-    --section-y: clamp(4rem, 2.75rem + 5vw, 8rem);
-    --stack: 1.5rem;
-
     /* Layout widths */
     --container: 80rem;
     --container-wide: 90rem;
@@ -75,19 +68,12 @@
     --size-field: 0.25rem;
     --size-selector: 0.25rem;
     --h-xs: 1.5rem;
-    --h-sm: 1.875rem;
-    --h-md: 2.25rem;
-    --h-lg: 2.75rem;
     --h-xl: 3.25rem;
     --icon-sm: 0.875rem;
     --icon-md: 1rem;
     --icon-lg: 1.25rem;
 
-    /* Corners: sharp by default. Presets below. */
-    --radius-selector: 0.25rem;
-    --radius-field: 0.375rem;
-    --radius-box: 0.25rem;
-    --radius-panel: 0.375rem;
+    /* Corners: the four radii come from the config (sharp by default; data-corners switches). */
     --radius-full: 9999px;
 
     /* Lines and depth (daisyUI compatible) */
@@ -119,26 +105,5 @@
     --z-dialog: 300;
     --z-toast: 400;
     --z-tooltip: 500;
-  }
-
-  /* Corner presets. Set on <html> or any container. */
-  [data-corners="balanced"] {
-    --radius-selector: 0.375rem;
-    --radius-field: 0.5rem;
-    --radius-box: 0.625rem;
-    --radius-panel: 1rem;
-  }
-  [data-corners="soft"] {
-    --radius-selector: 9999px;
-    --radius-field: 0.625rem;
-    --radius-box: 1rem;
-    --radius-panel: 1.75rem;
-  }
-
-  /* Density: compact controls for dense app screens. */
-  [data-density="compact"] {
-    --h-sm: 1.625rem;
-    --h-md: 2rem;
-    --h-lg: 2.5rem;
   }
 }

@@ -1,5 +1,6 @@
 /** tokens.json: every theme colour (OKLCH and hex) and every scale token, for JS, charts, canvas and video (Remotion). */
 
+import { resolveConfig } from "../config/resolve.ts";
 import { toHex } from "./color-math.ts";
 import { ACCENTS, CHART_HUES, CHART_ORDER, COLOR_ROLES, css, DEFAULT_ACCENT, THEMES } from "./colors.ts";
 
@@ -41,6 +42,10 @@ export function tokensJson(scaleCss: string) {
     defaultAccent: DEFAULT_ACCENT,
     chartOrder: CHART_ORDER,
     themes,
-    scale: parseScale(scaleCss),
+    // scale.css plus the configurable part (fonts, spacing, control heights, corners) from the default config.
+    scale: {
+      ...parseScale(scaleCss),
+      ...Object.fromEntries(Object.entries(resolveConfig().scale).map(([k, v]) => [k.replace(/^--/, ""), v])),
+    },
   };
 }

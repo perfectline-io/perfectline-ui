@@ -6,6 +6,8 @@
  *   @import "tailwindcss";
  *   @import "@perfectline-io/ui/tailwind.css";
  */
+
+import { resolveConfig } from "../config/resolve.ts";
 import { CHART_HUES, COLOR_ROLES, css, DEFAULT_ACCENT, THEMES } from "../tokens/colors.ts";
 import { DERIVED_TOKENS } from "../tokens/theme-css.ts";
 
@@ -31,20 +33,18 @@ export function tailwindCss(): string {
   lines.push(`  --color-accent: ${css(light.accents[DEFAULT_ACCENT].fill)};`);
   lines.push(`  --color-accent-content: ${css(light.accents[DEFAULT_ACCENT].content)};`);
   for (const [k, v] of Object.entries(DERIVED_TOKENS)) if (k.startsWith("--color-")) lines.push(`  ${k}: ${v};`);
+  // Fonts and corners from the built-in config (a project's theme.css overrides them at runtime, like colours).
+  const scale = resolveConfig().scale;
+  for (const k of ["--font-sans", "--font-mono", "--font-display"]) lines.push(`  ${k}: ${scale[k]};`);
+  for (const k of ["--radius-selector", "--radius-field", "--radius-box", "--radius-panel"])
+    lines.push(`  ${k}: ${scale[k]};`);
   lines.push(
-    '  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;',
-    '  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;',
-    "  --font-display: var(--font-sans);",
     "  --text-ui: 0.8125rem;",
     "  --text-ui--line-height: 1.25rem;",
     "  --text-display: clamp(2.5rem, 1.55rem + 3.8vw, 4.5rem);",
     "  --text-display--line-height: 1.02;",
     "  --text-title: clamp(1.875rem, 1.45rem + 1.7vw, 3rem);",
     "  --text-title--line-height: 1.1;",
-    "  --radius-selector: 0.25rem;",
-    "  --radius-field: 0.375rem;",
-    "  --radius-box: 0.25rem;",
-    "  --radius-panel: 0.375rem;",
     "  --ease-standard: cubic-bezier(0.2, 0, 0, 1);",
     "  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);",
     "  --ease-in: cubic-bezier(0.4, 0, 1, 1);",
