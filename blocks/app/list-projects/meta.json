@@ -1,0 +1,9 @@
+{
+  "id": "list-projects",
+  "group": "app",
+  "family": "list",
+  "title": "Grid of project cards",
+  "description": "Every project as a linked card (mark, name, domain, production state, the last production commit and runtime) in one to three columns, under a search, sort and New project bar, ending with a dashed card to add one.",
+  "uses": ["card", "avatar", "status", "badge", "input", "button", "empty"],
+  "tags": ["list", "grid", "cards", "projects", "linked-cards"]
+}

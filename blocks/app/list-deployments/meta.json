@@ -1,0 +1,9 @@
+{
+  "id": "list-deployments",
+  "group": "app",
+  "family": "list",
+  "title": "Stacked list of deployments",
+  "description": "A project's latest deployments in one hairline frame: state and build time, the commit message with environment, branch and hash, and who deployed it when. Whole rows link through; on phones each row folds into two lines.",
+  "uses": ["status", "badge", "avatar", "button"],
+  "tags": ["list", "stacked", "status", "deployments", "linked-rows"]
+}

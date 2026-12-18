@@ -1,0 +1,9 @@
+{
+  "id": "list-timeline",
+  "group": "app",
+  "family": "list",
+  "title": "Project history timeline",
+  "description": "Everything that happened to a project, grouped by day on one hairline: deploys with their state and commit, merges, comments quoted, domain changes, and a failed build with its log lines. Production deploys carry the accent.",
+  "uses": ["status", "code"],
+  "tags": ["list", "timeline", "feed", "history", "activity"]
+}

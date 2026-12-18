@@ -1,0 +1,124 @@
+/* A stacked list of deployments in one hairline frame: state and duration, the commit with its environment and
+   branch, who and when. The title link covers the row. Below 48rem the row folds into two lines. */
+@layer components {
+  .list-deploys {
+    display: grid;
+    gap: 1rem;
+    padding-block: 2.5rem;
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+  }
+  .list-deploys-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .list-deploys-rows {
+    border: var(--border) solid var(--color-border);
+    border-radius: var(--radius-box);
+    background-color: var(--color-surface);
+    > li {
+      position: relative;
+      display: grid;
+      grid-template-areas: "main main" "state by";
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0.5rem 1rem;
+      padding: 0.875rem 1rem;
+      transition: background-color var(--dur-1) var(--ease-standard);
+      &:hover {
+        background-color: var(--color-hover);
+      }
+      & + li {
+        border-block-start: var(--border) solid var(--color-border-soft);
+      }
+      > .icon {
+        display: none;
+        color: var(--color-subtle);
+      }
+      @media (width >= 48rem) {
+        grid-template-areas: "state main by icon";
+        grid-template-columns: 6.5rem minmax(0, 1fr) 11rem 1rem;
+        padding-inline: 1.25rem 1rem;
+        > .icon {
+          display: block;
+          grid-area: icon;
+        }
+      }
+    }
+  }
+  .list-deploys-state {
+    grid-area: state;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--text-ui);
+    > .status {
+      margin-inline: 0.125rem;
+    }
+    > .tabular {
+      color: var(--color-subtle);
+    }
+    @media (width >= 48rem) {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      row-gap: 0;
+      > .tabular {
+        grid-column: 2;
+        font-size: var(--text-xs);
+      }
+    }
+  }
+  .list-deploys-main {
+    grid-area: main;
+    min-width: 0;
+    > p:first-child {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    a {
+      overflow: hidden;
+      font-weight: var(--font-weight-medium);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+      }
+    }
+  }
+  .list-deploys-meta {
+    overflow: hidden;
+    color: var(--color-muted);
+    font-size: var(--text-ui);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    .icon {
+      --icon-size: 0.875rem;
+      margin-inline-end: 0.25rem;
+      color: var(--color-subtle);
+      vertical-align: -0.125rem;
+    }
+  }
+  .list-deploys-by {
+    grid-area: by;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: var(--color-muted);
+    font-size: var(--text-ui);
+    line-height: 1.125rem;
+    > span:last-child {
+      display: grid;
+    }
+  }
+  .list-deploys-name {
+    color: var(--color-base-content);
+    @media (width < 48rem) {
+      display: none;
+    }
+  }
+}

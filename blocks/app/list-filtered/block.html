@@ -1,0 +1,93 @@
+<div class="contain list-filter">
+  <div class="list-filter-head">
+    <h2 class="subheading">Domains</h2>
+    <p class="muted text-ui">Every domain on the Northwind team. Certificates are issued and renewed for you.</p>
+  </div>
+  <div class="list-filter-frame">
+    <search class="list-filter-bar">
+      <label class="input input-sm">{{icon:search}}<input type="search" placeholder="Filter by name" aria-label="Filter domains by name"></label>
+      <select class="select" aria-label="Project">
+        <option>All projects</option>
+        <option>northwind-web</option>
+        <option>northwind-api</option>
+        <option>northwind-docs</option>
+        <option>northwind-admin</option>
+        <option>image-proxy</option>
+        <option>status-page</option>
+      </select>
+      <fieldset class="list-filter-chips">
+        <legend class="sr-only">Status</legend>
+        <button class="chip" type="button" aria-pressed="true">All <span class="tabular">9</span></button>
+        <button class="chip" type="button" aria-pressed="false">Valid <span class="tabular">7</span></button>
+        <button class="chip" type="button" aria-pressed="false">Pending <span class="tabular">1</span></button>
+        <button class="chip" type="button" aria-pressed="false">Misconfigured <span class="tabular">1</span></button>
+      </fieldset>
+    </search>
+    <ul class="list-filter-rows">
+      <li>
+        <a class="list-filter-name" href="/northwind/domains/northwind.dev">northwind.dev</a>
+        <span class="list-filter-project"><span class="avatar avatar-xs avatar-square">W</span>northwind-web</span>
+        <span class="list-filter-state"><span class="status status-success"></span>Valid</span>
+        <span class="list-filter-detail">Certificate renews Mar 14, 2027</span>
+        <a class="btn btn-ghost btn-sm btn-square" href="/northwind/domains/northwind.dev" aria-label="Settings for northwind.dev">{{icon:chevron-right}}</a>
+      </li>
+      <li>
+        <a class="list-filter-name" href="/northwind/domains/www.northwind.dev">www.northwind.dev</a>
+        <span class="list-filter-project"><span class="avatar avatar-xs avatar-square">W</span>northwind-web</span>
+        <span class="list-filter-state"><span class="status status-success"></span>Valid</span>
+        <span class="list-filter-detail">Certificate renews Mar 14, 2027</span>
+        <a class="btn btn-ghost btn-sm btn-square" href="/northwind/domains/www.northwind.dev" aria-label="Settings for www.northwind.dev">{{icon:chevron-right}}</a>
+      </li>
+      <li>
+        <a class="list-filter-name" href="/northwind/domains/api.northwind.dev">api.northwind.dev</a>
+        <span class="list-filter-project"><span class="avatar avatar-xs avatar-square">A</span>northwind-api</span>
+        <span class="list-filter-state"><span class="status status-success"></span>Valid</span>
+        <span class="list-filter-detail">Certificate renews Feb 2, 2027</span>
+        <a class="btn btn-ghost btn-sm btn-square" href="/northwind/domains/api.northwind.dev" aria-label="Settings for api.northwind.dev">{{icon:chevron-right}}</a>
+      </li>
+      <li>
+        <a class="list-filter-name" href="/northwind/domains/docs.northwind.dev">docs.northwind.dev</a>
+        <span class="list-filter-project"><span class="avatar avatar-xs avatar-square">D</span>northwind-docs</span>
+        <span class="list-filter-state"><span class="status status-success"></span>Valid</span>
+        <span class="list-filter-detail">Certificate renews Jan 21, 2027</span>
+        <a class="btn btn-ghost btn-sm btn-square" href="/northwind/domains/docs.northwind.dev" aria-label="Settings for docs.northwind.dev">{{icon:chevron-right}}</a>
+      </li>
+      <li>
+        <a class="list-filter-name" href="/northwind/domains/help.northwind.dev">help.northwind.dev</a>
+        <span class="list-filter-project"><span class="avatar avatar-xs avatar-square">D</span>northwind-docs</span>
+        <span class="list-filter-state"><span class="status status-warning"></span>Pending DNS</span>
+        <span class="list-filter-detail">Add a CNAME record: <span class="mono">help</span> to <span class="mono">cname.copperline.app</span></span>
+        <button class="btn btn-sm" type="button">Check again</button>
+      </li>
+      <li>
+        <a class="list-filter-name" href="/northwind/domains/admin.northwind.dev">admin.northwind.dev</a>
+        <span class="list-filter-project"><span class="avatar avatar-xs avatar-square">N</span>northwind-admin</span>
+        <span class="list-filter-state"><span class="status status-success"></span>Valid</span>
+        <span class="list-filter-detail">Certificate renews Feb 9, 2027</span>
+        <a class="btn btn-ghost btn-sm btn-square" href="/northwind/domains/admin.northwind.dev" aria-label="Settings for admin.northwind.dev">{{icon:chevron-right}}</a>
+      </li>
+      <li>
+        <a class="list-filter-name" href="/northwind/domains/img.northwind.dev">img.northwind.dev</a>
+        <span class="list-filter-project"><span class="avatar avatar-xs avatar-square">I</span>image-proxy</span>
+        <span class="list-filter-state"><span class="status status-success"></span>Valid</span>
+        <span class="list-filter-detail">Certificate renews Jan 30, 2027</span>
+        <a class="btn btn-ghost btn-sm btn-square" href="/northwind/domains/img.northwind.dev" aria-label="Settings for img.northwind.dev">{{icon:chevron-right}}</a>
+      </li>
+      <li>
+        <a class="list-filter-name" href="/northwind/domains/files.northwind.dev">files.northwind.dev</a>
+        <span class="list-filter-project"><span class="avatar avatar-xs avatar-square">I</span>image-proxy</span>
+        <span class="list-filter-state"><span class="status status-error"></span>Misconfigured</span>
+        <span class="list-filter-detail">The A record points to <span class="mono">203.0.113.7</span>, not to us</span>
+        <button class="btn btn-sm" type="button">Fix</button>
+      </li>
+      <li>
+        <a class="list-filter-name" href="/northwind/domains/status.northwind.dev">status.northwind.dev</a>
+        <span class="list-filter-project"><span class="avatar avatar-xs avatar-square">S</span>status-page</span>
+        <span class="list-filter-state"><span class="status status-success"></span>Valid</span>
+        <span class="list-filter-detail">Certificate renews Mar 1, 2027</span>
+        <a class="btn btn-ghost btn-sm btn-square" href="/northwind/domains/status.northwind.dev" aria-label="Settings for status.northwind.dev">{{icon:chevron-right}}</a>
+      </li>
+    </ul>
+    <p class="list-filter-foot"><span class="tabular">9 domains</span><span>2 need your attention</span></p>
+  </div>
+</div>

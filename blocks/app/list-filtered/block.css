@@ -1,0 +1,141 @@
+/* A list with its filters bar in one frame: search, a project select and status chips with counts above the rows,
+   a result line below. Rows show domain, project, status (dot and word) and the detail that explains it; rows that
+   need action carry a button instead of the chevron. Below 48rem rows stack into three lines. */
+@layer components {
+  .list-filter {
+    display: grid;
+    gap: 1rem;
+    padding-block: 2.5rem;
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+  }
+  .list-filter-frame {
+    border: var(--border) solid var(--color-border);
+    border-radius: var(--radius-box);
+    background-color: var(--color-surface);
+  }
+  .list-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    border-block-end: var(--border) solid var(--color-border);
+    > .input {
+      flex: 1 1 12rem;
+      max-width: 18rem;
+    }
+    /* .select has no small size yet; match the bar's one control height. */
+    > .select {
+      width: auto;
+      height: var(--h-sm);
+      padding-inline-start: 0.625rem;
+      font-size: var(--text-ui);
+    }
+    @media (width < 40rem) {
+      > .input {
+        max-width: none;
+      }
+    }
+  }
+  .list-filter-chips {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    @media (width >= 64rem) {
+      margin-inline-start: auto;
+    }
+    .tabular {
+      color: var(--color-subtle);
+    }
+    [aria-pressed="true"] .tabular {
+      color: inherit;
+      opacity: 0.7;
+    }
+  }
+  .list-filter-rows > li {
+    position: relative;
+    display: grid;
+    grid-template-areas: "name action" "project action" "state action" "detail detail";
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    padding: 0.75rem 1rem;
+    & + li {
+      border-block-start: var(--border) solid var(--color-border-soft);
+    }
+    &:hover {
+      background-color: var(--color-hover);
+    }
+    > .btn {
+      grid-area: action;
+      position: relative;
+      justify-self: end;
+    }
+    @media (width >= 48rem) {
+      grid-template-areas: "name project state action" "name project detail action";
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.6fr) 6.5rem;
+      row-gap: 0;
+      padding-inline-start: 1.25rem;
+    }
+  }
+  .list-filter-name {
+    grid-area: name;
+    overflow: hidden;
+    font-weight: var(--font-weight-medium);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    /* The name covers the row; the action button sits above it. */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+  }
+  .list-filter-project {
+    grid-area: project;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    color: var(--color-muted);
+    font-size: var(--text-ui);
+  }
+  .list-filter-state {
+    grid-area: state;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--text-ui);
+    > .status {
+      margin-inline: 0.125rem;
+    }
+  }
+  .list-filter-detail {
+    grid-area: detail;
+    overflow: hidden;
+    color: var(--color-muted);
+    font-size: var(--text-ui);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    @media (width >= 48rem) {
+      padding-inline-start: 1.25rem;
+    }
+    @media (width < 48rem) {
+      white-space: normal;
+    }
+  }
+  .list-filter-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.625rem 1rem;
+    border-block-start: var(--border) solid var(--color-border);
+    color: var(--color-muted);
+    font-size: var(--text-ui);
+  }
+}

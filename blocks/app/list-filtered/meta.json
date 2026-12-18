@@ -1,0 +1,9 @@
+{
+  "id": "list-filtered",
+  "group": "app",
+  "family": "list",
+  "title": "List with a filters bar",
+  "description": "A team's domains under one filters bar (search, a project select and status chips with counts), each row with its project, status as dot and word, and the detail behind it. Rows that need action carry a button; a footer counts results.",
+  "uses": ["input", "badge", "status", "avatar", "button"],
+  "tags": ["list", "filters", "search", "chips", "domains"]
+}
