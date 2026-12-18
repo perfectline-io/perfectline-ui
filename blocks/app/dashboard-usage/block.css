@@ -1,0 +1,87 @@
+/* Usage against the plan's included amounts, one meter per resource (warnings carry a word, not just a colour),
+   beside the bill so far with a spending-limit meter that marks where the month is heading. */
+@layer components {
+  .dashboard-usage {
+    display: grid;
+    gap: 1rem;
+    align-items: start;
+    padding-block: 2.5rem;
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    @media (width >= 64rem) {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+  }
+  .dashboard-usage-meters > li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+    padding: 1rem var(--card-pad);
+    & + li {
+      border-block-start: var(--border) solid var(--color-border-soft);
+    }
+    > label {
+      font-weight: var(--font-weight-medium);
+    }
+    > .progress {
+      grid-column: 1 / -1;
+    }
+  }
+  .dashboard-usage-note {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-muted);
+    font-size: var(--text-ui);
+    line-height: var(--text-ui--line-height);
+    > .status {
+      margin-inline: 0.125rem;
+    }
+  }
+  .dashboard-usage-total {
+    font-size: var(--text-3xl);
+    line-height: var(--text-3xl--line-height);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-base-content);
+  }
+  /* The projected end of the month, as a tick on the limit meter. */
+  .dashboard-usage-limit {
+    position: relative;
+    margin-block: 0.25rem;
+    > .progress {
+      display: block;
+    }
+    &::after {
+      content: "";
+      position: absolute;
+      inset-block: -0.25rem;
+      inset-inline-start: var(--projected);
+      width: 2px;
+      background-color: var(--color-base-content);
+    }
+  }
+  .dashboard-usage-lines {
+    margin-block-start: 0.75rem;
+    border-block-start: var(--border) solid var(--color-border-soft);
+    > div {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 0.5rem;
+      border-block-end: var(--border) solid var(--color-border-soft);
+      &:last-child {
+        border-block-end: 0;
+        font-weight: var(--font-weight-semibold);
+        dt {
+          color: var(--color-base-content);
+        }
+      }
+    }
+    dt {
+      color: var(--color-muted);
+    }
+  }
+}

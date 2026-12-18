@@ -1,0 +1,65 @@
+<div class="contain dashboard-usage">
+  <section class="card" aria-labelledby="dashboard-usage-title">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title" id="dashboard-usage-title">Usage this period</h2>
+        <p class="muted text-ui">Dec 1 – Dec 31 · resets in 13 days</p>
+      </div>
+      <span class="badge">Pro plan</span>
+    </div>
+    <ul class="dashboard-usage-meters">
+      <li>
+        <label for="dashboard-usage-requests">Edge requests</label>
+        <span class="tabular">44.6M <span class="muted">of 100M</span></span>
+        <progress class="progress" id="dashboard-usage-requests" value="44.6" max="100">45%</progress>
+        <span class="dashboard-usage-note tabular">45%</span>
+      </li>
+      <li>
+        <label for="dashboard-usage-bandwidth">Bandwidth</label>
+        <span class="tabular">1.29 TB <span class="muted">of 1 TB</span></span>
+        <progress class="progress progress-warning" id="dashboard-usage-bandwidth" value="100" max="100">129%</progress>
+        <span class="dashboard-usage-note"><span class="status status-warning"></span>Over by 292 GB, billed at $0.05 per GB</span>
+      </li>
+      <li>
+        <label for="dashboard-usage-build">Build minutes</label>
+        <span class="tabular">4,920 <span class="muted">of 6,000</span></span>
+        <progress class="progress progress-warning" id="dashboard-usage-build" value="4920" max="6000">82%</progress>
+        <span class="dashboard-usage-note"><span class="status status-warning"></span>82%, near the limit</span>
+      </li>
+      <li>
+        <label for="dashboard-usage-functions">Function invocations</label>
+        <span class="tabular">3.1M <span class="muted">of 5M</span></span>
+        <progress class="progress" id="dashboard-usage-functions" value="3.1" max="5">62%</progress>
+        <span class="dashboard-usage-note tabular">62%</span>
+      </li>
+      <li>
+        <label for="dashboard-usage-images">Image optimizations</label>
+        <span class="tabular">2,140 <span class="muted">of 5,000</span></span>
+        <progress class="progress" id="dashboard-usage-images" value="2140" max="5000">43%</progress>
+        <span class="dashboard-usage-note tabular">43%</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="dashboard-usage-bill-title">
+    <div class="card-header">
+      <h2 class="card-title" id="dashboard-usage-bill-title">December bill so far</h2>
+    </div>
+    <div class="card-body">
+      <p class="dashboard-usage-total tabular">$214.60</p>
+      <div class="dashboard-usage-limit" style="--projected: 87%">
+        <progress class="progress progress-accent" value="214.6" max="300" aria-label="Spend against the $300 limit">72%</progress>
+      </div>
+      <p class="muted text-ui">72% of your $300 spending limit. At this pace December ends near <strong class="tabular">$261</strong>, marked on the bar.</p>
+      <dl class="dashboard-usage-lines">
+        <div><dt>Pro plan, 10 seats at $20</dt><dd class="tabular">$200.00</dd></div>
+        <div><dt>Bandwidth over 1 TB, 292 GB</dt><dd class="tabular">$14.60</dd></div>
+        <div><dt>Total so far</dt><dd class="tabular">$214.60</dd></div>
+      </dl>
+    </div>
+    <div class="card-footer">
+      <a class="btn btn-ghost btn-sm" href="/northwind/settings/billing/invoices">Invoices</a>
+      <a class="btn btn-sm" href="/northwind/settings/billing">Change limit</a>
+    </div>
+  </section>
+</div>

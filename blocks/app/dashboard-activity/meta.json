@@ -1,0 +1,9 @@
+{
+  "id": "dashboard-activity",
+  "group": "app",
+  "family": "dashboard",
+  "title": "Activity panel",
+  "description": "The team's recent activity grouped by day (who did what, the commit and its build state) with an All / Deploys / Team filter, beside a card listing every project's production status and last deploy.",
+  "uses": ["card", "avatar", "status", "tabs", "button"],
+  "tags": ["dashboard", "activity", "feed", "status", "two-column"]
+}

@@ -1,0 +1,97 @@
+<div class="contain dashboard-activity">
+  <section class="card" aria-labelledby="dashboard-activity-title">
+    <div class="card-header">
+      <h2 class="card-title" id="dashboard-activity-title">Activity</h2>
+      <nav class="tabs tabs-segmented" aria-label="Filter activity">
+        <a class="tab" href="?activity=all" aria-current="page">All</a>
+        <a class="tab" href="?activity=deploys">Deploys</a>
+        <a class="tab" href="?activity=team">Team</a>
+      </nav>
+    </div>
+    <h3 class="dashboard-activity-day">Today</h3>
+    <ol class="dashboard-activity-list">
+      <li>
+        <span class="avatar">JL</span>
+        <div>
+          <p><strong>Jonas Lindqvist</strong> is deploying <a href="/northwind/northwind-api">northwind-api</a> to production</p>
+          <p class="dashboard-activity-meta"><span class="status status-warning status-pulse"></span>Building · <span class="mono">c2d58e1</span> Retry webhooks on 502 responses</p>
+        </div>
+        <time datetime="2026-12-18T14:15">14:15</time>
+      </li>
+      <li>
+        <span class="avatar">TF</span>
+        <div>
+          <p><strong>Tomás Ferreira</strong> deployed a preview of <a href="/northwind/northwind-web">northwind-web</a></p>
+          <p class="dashboard-activity-meta"><span class="status status-success"></span>Ready · <span class="mono">4e09b7d</span> Show delivery dates in the cart</p>
+        </div>
+        <time datetime="2026-12-18T14:12">14:12</time>
+      </li>
+      <li>
+        <span class="avatar">PR</span>
+        <div>
+          <p><strong>Priya Raman</strong> deployed <a href="/northwind/northwind-web">northwind-web</a> to production</p>
+          <p class="dashboard-activity-meta"><span class="status status-success"></span>Ready · <span class="mono">7f3a9c2</span> Round totals before tax in checkout</p>
+        </div>
+        <time datetime="2026-12-18T14:02">14:02</time>
+      </li>
+      <li>
+        <span class="icon-tile icon-tile-sm">{{icon:circle-x}}</span>
+        <div>
+          <p>A preview build of <a href="/northwind/northwind-web">northwind-web</a> failed</p>
+          <p class="dashboard-activity-meta"><span class="status status-error"></span>Error · <span class="mono">9f1a07b</span> Add search filters to the catalog</p>
+        </div>
+        <time datetime="2026-12-18T13:44">13:44</time>
+      </li>
+      <li>
+        <span class="icon-tile icon-tile-sm">{{icon:gauge}}</span>
+        <div>
+          <p>Build minutes passed 80% of the 6,000 included this period</p>
+          <p class="dashboard-activity-meta">4,920 used · resets on Jan 1</p>
+        </div>
+        <time datetime="2026-12-18T09:40">09:40</time>
+      </li>
+    </ol>
+    <h3 class="dashboard-activity-day">Yesterday</h3>
+    <ol class="dashboard-activity-list">
+      <li>
+        <span class="avatar">PR</span>
+        <div>
+          <p><strong>Priya Raman</strong> rolled back <a href="/northwind/northwind-api">northwind-api</a> to <span class="mono">b19e6c3</span></p>
+          <p class="dashboard-activity-meta">5xx errors rose to 0.52% after <span class="mono">a3d21f0</span></p>
+        </div>
+        <time datetime="2026-12-17T16:48">16:48</time>
+      </li>
+    </ol>
+    <h3 class="dashboard-activity-day">Dec 16</h3>
+    <ol class="dashboard-activity-list">
+      <li>
+        <span class="avatar">JL</span>
+        <div>
+          <p><strong>Jonas Lindqvist</strong> invited elena.varga@northwind.dev as a member</p>
+          <p class="dashboard-activity-meta">The invite expires on Dec 23</p>
+        </div>
+        <time datetime="2026-12-16T10:05">10:05</time>
+      </li>
+    </ol>
+    <div class="card-footer">
+      <a class="btn btn-ghost btn-sm" href="/northwind/activity">View all activity</a>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="dashboard-activity-prod-title">
+    <div class="card-header">
+      <h2 class="card-title" id="dashboard-activity-prod-title">Production</h2>
+      <span class="muted text-ui">1 deploying, 7 ready</span>
+    </div>
+    <ul class="dashboard-activity-prod">
+      <li><a href="/northwind/northwind-api">northwind-api</a><span><span class="status status-warning"></span>Deploying</span><time datetime="2026-12-18T14:15">now</time></li>
+      <li><a href="/northwind/northwind-web">northwind-web</a><span><span class="status status-success"></span>Ready</span><time datetime="2026-12-18T14:02">14m</time></li>
+      <li><a href="/northwind/northwind-docs">northwind-docs</a><span><span class="status status-success"></span>Ready</span><time datetime="2026-12-18T12:10">2h</time></li>
+      <li><a href="/northwind/email-templates">email-templates</a><span><span class="status status-success"></span>Ready</span><time datetime="2026-12-17T11:32">1d</time></li>
+      <li><a href="/northwind/northwind-admin">northwind-admin</a><span><span class="status status-success"></span>Ready</span><time datetime="2026-12-15T15:20">3d</time></li>
+      <li><a href="/northwind/image-proxy">image-proxy</a><span><span class="status status-success"></span>Ready</span><time datetime="2026-12-12T09:05">6d</time></li>
+      <li><a href="/northwind/billing-worker">billing-worker</a><span><span class="status status-success"></span>Ready</span><time datetime="2026-12-09T17:44">9d</time></li>
+      <li><a href="/northwind/status-page">status-page</a><span><span class="status status-success"></span>Ready</span><time datetime="2026-11-27T08:30">21d</time></li>
+    </ul>
+  </section>
+</div>

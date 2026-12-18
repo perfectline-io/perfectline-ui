@@ -1,0 +1,88 @@
+/* A dashboard row: the team's activity grouped by day (who, what, the commit and its state) beside each project's
+   production status. One column below 64rem. */
+@layer components {
+  .dashboard-activity {
+    display: grid;
+    gap: 1rem;
+    align-items: start;
+    padding-block: 2.5rem;
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    @media (width >= 64rem) {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+    a:not(.btn, .tab) {
+      font-weight: var(--font-weight-medium);
+      &:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+    }
+  }
+  .dashboard-activity-day {
+    padding: 1rem var(--card-pad) 0.25rem;
+    color: var(--color-subtle);
+    font-size: var(--text-xs);
+    line-height: 1rem;
+    font-weight: var(--font-weight-medium);
+  }
+  .dashboard-activity-list > li {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 0.75rem;
+    padding: 0.75rem var(--card-pad);
+    & + li {
+      border-block-start: var(--border) solid var(--color-border-soft);
+    }
+    strong {
+      font-weight: var(--font-weight-medium);
+    }
+    > time {
+      color: var(--color-subtle);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      line-height: var(--text-sm--line-height);
+    }
+  }
+  .dashboard-activity-meta {
+    margin-block-start: 0.125rem;
+    overflow: hidden;
+    color: var(--color-muted);
+    font-size: var(--text-ui);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    > .status {
+      margin-inline: 0.125rem 0.5rem;
+      vertical-align: 0.0625rem;
+    }
+  }
+  .dashboard-activity-prod > li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 2.5rem;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.625rem var(--card-pad);
+    & + li {
+      border-block-start: var(--border) solid var(--color-border-soft);
+    }
+    > a {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    > span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--color-muted);
+      font-size: var(--text-ui);
+    }
+    > time {
+      color: var(--color-subtle);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      text-align: end;
+    }
+  }
+}

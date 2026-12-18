@@ -1,0 +1,9 @@
+{
+  "id": "dashboard-charts",
+  "group": "app",
+  "family": "dashboard",
+  "title": "Chart card row",
+  "description": "Two chart cards side by side: deployments per day for two weeks as stacked columns (production and preview, with a legend) and edge requests ranked by region as bars, each with a table view.",
+  "uses": ["chart-card", "chart-column", "chart-bar", "chart-legend", "table"],
+  "tags": ["dashboard", "charts", "stacked-columns", "bars", "table-view"]
+}

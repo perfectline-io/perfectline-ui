@@ -1,0 +1,55 @@
+<div class="contain dashboard-stats">
+  <div class="dashboard-stats-head">
+    <div>
+      <h2 class="subheading">Last 7 days</h2>
+      <p class="muted text-ui">Dec 12 – Dec 18, all projects, compared with Dec 5 – Dec 11</p>
+    </div>
+    <nav class="tabs tabs-segmented" aria-label="Time range">
+      <a class="tab" href="?range=24h">24 hours</a>
+      <a class="tab" href="?range=7d" aria-current="page">7 days</a>
+      <a class="tab" href="?range=30d">30 days</a>
+    </nav>
+  </div>
+  <div class="tiles" style="--cols: 4; --cols-md: 2; --cols-sm: 1">
+    <div class="stat dashboard-stats-tile">
+      <span class="stat-label">Edge requests</span>
+      <span class="stat-value">18.4M</span>
+      <svg class="sparkline" viewBox="0 0 120 32" aria-hidden="true">
+        <path class="sparkline-area" d="M0 20.2 L20 25.2 L40 28 L60 13.5 L80 10.5 L100 7 L120 4 L120 32 L0 32 Z"/>
+        <path class="sparkline-line" d="M0 20.2 L20 25.2 L40 28 L60 13.5 L80 10.5 L100 7 L120 4"/>
+        <circle class="sparkline-dot" cx="120" cy="4" r="3"/>
+      </svg>
+      <span class="stat-delta stat-delta-up">{{icon:arrow-up-right}}+12.4% vs last week</span>
+    </div>
+    <div class="stat dashboard-stats-tile">
+      <span class="stat-label">p95 response time</span>
+      <span class="stat-value">186<span class="stat-unit">ms</span></span>
+      <svg class="sparkline" viewBox="0 0 120 32" aria-hidden="true">
+        <path class="sparkline-area" d="M0 4 L20 10.7 L40 14.7 L60 17.3 L80 21.3 L100 25.3 L120 28 L120 32 L0 32 Z"/>
+        <path class="sparkline-line" d="M0 4 L20 10.7 L40 14.7 L60 17.3 L80 21.3 L100 25.3 L120 28"/>
+        <circle class="sparkline-dot" cx="120" cy="28" r="3"/>
+      </svg>
+      <span class="stat-delta stat-delta-up">{{icon:arrow-down-right}}−9 ms, faster</span>
+    </div>
+    <div class="stat dashboard-stats-tile">
+      <span class="stat-label">Error rate (5xx)</span>
+      <span class="stat-value">0.31<span class="stat-unit">%</span></span>
+      <svg class="sparkline" viewBox="0 0 120 32" aria-hidden="true">
+        <path class="sparkline-area" d="M0 25.7 L20 27.2 L40 28 L60 23.4 L80 21.8 L100 4 L120 18.7 L120 32 L0 32 Z"/>
+        <path class="sparkline-line" d="M0 25.7 L20 27.2 L40 28 L60 23.4 L80 21.8 L100 4 L120 18.7"/>
+        <circle class="sparkline-dot" cx="120" cy="18.7" r="3"/>
+      </svg>
+      <span class="stat-delta stat-delta-down">{{icon:arrow-up-right}}+0.08 points, peak on Dec 17</span>
+    </div>
+    <div class="stat dashboard-stats-tile">
+      <span class="stat-label">Deployments</span>
+      <span class="stat-value">142</span>
+      <svg class="sparkline" viewBox="0 0 120 32" aria-hidden="true">
+        <path class="sparkline-area" d="M0 8.4 L20 24.7 L40 28 L60 5.1 L80 7.3 L100 4 L120 9.5 L120 32 L0 32 Z"/>
+        <path class="sparkline-line" d="M0 8.4 L20 24.7 L40 28 L60 5.1 L80 7.3 L100 4 L120 9.5"/>
+        <circle class="sparkline-dot" cx="120" cy="9.5" r="3"/>
+      </svg>
+      <span class="stat-delta">+6 vs last week, 3 failed</span>
+    </div>
+  </div>
+</div>

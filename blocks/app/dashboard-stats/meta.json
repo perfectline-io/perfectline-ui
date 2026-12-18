@@ -1,0 +1,9 @@
+{
+  "id": "dashboard-stats",
+  "group": "app",
+  "family": "dashboard",
+  "title": "Stat tiles with sparklines",
+  "description": "Four key numbers for the last week in hairline tiles, each with a sparkline and its change on the week before, under a heading with a 24h / 7d / 30d range switch. The top of an overview page.",
+  "uses": ["stat", "chart-sparkline", "tabs"],
+  "tags": ["dashboard", "kpi", "sparkline", "tiles", "range-switch"]
+}

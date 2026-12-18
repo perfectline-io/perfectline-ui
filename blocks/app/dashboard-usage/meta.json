@@ -1,0 +1,9 @@
+{
+  "id": "dashboard-usage",
+  "group": "app",
+  "family": "dashboard",
+  "title": "Usage and billing meters",
+  "description": "One meter per metered resource against the plan's included amount, with near-limit and overage notes in words, beside the bill so far: a spending-limit meter with a tick where the month is heading and the line items that add up to it.",
+  "uses": ["card", "progress", "badge", "status", "button"],
+  "tags": ["dashboard", "usage", "billing", "meters", "two-column"]
+}
