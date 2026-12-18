@@ -1,16 +1,4 @@
 @layer components {
-  .blog-list-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1.5rem 3rem;
-    margin-block-end: clamp(2.5rem, 2rem + 2vw, 4rem);
-    /* The link sits beside the intro, not under it as the section's content. */
-    > .link-arrow {
-      margin-block-start: 0;
-    }
-  }
   .blog-list {
     border-block-start: var(--border) solid var(--color-border);
     > li {
