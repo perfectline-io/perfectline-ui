@@ -1,0 +1,9 @@
+{
+  "id": "order-confirmation",
+  "group": "shop",
+  "family": "order",
+  "title": "Order confirmation",
+  "description": "Thank-you page after checkout: order number, a short note on what happens next, progress steps, where it ships, delivery and payment, then the items and totals in a side panel. For the page a buyer lands on after paying.",
+  "uses": ["steps", "button", "frame"],
+  "tags": ["order", "confirmation", "thank-you", "steps", "totals"]
+}

@@ -1,0 +1,92 @@
+@layer components {
+  .order-head {
+    display: grid;
+    gap: 0.75rem;
+    margin-block-end: 2.5rem;
+  }
+  .order-list {
+    display: grid;
+    gap: 2rem;
+  }
+  /* One panel per order: a tinted strip with number, date, total and actions, then a status line and the items. */
+  .order-card {
+    border: var(--border) solid var(--color-border);
+    border-radius: var(--radius-panel);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-card);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+  }
+  .order-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding: 1rem 1.25rem;
+    border-block-end: var(--border) solid var(--color-border-soft);
+    border-start-start-radius: inherit;
+    border-start-end-radius: inherit;
+    background-color: var(--color-base-200);
+  }
+  .order-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2.5rem;
+    dt {
+      color: var(--color-muted);
+      font-size: var(--text-ui);
+    }
+    dd {
+      font-weight: var(--font-weight-medium);
+    }
+  }
+  .order-card-actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .order-card-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    padding: 1rem 1.25rem 0;
+    color: var(--color-muted);
+  }
+  .order-rows {
+    padding-inline: 1.25rem;
+    > li + li {
+      border-block-start: var(--border) solid var(--color-border-soft);
+    }
+  }
+  .order-row {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    padding-block: 1rem;
+    @media (width >= 48rem) {
+      grid-template-columns: 5rem minmax(0, 1fr) auto auto;
+      gap: 1.5rem;
+    }
+  }
+  .order-row-name {
+    font-weight: var(--font-weight-medium);
+  }
+  .order-row-note {
+    color: var(--color-muted);
+    font-size: var(--text-ui);
+  }
+  .order-row-price {
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+  }
+  /* Phones: the button sits under the text. */
+  .order-row-again {
+    grid-column: 2 / -1;
+    justify-self: start;
+    @media (width >= 48rem) {
+      grid-column: auto;
+    }
+  }
+}

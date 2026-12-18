@@ -1,0 +1,9 @@
+{
+  "id": "order-history-list",
+  "group": "shop",
+  "family": "order",
+  "title": "Order history",
+  "description": "A buyer's past orders as panels: number, date and total with details and invoice links, a status line (packing, delivered, returned and refunded), and each item with its price and a buy-again button. For the orders page of an account.",
+  "uses": ["badge", "button", "frame"],
+  "tags": ["orders", "account", "history", "status", "invoice"]
+}
