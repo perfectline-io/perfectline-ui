@@ -1,0 +1,95 @@
+/* Short notices in a corner. One <section class="toaster" aria-live="polite" aria-label="Notifications"> per page;
+   src/js/toast.ts appends a .toast to it, marks it data-leaving when it times out or is dismissed, and removes it
+   after the exit transition. Newest at the bottom (.toaster-top: top corner, newest on top). */
+@layer components {
+  .toaster {
+    --toast-from: 0 0.5rem;
+
+    position: fixed;
+    inset-block-end: 1rem;
+    inset-inline-end: 1rem;
+    z-index: var(--z-toast);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: min(var(--toast-width), 100% - 2rem);
+    background: none;
+    pointer-events: none;
+  }
+  .toaster-top {
+    --toast-from: 0 -0.5rem;
+    inset-block: 1rem auto;
+    flex-direction: column-reverse;
+  }
+
+  .toast {
+    --toast-tone: var(--color-muted);
+
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding-block: 0.875rem;
+    padding-inline: 1rem 0.875rem;
+    border: var(--border) solid var(--color-border);
+    border-radius: var(--radius-box);
+    background-color: var(--color-surface);
+    color: var(--color-base-content);
+    box-shadow: var(--shadow-lg), var(--highlight);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    pointer-events: auto;
+    transition-property: opacity, scale, translate;
+    transition-duration: var(--dur-3);
+    transition-timing-function: var(--ease-out);
+    @starting-style {
+      opacity: 0;
+      scale: 0.97;
+      translate: var(--toast-from);
+    }
+
+    &[data-leaving] {
+      opacity: 0;
+      scale: 0.97;
+      transition-duration: var(--dur-2);
+      transition-timing-function: var(--ease-in);
+    }
+    > .icon {
+      --icon-size: var(--icon-md);
+      margin-block-start: 0.1875rem;
+      color: var(--toast-tone);
+    }
+    > .btn {
+      flex-shrink: 0;
+    }
+  }
+  .toast-body {
+    flex: 1;
+    min-width: 0;
+    > p {
+      margin: 0;
+    }
+  }
+  .toast-title {
+    font-weight: var(--font-weight-medium);
+  }
+  .toast-text {
+    color: var(--color-muted);
+  }
+  .toast-close {
+    margin-block-start: -0.25rem;
+    margin-inline-end: -0.25rem;
+    color: var(--color-muted);
+  }
+  .toast-success {
+    --toast-tone: var(--color-success-text);
+  }
+  .toast-warning {
+    --toast-tone: var(--color-warning-text);
+  }
+  .toast-error {
+    --toast-tone: var(--color-error-text);
+  }
+  .toast-info {
+    --toast-tone: var(--color-info-text);
+  }
+}

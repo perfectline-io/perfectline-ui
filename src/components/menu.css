@@ -1,0 +1,84 @@
+/* A vertical list of actions or links: inside a dropdown, a command palette, a card or a sidebar panel.
+   Items are <a> or <button class="menu-item">; a <ul class="menu"> with <li> works too. */
+@layer components {
+  .menu {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    margin: 0;
+    padding: 0.25rem;
+    list-style: none;
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    > li {
+      display: contents;
+    }
+  }
+
+  .menu-item {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    width: 100%;
+    min-height: var(--h-sm);
+    padding: 0.25rem 0.625rem;
+    border: 0;
+    border-radius: var(--radius-selector);
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--dur-1) var(--ease-standard);
+
+    &:hover,
+    &:focus-visible,
+    &[aria-selected="true"] {
+      background-color: var(--color-hover);
+    }
+    &[aria-current],
+    &[aria-checked="true"] {
+      background-color: var(--color-selected);
+      font-weight: var(--font-weight-medium);
+    }
+    &:disabled,
+    &[aria-disabled="true"] {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+    > .icon {
+      --icon-size: var(--icon-md);
+      color: var(--color-muted);
+    }
+  }
+  .menu-item-danger {
+    color: var(--color-error-text);
+    > .icon {
+      color: inherit;
+    }
+  }
+
+  .menu-label {
+    margin: 0;
+    padding: 0.5rem 0.625rem 0.25rem;
+    color: var(--color-subtle);
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+    font-weight: var(--font-weight-medium);
+  }
+  .menu-divider {
+    height: var(--border);
+    margin: 0.25rem -0.25rem;
+    border: 0;
+    background-color: var(--color-border-soft);
+  }
+  .menu-kbd {
+    margin-inline-start: auto;
+    padding-inline-start: 1rem;
+    color: var(--color-subtle);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-wide);
+  }
+}

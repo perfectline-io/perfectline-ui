@@ -1,0 +1,62 @@
+/* requires: dialog */
+/* A full-height panel on native <dialog class="drawer">, sliding in from the inline end (.drawer-start: from the
+   start). Opened like a modal; uses .modal-header, .modal-body, .modal-footer and .modal-close for its parts. */
+@layer components {
+  .drawer {
+    --drawer-from: 100%;
+
+    position: fixed;
+    inset-block: 0;
+    inset-inline: auto 0;
+    display: flex;
+    flex-direction: column;
+    width: min(var(--drawer-width), 100% - 3rem);
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-inline-start: var(--border) solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-base-content);
+    box-shadow: var(--shadow-xl), var(--highlight);
+    transition-property: translate, display, overlay;
+    transition-duration: var(--dur-2);
+    transition-timing-function: var(--ease-in);
+    transition-behavior: allow-discrete;
+
+    &:is(dialog):not([open]) {
+      display: none;
+      translate: var(--drawer-from) 0;
+    }
+    &[open] {
+      transition-duration: var(--dur-3);
+      transition-timing-function: var(--ease-out);
+      @starting-style {
+        translate: var(--drawer-from) 0;
+      }
+    }
+    &:not(dialog) {
+      position: relative;
+      height: auto;
+      margin-inline-start: auto;
+    }
+  }
+  .drawer-start {
+    --drawer-from: -100%;
+    inset-inline: 0 auto;
+    border-inline-start: 0;
+    border-inline-end: var(--border) solid var(--color-border);
+    &:not(dialog) {
+      margin-inline: 0 auto;
+    }
+  }
+  /* translate has no logical form: flip the slide direction for right-to-left pages. */
+  [dir="rtl"] .drawer {
+    --drawer-from: -100%;
+  }
+  [dir="rtl"] .drawer-start {
+    --drawer-from: 100%;
+  }
+}

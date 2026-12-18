@@ -1,0 +1,71 @@
+/* requires: menu */
+/* A floating panel on the native popover API: <div popover class="dropdown" id="ID"> opened by
+   <button popovertarget="ID">. Anchor positioning puts it under its button and flips it when there is no room;
+   where that is missing it opens centred, and src/js/popover-anchor.ts places it under the button instead. */
+@layer components {
+  .dropdown {
+    --dropdown-from: 0 -0.25rem;
+
+    min-width: var(--menu-width);
+    max-width: calc(100vw - 1rem);
+    max-height: min(24rem, 100dvh - 1rem);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: var(--border) solid var(--color-border);
+    border-radius: var(--radius-box);
+    background-color: var(--color-surface);
+    color: var(--color-base-content);
+    box-shadow: var(--shadow-lg), var(--highlight);
+    opacity: 0;
+    scale: 0.97;
+    translate: var(--dropdown-from);
+    transition-property: opacity, scale, translate, display, overlay;
+    transition-duration: var(--dur-1);
+    transition-timing-function: var(--ease-in);
+    transition-behavior: allow-discrete;
+
+    &:popover-open,
+    &:not([popover]) {
+      opacity: 1;
+      scale: 1;
+      translate: 0 0;
+    }
+    &:popover-open {
+      transition-duration: var(--dur-2);
+      transition-timing-function: var(--ease-out);
+      @starting-style {
+        opacity: 0;
+        scale: 0.97;
+        translate: var(--dropdown-from);
+      }
+    }
+    &:not([popover]) {
+      width: max-content;
+      margin: 0;
+    }
+  }
+
+  /* A panel for content rather than a menu: a small form, a date picker, a share box. */
+  .popover-panel {
+    width: min(20rem, 100vw - 1rem);
+    padding: 1rem;
+  }
+
+  @supports (position-area: block-end) {
+    .dropdown[popover] {
+      inset: auto;
+      margin: 0.25rem 0;
+      position-area: block-end span-inline-end;
+      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    }
+    .dropdown-end[popover] {
+      position-area: block-end span-inline-start;
+    }
+    .dropdown-top[popover] {
+      --dropdown-from: 0 0.25rem;
+      position-area: block-start span-inline-end;
+    }
+  }
+}

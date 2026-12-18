@@ -1,0 +1,49 @@
+/* A short hint from the data-tip attribute, shown on hover and keyboard focus: <button data-tip="Copy" aria-label="Copy">.
+   It is visual only; the element still needs its own accessible name. Inverse colours in every theme.
+   .tip-bottom shows it below; it is clipped by an ancestor with overflow hidden. */
+@layer components {
+  :where([data-tip]) {
+    position: relative;
+  }
+  [data-tip]::after {
+    content: attr(data-tip);
+    position: absolute;
+    inset-block-end: calc(100% + 0.375rem);
+    left: 50%;
+    z-index: var(--z-tooltip);
+    width: max-content;
+    max-width: var(--tooltip-width);
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-selector);
+    background-color: var(--color-base-content);
+    color: var(--color-base-100);
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: normal;
+    text-align: center;
+    text-transform: none;
+    white-space: normal;
+    pointer-events: none;
+    opacity: 0;
+    translate: -50% 0.25rem;
+    transition:
+      opacity var(--dur-1) var(--ease-in),
+      translate var(--dur-1) var(--ease-in);
+  }
+  [data-tip]:is(:hover, :focus-visible)::after {
+    opacity: 1;
+    translate: -50% 0;
+    transition-delay: var(--dur-3);
+    transition-duration: var(--dur-2);
+    transition-timing-function: var(--ease-out);
+  }
+  .tip-bottom::after {
+    inset-block: calc(100% + 0.375rem) auto;
+    translate: -50% -0.25rem;
+  }
+  [data-tip=""]::after {
+    display: none;
+  }
+}
