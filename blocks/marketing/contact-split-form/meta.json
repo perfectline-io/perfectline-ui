@@ -1,0 +1,9 @@
+{
+  "id": "contact-split-form",
+  "group": "marketing",
+  "family": "contact",
+  "title": "Contact form beside the channels",
+  "description": "Intro and three ways to reach the team (sales, support, security) on the left, a two-column form in a card on the right with real labels, a hint and a send button. For a contact or talk-to-sales page.",
+  "uses": ["card", "field", "input", "button"],
+  "tags": ["contact", "form", "two-column", "sales"]
+}

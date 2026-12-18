@@ -1,0 +1,54 @@
+<section class="section">
+  <div class="contain contact-split">
+    <div class="contact-split-intro">
+      <div class="section-head">
+        <p class="eyebrow">Contact</p>
+        <h2 class="title">Talk to the people who build it</h2>
+        <p class="lead">Questions about a migration, a contract or a strange log line. Tell us what you’re working on and the right engineer will reply.</p>
+      </div>
+      <ul class="contact-split-ways">
+        <li>
+          <span class="icon-tile">{{icon:briefcase}}</span>
+          <span><strong>Sales</strong><a class="contact-split-mail" href="mailto:sales@larkspur.example">sales@larkspur.example</a><span class="subtle">Replies within one working day</span></span>
+        </li>
+        <li>
+          <span class="icon-tile">{{icon:life-buoy}}</span>
+          <span><strong>Support</strong><a class="contact-split-mail" href="mailto:support@larkspur.example">support@larkspur.example</a><span class="subtle">Around the clock on the Team plan</span></span>
+        </li>
+        <li>
+          <span class="icon-tile">{{icon:shield-check}}</span>
+          <span><strong>Security reports</strong><a class="contact-split-mail" href="mailto:security@larkspur.example">security@larkspur.example</a><span class="subtle">Acknowledged within 24 hours</span></span>
+        </li>
+      </ul>
+    </div>
+    <form class="card contact-split-form" action="/contact" method="post">
+      <div class="card-body">
+        <div class="form-grid">
+          <div class="field"><label class="label" for="contact-first">First name</label><input class="input" id="contact-first" name="first-name" autocomplete="given-name" required></div>
+          <div class="field"><label class="label" for="contact-last">Last name</label><input class="input" id="contact-last" name="last-name" autocomplete="family-name" required></div>
+          <div class="field field-full"><label class="label" for="contact-email">Work email</label><input class="input" id="contact-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label class="label" for="contact-company">Company</label><input class="input" id="contact-company" name="company" autocomplete="organization"></div>
+          <div class="field">
+            <label class="label" for="contact-size">Team size</label>
+            <select class="select" id="contact-size" name="team-size">
+              <option>Just me</option>
+              <option>2 to 10</option>
+              <option selected>11 to 50</option>
+              <option>51 to 200</option>
+              <option>More than 200</option>
+            </select>
+          </div>
+          <div class="field field-full">
+            <label class="label" for="contact-message">What are you working on?</label>
+            <textarea class="textarea" id="contact-message" name="message" rows="4" aria-describedby="contact-message-hint"></textarea>
+            <p class="hint" id="contact-message-hint">A link to your repository or a rough traffic number helps us answer faster.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer contact-split-foot">
+        <p class="text-ui subtle">We’ll only use your email to reply.</p>
+        <button class="btn btn-primary" type="submit">Send message</button>
+      </div>
+    </form>
+  </div>
+</section>

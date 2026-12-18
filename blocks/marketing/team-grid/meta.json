@@ -1,0 +1,9 @@
+{
+  "id": "team-grid",
+  "group": "marketing",
+  "family": "team",
+  "title": "Team in hairline tiles",
+  "description": "Seven people as initials avatars with name, role and city in a ruled four-column grid, and a hatched tile that links to the open roles. For an about or careers page.",
+  "uses": ["avatar", "decor"],
+  "tags": ["team", "tiles", "people", "about"]
+}
