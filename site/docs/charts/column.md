@@ -19,6 +19,7 @@ Use columns for a measure over days, weeks or months. One series is ink, with to
   <div class="column-chart" style="--max: 40; --ticks: 4">
     <ol class="chart-ticks" aria-hidden="true"><li>40</li><li>30</li><li>20</li><li>10</li><li>0</li></ol>
     <div class="column-plot chart-grid">
+      <!-- biome-ignore-start lint/a11y/noNoninteractiveTabindex: each column takes focus, so keyboard users get its tip too -->
       <div class="column" style="--value: 18" tabindex="0"><span class="column-tip">Mon · 18</span></div>
       <div class="column" style="--value: 26" tabindex="0"><span class="column-tip">Tue · 26</span></div>
       <div class="column" style="--value: 31" tabindex="0"><span class="column-tip">Wed · 31</span></div>
@@ -26,6 +27,7 @@ Use columns for a measure over days, weeks or months. One series is ink, with to
       <div class="column" style="--value: 35" tabindex="0" aria-current="true"><span class="column-tip">Fri · 35</span></div>
       <div class="column" style="--value: 6" tabindex="0"><span class="column-tip">Sat · 6</span></div>
       <div class="column" style="--value: 4" tabindex="0"><span class="column-tip">Sun · 4</span></div>
+      <!-- biome-ignore-end lint/a11y/noNoninteractiveTabindex: each column takes focus, so keyboard users get its tip too -->
     </div>
     <div class="column-axis" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
   </div>
@@ -46,10 +48,12 @@ Use columns for a measure over days, weeks or months. One series is ink, with to
   <div class="column-chart" style="--max: 1600; --ticks: 4">
     <ol class="chart-ticks" aria-hidden="true"><li>1,600</li><li>1,200</li><li>800</li><li>400</li><li>0</li></ol>
     <div class="column-plot chart-grid">
+      <!-- biome-ignore-start lint/a11y/noNoninteractiveTabindex: each column takes focus, so keyboard users get its tip too -->
       <div class="column column-stack" tabindex="0"><span class="column-seg" style="--value: 320"></span><span class="column-seg" style="--value: 240"></span><span class="column-seg" style="--value: 180"></span><span class="column-tip">Q1 · 740 seats</span></div>
       <div class="column column-stack" tabindex="0"><span class="column-seg" style="--value: 410"></span><span class="column-seg" style="--value: 300"></span><span class="column-seg" style="--value: 210"></span><span class="column-tip">Q2 · 920 seats</span></div>
       <div class="column column-stack" tabindex="0"><span class="column-seg" style="--value: 520"></span><span class="column-seg" style="--value: 330"></span><span class="column-seg" style="--value: 260"></span><span class="column-tip">Q3 · 1,110 seats</span></div>
       <div class="column column-stack" tabindex="0"><span class="column-seg" style="--value: 640"></span><span class="column-seg" style="--value: 380"></span><span class="column-seg" style="--value: 264"></span><span class="column-tip">Q4 · 1,284 seats</span></div>
+      <!-- biome-ignore-end lint/a11y/noNoninteractiveTabindex: each column takes focus, so keyboard users get its tip too -->
     </div>
     <div class="column-axis" aria-hidden="true"><span>Q1</span><span>Q2</span><span>Q3</span><span>Q4</span></div>
   </div>

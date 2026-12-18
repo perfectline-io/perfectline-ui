@@ -48,7 +48,9 @@
     line-height: 1;
     font-variant-numeric: tabular-nums;
     text-align: end;
+    /* Each label is centred on the top edge of its row, so it must not stretch to the row's height. */
     > li {
+      align-self: start;
       translate: 0 -50%;
     }
   }

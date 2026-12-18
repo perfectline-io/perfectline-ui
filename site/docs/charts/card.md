@@ -15,14 +15,16 @@ Wrap each chart in a `<figure class="chart-card">`. The head says what is plotte
       <h3 class="chart-title">Signups</h3>
       <p class="chart-sub">Last 7 days, all plans</p>
     </div>
-    <button class="btn btn-ghost btn-sm">{{icon:download}}Export</button>
+    <button class="btn btn-ghost btn-sm" type="button">{{icon:download}}Export</button>
   </figcaption>
   <div class="column-chart" style="--max: 80; --ticks: 2; --chart-height: 7rem">
     <ol class="chart-ticks" aria-hidden="true"><li>80</li><li>40</li><li>0</li></ol>
     <div class="column-plot chart-grid">
+      <!-- biome-ignore-start lint/a11y/noNoninteractiveTabindex: each column takes focus, so keyboard users get its tip too -->
       <div class="column" style="--value: 42" tabindex="0"><span class="column-tip">Mon · 42</span></div>
       <div class="column" style="--value: 51" tabindex="0"><span class="column-tip">Tue · 51</span></div>
       <div class="column" style="--value: 64" tabindex="0" aria-current="true"><span class="column-tip">Wed · 64</span></div>
+      <!-- biome-ignore-end lint/a11y/noNoninteractiveTabindex: each column takes focus, so keyboard users get its tip too -->
     </div>
     <div class="column-axis" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span></div>
   </div>

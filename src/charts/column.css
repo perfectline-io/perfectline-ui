@@ -103,5 +103,14 @@
     .column-stack > & {
       inset-block-end: calc(100% + 0.375rem);
     }
+    /* The two columns at each end line up their tip with their outer side instead of centring it, so it stays inside. */
+    .column:nth-child(-n + 2) > & {
+      inset-inline: 0 auto;
+      translate: 0 0;
+    }
+    .column:nth-last-child(-n + 2) > & {
+      inset-inline: auto 0;
+      translate: 0 0;
+    }
   }
 }

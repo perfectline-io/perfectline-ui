@@ -21,8 +21,11 @@
     font-variant-numeric: tabular-nums;
     color: var(--color-base-content);
   }
+  /* A unit after the number. Its own line height is 0, so the smaller mono text never makes the line taller and
+     stats in a row keep their deltas on one line. */
   .stat-unit {
     margin-inline-start: 0.25rem;
+    line-height: 0;
     font-family: var(--font-mono);
     font-size: var(--text-xs);
     font-weight: var(--font-weight-normal);
