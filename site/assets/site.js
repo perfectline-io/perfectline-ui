@@ -1,0 +1,95 @@
+// The docs site's own script: the search list, Replay on motion examples, the current "On this page" link and the
+// block preview frame (its width buttons and height). The package's helpers (theme, tabs, copy, command, …) load
+// beside it.
+
+// Search: the command palette's options come from search.json; dist/js/command.js filters them and handles keys.
+const list = document.getElementById("site-search-list");
+if (list) {
+  fetch("/search.json")
+    .then((r) => r.json())
+    .then((items) => {
+      const frag = document.createDocumentFragment();
+      items.forEach((item, i) => {
+        const a = document.createElement("a");
+        a.className = "menu-item";
+        a.id = `site-opt-${i}`;
+        a.href = item.u;
+        a.setAttribute("role", "option");
+        a.setAttribute("aria-selected", "false");
+        const title = document.createElement("span");
+        title.textContent = item.t;
+        const where = document.createElement("span");
+        where.className = "menu-kbd";
+        where.textContent = item.s;
+        a.append(title, where);
+        frag.append(a);
+      });
+      list.append(frag);
+    });
+}
+
+// Replay: re-parsing a motion example's markup starts its animations again.
+document.addEventListener("click", (e) => {
+  const button = e.target instanceof Element ? e.target.closest(".site-replay") : null;
+  const stage = button?.parentElement?.querySelector(".site-stage");
+  if (!stage) return;
+  stage.classList.add("site-replaying");
+  const markup = stage.innerHTML;
+  stage.innerHTML = markup;
+});
+
+// On this page: mark the heading nearest the top.
+const tocLinks = [...document.querySelectorAll(".site-toc a")];
+if (tocLinks.length && "IntersectionObserver" in window) {
+  const byId = new Map(tocLinks.map((a) => [decodeURIComponent(a.hash.slice(1)), a]));
+  const seen = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        for (const a of tocLinks) a.removeAttribute("aria-current");
+        byId.get(entry.target.id)?.setAttribute("aria-current", "location");
+      }
+    },
+    { rootMargin: "0px 0px -70% 0px" }
+  );
+  for (const id of byId.keys()) {
+    const heading = document.getElementById(id);
+    if (heading) seen.observe(heading);
+  }
+}
+
+// Block preview: the frame takes its content's height (measured from a small start, so blocks sized in vh don't
+// grow it without end), and the width buttons narrow it to a tablet or phone.
+const view = document.querySelector(".site-frame-view");
+if (view instanceof HTMLIFrameElement) {
+  const wrap = view.parentElement;
+  const fit = (grow) => {
+    const doc = view.contentDocument;
+    if (!doc?.body) return;
+    if (!grow) view.style.blockSize = "20rem";
+    const h = Math.min(doc.documentElement.scrollHeight, 6000);
+    if (!grow || h > view.offsetHeight + 1) view.style.blockSize = `${h}px`;
+  };
+  const ready = () => {
+    const doc = view.contentDocument;
+    if (!doc) return;
+    fit(false);
+    doc.fonts?.ready.then(() => fit(false));
+    doc.addEventListener("click", () => setTimeout(() => fit(true), 350));
+  };
+  view.addEventListener("load", ready);
+  if (view.contentDocument?.readyState === "complete" && view.contentDocument.body?.childElementCount) ready();
+  let timer = 0;
+  addEventListener("resize", () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => fit(false), 200);
+  });
+  document.querySelector(".site-widths")?.addEventListener("click", (e) => {
+    const button = e.target instanceof Element ? e.target.closest("[data-width]") : null;
+    if (!button || !wrap) return;
+    for (const b of button.parentElement?.children ?? []) b.setAttribute("aria-pressed", String(b === button));
+    const w = button.getAttribute("data-width");
+    wrap.style.maxInlineSize = w === "full" ? "" : `calc(${w}px + 2px)`;
+    setTimeout(() => fit(false), 280);
+  });
+}

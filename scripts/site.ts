@@ -2,195 +2,547 @@
  * The docs and gallery site, written to site-dist/ (served by the Compose project at
  * https://ethan-perfectline-ui-docs.dev.perfectline.io). Run `bun run site` (it builds dist/ first).
  *
- * Version 0, a gallery: one page each for components, motion and charts, built from the ```html preview
- * blocks of site/docs/<kind>/*.md, and one page per block group from dist/blocks. Every example is live, with
- * its markup in a disclosure, and the theme, accent and corners can be switched. Per-item pages, search and
- * the copy-install line come next.
+ * Sources: site/docs/guides/*.md (Getting started, Theming, …), site/docs/{components,motion,charts}/*.md (front
+ * matter title/description/module, ```html preview``` fences render as a live example with its code), and the
+ * blocks in dist/blocks/<group>/<id>/ with their meta.json. Every page is <path>/index.html with root-relative
+ * links; each block also gets a standalone frame page (frame.html) that its page shows in an iframe.
+ * Also written: search.json (the command palette's list), sitemap.json (every page and frame, for the e2e), the
+ * registry under /r/ and dist/ under /dist/.
  */
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { BOOT_SNIPPET } from "../src/js/theme.ts";
 import { expandIcons } from "./icons.ts";
-import { type DocPage, parseDoc, uniqueIds } from "./preview.ts";
+import { codeBlock, esc, frontMatter, type Heading, renderDoc } from "./site/render.ts";
 
 const ROOT = resolve(import.meta.dir, "..");
 const OUT = join(ROOT, "site-dist");
 const DIST = join(ROOT, "dist");
-const GROUPS = ["marketing", "app", "docs", "courses", "shop"];
+const DOCS = join(ROOT, "site/docs");
+const ASSETS = join(ROOT, "site/assets");
+const BLOCK_GROUPS: [string, string, string][] = [
+  [
+    "marketing",
+    "Marketing",
+    "Landing pages: heroes, features, pricing, social proof, calls to action, headers and footers.",
+  ],
+  [
+    "app",
+    "Application",
+    "Signed-in screens: shells, page headings, dashboards, lists, tables, forms, settings and states.",
+  ],
+  ["docs", "Docs", "Documentation sites: the page shell, API reference, code groups, callouts, changelog and search."],
+  ["courses", "Courses", "Learning products: course pages, syllabus, lessons, quizzes, progress and completion."],
+  ["shop", "Shop", "Commerce: product lists and pages, cart, checkout, orders, reviews and promotions."],
+];
+const DOC_KINDS: [string, string, string][] = [
+  [
+    "components",
+    "Components",
+    "Buttons, fields, overlays, navigation, data display and feedback. Each one is a class plus modifiers.",
+  ],
+  [
+    "motion",
+    "Motion",
+    "Entrances, scroll reveals, marquees, counters and borders. All of it switches off for reduced motion.",
+  ],
+  [
+    "charts",
+    "Charts",
+    "Bars, columns, donuts and sparklines in CSS and inline SVG, with legends and a card to hold them.",
+  ],
+];
 const JS = ["theme", "tabs", "copy", "dialog", "popover-anchor", "toast", "command", "spotlight"];
 
-const esc = (s: string) => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-const slug = (s: string) => s.replaceAll("/", "-");
-
-function codeBlock(html: string): string {
-  return `<details class="gl-code"><summary>Markup</summary><figure class="code-block" data-theme="dark"><button class="code-copy" type="button" data-copy aria-label="Copy code">{{icon:copy}}{{icon:check}}</button><pre><code>${esc(html.trim())}</code></pre></figure></details>`;
+interface Entry {
+  path: string; // "/components/button/"
+  title: string;
+  section: string; // nav section label
+  description: string;
 }
 
-function layout(title: string, current: string, body: string, nav: string): string {
-  const links = [
-    ["index.html", "Overview"],
-    ["components.html", "Components"],
-    ["motion.html", "Motion"],
-    ["charts.html", "Charts"],
-    ...GROUPS.map((g) => [`blocks-${g}.html`, `Blocks: ${g}`]),
+interface DocItem extends Entry {
+  kind: string;
+  name: string;
+  file: string;
+  module: string;
+  order: number;
+}
+
+interface BlockItem extends Entry {
+  group: string;
+  id: string;
+  family: string;
+  uses: string[];
+  tags: string[];
+}
+
+const pages: { path: string; kind: "page" | "frame"; title: string }[] = [];
+
+function write(path: string, html: string, title: string, kind: "page" | "frame" = "page") {
+  const file = path.endsWith(".html") ? join(OUT, path) : join(OUT, path, "index.html");
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, html);
+  pages.push({ path, kind, title });
+}
+
+// ---------------------------------------------------------------- sources
+
+function readDocs(kind: string, section: string): DocItem[] {
+  const dir = join(DOCS, kind);
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((f) => f.endsWith(".md"))
+    .map((f) => {
+      const name = f.slice(0, -3);
+      const file = join(dir, f);
+      const { fm } = frontMatter(readFileSync(file, "utf8"));
+      return {
+        kind,
+        name,
+        file,
+        path: `/${kind}/${name}/`,
+        title: fm.title || name,
+        section,
+        description: fm.description,
+        module: fm.module,
+        order: fm.order,
+      };
+    })
+    .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
+}
+
+function readBlocks(group: string, section: string): BlockItem[] {
+  const dir = join(DIST, "blocks", group);
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((id) => existsSync(join(dir, id, "block.html")))
+    .sort()
+    .map((id) => {
+      const meta = JSON.parse(readFileSync(join(dir, id, "meta.json"), "utf8")) as {
+        title?: string;
+        description?: string;
+        family?: string;
+        uses?: string[];
+        tags?: string[];
+      };
+      return {
+        group,
+        id,
+        path: `/blocks/${group}/${id}/`,
+        title: meta.title ?? id,
+        section,
+        description: meta.description ?? "",
+        family: meta.family ?? id.split("-")[0] ?? group,
+        uses: meta.uses ?? [],
+        tags: meta.tags ?? [],
+      };
+    });
+}
+
+/** The registry name `pl-ui add` takes for a docs page, when the registry has one. */
+function registryName(item: DocItem, names: Set<string>): string | null {
+  const m = item.module || item.name;
+  const candidates = [
+    m.startsWith("charts/") ? `chart-${m.slice(7)}` : "",
+    m.startsWith("motion/") ? `motion-${m.slice(7)}` : "",
+    m.startsWith("base/") ? "base" : "",
+    m,
+    item.name,
+  ];
+  return candidates.find((c) => c && names.has(c)) ?? null;
+}
+
+// ---------------------------------------------------------------- shell
+
+interface Nav {
+  guides: DocItem[];
+  docs: Record<string, DocItem[]>;
+  blocks: Record<string, BlockItem[]>;
+}
+
+function sidebar(nav: Nav, current: string): string {
+  const link = (href: string, label: string, extra = "") =>
+    `<a class="sidebar-link${extra}" href="${href}"${href === current ? ' aria-current="page"' : ""}>${esc(label)}</a>`;
+  const group = (label: string, inner: string, open = true) =>
+    `<details class="sidebar-group"${open ? " open" : ""}><summary class="sidebar-link">${label}</summary>${inner}</details>`;
+  const parts = [
+    group("Get started", link("/", "Overview") + nav.guides.map((g) => link(g.path, g.title)).join("")),
+    ...DOC_KINDS.map(([kind, label]) =>
+      group(
+        label,
+        link(`/${kind}/`, `All ${label.toLowerCase()}`) +
+          (nav.docs[kind] ?? []).map((d) => link(d.path, d.title)).join(""),
+        kind !== "components" || current.startsWith("/components/") || current === "/"
+      )
+    ),
+    group(
+      "Blocks",
+      link("/blocks/", "All blocks") +
+        BLOCK_GROUPS.map(([g, label]) => {
+          const inGroup = current.startsWith(`/blocks/${g}/`);
+          const items = inGroup
+            ? `<div class="site-subnav">${(nav.blocks[g] ?? []).map((b) => link(b.path, b.title)).join("")}</div>`
+            : "";
+          return link(`/blocks/${g}/`, `${label} (${(nav.blocks[g] ?? []).length})`) + items;
+        }).join("")
+    ),
+  ];
+  return parts.join("");
+}
+
+function toc(headings: Heading[]): string {
+  if (headings.length < 2) return "";
+  let html = "";
+  let open = false;
+  for (const h of headings) {
+    if (h.depth === 3 && !open) {
+      html = html.replace(/<\/li>$/, "<ul>");
+      open = true;
+    } else if (h.depth === 2 && open) {
+      html += "</ul></li>";
+      open = false;
+    }
+    html += `<li><a href="#${h.id}">${esc(h.text)}</a></li>`;
+  }
+  if (open) html += "</ul></li>";
+  return `<nav class="site-toc" aria-label="On this page"><p class="eyebrow-mono">On this page</p><ul>${html}</ul></nav>`;
+}
+
+const switchGroup = (kind: string, label: string, values: string[]) =>
+  `<p class="site-settings-label" id="site-set-${kind}">${label}</p><div class="join site-switch" role="group" aria-labelledby="site-set-${kind}">${values
+    .map((v) => `<button class="btn btn-sm" type="button" data-set-${kind}="${v}" aria-pressed="false">${v}</button>`)
+    .join("")}</div>`;
+
+function layout(o: {
+  title: string;
+  description: string;
+  path: string;
+  body: string;
+  nav: Nav;
+  headings?: Heading[];
+}): string {
+  const tocHtml = toc(o.headings ?? []);
+  const top = [
+    ["/guides/getting-started/", "Guides", "/guides/"],
+    ["/components/", "Components", "/components/"],
+    ["/motion/", "Motion", "/motion/"],
+    ["/charts/", "Charts", "/charts/"],
+    ["/blocks/", "Blocks", "/blocks/"],
   ]
     .map(
-      ([href, label]) =>
-        `<a class="sidebar-link" href="${href}"${href === current ? ' aria-current="page"' : ""}>${label}</a>`
+      ([href, label, prefix]) =>
+        `<a href="${href}"${o.path.startsWith(prefix ?? "") ? ' aria-current="page"' : ""}>${label}</a>`
     )
     .join("");
-  const switches = (attr: string, values: string[]) =>
-    `<div class="join">${values.map((v) => `<button class="btn btn-sm" data-set-${attr}="${v}">${v}</button>`).join("")}</div>`;
   return expandIcons(`<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title} · PerfectLine UI</title>
+<title>${esc(o.title)} · PerfectLine UI</title>
+<meta name="description" content="${esc(o.description)}">
 <script>${BOOT_SNIPPET}</script>
-<link rel="stylesheet" href="dist/perfectline-ui.css">
-<link rel="stylesheet" href="dist/blocks.css">
-<style>
-.gl { display: grid; grid-template-columns: 1fr; min-height: 100vh; }
-.gl-side { display: none; padding: 1.25rem; border-inline-end: 1px solid var(--color-border); position: sticky; top: 0; height: 100vh; overflow-y: auto; }
-.gl-main { min-width: 0; }
-.gl-top { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; justify-content: space-between; padding: 0.75rem var(--gutter); border-block-end: 1px solid var(--color-border); }
-.gl-item { padding-block: 3rem; border-block-end: 1px solid var(--color-border); scroll-margin-top: 1rem; }
-.gl-ex { margin-block-start: 1.25rem; padding: 2rem; border: 1px solid var(--color-border); border-radius: var(--radius-box); background: var(--color-base-100); overflow-x: auto; }
-.gl-block { margin-block-start: 1.25rem; border-block: 1px solid var(--color-border); }
-.gl-code { margin-block-start: 0.75rem; } .gl-code > summary { cursor: pointer; color: var(--color-muted); font-size: var(--text-ui); }
-.gl-code .code-block { margin-block-start: 0.5rem; max-height: 28rem; overflow: auto; }
-.gl-motion { position: relative; } .gl-replay { position: absolute; inset-block-start: 0.75rem; inset-inline-end: 0.75rem; z-index: 1; }
-/* While replaying, scroll-driven motion runs on a clock instead, so it plays without scrolling. */
-.gl-replaying :is(.reveal, .reveal-stagger > *) { animation-timeline: auto; animation-range: normal; animation-duration: 900ms; animation-timing-function: var(--ease-out); }
-.gl-replaying .ticker { animation-timeline: auto; animation-range: normal; }
-@media (min-width: 64rem) { .gl { grid-template-columns: 15rem 1fr; } .gl-side { display: block; } }
-</style>
+<link rel="stylesheet" href="/dist/perfectline-ui.css">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<div class="gl">
-<nav class="gl-side sidebar" aria-label="Site"><p class="eyebrow-mono">PerfectLine UI</p>${links}<hr class="divider">${nav}</nav>
-<div class="gl-main">
-<header class="gl-top"><a class="heading link" href="index.html">PerfectLine UI</a><div class="cluster">${switches("theme", ["light", "dark", "dim", "system"])}${switches("accent", ["iris", "ember", "jade", "mono"])}${switches("corners", ["sharp", "balanced", "soft"])}</div></header>
-<main>${body}</main>
-</div>
+<a class="btn btn-sm site-skip" href="#main">Skip to content</a>
+<dialog class="modal command" id="site-search" closedby="any" aria-label="Search the docs">
+  <label class="command-search">{{icon:search}}<input type="text" role="combobox" aria-expanded="true" aria-controls="site-search-list" placeholder="Search components, blocks and guides" aria-label="Search components, blocks and guides" autocomplete="off" autofocus></label>
+  <div class="command-list menu" id="site-search-list" role="listbox" aria-label="Results"></div>
+  <p class="command-empty" hidden>Nothing matches that search.</p>
+  <div class="command-footer"><span><kbd>↑↓</kbd>move</span><span><kbd>↵</kbd>open</span><span><kbd>esc</kbd>close</span></div>
+</dialog>
+<header class="navbar site-header">
+  <div class="navbar-inner">
+    <button class="btn btn-ghost btn-sm btn-square site-menu-btn" type="button" popovertarget="site-nav" aria-label="Open navigation">{{icon:menu}}</button>
+    <a class="navbar-brand" href="/">{{icon:square-dashed}}PerfectLine UI</a>
+    <nav class="navbar-links site-top-links" aria-label="Sections">${top}</nav>
+    <div class="navbar-end">
+      <button class="btn btn-sm site-search-btn" type="button" commandfor="site-search" command="show-modal" aria-keyshortcuts="Control+K Meta+K">{{icon:search}}<span class="site-search-label">Search</span><span class="site-search-keys" aria-hidden="true"><kbd class="kbd">Ctrl</kbd><kbd class="kbd">K</kbd></span></button>
+      <button class="btn btn-ghost btn-sm btn-square" type="button" popovertarget="site-settings" aria-label="Theme, accent and corners">{{icon:palette}}</button>
+      <div popover class="dropdown dropdown-end popover-panel site-settings" id="site-settings">
+        ${switchGroup("theme", "Theme", ["light", "dark", "dim", "system"])}
+        ${switchGroup("accent", "Accent", ["iris", "ember", "jade", "mono"])}
+        ${switchGroup("corners", "Corners", ["sharp", "balanced", "soft"])}
+      </div>
+    </div>
+  </div>
+</header>
+<div class="site-body${tocHtml ? " site-has-toc" : ""}">
+  <nav class="sidebar site-nav" id="site-nav" popover aria-label="Site">${sidebar(o.nav, o.path)}</nav>
+  <main class="site-main" id="main">${o.body}</main>
+  ${tocHtml}
 </div>
 <section class="toaster" aria-live="polite" aria-label="Notifications"></section>
-<script>
-document.addEventListener("click", (e) => {
-  const b = e.target.closest(".gl-replay");
-  if (!b) return;
-  const stage = b.parentElement.querySelector(".gl-stage");
-  stage.classList.add("gl-replaying");
-  stage.innerHTML = stage.innerHTML; // re-parsed nodes start their animations again
-});
-</script>
-${JS.map((j) => `<script type="module" src="dist/js/${j}.js"></script>`).join("\n")}
+${JS.map((j) => `<script type="module" src="/dist/js/${j}.js"></script>`).join("\n")}
+<script type="module" src="/assets/site.js"></script>
 </body>
 </html>
 `);
 }
 
-/** One gallery page for site/docs/<kind>: every page's examples, live, in a frame, with the markup below. */
-function docsPage(kind: string, title: string): string {
-  const dir = join(ROOT, "site/docs", kind);
-  const names = readdirSync(dir)
-    .filter((f) => f.endsWith(".md"))
-    .map((f) => f.slice(0, -3))
-    .sort();
-  const docs: [string, DocPage, string][] = names.map((n) => [
-    n,
-    parseDoc(readFileSync(join(dir, `${n}.md`), "utf8")),
-    join(dir, `${n}.md`),
-  ]);
-  const body = docs
-    .map(([n, d, file]) => {
-      const examples = d.previews
-        .map((p, i) => {
-          const html = uniqueIds(expandIcons(p, file), `-${slug(n)}-${i}`);
-          // Motion examples get a Replay button: entrances play once on load, so the page needs a way to see them again.
-          if (kind === "motion") {
-            const replay = `<button class="btn btn-sm gl-replay" type="button">{{icon:rotate-ccw}}Replay</button>`;
-            return `<div class="gl-ex gl-motion">${replay}<div class="gl-stage">${html}</div></div>${codeBlock(p)}`;
-          }
-          return `<div class="gl-ex">${html}</div>${codeBlock(p)}`;
-        })
-        .join("");
-      return `<section class="gl-item contain-wide" id="${n}"><h2 class="title">${d.title}</h2><p class="lead muted">${d.description}</p>${examples}</section>`;
-    })
-    .join("\n");
-  const nav = docs.map(([n, d]) => `<a class="sidebar-link" href="#${n}">${d.title}</a>`).join("");
-  return layout(
-    title,
-    `${kind}.html`,
-    `<div class="contain-wide gl-item"><h1 class="display">${title}</h1></div>${body}`,
-    nav
-  );
+const pageHead = (eyebrow: string, title: string, description: string, extra = "") =>
+  `<header class="site-page-head"><p class="eyebrow-mono">${esc(eyebrow)}</p><h1 class="title">${esc(title)}</h1>${description ? `<p class="lead muted">${esc(description)}</p>` : ""}${extra}</header>`;
+
+const install = (name: string) =>
+  `<div class="site-install">${codeBlock(`npx pl-ui add ${name}`, { lang: "bash", title: "Add it to your project", prompt: true })}</div>`;
+
+function pager(list: Entry[], current: Entry): string {
+  const i = list.findIndex((e) => e.path === current.path);
+  const prev = list[i - 1];
+  const next = list[i + 1];
+  if (!prev && !next) return "";
+  const card = (e: Entry | undefined, dir: "prev" | "next") =>
+    e
+      ? `<a class="card card-link site-pager-${dir}" href="${e.path}"><span class="card-body"><span class="eyebrow-mono">${dir === "prev" ? "Previous" : "Next"}</span><span class="heading">${esc(e.title)}</span></span></a>`
+      : "<span></span>";
+  return `<nav class="site-pager" aria-label="Previous and next">${card(prev, "prev")}${card(next, "next")}</nav>`;
 }
 
-/** One page per block group: each block full width, as it would sit on a page. */
-function blocksPage(group: string): string {
-  const dir = join(DIST, "blocks", group);
-  const ids = existsSync(dir)
-    ? readdirSync(dir)
-        .filter((id) => existsSync(join(dir, id, "block.html")))
-        .sort()
-    : [];
-  const items = ids.map((id) => {
-    const meta = JSON.parse(readFileSync(join(dir, id, "meta.json"), "utf8")) as { title: string; description: string };
-    const raw = readFileSync(join(ROOT, "blocks", group, id, "block.html"), "utf8");
-    const html = uniqueIds(readFileSync(join(dir, id, "block.html"), "utf8"), `-${id}`);
-    return { id, meta, html, raw };
+const cards = (items: { href: string; title: string; text: string; meta?: string }[]) =>
+  `<div class="site-cards">${items
+    .map(
+      (c) =>
+        `<a class="card card-link" href="${c.href}"><span class="card-body"><span class="heading">${esc(c.title)}</span><span class="muted site-card-text">${esc(c.text)}</span>${c.meta ? `<span class="eyebrow-mono">${esc(c.meta)}</span>` : ""}</span></a>`
+    )
+    .join("")}</div>`;
+
+// ---------------------------------------------------------------- pages
+
+function docPage(item: DocItem, list: DocItem[], nav: Nav, names: Set<string>, eyebrow: string): void {
+  const { body } = frontMatter(readFileSync(item.file, "utf8"));
+  const r = renderDoc(body, item.file, item.kind, "e");
+  const reg = registryName(item, names);
+  const html = layout({
+    title: item.title,
+    description: item.description,
+    path: item.path,
+    nav,
+    headings: r.headings,
+    body: `${pageHead(eyebrow, item.title, item.description, reg ? install(reg) : "")}${r.html}${pager(list, item)}`,
   });
-  const body = items.length
-    ? items
+  write(item.path, html, item.title);
+}
+
+function framePage(b: BlockItem): void {
+  const html = readFileSync(join(DIST, "blocks", b.group, b.id, "block.html"), "utf8");
+  const follow = `(function(){var d=document.documentElement;function sync(){try{var s=localStorage,t=s.getItem("pl-theme"),a=s.getItem("pl-accent"),c=s.getItem("pl-corners");if(t&&t!=="system")d.dataset.theme=t;else delete d.dataset.theme;if(a)d.dataset.accent=a;else delete d.dataset.accent;if(c&&c!=="sharp")d.dataset.corners=c;else delete d.dataset.corners}catch(e){}}addEventListener("storage",sync);try{parent.document.addEventListener("pl:theme",sync)}catch(e){}})();`;
+  const out = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(b.title)} · frame · PerfectLine UI</title>
+<script>${BOOT_SNIPPET}${follow}</script>
+<link rel="stylesheet" href="/dist/perfectline-ui.css">
+</head>
+<body class="site-frame">
+<main>
+${html}
+</main>
+<section class="toaster" aria-live="polite" aria-label="Notifications"></section>
+${JS.map((j) => `<script type="module" src="/dist/js/${j}.js"></script>`).join("\n")}
+</body>
+</html>
+`;
+  write(`${b.path}frame.html`, out, b.title, "frame");
+}
+
+function blockPage(b: BlockItem, list: BlockItem[], nav: Nav, docIndex: Map<string, string>, groupLabel: string): void {
+  const raw = readFileSync(join(DIST, "blocks", b.group, b.id, "block.html"), "utf8");
+  const cssFile = join(ROOT, "blocks", b.group, b.id, "block.css");
+  const css = existsSync(cssFile) ? readFileSync(cssFile, "utf8") : "";
+  const uses = b.uses
+    .map((u) => {
+      const href = docIndex.get(u);
+      return href
+        ? `<a class="badge badge-outline" href="${href}">${esc(u)}</a>`
+        : `<span class="badge badge-outline">${esc(u)}</span>`;
+    })
+    .join("");
+  const widths = `<div class="join site-widths" role="group" aria-label="Preview width">${[
+    ["full", "Full"],
+    ["768", "768"],
+    ["390", "390"],
+  ]
+    .map(
+      ([w, label]) =>
+        `<button class="btn btn-sm" type="button" data-width="${w}" aria-pressed="${w === "full"}">${label}</button>`
+    )
+    .join("")}</div>`;
+  const body = `${pageHead(`Blocks · ${groupLabel}`, b.title, b.description, `<p class="site-meta"><span class="badge">${esc(b.id)}</span>${uses}</p>`)}
+<section class="site-block" aria-label="Preview">
+  <div class="site-block-bar">${widths}<a class="btn btn-ghost btn-sm" href="${b.path}frame.html" target="_blank" rel="noopener">{{icon:external-link}}Open alone</a></div>
+  <div class="site-frame-wrap"><iframe class="site-frame-view" src="${b.path}frame.html" title="${esc(b.title)}, live preview" loading="eager"></iframe></div>
+</section>
+${install(b.id)}
+<h2 class="heading site-h2" id="markup">Markup</h2>
+${codeBlock(raw, { title: "block.html" })}
+${css ? `<h2 class="heading site-h2" id="styles">Styles</h2>${codeBlock(css, { lang: "css", title: "block.css" })}` : ""}
+${pager(list, b)}`;
+  write(b.path, layout({ title: b.title, description: b.description, path: b.path, nav, body }), b.title);
+  framePage(b);
+}
+
+function blockGroupPage(group: string, label: string, text: string, items: BlockItem[], nav: Nav): void {
+  const families = [...new Set(items.map((b) => b.family))];
+  const headings: Heading[] = families.map((f) => ({
+    depth: 2,
+    id: `family-${f}`,
+    text: f.replace(/^\w/, (c) => c.toUpperCase()),
+  }));
+  const sections = families
+    .map((f) => {
+      const list = items.filter((b) => b.family === f);
+      return `<section class="site-family"><h2 class="heading site-h2" id="family-${f}">${esc(f.replace(/^\w/, (c) => c.toUpperCase()))} <span class="muted">${list.length}</span></h2><div class="site-thumbs">${list
         .map(
           (b) =>
-            `<section class="gl-item" id="${b.id}"><div class="contain-wide"><p class="eyebrow-mono">${b.id}</p><h2 class="heading">${b.meta.title}</h2><p class="muted">${b.meta.description}</p></div><div class="gl-block">${b.html}</div><div class="contain-wide">${codeBlock(b.raw)}</div></section>`
+            `<a class="card card-link site-thumb-card" href="${b.path}"><span class="site-thumb" inert><iframe src="${b.path}frame.html" title="${esc(b.title)}" loading="lazy" tabindex="-1"></iframe></span><span class="card-body"><span class="heading">${esc(b.title)}</span><span class="muted site-card-text">${esc(b.description)}</span></span></a>`
         )
-        .join("\n")
-    : `<div class="contain-wide gl-item"><p class="muted">No ${group} blocks yet. They are being written now; this page fills in as they land.</p></div>`;
-  const nav = items.map((b) => `<a class="sidebar-link" href="#${b.id}">${b.meta.title}</a>`).join("");
-  return layout(
-    `Blocks: ${group}`,
-    `blocks-${group}.html`,
-    `<div class="contain-wide gl-item"><h1 class="display">Blocks: ${group}</h1><p class="lead muted">${items.length} blocks</p></div>${body}`,
-    nav
+        .join("")}</div></section>`;
+    })
+    .join("\n");
+  const path = `/blocks/${group}/`;
+  write(
+    path,
+    layout({
+      title: `${label} blocks`,
+      description: text,
+      path,
+      nav,
+      headings,
+      body: `${pageHead("Blocks", `${label} blocks`, text, `<p class="site-meta"><span class="badge">${items.length} blocks</span></p>`)}${sections}`,
+    }),
+    `${label} blocks`
   );
 }
 
-function indexPage(): string {
-  const count = (k: string) => readdirSync(join(ROOT, "site/docs", k)).filter((f) => f.endsWith(".md")).length;
-  const blocks = (g: string) => (existsSync(join(DIST, "blocks", g)) ? readdirSync(join(DIST, "blocks", g)).length : 0);
-  const tile = (href: string, title: string, n: number, what: string) =>
-    `<a class="card card-link" href="${href}"><div class="card-body"><h2 class="heading">${title}</h2><p class="muted">${n} ${what}</p></div></a>`;
-  const body = `<div class="contain-wide gl-item stack">
-<p class="eyebrow">Gallery · work in progress</p>
+function overview(nav: Nav): void {
+  const count = (k: string) => nav.docs[k]?.length ?? 0;
+  const blockCount = BLOCK_GROUPS.reduce((n, [g]) => n + (nav.blocks[g]?.length ?? 0), 0);
+  const body = `<header class="site-page-head site-hero">
+<p class="eyebrow">Design system</p>
 <h1 class="display">PerfectLine UI</h1>
-<p class="lead muted">A pure-CSS design system: Graphite themes in light, dark and dim, sharp corners, components, motion, charts and page blocks. Switch the theme, accent and corners at the top; every example on these pages is live.</p>
-<div class="auto-grid">
-${tile("components.html", "Components", count("components"), "components")}
-${tile("motion.html", "Motion", count("motion"), "modules")}
-${tile("charts.html", "Charts", count("charts"), "chart parts")}
-${GROUPS.map((g) => tile(`blocks-${g}.html`, `Blocks: ${g}`, blocks(g), "blocks")).join("\n")}
-</div></div>`;
-  return layout("Gallery", "index.html", body, "");
+<p class="lead muted">Plain CSS for products that should look calm and exact: Graphite themes in light, dark and dim, sharp corners by default, one accent used sparingly, and ${count("components")} components, ${count("motion")} motion modules, ${count("charts")} chart parts and ${blockCount} page blocks built on the same tokens. No runtime, no framework; a Tailwind v4 adapter if you want utilities too.</p>
+<div class="cluster"><a class="btn btn-primary" href="/guides/getting-started/">Get started{{icon:arrow-right}}</a><a class="btn" href="/blocks/">Browse blocks</a></div>
+</header>
+${codeBlock(`npm install @perfectline-io/ui\n# or: bun add @perfectline-io/ui`, { lang: "bash", title: "Install" })}
+<h2 class="heading site-h2" id="parts">What's in it</h2>
+${cards([
+  ...nav.guides.map((g) => ({ href: g.path, title: g.title, text: g.description, meta: "Guide" })),
+  ...DOC_KINDS.map(([k, label, text]) => ({ href: `/${k}/`, title: label, text, meta: `${count(k)} pages` })),
+])}
+<h2 class="heading site-h2" id="blocks">Blocks</h2>
+<p class="muted site-para">Whole page sections, ready to paste: the markup uses the components above, plus a few lines of block CSS where a layout needs it. Switch theme, accent and corners with the palette button at the top; every preview follows.</p>
+${cards(BLOCK_GROUPS.map(([g, label, text]) => ({ href: `/blocks/${g}/`, title: label, text, meta: `${nav.blocks[g]?.length ?? 0} blocks` })))}`;
+  write(
+    "/",
+    layout({ title: "Overview", description: "PerfectLine UI, a pure-CSS design system.", path: "/", nav, body }),
+    "Overview"
+  );
 }
+
+function indexPage(kind: string, label: string, text: string, items: DocItem[], nav: Nav): void {
+  const path = `/${kind}/`;
+  write(
+    path,
+    layout({
+      title: label,
+      description: text,
+      path,
+      nav,
+      body: `${pageHead("Reference", label, text)}${cards(items.map((d) => ({ href: d.path, title: d.title, text: d.description })))}`,
+    }),
+    label
+  );
+}
+
+function blocksIndex(nav: Nav): void {
+  const body = `${pageHead("Blocks", "Blocks", "Page sections built from the components: open one to see it live at any width, copy its markup, or add it with the CLI.")}${cards(
+    BLOCK_GROUPS.map(([g, label, text]) => ({
+      href: `/blocks/${g}/`,
+      title: label,
+      text,
+      meta: `${nav.blocks[g]?.length ?? 0} blocks`,
+    }))
+  )}`;
+  write(
+    "/blocks/",
+    layout({ title: "Blocks", description: "Every block group.", path: "/blocks/", nav, body }),
+    "Blocks"
+  );
+}
+
+// ---------------------------------------------------------------- build
 
 export function buildSite(): void {
   // Empty the folder but keep it: the web container bind-mounts it, and a new folder would not be seen.
   mkdirSync(OUT, { recursive: true });
   for (const f of readdirSync(OUT)) rmSync(join(OUT, f), { recursive: true, force: true });
+  pages.length = 0;
   cpSync(DIST, join(OUT, "dist"), { recursive: true });
   if (existsSync(join(DIST, "registry"))) cpSync(join(DIST, "registry"), join(OUT, "r"), { recursive: true });
-  writeFileSync(join(OUT, "index.html"), indexPage());
-  writeFileSync(join(OUT, "components.html"), docsPage("components", "Components"));
-  writeFileSync(join(OUT, "motion.html"), docsPage("motion", "Motion"));
-  writeFileSync(join(OUT, "charts.html"), docsPage("charts", "Charts"));
-  for (const g of GROUPS) writeFileSync(join(OUT, `blocks-${g}.html`), blocksPage(g));
+  cpSync(ASSETS, join(OUT, "assets"), { recursive: true });
+
+  const registry = existsSync(join(DIST, "registry/index.json"))
+    ? (JSON.parse(readFileSync(join(DIST, "registry/index.json"), "utf8")) as { items: { name: string }[] })
+    : { items: [] };
+  const names = new Set(registry.items.map((i) => i.name));
+
+  const guides = readDocs("guides", "Guides").sort(
+    (a, b) =>
+      Number(b.name === "getting-started") - Number(a.name === "getting-started") ||
+      a.order - b.order ||
+      a.title.localeCompare(b.title)
+  );
+  const nav: Nav = { guides, docs: {}, blocks: {} };
+  for (const [kind, label] of DOC_KINDS) nav.docs[kind] = readDocs(kind, label);
+  for (const [g, label] of BLOCK_GROUPS) nav.blocks[g] = readBlocks(g, `${label} blocks`);
+
+  // Component and chart names a block's meta.json lists under "uses" → their docs pages.
+  const docIndex = new Map<string, string>();
+  for (const [kind] of DOC_KINDS)
+    for (const d of nav.docs[kind] ?? []) {
+      docIndex.set(d.name, d.path);
+      if (kind === "charts") docIndex.set(`chart-${d.name}`, d.path);
+      if (kind === "motion") docIndex.set(`motion-${d.name}`, d.path);
+    }
+
+  overview(nav);
+  for (const g of guides) docPage(g, guides, nav, names, "Guide");
+  for (const [kind, label, text] of DOC_KINDS) {
+    const items = nav.docs[kind] ?? [];
+    indexPage(kind, label, text, items, nav);
+    for (const d of items) docPage(d, items, nav, names, label);
+  }
+  blocksIndex(nav);
+  for (const [g, label, text] of BLOCK_GROUPS) {
+    const items = nav.blocks[g] ?? [];
+    blockGroupPage(g, label, text, items, nav);
+    for (const b of items) blockPage(b, items, nav, docIndex, label);
+  }
+
+  const search = [
+    { t: "Overview", s: "Get started", u: "/" },
+    ...guides.map((g) => ({ t: g.title, s: "Guide", u: g.path })),
+    ...DOC_KINDS.flatMap(([kind, label]) => [
+      { t: label, s: "Index", u: `/${kind}/` },
+      ...(nav.docs[kind] ?? []).map((d) => ({ t: d.title, s: label, u: d.path })),
+    ]),
+    { t: "Blocks", s: "Index", u: "/blocks/" },
+    ...BLOCK_GROUPS.flatMap(([g, label]) => [
+      { t: `${label} blocks`, s: "Blocks", u: `/blocks/${g}/` },
+      ...(nav.blocks[g] ?? []).map((b) => ({ t: b.title, s: `${label} · ${b.id}`, u: b.path })),
+    ]),
+  ];
+  writeFileSync(join(OUT, "search.json"), JSON.stringify(search));
+  writeFileSync(join(OUT, "sitemap.json"), `${JSON.stringify(pages, null, 1)}\n`);
 }
 
 if (import.meta.main) {
   buildSite();
-  console.log(`site written to ${OUT}`);
+  const n = pages.filter((p) => p.kind === "page").length;
+  console.log(`site written to ${OUT}: ${n} pages, ${pages.length - n} block frames`);
 }
