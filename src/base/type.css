@@ -53,6 +53,16 @@
     color: var(--color-muted);
   }
 
+  /* A page's own title inside an app (24px), above its content; .title and .display are for marketing pages. */
+  .page-title {
+    font-size: var(--text-2xl);
+    line-height: var(--text-2xl--line-height);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-base-content);
+    overflow-wrap: anywhere;
+  }
+
   .lead {
     font-size: var(--text-lg);
     line-height: var(--text-lg--line-height);
@@ -63,9 +73,19 @@
     }
   }
 
+  /* Smaller text with its own line height: .text-sm (14px) is the body size of app pages, .text-ui (13px) of
+     controls and metadata, .text-xs (12px) of captions and counters. */
+  .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+  }
   .text-ui {
     font-size: var(--text-ui);
     line-height: var(--text-ui--line-height);
+  }
+  .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
   }
 
   .muted {
