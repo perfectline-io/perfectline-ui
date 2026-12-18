@@ -54,9 +54,12 @@
     @media (width >= 48rem) {
       justify-self: end;
       width: min(100%, 26rem);
-      margin-inline-end: -1rem;
       margin-block-start: -3.5rem;
       box-shadow: var(--shadow-lg);
+    }
+    /* Beside the text it may hang past the code into the column gap; stacked, it stays inside the page gutter. */
+    @media (width >= 64rem) {
+      margin-inline-end: -1rem;
     }
   }
   .feature-code-plan-head {

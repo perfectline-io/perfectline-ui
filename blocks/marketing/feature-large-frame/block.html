@@ -6,14 +6,14 @@
       <p class="lead">Every request, function call and build step lands in one searchable stream, linked to the release that served it.</p>
     </div>
 
-    <div class="frame frame-lg fade-b feature-frame-shot" role="img" aria-label="A log explorer filtered to server errors in the last hour, showing two failed checkout requests among successful ones.">
+    <div class="frame frame-lg fade-b feature-frame-shot" role="img" aria-label="A log explorer searching checkout requests in the last hour: two failed with server errors among successful ones.">
       <div class="window" inert>
         <div class="window-bar"><span>storefront / logs</span></div>
         <div class="feature-frame-toolbar">
           <span class="input feature-frame-search">{{icon:search}}<span>path:/api/checkout</span></span>
-          <button class="chip" type="button" aria-pressed="true">Status: 5xx</button>
+          <button class="chip" type="button" aria-pressed="false">Status: any</button>
           <button class="chip" type="button" aria-pressed="false">Region: all</button>
-          <button class="chip" type="button" aria-pressed="false">Last hour</button>
+          <button class="chip" type="button" aria-pressed="true">Last hour</button>
         </div>
         <table class="table table-compact feature-frame-table">
           <thead>

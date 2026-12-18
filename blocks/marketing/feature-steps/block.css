@@ -2,9 +2,6 @@
   .feature-steps {
     display: grid;
     gap: 3rem 2rem;
-    @media (width >= 64rem) {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
     > li {
       position: relative;
       display: flex;
@@ -13,6 +10,15 @@
       font-size: var(--text-sm);
       > .subheading {
         margin-block-start: 1rem;
+      }
+    }
+    /* Wide screens: the steps share their rows, so the three proofs start on one line and end on one line. */
+    @media (width >= 64rem) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      > li {
+        display: grid;
+        grid-template-rows: subgrid;
+        grid-row: span 4;
       }
     }
   }
@@ -38,14 +44,8 @@
     }
   }
   .feature-steps-shot {
-    margin-block-start: 1.25rem;
+    margin-block-start: 1.5rem;
     font-size: var(--text-xs);
-    @media (width >= 64rem) {
-      margin-block-start: auto;
-    }
-  }
-  .feature-steps > li > .muted {
-    margin-block-end: 1.25rem;
   }
   .feature-steps-check {
     display: flex;
