@@ -1,0 +1,9 @@
+{
+  "id": "logos-row",
+  "group": "marketing",
+  "family": "logos",
+  "title": "Quiet row of customer logos",
+  "description": "A small centred line and six muted wordmarks in one row, two or three to a row on smaller screens. Shorter padding than a full section; put it straight under a hero.",
+  "uses": [],
+  "tags": ["logos", "social-proof", "compact", "centered"]
+}

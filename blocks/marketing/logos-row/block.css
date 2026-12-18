@@ -1,0 +1,56 @@
+@layer components {
+  .logos-row {
+    padding-block: clamp(3rem, 2rem + 3vw, 4.5rem);
+  }
+  .logos-row-title {
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    font-weight: var(--font-weight-medium);
+    text-align: center;
+    color: var(--color-muted);
+  }
+  /* Invented wordmarks: a Lucide icon plus the name, each set in its own weight so the row reads as several brands. */
+  .logos-row-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+    margin-block-start: 2.5rem;
+    @media (width >= 48rem) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    @media (width >= 64rem) {
+      display: flex;
+      justify-content: space-between;
+    }
+    > li {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: var(--text-lg);
+      line-height: 1;
+      font-weight: var(--font-weight-semibold);
+      letter-spacing: var(--tracking-tight);
+      white-space: nowrap;
+      color: color-mix(in oklch, var(--color-base-content) 55%, transparent);
+      > .icon {
+        --icon-size: 1.375rem;
+      }
+    }
+    > .logos-row-light {
+      font-weight: var(--font-weight-normal);
+    }
+    > .logos-row-bold {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-bold);
+      letter-spacing: 0.06em;
+    }
+    > .logos-row-mono {
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      font-weight: var(--font-weight-medium);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+  }
+}

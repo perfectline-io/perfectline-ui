@@ -1,0 +1,9 @@
+{
+  "id": "logos-marquee",
+  "group": "marketing",
+  "family": "logos",
+  "title": "Two-row scrolling logo wall",
+  "description": "A short centred heading over two rows of boxed wordmarks scrolling in opposite directions, with a link underneath. Pauses on hover; with reduced motion the rows sit still and wrap.",
+  "uses": ["motion-marquee"],
+  "tags": ["logos", "social-proof", "marquee", "animated"]
+}
