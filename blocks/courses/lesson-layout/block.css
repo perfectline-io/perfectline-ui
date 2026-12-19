@@ -4,7 +4,7 @@
     align-items: center;
     gap: 1rem;
     min-block-size: var(--header-height);
-    padding-inline: var(--gutter);
+    padding-inline: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter)));
     border-block-end: var(--border) solid var(--color-border);
   }
   .lesson-layout-back {
@@ -40,7 +40,7 @@
   .lesson-layout-body {
     display: grid;
     gap: 3rem;
-    max-width: var(--container-wide);
+    max-width: var(--container);
     margin-inline: auto;
     padding: 1.5rem var(--gutter) 4rem;
     @media (width >= 64rem) {
