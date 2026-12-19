@@ -212,11 +212,12 @@ const SKELETON = `<!doctype html>
 </body>
 </html>`;
 
-const THEME_SWITCH = `<div class="join" role="group" aria-label="Colour theme">
-  <button class="btn btn-ghost btn-sm btn-square" type="button" data-set-theme="light" aria-pressed="false" aria-label="Light">{{icon:sun}}</button>
-  <button class="btn btn-ghost btn-sm btn-square" type="button" data-set-theme="dark" aria-pressed="false" aria-label="Dark">{{icon:moon}}</button>
-  <button class="btn btn-ghost btn-sm btn-square" type="button" data-set-theme="system" aria-pressed="true" aria-label="Match the system">{{icon:monitor}}</button>
-</div>`;
+const THEME_SWITCH = `<fieldset class="theme-switch">
+  <legend class="sr-only">Colour theme</legend>
+  <button class="btn btn-ghost btn-xs btn-square" type="button" data-set-theme="light" aria-pressed="false" aria-label="Light">{{icon:sun}}</button>
+  <button class="btn btn-ghost btn-xs btn-square" type="button" data-set-theme="dark" aria-pressed="false" aria-label="Dark">{{icon:moon}}</button>
+  <button class="btn btn-ghost btn-xs btn-square" type="button" data-set-theme="system" aria-pressed="true" aria-label="Match the system">{{icon:monitor}}</button>
+</fieldset>`;
 
 const CODE_SAMPLE = `<figure class="code-block" data-theme="dark">
   <figcaption class="code-header"><span class="code-title">verify.js</span></figcaption>
@@ -300,7 +301,7 @@ ${recipes}
 
 ## Theme switch
 
-Load \`js/theme.js\`; it stores the choice, sets \`data-theme\` on \`<html>\` and marks the pressed button. \`data-set-accent\` and \`data-set-corners\` work the same way.
+The \`theme-switch\` component (\`pl-ui show theme-switch\`). \`header-simple\`, \`footer-simple\`, \`docs-shell\`, \`shell-sidebar\` and \`shell-stacked\` already carry it; with any other header, footer or shell, put this in the header's end, the footer or the sidebar foot. Use \`btn-sm\` buttons in a phone sheet, and \`<div class="theme-switch-row"><span aria-hidden="true">Theme</span>…</div>\` for a labelled row there. Load \`js/theme.js\`; it stores the choice, sets \`data-theme\` on \`<html>\` and marks the pressed button. \`data-set-accent\` and \`data-set-corners\` work the same way.
 
 \`\`\`html
 ${THEME_SWITCH}
