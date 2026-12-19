@@ -3,7 +3,7 @@
   "group": "app",
   "family": "shell",
   "title": "Sidebar app shell",
-  "description": "A full app frame: team switcher, search and sidebar navigation on a tinted canvas, the page on an inset sheet with a sticky header. On phones the sidebar becomes a sheet behind a menu button.",
-  "uses": ["sidebar", "breadcrumbs", "button", "input", "kbd", "avatar", "dropdown", "menu", "frame"],
-  "tags": ["app-shell", "sidebar", "full-page", "mobile-sheet", "popover"]
+  "description": "A full app frame: team switcher, search and sidebar navigation on a tinted canvas, a light, dark or system theme-switch above the account at the sidebar foot, the page on an inset sheet with a sticky header. On phones the sidebar becomes a sheet behind a menu button.",
+  "uses": ["sidebar", "breadcrumbs", "button", "input", "kbd", "avatar", "dropdown", "menu", "frame", "theme-switch"],
+  "tags": ["app-shell", "sidebar", "full-page", "mobile-sheet", "popover", "theme-switch"]
 }

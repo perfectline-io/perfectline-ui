@@ -35,6 +35,17 @@
     margin-inline-start: auto;
   }
 
+  /* The theme switch: in the bar from 48rem (navbar-wide), the last row of the menu sheet on phones. */
+  .docs-shell-nav-theme {
+    margin-block-start: 1rem;
+    padding: 1rem 0.5rem 0;
+    border-block-start: var(--border) solid var(--color-border-soft);
+    font-weight: var(--font-weight-medium);
+    @media (width >= 48rem) {
+      display: none;
+    }
+  }
+
   .docs-shell-edit {
     margin-block-start: 1.5rem;
     padding-block-start: 1rem;

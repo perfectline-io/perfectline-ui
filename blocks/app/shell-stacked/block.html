@@ -24,6 +24,12 @@
       <div class="shell-stack-end">
         <button class="btn btn-sm shell-stack-search shell-stack-wide" type="button">{{icon:search}}Search<span class="shell-stack-keys"><kbd class="kbd">⌘</kbd><kbd class="kbd">K</kbd></span></button>
         <a class="btn btn-ghost btn-sm shell-stack-wide" href="/docs">Docs</a>
+        <fieldset class="theme-switch shell-stack-theme">
+          <legend class="sr-only">Colour theme</legend>
+          <button class="btn btn-ghost btn-xs btn-square" type="button" data-set-theme="light" aria-pressed="false" aria-label="Light">{{icon:sun}}</button>
+          <button class="btn btn-ghost btn-xs btn-square" type="button" data-set-theme="dark" aria-pressed="false" aria-label="Dark">{{icon:moon}}</button>
+          <button class="btn btn-ghost btn-xs btn-square" type="button" data-set-theme="system" aria-pressed="true" aria-label="Match the system">{{icon:monitor}}</button>
+        </fieldset>
         <button class="btn btn-ghost btn-sm btn-square" type="button" aria-label="Notifications, none unread">{{icon:bell}}</button>
         <button class="shell-stack-me shell-stack-wide" type="button" popovertarget="shell-stack-account"><span class="avatar avatar-sm" aria-hidden="true">MO</span><span class="sr-only">Account: Maya Okafor</span></button>
         <button class="btn btn-ghost btn-sm btn-square shell-stack-toggle" type="button" popovertarget="shell-stack-sheet" aria-label="Open menu">{{icon:menu}}</button>
@@ -61,6 +67,15 @@
       <a class="menu-item" href="/northwind/settings">{{icon:users}}Team settings</a>
       <a class="menu-item" href="/docs">{{icon:book-open}}Docs</a>
       <a class="menu-item" href="/feedback">{{icon:message-square}}Send feedback</a>
+      <div class="theme-switch-row shell-stack-sheet-theme">
+        <span aria-hidden="true">{{icon:sun-moon}}Theme</span>
+        <fieldset class="theme-switch">
+          <legend class="sr-only">Colour theme</legend>
+          <button class="btn btn-ghost btn-sm btn-square" type="button" data-set-theme="light" aria-pressed="false" aria-label="Light">{{icon:sun}}</button>
+          <button class="btn btn-ghost btn-sm btn-square" type="button" data-set-theme="dark" aria-pressed="false" aria-label="Dark">{{icon:moon}}</button>
+          <button class="btn btn-ghost btn-sm btn-square" type="button" data-set-theme="system" aria-pressed="true" aria-label="Match the system">{{icon:monitor}}</button>
+        </fieldset>
+      </div>
       <hr class="menu-divider">
       <a class="menu-item" href="/logout">{{icon:log-out}}Sign out</a>
     </nav>

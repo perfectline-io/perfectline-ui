@@ -86,6 +86,13 @@
     border-radius: var(--radius-full);
     cursor: pointer;
   }
+  /* The theme switch: in the bar from 64rem (below that the path would wrap), in the sheet on phones. */
+  .shell-stack .shell-stack-theme {
+    margin-inline: 0.25rem;
+    @media (width < 64rem) {
+      display: none;
+    }
+  }
   .shell-stack .shell-stack-wide {
     @media (width < 48rem) {
       display: none;
@@ -147,6 +154,20 @@
     }
     > .btn {
       margin-inline-start: auto;
+    }
+  }
+
+  /* The theme row in the phone menu, lined up with the items around it. */
+  .shell-stack-sheet-theme {
+    padding-inline-start: 0.625rem;
+    > span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      > .icon {
+        --icon-size: var(--icon-md);
+        color: var(--color-muted);
+      }
     }
   }
 

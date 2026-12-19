@@ -3,7 +3,7 @@
   "group": "app",
   "family": "shell",
   "title": "Stacked app shell",
-  "description": "A full app frame with a sticky two-row header: team and project switchers with search and account on top, the project's tabs below. On phones the actions fold into a sheet and the tabs scroll.",
-  "uses": ["breadcrumbs", "tabs", "button", "kbd", "avatar", "dropdown", "menu", "frame"],
-  "tags": ["app-shell", "top-nav", "tabs", "full-page", "mobile-sheet", "popover"]
+  "description": "A full app frame with a sticky two-row header: team and project switchers with search, account and (from 64rem) a light, dark or system theme-switch on top, the project's tabs below. On phones the actions and the switch fold into a sheet and the tabs scroll.",
+  "uses": ["breadcrumbs", "tabs", "button", "kbd", "avatar", "dropdown", "menu", "frame", "theme-switch"],
+  "tags": ["app-shell", "top-nav", "tabs", "full-page", "mobile-sheet", "popover", "theme-switch"]
 }

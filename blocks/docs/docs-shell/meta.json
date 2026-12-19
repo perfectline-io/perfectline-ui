@@ -3,7 +3,7 @@
   "group": "docs",
   "family": "docs",
   "title": "Docs page shell",
-  "description": "Header with search, a sticky sidebar of folding nav groups, the article in prose and an \"On this page\" list. The sidebar becomes a popover sheet on phones; the table of contents shows from 80rem.",
-  "uses": ["navbar", "button", "kbd", "sidebar", "code", "alert", "doc"],
-  "tags": ["docs", "three-column", "sidebar", "toc", "mobile-sheet"]
+  "description": "Header with search and a light, dark or system theme-switch, a sticky sidebar of folding nav groups, the article in prose and an \"On this page\" list. The sidebar becomes a popover sheet on phones, with the theme switch as its last row; the table of contents shows from 80rem.",
+  "uses": ["navbar", "button", "kbd", "sidebar", "code", "alert", "doc", "theme-switch"],
+  "tags": ["docs", "three-column", "sidebar", "toc", "mobile-sheet", "theme-switch"]
 }

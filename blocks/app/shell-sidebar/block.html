@@ -32,6 +32,15 @@
     <a class="sidebar-link" href="/northwind/settings/members">{{icon:users}}Members<span class="sidebar-count">4</span></a>
     <a class="sidebar-link" href="/northwind/settings">{{icon:settings}}Settings</a>
     <div class="sidebar-footer">
+      <div class="theme-switch-row shell-side-theme">
+        <span aria-hidden="true">{{icon:sun-moon}}Theme</span>
+        <fieldset class="theme-switch">
+          <legend class="sr-only">Colour theme</legend>
+          <button class="btn btn-ghost btn-xs btn-square" type="button" data-set-theme="light" aria-pressed="false" aria-label="Light">{{icon:sun}}</button>
+          <button class="btn btn-ghost btn-xs btn-square" type="button" data-set-theme="dark" aria-pressed="false" aria-label="Dark">{{icon:moon}}</button>
+          <button class="btn btn-ghost btn-xs btn-square" type="button" data-set-theme="system" aria-pressed="true" aria-label="Match the system">{{icon:monitor}}</button>
+        </fieldset>
+      </div>
       <a class="sidebar-link" href="/docs">{{icon:circle-help}}Help and docs</a>
       <button class="shell-side-switch" type="button" popovertarget="shell-side-account">
         <span class="avatar avatar-sm">MO</span>

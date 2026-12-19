@@ -10,6 +10,12 @@
       </nav>
       <div class="navbar-end">
         <button class="btn btn-sm docs-shell-search" type="button" aria-keyshortcuts="Meta+K">{{icon:search}}<span class="docs-shell-search-label">Search docs</span><span class="docs-shell-search-keys" aria-hidden="true"><kbd class="kbd">⌘</kbd><kbd class="kbd">K</kbd></span></button>
+        <fieldset class="theme-switch navbar-wide">
+          <legend class="sr-only">Colour theme</legend>
+          <button class="btn btn-ghost btn-xs btn-square" type="button" data-set-theme="light" aria-pressed="false" aria-label="Light">{{icon:sun}}</button>
+          <button class="btn btn-ghost btn-xs btn-square" type="button" data-set-theme="dark" aria-pressed="false" aria-label="Dark">{{icon:moon}}</button>
+          <button class="btn btn-ghost btn-xs btn-square" type="button" data-set-theme="system" aria-pressed="true" aria-label="Match the system">{{icon:monitor}}</button>
+        </fieldset>
         <a class="btn btn-sm navbar-wide" href="https://app.copperline.dev">Dashboard</a>
         <button class="btn btn-ghost btn-sm btn-square navbar-toggle" type="button" popovertarget="docs-shell-nav" aria-label="Open the docs menu">{{icon:menu}}</button>
       </div>
@@ -49,6 +55,15 @@
         <a class="sidebar-link" href="/docs/cli">CLI</a>
         <a class="sidebar-link" href="/docs/reference/copper-toml">copper.toml</a>
       </details>
+      <div class="theme-switch-row docs-shell-nav-theme">
+        <span aria-hidden="true">Theme</span>
+        <fieldset class="theme-switch">
+          <legend class="sr-only">Colour theme</legend>
+          <button class="btn btn-ghost btn-sm btn-square" type="button" data-set-theme="light" aria-pressed="false" aria-label="Light">{{icon:sun}}</button>
+          <button class="btn btn-ghost btn-sm btn-square" type="button" data-set-theme="dark" aria-pressed="false" aria-label="Dark">{{icon:moon}}</button>
+          <button class="btn btn-ghost btn-sm btn-square" type="button" data-set-theme="system" aria-pressed="true" aria-label="Match the system">{{icon:monitor}}</button>
+        </fieldset>
+      </div>
     </nav>
 
     <main class="doc-main">
