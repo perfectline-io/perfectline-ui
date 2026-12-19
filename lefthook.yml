@@ -1,0 +1,51 @@
+# Pre-commit gate for perfectline-ui. Everything here must pass before a commit lands. There is no remote and no CI
+# (AGENTS.md: never push), so these hooks are the only gate: don't skip them out of habit.
+#
+# Skip named jobs:   LEFTHOOK_EXCLUDE=test,debt-audit git commit ...
+# Skip everything:   LEFTHOOK=0 git commit ...
+#
+# In lefthook's default matcher `*` crosses "/", so '*.ts' matches at any depth.
+# Don't write '**/*.ts': it needs a folder and skips files in the repo root.
+
+min_version: 2.0.0
+
+pre-commit:
+  jobs:
+    # Cheapest first, and serial: the formatter rewrites files, so it must finish before anything else reads them.
+    - name: secrets
+      run: bash scripts/hooks/check-secrets.sh {staged_files}
+
+    # Biome also lints the blocks' HTML (biome.json leaves out Markdown).
+    - name: format-and-lint
+      glob: '*.{ts,js,mjs,json,jsonc,css,html}'
+      run: bunx biome check --write --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
+      stage_fixed: true
+
+    # The checks only read, so they run in parallel. They see the whole project, not just the staged files.
+    - group:
+        parallel: true
+        jobs:
+          - name: typecheck
+            glob: '*.{ts,json,jsonc}'
+            run: bun run typecheck
+
+          # No glob: the unit tests check CSS (contrast, size budgets, token rules, block CSS), block HTML and the
+          # docs pages too, and they take a few seconds. The unset matters: git gives hooks GIT_DIR and
+          # GIT_INDEX_FILE, and a test that runs git in a scratch folder would otherwise write to this repo.
+          - name: test
+            run: unset $(git rev-parse --local-env-vars); bun run test:coverage
+
+          - name: file-size
+            glob: '*.ts'
+            run: bash scripts/hooks/check-file-size.sh {staged_files}
+
+    # Gates on findings this commit introduces (dead exports, new cycles, duplication, complexity); inherited debt is
+    # reported but doesn't block. --staged reads the index, so unstaged edits don't change the verdict.
+    - name: debt-audit
+      glob: '*.{ts,js,mjs}'
+      run: git rev-parse -q --verify HEAD >/dev/null || exit 0; bunx fallow audit --staged
+
+commit-msg:
+  jobs:
+    - name: conventional-commit
+      run: bash scripts/hooks/check-commit-msg.sh {1}

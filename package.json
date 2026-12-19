@@ -43,7 +43,7 @@
     "test": "bun test tests/unit",
     "test:coverage": "bun test tests/unit --coverage",
     "e2e": "bun run site && playwright test",
-    "prepare": "lefthook install"
+    "prepare": "lefthook install --force"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

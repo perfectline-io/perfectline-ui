@@ -1,0 +1,9 @@
+[test]
+# Bun checks these per file, not on the total: the floor is the weakest file kept, set just under it on 2026-12-18
+# (scripts/copy-index.ts at 52% lines, scripts/size.ts at 72% functions). It catches big drops in covered files.
+coverageThreshold = { lines = 0.5, functions = 0.7 }
+coverageSkipTestFiles = true
+coverageReporter = ["text", "lcov"]
+# The browser helpers run in a page: tests/e2e/helpers.spec.ts drives each one in Chromium, and the unit tests only
+# reach their pure parts. The CLI entry runs as a subprocess in tests/unit/cli.test.ts, which coverage doesn't see.
+coveragePathIgnorePatterns = ["src/js/**", "src/cli/pl-ui.ts"]

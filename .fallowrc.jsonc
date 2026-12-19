@@ -1,0 +1,32 @@
+{
+  "$schema": "./node_modules/fallow/schema.json",
+
+  // Files run directly at build or test time are support entries, not dead files: the build and site scripts
+  // (`bun scripts/x.ts`), the Playwright config and specs, and the unit tests. They don't ship, so the dev
+  // dependencies they import (lightningcss, marked) aren't "used in production". The CLI bin and the JS helpers,
+  // which do ship, fallow finds by itself from package.json.
+  "supportEntry": ["scripts/*.ts", "playwright.config.ts", "tests/e2e/*.ts", "tests/unit/*.test.ts"],
+
+  // Blocks, docs pages and the CSS sources are files the build reads, not modules anything imports.
+  "ignorePatterns": ["blocks/**", "site/**", "src/**/*.css"],
+
+  // Read by path, never imported: the build inlines SVGs from lucide-static/icons/, and the Tailwind test compiles
+  // dist/tailwind.css with the installed tailwindcss.
+  "ignoreDependencies": ["lucide-static", "tailwindcss"],
+
+  "duplicates": {
+    // Hide pair-only clones and focus on copy-paste that has spread. Lower to 2 to see every pair.
+    "minOccurrences": 3
+  },
+
+  "health": {
+    // Global thresholds stay at fallow's defaults. Exceptions are scoped to a file pattern and carry a `reason`.
+    "thresholdOverrides": [
+      {
+        "files": ["**/*.test.ts", "**/*.spec.ts"],
+        "maxCrap": 80.0,
+        "reason": "CRAP weighs complexity by how untested code is, which is a category error for test helpers: every test exercises them, but nothing tests them. Cyclomatic, cognitive and unit-size limits are NOT relaxed."
+      }
+    ]
+  }
+}
