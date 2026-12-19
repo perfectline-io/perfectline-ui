@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, extname, join, relative } from "node:path";
 import {
   buildIndex,
@@ -76,7 +76,11 @@ const SKIP = new Set(["node_modules", "dist", "site-dist"]);
 function walk(dir: string, visit: (path: string) => void): void {
   for (const entry of readdirSync(dir).sort()) {
     const p = join(dir, entry);
-    if (statSync(p).isDirectory()) {
+    const st = lstatSync(p);
+    // Links point at generated files (skills/perfectline-ui/references/guide.md -> dist/AGENTS.md), which may not
+    // exist yet in a fresh checkout; the files they point to are checked where they live.
+    if (st.isSymbolicLink()) continue;
+    if (st.isDirectory()) {
       if (!SKIP.has(entry)) walk(p, visit);
     } else visit(p);
   }
