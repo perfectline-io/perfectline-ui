@@ -58,7 +58,10 @@
       inset: auto;
       margin: 0.25rem 0;
       position-area: block-end span-inline-end;
-      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+      position-try-fallbacks:
+        flip-block,
+        flip-inline,
+        flip-block flip-inline;
     }
     .dropdown-end[popover] {
       position-area: block-end span-inline-start;
