@@ -14,7 +14,8 @@
     display: inline-flex;
     align-items: center;
     min-width: 0;
-    & + li::before {
+    /* The slash ends each crumb but the last, so a trail that wraps on a phone never starts a line with one. */
+    &:not(:last-child)::after {
       content: "";
       width: var(--border);
       height: 0.875rem;
