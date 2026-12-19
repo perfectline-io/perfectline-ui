@@ -14,7 +14,8 @@
     /* The tint sits on the page colour, so overlapping avatars in a group are opaque. */
     background: linear-gradient(var(--avatar-bg, var(--color-selected)) 0 0) var(--avatar-ring, var(--color-base-100));
     color: var(--color-muted);
-    font-size: calc(var(--avatar-size) * 0.38);
+    /* Initials scale with the avatar but never below 9px, so two letters stay legible at xs. */
+    font-size: max(0.5625rem, calc(var(--avatar-size) * 0.38));
     line-height: 1;
     font-weight: var(--font-weight-medium);
     letter-spacing: var(--tracking-snug);
@@ -53,6 +54,8 @@
   }
   .avatar-xs {
     --avatar-size: 1.25rem;
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0;
   }
   .avatar-sm {
     --avatar-size: 1.5rem;
