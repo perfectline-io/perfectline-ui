@@ -17,7 +17,7 @@ pre-commit:
 
     # Biome also lints the blocks' HTML (biome.json leaves out Markdown).
     - name: format-and-lint
-      glob: '*.{ts,js,mjs,json,jsonc,css,html}'
+      glob: "*.{ts,js,mjs,json,jsonc,css,html,yml,yaml}"
       run: bunx biome check --write --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
       stage_fixed: true
 
@@ -26,7 +26,7 @@ pre-commit:
         parallel: true
         jobs:
           - name: typecheck
-            glob: '*.{ts,json,jsonc}'
+            glob: "*.{ts,json,jsonc}"
             run: bun run typecheck
 
           # No glob: the unit tests check CSS (contrast, size budgets, token rules, block CSS), block HTML and the
@@ -36,13 +36,13 @@ pre-commit:
             run: unset $(git rev-parse --local-env-vars); bun run test:coverage
 
           - name: file-size
-            glob: '*.ts'
+            glob: "*.ts"
             run: bash scripts/hooks/check-file-size.sh {staged_files}
 
     # Gates on findings this commit introduces (dead exports, new cycles, duplication, complexity); inherited debt is
     # reported but doesn't block. --staged reads the index, so unstaged edits don't change the verdict.
     - name: debt-audit
-      glob: '*.{ts,js,mjs}'
+      glob: "*.{ts,js,mjs}"
       run: git rev-parse -q --verify HEAD >/dev/null || exit 0; bunx fallow audit --staged
 
 commit-msg:
