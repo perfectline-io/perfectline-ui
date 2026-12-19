@@ -1,20 +1,23 @@
 name: Release
 
-# Publishes @perfectline-io/ui to npm when a version tag is pushed. One-time setup: the
-# repo needs an NPM_TOKEN secret (an npm automation token from the perfectline-io org).
+# Publishes @perfectline-io/ui to npm when a version tag is pushed, via npm trusted
+# publishing (OIDC): no token lives in the repo. The publisher is configured on the
+# npm package settings page (Organization perfectline-io, Repository perfectline-ui,
+# Workflow filename release.yml). Provenance is attached automatically by the registry.
 on:
   push:
     tags:
       - "v*"
 
 permissions:
+  id-token: write # OIDC token for npm trusted publishing
   contents: read
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Tag matches package version
         run: |
@@ -38,11 +41,11 @@ jobs:
           bun run lint
           bun run typecheck
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
-          node-version: 22
+          node-version: "24"
           registry-url: https://registry.npmjs.org
+          package-manager-cache: false
 
+      # npm CLI >= 11.5.1 exchanges the OIDC token automatically; no auth env needed.
       - run: npm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
