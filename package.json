@@ -1,6 +1,6 @@
 {
   "name": "@perfectline-io/ui",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "description": "PerfectLine UI: a pure-CSS design system. Graphite light, dark and dim themes with daisyUI-compatible tokens, components, motion, blocks and a Tailwind v4 adapter.",
   "license": "MIT",
   "repository": {
