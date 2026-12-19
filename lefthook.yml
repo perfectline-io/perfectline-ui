@@ -1,5 +1,6 @@
-# Pre-commit gate for perfectline-ui. Everything here must pass before a commit lands. There is no remote and no CI
-# (AGENTS.md: never push), so these hooks are the only gate: don't skip them out of habit.
+# Pre-commit gate for perfectline-ui. Everything here must pass before a commit lands. The only CI is the release
+# workflow, which runs on `v*` tags, not on commits, so these hooks are the only gate on everyday commits: don't
+# skip them out of habit.
 #
 # Skip named jobs:   LEFTHOOK_EXCLUDE=test,debt-audit git commit ...
 # Skip everything:   LEFTHOOK=0 git commit ...

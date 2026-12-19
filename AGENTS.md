@@ -45,7 +45,7 @@ Heavy runs (Playwright, full builds in a loop) go through `trun`.
 
 - Several sessions share this working tree. Stage only your own paths (`git add -- <paths>`), never `git add -A` or `git commit -a`.
 - Conventional commit messages (`feat(blocks): …`, `fix(tokens): …`). No AI co-author lines or "Generated with" lines: only people appear in history.
-- Never push; this repo has no remote yet.
+- The remote is `origin` (github.com/perfectline-io/perfectline-ui). Pushing `main` is fine; a `v*` tag triggers `.github/workflows/release.yml`, which builds, tests and publishes `@perfectline-io/ui` to npm. Don't push a tag unless a release is intended.
 
 ## Decisions (Ethan, 2026-12-18)
 
