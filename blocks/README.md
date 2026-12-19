@@ -2,7 +2,7 @@
 
 A block is one finished page section (a hero, a pricing table, a settings form, a product grid) built from our components. People copy it into a page with `pl-ui add <id>` or `shadcn add`, so each block must work on its own, in every theme, at every width.
 
-Read `AGENTS.md` (clean room, CSS rules) and `docs/handoff/coordinator-plan.md` ("Design calls already made") before writing one. Work from the study notes in `docs/principles/` and the component docs in `site/docs/`; never open `~/ui-examples` or any other kit. A block is our own composition: if you remember a layout from a kit, change it until it is ours.
+Read `AGENTS.md` (clean room, CSS rules) and the design calls in `skills/perfectline-ui/references/principles.md` before writing one. Work from the study notes in `docs/principles/` and the component docs in `site/docs/`; never open `~/ui-examples` or any other kit. A block is our own composition: if you remember a layout from a kit, change it until it is ours.
 
 ## Folder
 

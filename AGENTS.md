@@ -5,7 +5,7 @@ PerfectLine UI is a pure-CSS design system: themes and tokens, base styles, comp
 ## Clean room (the most important rule)
 
 - Never copy anything from `~/ui-examples/` (Tailwind Plus, Catalyst, daisyUI charts) or any other paid kit into this repo: no markup, no class lists, no copywriting, no images, no chart configs, no near-identical layouts. Their licenses forbid selling or giving away derivatives.
-- What we learned from them is written down, in our own words, in `docs/principles.md`. Work from that file, not from the examples.
+- What we learned from them is written down, in our own words: the design calls in `skills/perfectline-ui/references/principles.md`, the study notes behind them in `docs/principles/`. Work from those files, not from the examples.
 - `tests/unit/copy-check.test.ts` fails if a long class list or an image from `~/ui-examples` shows up here.
 - Icons come from `lucide-static` (ISC license), inlined as SVG. Images are our own SVG or CSS placeholders. No real company logos, no stock photos.
 
@@ -17,6 +17,7 @@ PerfectLine UI is a pure-CSS design system: themes and tokens, base styles, comp
 - Sizes in `rem`, borders in `px`. Logical properties (`margin-inline`, `padding-block`, `inset-inline-start`) where direction matters.
 - Native HTML for behaviour: `<dialog>`, the `popover` attribute, `<details>`, `:has()`, `@starting-style`, anchor positioning with a fallback. JavaScript is optional, tiny, dependency-free, and lives in `src/js/`.
 - Motion is subtle and always wrapped so `prefers-reduced-motion: reduce` turns it off. Durations and easings come from tokens.
+- Keyframes are global and named `pl-…` (`pl-spin` is in `button.css`). The Tailwind adapter (`src/tailwind/adapter.ts`) refers to `pl-fade-in`, `pl-fade-up`, `pl-fade-down`, `pl-scale-in`, `pl-marquee`, `pl-marquee-y` and `pl-shimmer` by name, so renaming one breaks its `animate-…` utility.
 - Every interactive element has a visible `:focus-visible` ring (`--color-focus`, 2px, offset 2px).
 - Light, dark and dim must all work: never assume a light background. Check both themes in the gallery.
 
