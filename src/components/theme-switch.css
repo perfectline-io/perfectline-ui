@@ -1,0 +1,37 @@
+/* requires: button */
+/* The light, dark or system switch: <fieldset class="theme-switch"> with an sr-only legend and three
+   btn-ghost btn-square icon buttons carrying data-set-theme and aria-pressed; js/theme.js stores the choice and
+   moves aria-pressed. Buttons are btn-xs in a bar and btn-sm where fingers tap (a phone sheet).
+   .theme-switch-row puts a visible label before it, across a sheet or a sidebar. */
+@layer components {
+  .theme-switch {
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: 0.125rem;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0.125rem;
+    border: var(--border) solid var(--color-border);
+    border-radius: var(--radius-field);
+    > .btn {
+      --btn-fg: var(--color-muted);
+      /* Nested corners: the outer radius less the padding and the border. */
+      border-radius: max(0px, calc(var(--radius-field) - 0.1875rem));
+      &:hover,
+      &[aria-pressed="true"] {
+        --btn-fg: var(--color-base-content);
+      }
+      &[aria-pressed="true"] {
+        --btn-bg: var(--color-selected);
+        --btn-bg-hover: var(--color-selected);
+      }
+    }
+  }
+
+  .theme-switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+}
