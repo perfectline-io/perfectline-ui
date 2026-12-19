@@ -4,8 +4,15 @@
    moves aria-pressed. Buttons are btn-xs in a bar and btn-sm where fingers tap (a phone sheet).
    .theme-switch-row puts a visible label before it, across a sheet or a sidebar. */
 @layer components {
-  .theme-switch {
+  /* Display at zero specificity, so a class that hides it (navbar-wide, a block's own) wins in any load order. */
+  :where(.theme-switch) {
     display: inline-flex;
+  }
+  :where(.theme-switch-row) {
+    display: flex;
+  }
+
+  .theme-switch {
     flex-shrink: 0;
     gap: 0.125rem;
     min-inline-size: 0;
@@ -29,7 +36,6 @@
   }
 
   .theme-switch-row {
-    display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;

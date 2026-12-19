@@ -4,7 +4,7 @@ description: Light, dark or match the system, as three icon buttons in one hairl
 module: theme-switch
 ---
 
-Put one where a visitor expects page settings: the end of a header, a footer, the foot of an app sidebar, and as a labelled row in a phone menu sheet. The markup is a `<fieldset>` with a legend for screen readers and three ghost icon buttons; each button names its theme in `data-set-theme` and its state in `aria-pressed`. Pressed buttons sit on the selected tint, the others are muted. Use `btn-xs` buttons in a bar and `btn-sm` where fingers tap.
+Put one where a visitor expects page settings: the end of a header, a footer, the foot of an app sidebar, and as a labelled row in a phone menu sheet. The markup is a `<fieldset>` with a legend for screen readers and three ghost icon buttons; each button names its theme in `data-set-theme` and its state in `aria-pressed`. Pressed buttons sit on the selected tint, the others are muted. Use `btn-xs` buttons in a bar and `btn-sm` where fingers tap. Its `display` has no specificity, so `navbar-wide` or a class of your own hides it at a width; the blocks `header-simple`, `footer-simple`, `docs-shell`, `shell-sidebar` and `shell-stacked` show where it goes.
 
 ## In a bar
 
