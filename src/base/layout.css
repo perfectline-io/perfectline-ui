@@ -76,6 +76,9 @@
      its parts, and its own padding, so a shell's main adds none and two pages in a row share one gap. */
   .page {
     display: grid;
+    /* One column that may shrink below its content's min width, so a wide child scrolls or wraps inside the
+       page instead of widening it on a phone. */
+    grid-template-columns: minmax(0, 1fr);
     align-content: start;
     gap: var(--page-gap, 1.5rem);
     padding: var(--page-y, 2.5rem) var(--gutter);
