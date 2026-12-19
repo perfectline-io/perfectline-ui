@@ -6,7 +6,7 @@
     padding: 0.0625rem 0.3125rem;
     border: var(--border) solid var(--color-border-soft);
     border-radius: var(--radius-selector);
-    background-color: color-mix(in oklch, var(--color-base-content) 5%, transparent);
+    background-color: color-mix(in srgb, var(--color-base-content) 5%, transparent);
     font-family: var(--font-mono);
     font-size: 0.875em;
     overflow-wrap: break-word;
@@ -173,11 +173,11 @@
   }
   .line-add {
     --line-mark: var(--color-success);
-    --line-bg: color-mix(in oklch, var(--color-success) 12%, transparent);
+    --line-bg: color-mix(in srgb, var(--color-success) 12%, transparent);
   }
   .line-del {
     --line-mark: var(--color-error);
-    --line-bg: color-mix(in oklch, var(--color-error) 12%, transparent);
+    --line-bg: color-mix(in srgb, var(--color-error) 12%, transparent);
   }
   /* Shell lines: the prompt is drawn, so it is never selected or copied. */
   .line-prompt::before {

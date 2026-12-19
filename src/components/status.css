@@ -10,7 +10,7 @@
     height: 0.5rem;
     border-radius: var(--radius-full);
     background-color: var(--status);
-    box-shadow: 0 0 0 0.1875rem color-mix(in oklch, var(--status) 20%, transparent);
+    box-shadow: 0 0 0 0.1875rem color-mix(in srgb, var(--status) 20%, transparent);
     vertical-align: middle;
   }
   .status-success {

@@ -94,7 +94,7 @@
     padding: 0.0625rem 0.3125rem;
     border: var(--border) solid var(--color-border-soft);
     border-radius: var(--radius-selector);
-    background-color: color-mix(in oklch, var(--color-base-content) 5%, transparent);
+    background-color: color-mix(in srgb, var(--color-base-content) 5%, transparent);
     font-size: 0.875em;
   }
   .prose :where(pre:not([class])) {

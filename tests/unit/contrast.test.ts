@@ -104,14 +104,30 @@ test("the ink tints in the CSS are the ones measured above", () => {
   for (const f of files) {
     const text = readFileSync(join(root, f), "utf8");
     for (const m of text.matchAll(
-      /background(?:-color)?: color-mix\(in oklch, var\(--color-base-content\) ([\d.]+%), transparent\)/g
+      /background(?:-color)?: color-mix\(in (?:oklch|srgb), var\(--color-base-content\) ([\d.]+%), transparent\)/g
     ))
       found.push(`${f} ${m[1]}`);
     for (const m of text.matchAll(
-      /"--color-(?:hover|selected|pressed)": "color-mix\(in oklch, var\(--color-base-content\) ([\d.]+%), transparent\)"/g
+      /"--color-(?:hover|selected|pressed)": "color-mix\(in (?:oklch|srgb), var\(--color-base-content\) ([\d.]+%), transparent\)"/g
     ))
       found.push(`${f} ${m[1]}`);
   }
   expect(found.length).toBeGreaterThan(5);
   expect(found.filter((x) => !allowed.has(x.split(" ")[1] as string))).toEqual([]);
+});
+
+test("tints over transparent mix in srgb: oklch drops the hue in Chrome", () => {
+  const root = join(import.meta.dir, "../..");
+  const files = ["src/components", "src/base"].flatMap((d) =>
+    readdirSync(join(root, d))
+      .filter((f) => f.endsWith(".css"))
+      .map((f) => join(d, f))
+  );
+  files.push("src/tokens/theme-css.ts");
+  const bad: string[] = [];
+  for (const f of files) {
+    const text = readFileSync(join(root, f), "utf8");
+    for (const m of text.matchAll(/color-mix\(in oklch,[^)]*transparent\)/g)) bad.push(`${f} ${m[0]}`);
+  }
+  expect(bad).toEqual([]);
 });

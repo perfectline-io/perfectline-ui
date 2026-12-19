@@ -3,7 +3,7 @@
 @layer components {
   .alert {
     --alert-hue: var(--color-base-content);
-    --alert-bg: color-mix(in oklch, var(--color-base-content) 3%, transparent);
+    --alert-bg: color-mix(in srgb, var(--color-base-content) 3%, transparent);
     --alert-line: var(--color-border);
     --alert-text: var(--color-base-content);
 
@@ -29,8 +29,8 @@
   .alert-success,
   .alert-warning,
   .alert-error {
-    --alert-bg: color-mix(in oklch, var(--alert-hue) 9%, transparent);
-    --alert-line: color-mix(in oklch, var(--alert-hue) 28%, transparent);
+    --alert-bg: color-mix(in srgb, var(--alert-hue) 9%, transparent);
+    --alert-line: color-mix(in srgb, var(--alert-hue) 28%, transparent);
   }
   .alert-info {
     --alert-hue: var(--color-info);

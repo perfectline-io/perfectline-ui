@@ -4,7 +4,7 @@
    as the page scrolls (scroll-driven animation; where unsupported it just stays clear). */
 @layer components {
   .navbar {
-    --navbar-bg: color-mix(in oklch, var(--color-base-100) 82%, transparent);
+    --navbar-bg: color-mix(in srgb, var(--color-base-100) 82%, transparent);
     position: sticky;
     top: 0;
     z-index: var(--z-header);

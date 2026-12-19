@@ -23,7 +23,7 @@
       font-size: var(--text-sm);
     }
     &:hover {
-      --field-border: color-mix(in oklch, var(--color-base-content) 32%, transparent);
+      --field-border: color-mix(in srgb, var(--color-base-content) 32%, transparent);
     }
     &:focus-visible,
     &:has(> input:focus-visible) {

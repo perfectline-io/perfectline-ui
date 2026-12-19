@@ -19,7 +19,7 @@
     text-size-adjust: 100%;
     tab-size: 4;
     -webkit-tap-highlight-color: transparent;
-    scrollbar-color: color-mix(in oklch, var(--color-base-content) 22%, transparent) transparent;
+    scrollbar-color: color-mix(in srgb, var(--color-base-content) 22%, transparent) transparent;
   }
 
   body {

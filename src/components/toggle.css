@@ -39,7 +39,7 @@
       --toggle-x: -1rem;
     }
     &:hover {
-      border-color: color-mix(in oklch, var(--color-base-content) 32%, transparent);
+      border-color: color-mix(in srgb, var(--color-base-content) 32%, transparent);
     }
     &:checked {
       border-color: var(--toggle-bg);

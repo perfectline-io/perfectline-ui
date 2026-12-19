@@ -12,7 +12,7 @@
       border-radius: inherit;
       background: radial-gradient(
         var(--spotlight-size, 22rem) circle at var(--x, 50%) var(--y, -50%),
-        var(--spotlight-color, color-mix(in oklch, var(--color-base-content) 5%, transparent)),
+        var(--spotlight-color, color-mix(in srgb, var(--color-base-content) 5%, transparent)),
         transparent 70%
       );
       opacity: 0;
@@ -24,6 +24,6 @@
     }
   }
   .spotlight-accent {
-    --spotlight-color: color-mix(in oklch, var(--color-accent) 10%, transparent);
+    --spotlight-color: color-mix(in srgb, var(--color-accent) 10%, transparent);
   }
 }

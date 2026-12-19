@@ -13,7 +13,7 @@
     background: linear-gradient(
       var(--rating-dir),
       var(--rating-color) calc(var(--value, 0) / var(--max, 5) * 100%),
-      color-mix(in oklch, var(--color-base-content) 18%, transparent) 0
+      color-mix(in srgb, var(--color-base-content) 18%, transparent) 0
     );
     mask:
       url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2.5 14.5 9.5 22 9.8 16.1 14.3 18.2 21.5 12 17.3 5.8 21.5 7.9 14.3 2 9.8 9.5 9.5z'/></svg>")

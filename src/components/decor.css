@@ -6,7 +6,7 @@
   .bg-dots,
   .bg-hatch,
   .bg-glow {
-    --decor-ink: color-mix(in oklch, var(--color-base-content) 5%, transparent);
+    --decor-ink: color-mix(in srgb, var(--color-base-content) 5%, transparent);
     position: relative;
     isolation: isolate;
     &::before {
@@ -53,7 +53,7 @@
     --bg-size: var(--grid-size, 1.25rem) var(--grid-size, 1.25rem);
     --bg-pattern: radial-gradient(
       circle,
-      color-mix(in oklch, var(--color-base-content) 14%, transparent) 1px,
+      color-mix(in srgb, var(--color-base-content) 14%, transparent) 1px,
       transparent 1.5px
     );
   }
@@ -63,7 +63,7 @@
   .bg-glow {
     --bg-glow: radial-gradient(
       ellipse 55% 70% at var(--glow-at, 50% 0%),
-      color-mix(in oklch, var(--glow-color, var(--color-accent)) 16%, transparent),
+      color-mix(in srgb, var(--glow-color, var(--color-accent)) 16%, transparent),
       transparent
     );
   }

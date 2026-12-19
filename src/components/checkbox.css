@@ -33,7 +33,7 @@
       transition: scale var(--dur-1) var(--ease-out);
     }
     &:hover {
-      border-color: color-mix(in oklch, var(--color-base-content) 32%, transparent);
+      border-color: color-mix(in srgb, var(--color-base-content) 32%, transparent);
     }
     &:checked,
     &:indeterminate {

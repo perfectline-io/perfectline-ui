@@ -34,7 +34,7 @@
       }
       @media (prefers-reduced-motion: reduce) {
         animation: none;
-        background-image: linear-gradient(color-mix(in oklch, var(--progress-fill) 35%, transparent) 0 0);
+        background-image: linear-gradient(color-mix(in srgb, var(--progress-fill) 35%, transparent) 0 0);
         background-size: 100% 100%;
       }
     }

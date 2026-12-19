@@ -8,7 +8,7 @@
     background-image: linear-gradient(
       90deg,
       transparent 30%,
-      color-mix(in oklch, var(--color-base-content) 6%, transparent) 50%,
+      color-mix(in srgb, var(--color-base-content) 6%, transparent) 50%,
       transparent 70%
     );
     background-size: 200% 100%;

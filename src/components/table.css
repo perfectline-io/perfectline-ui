@@ -48,7 +48,7 @@
   }
 
   .table-zebra tbody tr:nth-child(even) {
-    background-color: color-mix(in oklch, var(--color-base-content) 2.5%, transparent);
+    background-color: color-mix(in srgb, var(--color-base-content) 2.5%, transparent);
   }
 
   .table-hover tbody tr {

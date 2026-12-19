@@ -25,7 +25,7 @@ const declared = (css: string) => propsByRule(compile(LAYERS + css, "test.css"))
 const block = (css: string, key: string) => declared(css)[key] ?? {};
 
 describe("default config", () => {
-  test("reproduces tokens.css exactly (every declaration in every rule, as of 2026-12-18)", () => {
+  test("reproduces tokens.css exactly (every declaration in every rule, as of 2026-12-19)", () => {
     // The fixture is dist/tokens.css from before the config existed, read with the same parser.
     const fixture = JSON.parse(readFileSync(join(import.meta.dir, "config-tokens.fixture.json"), "utf8"));
     const now = declared(

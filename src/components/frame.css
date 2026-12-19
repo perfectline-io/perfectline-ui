@@ -6,7 +6,7 @@
     padding: var(--frame-pad);
     border: var(--border) solid var(--color-border-soft);
     border-radius: var(--radius-panel);
-    background-color: color-mix(in oklch, var(--color-base-content) 2.5%, transparent);
+    background-color: color-mix(in srgb, var(--color-base-content) 2.5%, transparent);
     > * {
       border: var(--border) solid var(--color-border);
       border-radius: var(--radius-box);
@@ -82,7 +82,7 @@
     background-color: var(--color-base-200);
     background-image: repeating-linear-gradient(
       -45deg,
-      color-mix(in oklch, var(--color-base-content) 7%, transparent) 0 1px,
+      color-mix(in srgb, var(--color-base-content) 7%, transparent) 0 1px,
       transparent 1px 0.5rem
     );
     font-family: var(--font-mono);
