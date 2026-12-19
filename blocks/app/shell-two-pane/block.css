@@ -187,6 +187,10 @@
     &[aria-current="true"] {
       background-color: var(--color-selected);
       box-shadow: inset 2px 0 0 var(--color-accent);
+      /* Subtle text drops below AA on the selected fill: the time and author step up to muted here. */
+      & :is(.shell-panes-line > span, .shell-panes-by) {
+        color: var(--color-muted);
+      }
     }
   }
   .shell-panes-line {
