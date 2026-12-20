@@ -57,6 +57,16 @@
   gap: 0.125rem;
   margin-inline-start: auto;
 }
+/* The brand and GitHub marks: inline SVG in currentColor, sized like the icons beside them. */
+.brand-mark {
+  inline-size: 1rem;
+  block-size: 1rem;
+  flex: none;
+}
+.navbar-brand > .brand-mark {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
 .site-settings {
   inline-size: 20rem;
   max-height: min(36rem, 100dvh - 1rem);
@@ -226,6 +236,15 @@
 }
 .site-para {
   max-inline-size: var(--container-prose);
+}
+/* The homepage's "For AI tools" section: the llms.txt block, wider than the default code column. */
+.site-ai {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  .site-code {
+    --code-max: 44rem;
+  }
 }
 .site-h2 {
   margin-block-start: 3rem;

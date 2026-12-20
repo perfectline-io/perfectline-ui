@@ -3,7 +3,10 @@
 // beside it.
 
 // Search: the command palette's options come from search.json; dist/js/command.js filters them and handles keys.
+// A link with ?q= (the JSON-LD SearchAction) opens the palette with its query already filtered, once the options
+// are in the list — command.js filters on the input event, which has to fire after they are appended.
 const list = document.getElementById("site-search-list");
+const searchQuery = new URLSearchParams(location.search).get("q");
 if (list) {
   fetch("/search.json")
     .then((r) => r.json())
@@ -25,6 +28,15 @@ if (list) {
         frag.append(a);
       });
       list.append(frag);
+      if (searchQuery) {
+        const palette = document.getElementById("site-search");
+        if (palette instanceof HTMLDialogElement && !palette.open) palette.showModal();
+        const input = palette?.querySelector('[role="combobox"]');
+        if (input) {
+          input.value = searchQuery;
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+      }
     });
 }
 

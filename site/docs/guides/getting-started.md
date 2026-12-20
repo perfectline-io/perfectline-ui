@@ -71,6 +71,13 @@ npx pl-ui add button card   # components
 npx pl-ui add hero-split-code
 ```
 
+```bash
+npx pl-ui show button           # a component's docs page (a motion, chart or guide works too)
+npx pl-ui show hero-split-code  # a block's markup, ready to paste
+npx pl-ui search pricing        # components and blocks that match, best first
+npx pl-ui check page.html       # problems in your pages; silent when clean
+```
+
 CSS lands in `styles/perfectline/` (tokens, base, `components/`, `motion/`, `blocks/`), block markup in `perfectline/blocks/`. Import the CSS files in that order: tokens, base, then the rest. `--dir` adds into another folder and `--dry-run` shows what would be written.
 
 ## Use a block

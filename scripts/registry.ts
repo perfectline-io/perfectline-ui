@@ -8,7 +8,7 @@ import { join } from "node:path";
 
 const SCHEMA_ITEM = "https://ui.shadcn.com/schema/registry-item.json";
 const SCHEMA_INDEX = "https://ui.shadcn.com/schema/registry.json";
-const HOMEPAGE = "https://ethan-perfectline-ui-docs.dev.perfectline.io";
+const HOMEPAGE = "https://ui.perfectline.io";
 
 interface RegistryFile {
   path: string;

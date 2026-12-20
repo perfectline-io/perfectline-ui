@@ -1,18 +1,23 @@
 /**
- * The docs and gallery site, written to site-dist/ (served by the Compose project at
- * https://ethan-perfectline-ui-docs.dev.perfectline.io). Run `bun run site` (it builds dist/ first).
+ * The docs and gallery site, written to site-dist/ and deployed by CI to https://ui.perfectline.io (a Cloudflare
+ * Worker, wrangler.jsonc at the repo root). Run `bun run site` (it builds dist/ first).
  *
  * Sources: site/docs/guides/*.md (Getting started, Theming, …), site/docs/{components,motion,charts}/*.md (front
  * matter title/description/module, ```html preview``` fences render as a live example with its code), and the
  * blocks in dist/blocks/<group>/<id>/ with their meta.json. Every page is <path>/index.html with root-relative
  * links; each block also gets a standalone frame page (frame.html) that its page shows in an iframe.
  * Also written: search.json (the command palette's list), sitemap.json (every page and frame, for the e2e), the
- * registry under /r/ and dist/ under /dist/.
+ * registry under /r/ and dist/ under /dist/, and for agents and search engines: llms.txt, llms-full.txt,
+ * robots.txt, sitemap.xml, 404.html, og.png (scripts/site/og.ts) and skills/perfectline-ui.zip.
  */
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { BOOT_SNIPPET } from "../src/js/theme.ts";
 import { expandIcons } from "./icons.ts";
+import { buildLlmsTxt, writeAgentFiles } from "./site/agents.ts";
+import { BRAND_SVG, GITHUB_SVG } from "./site/brand.ts";
+import { GITHUB_URL, headTags } from "./site/meta.ts";
+import { writeOgImage } from "./site/og.ts";
 import { codeBlock, esc, frontMatter, type Heading, renderDoc } from "./site/render.ts";
 
 const ROOT = resolve(import.meta.dir, "..");
@@ -53,6 +58,8 @@ const DOC_KINDS: [string, string, string][] = [
   ],
 ];
 const JS = ["theme", "tabs", "copy", "dialog", "popover-anchor", "toast", "command", "spotlight"];
+const DOC_LABELS: Record<string, string> = Object.fromEntries(DOC_KINDS.map(([kind, label]) => [kind, label]));
+const BLOCK_LABELS: Record<string, string> = Object.fromEntries(BLOCK_GROUPS.map(([g, label]) => [g, label]));
 
 interface Entry {
   path: string; // "/components/button/"
@@ -242,6 +249,8 @@ function layout(o: {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(o.title)} · PerfectLine UI</title>
 <meta name="description" content="${esc(o.description)}">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+${headTags(o)}
 <script>${BOOT_SNIPPET}</script>
 <link rel="stylesheet" href="/dist/perfectline-ui.css">
 <link rel="stylesheet" href="/assets/site.css">
@@ -257,10 +266,11 @@ function layout(o: {
 <header class="navbar site-header">
   <div class="navbar-inner">
     <button class="btn btn-ghost btn-sm btn-square site-menu-btn" type="button" popovertarget="site-nav" aria-label="Open navigation">{{icon:menu}}</button>
-    <a class="navbar-brand" href="/">{{icon:square-dashed}}PerfectLine UI</a>
+    <a class="navbar-brand" href="/">${BRAND_SVG}PerfectLine UI</a>
     <nav class="navbar-links site-top-links" aria-label="Sections">${top}</nav>
     <div class="navbar-end">
       <button class="btn btn-sm site-search-btn" type="button" commandfor="site-search" command="show-modal" aria-keyshortcuts="Control+K Meta+K">{{icon:search}}<span class="site-search-label">Search</span><span class="site-search-keys" aria-hidden="true"><kbd class="kbd">Ctrl</kbd><kbd class="kbd">K</kbd></span></button>
+      <a class="btn btn-ghost btn-sm btn-square" href="${GITHUB_URL}" target="_blank" rel="noopener" aria-label="PerfectLine UI on GitHub">${GITHUB_SVG}</a>
       <button class="btn btn-ghost btn-sm btn-square" type="button" popovertarget="site-settings" aria-label="Theme, accent and corners">{{icon:palette}}</button>
       <div popover class="dropdown dropdown-end popover-panel site-settings" id="site-settings">
         ${switchGroup("theme", "Theme", ["light", "dark", "dim", "system"])}
@@ -439,7 +449,13 @@ ${cards([
 ])}
 <h2 class="heading site-h2" id="blocks">Blocks</h2>
 <p class="muted site-para">Whole page sections, ready to paste: the markup uses the components above, plus a few lines of block CSS where a layout needs it. Switch theme, accent and corners with the palette button at the top; every preview follows.</p>
-${cards(BLOCK_GROUPS.map(([g, label, text]) => ({ href: `/blocks/${g}/`, title: label, text, meta: `${nav.blocks[g]?.length ?? 0} blocks` })))}`;
+${cards(BLOCK_GROUPS.map(([g, label, text]) => ({ href: `/blocks/${g}/`, title: label, text, meta: `${nav.blocks[g]?.length ?? 0} blocks` })))}
+<h2 class="heading site-h2" id="ai">For AI tools</h2>
+<p class="muted site-para">The site is built to be read by agents too: llms.txt maps every page, llms-full.txt holds the agent guide and every guide in one file, and the skill below unzips into your agent's skills folder.</p>
+<div class="site-ai">
+${codeBlock(buildLlmsTxt(nav, { docs: DOC_LABELS, blocks: BLOCK_LABELS }), { lang: "text", title: "llms.txt" })}
+<div class="cluster"><a class="btn" href="/llms.txt">llms.txt</a><a class="btn" href="/llms-full.txt">llms-full.txt</a><a class="btn" href="/skills/perfectline-ui.zip" download>{{icon:download}}Skill (zip)</a></div>
+</div>`;
   write(
     "/",
     layout({ title: "Overview", description: "PerfectLine UI, a pure-CSS design system.", path: "/", nav, body }),
@@ -545,10 +561,24 @@ export function buildSite(): void {
   ];
   writeFileSync(join(OUT, "search.json"), JSON.stringify(search));
   writeFileSync(join(OUT, "sitemap.json"), `${JSON.stringify(pages, null, 1)}\n`);
+
+  // The Worker serves this for any path that has no page (not_found_handling "404-page").
+  writeFileSync(
+    join(OUT, "404.html"),
+    layout({
+      title: "Page not found",
+      description: "This page does not exist.",
+      path: "/404.html",
+      nav,
+      body: `${pageHead("404", "Page not found", "The page you asked for is not here. It may have moved, or the link may be wrong.")}<div class="cluster"><a class="btn btn-primary" href="/">Overview</a><a class="btn" href="/guides/getting-started/">Get started</a><a class="btn" href="/blocks/">Browse blocks</a></div>`,
+    })
+  );
+  writeAgentFiles(OUT, pages, nav, { docs: DOC_LABELS, blocks: BLOCK_LABELS });
 }
 
 if (import.meta.main) {
   buildSite();
+  await writeOgImage(OUT);
   const n = pages.filter((p) => p.kind === "page").length;
   console.log(`site written to ${OUT}: ${n} pages, ${pages.length - n} block frames`);
 }

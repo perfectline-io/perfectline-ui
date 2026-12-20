@@ -4,7 +4,7 @@ A pure-CSS design system: Graphite themes in light, dark and dim, sharp corners 
 
 **Building with an AI agent? Have it read `node_modules/@perfectline-io/ui/dist/AGENTS.md` first.** That one file holds the page skeleton, the rules, page recipes and every component and block in a line each; `pl-ui show`, `pl-ui search` and `pl-ui check` do the rest.
 
-Docs and live examples: https://ethan-perfectline-ui-docs.dev.perfectline.io
+Docs and live examples: https://ui.perfectline.io
 
 ## Install
 

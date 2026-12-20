@@ -62,7 +62,7 @@ describe("registry", () => {
     const index = parse(join(REG, "index.json"));
     expect(index.$schema).toBe("https://ui.shadcn.com/schema/registry.json");
     expect(index.name).toBe("perfectline");
-    expect(index.homepage).toBe("https://ethan-perfectline-ui-docs.dev.perfectline.io");
+    expect(index.homepage).toBe("https://ui.perfectline.io");
     const withoutContent = (item: { files: { content?: string }[] }) => ({
       ...item,
       files: item.files.map(({ content: _content, ...rest }) => rest),
