@@ -10,12 +10,7 @@ PerfectLine UI is plain CSS: link one stylesheet and write its classes. Pages ar
 ## Start
 
 1. **The package is installed** (`node_modules/@perfectline-io/ui/` exists): read `node_modules/@perfectline-io/ui/dist/AGENTS.md` once, whole. It has the page skeleton, the rules, page recipes and one line per component, block and JS helper. Don't open the CSS, the registry or block folders to learn the system; use the commands below.
-2. **Not installed**: it isn't on npm yet; install it from the repo on this machine:
-   ```bash
-   (cd ~/projects/perfectline-ui && bun run build && bun pm pack --ignore-scripts --destination "$OLDPWD")
-   bun add ./perfectline-io-ui-*.tgz
-   ```
-   Without a package.json (a single static page), run `bun init -y` first. Then step 1.
+2. **Not installed**: install it from npm (`bun add @perfectline-io/ui`, or `npm install @perfectline-io/ui`). Without a package.json (a single static page), run `bun init -y` first. Then step 1.
 3. **Working on the perfectline-ui repo itself** (new components or blocks): its `AGENTS.md` and `blocks/README.md` rule; the clean-room rule there is absolute. This skill's references still apply to how things should look.
 
 The same guide is linked here as `references/guide.md` (the current build of the repo), for when you plan a page before the package is in a project.
