@@ -38,6 +38,21 @@ Use rows for members, environment variables, API keys, domains: a handful of thi
 </ul>
 ```
 
+## In a card
+
+```html preview
+<div class="card">
+  <div class="card-body">
+    <h3 class="card-title">API keys</h3>
+    <p>Keys work in every project of this workspace.</p>
+  </div>
+  <ul class="rows text-sm">
+    <li><div><p class="label">Deploy bot</p><p class="muted">Used 12 minutes ago</p></div><button class="btn btn-sm" type="button">Revoke</button></li>
+    <li><div><p class="label">Status page</p><p class="muted">Never used</p></div><button class="btn btn-sm" type="button">Revoke</button></li>
+  </ul>
+</div>
+```
+
 ## Classes
 
 | Class | What it does |

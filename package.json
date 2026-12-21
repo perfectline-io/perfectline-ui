@@ -36,6 +36,7 @@
     "./charts/*": "./dist/charts/*",
     "./blocks/*": "./dist/blocks/*",
     "./js/*": "./dist/js/*",
+    "./brand/*": "./dist/brand/*",
     "./fonts/*": "./dist/fonts/*",
     "./registry/*": "./dist/registry/*",
     "./package.json": "./package.json"

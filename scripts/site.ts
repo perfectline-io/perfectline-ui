@@ -57,7 +57,7 @@ const DOC_KINDS: [string, string, string][] = [
     "Bars, columns, donuts and sparklines in CSS and inline SVG, with legends and a card to hold them.",
   ],
 ];
-const JS = ["theme", "tabs", "copy", "dialog", "popover-anchor", "toast", "command", "spotlight"];
+const JS = ["theme", "tabs", "copy", "dialog", "popover-anchor", "toast", "command", "spotlight", "waves"];
 const DOC_LABELS: Record<string, string> = Object.fromEntries(DOC_KINDS.map(([kind, label]) => [kind, label]));
 const BLOCK_LABELS: Record<string, string> = Object.fromEntries(BLOCK_GROUPS.map(([g, label]) => [g, label]));
 
@@ -504,6 +504,7 @@ export function buildSite(): void {
   cpSync(DIST, join(OUT, "dist"), { recursive: true });
   if (existsSync(join(DIST, "registry"))) cpSync(join(DIST, "registry"), join(OUT, "r"), { recursive: true });
   cpSync(ASSETS, join(OUT, "assets"), { recursive: true });
+  cpSync(join(ROOT, "brand/favicon.svg"), join(OUT, "assets/favicon.svg"));
   // The settings popover's "Copy config" panel turns the switches into a config with the package's own code.
   const switches = readFileSync(join(ROOT, "src/config/switches.ts"), "utf8");
   writeFileSync(join(OUT, "assets/config-switches.js"), new Bun.Transpiler({ loader: "ts" }).transformSync(switches));

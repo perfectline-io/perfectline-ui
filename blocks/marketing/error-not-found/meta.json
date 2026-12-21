@@ -1,0 +1,9 @@
+{
+  "id": "error-not-found",
+  "group": "marketing",
+  "family": "error",
+  "title": "Page not found",
+  "description": "The 404 page: the code, one plain sentence about what may have happened, a button home and a link to search. Fills the screen between the header and a one-row footer. Reword it for a 500 or an offline page.",
+  "uses": ["button"],
+  "tags": ["404", "not-found", "text-only", "full-height"]
+}

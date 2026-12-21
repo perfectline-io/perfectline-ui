@@ -233,7 +233,7 @@ const COMMANDS = `Run them with \`npx pl-ui …\` or \`./node_modules/.bin/pl-ui
 |---|---|
 | \`pl-ui show NAME\` | A block's markup (with what it uses), or a component's, motion module's, chart part's or guide's docs page with examples. \`--inline\` puts the icon SVGs in. |
 | \`pl-ui search WORDS\` | Components and blocks matching the words, best first. |
-| \`pl-ui check FILE…\` | Problems in your pages: classes the package doesn't have, colour values, a missing stylesheet link, unnamed icon buttons, images without alt, duplicate ids, icons not inlined. Prints nothing when the page is clean. |
+| \`pl-ui check FILE…\` | Problems in your pages: classes the package doesn't have, colour values, a missing stylesheet link, unnamed icon buttons, images without alt, duplicate ids, icons not inlined. Prints nothing when the page is clean. \`--bundled\` for pages a bundler built (Vite, Astro, Next.js). |
 | \`pl-ui icon NAME…\` | A Lucide icon as inline SVG. \`--inline FILE…\` swaps every \`{{icon:NAME}}\` in the files for its SVG; \`--find WORD\` lists icon names. |
 | \`pl-ui list [GROUP]\` / \`pl-ui add NAME…\` | The registry: list items; copy components and blocks into a project as files you own. |
 | \`pl-ui theme\` | Writes \`styles/perfectline/theme.css\` from \`perfectline.config.json\` (your accent, radius, fonts) and checks contrast. Guide: \`pl-ui show theming\`. |`;

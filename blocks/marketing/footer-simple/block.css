@@ -15,6 +15,7 @@
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       > :last-child {
+        grid-column: 3;
         justify-self: end;
       }
     }
@@ -31,9 +32,11 @@
     justify-content: center;
     /* Three by two on phones instead of a ragged wrap. */
     @media (width < 40rem) {
-      display: grid;
-      grid-template-columns: repeat(3, auto);
-      text-align: center;
+      &:has(> :nth-child(4)) {
+        display: grid;
+        grid-template-columns: repeat(3, auto);
+        text-align: center;
+      }
     }
     a {
       color: var(--color-muted);

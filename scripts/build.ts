@@ -170,6 +170,7 @@ async function buildInto(): Promise<void> {
   );
   write("tokens.json", `${JSON.stringify(tokensJson(read("src/tokens/scale.css")), null, 2)}\n`);
   cpSync(join(ROOT, "fonts"), join(DIST, "fonts"), { recursive: true });
+  cpSync(join(ROOT, "brand"), join(DIST, "brand"), { recursive: true });
 
   // Blocks: markup with icons inlined, the meta, and the CSS (already written above).
   const expandIcons = await loadIcons();

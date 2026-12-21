@@ -13,7 +13,7 @@ blocks/<group>/<id>/
   meta.json    what it is, for the registry, the gallery and the design skill
 ```
 
-Groups: `marketing`, `app`, `docs`, `courses`, `shop`. The id is kebab-case and starts with its family: `hero-split-code`, `pricing-three-tiers`, `settings-profile-form`, `product-grid-quick-add`. Family names are short nouns (`hero`, `feature`, `bento`, `pricing`, `cta`, `testimonial`, `logos`, `stats`, `faq`, `footer`, `header`, `shell`, `list`, `table`, `form`, `detail`, `auth`, `dashboard`, `empty`, `docs`, `lesson`, `product`, `cart`, `checkout`, …).
+Groups: `marketing`, `app`, `docs`, `courses`, `shop`. The id is kebab-case and starts with its family: `hero-split-code`, `pricing-three-tiers`, `settings-profile-form`, `product-grid-quick-add`. Family names are short nouns (`hero`, `feature`, `bento`, `pricing`, `cta`, `testimonial`, `logos`, `stats`, `faq`, `footer`, `header`, `error`, `shell`, `list`, `table`, `form`, `detail`, `auth`, `dashboard`, `empty`, `docs`, `lesson`, `product`, `cart`, `checkout`, …).
 
 ## meta.json
 

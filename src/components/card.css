@@ -43,6 +43,10 @@
     > :where(p:not([class])) {
       color: var(--color-muted);
     }
+    /* Two bodies in a row (a title and its text, then a form) share one gap. */
+    & + & {
+      padding-block-start: 0;
+    }
   }
   .card-title {
     font-size: var(--text-base);
@@ -63,6 +67,7 @@
     border-block-end: var(--border) solid var(--color-border-soft);
   }
   .card-footer {
+    flex-wrap: wrap;
     justify-content: flex-end;
     margin-block-start: auto;
     border-block-start: var(--border) solid var(--color-border-soft);

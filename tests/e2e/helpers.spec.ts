@@ -124,3 +124,40 @@ test("feature-tabs shows each panel", async ({ page }) => {
     await page.screenshot({ path: join(SHOTS, `feature-tabs-${i + 1}.jpg`), type: "jpeg", quality: 70 });
   }
 });
+
+test("waves move, follow the theme and hold still under reduced motion", async ({ page }) => {
+  // What the canvas shows: its pixels, and whether its lines are light or dark.
+  const look = () =>
+    page
+      .locator(".site-preview canvas.waves")
+      .first()
+      .evaluate((el) => {
+        const canvas = el as HTMLCanvasElement;
+        const data = canvas.getContext("2d")?.getImageData(0, 0, canvas.width, canvas.height).data ?? [];
+        let sum = 0;
+        let drawn = 0;
+        for (let i = 0; i < data.length; i += 4) {
+          if ((data[i + 3] ?? 0) < 20) continue;
+          sum += data[i] ?? 0;
+          drawn++;
+        }
+        return { pixels: canvas.toDataURL(), drawn, ink: sum / Math.max(drawn, 1) };
+      });
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "no-preference" });
+  await page.goto("/motion/waves/");
+  await expect.poll(async () => (await look()).drawn).toBeGreaterThan(1000);
+  const first = await look();
+  expect(first.ink).toBeLessThan(100);
+  await expect.poll(async () => (await look()).pixels).not.toBe(first.pixels);
+
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+  await page.waitForTimeout(100);
+  const still = await look();
+  await page.waitForTimeout(300);
+  expect((await look()).pixels).toBe(still.pixels);
+
+  await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+  await expect.poll(async () => (await look()).ink).toBeGreaterThan(150);
+  await page.evaluate(() => document.documentElement.setAttribute("data-theme", "light"));
+  await expect.poll(async () => (await look()).ink).toBeLessThan(100);
+});

@@ -76,6 +76,7 @@ npx pl-ui show button           # a component's docs page (a motion, chart or gu
 npx pl-ui show hero-split-code  # a block's markup, ready to paste
 npx pl-ui search pricing        # components and blocks that match, best first
 npx pl-ui check page.html       # problems in your pages; silent when clean
+npx pl-ui check --bundled dist/index.html   # the same for pages Vite, Astro or Next.js built
 ```
 
 CSS lands in `styles/perfectline/` (tokens, base, `components/`, `motion/`, `blocks/`), block markup in `perfectline/blocks/`. Import the CSS files in that order: tokens, base, then the rest. `--dir` adds into another folder and `--dry-run` shows what would be written.
@@ -113,6 +114,7 @@ Behaviour comes from HTML first: `<dialog>`, the `popover` attribute, `<details>
 | `toast.js` | `toast({ title, text, tone })` shows a toast in the page's `.toaster` |
 | `command.js` | Filtering and keys for the command palette, ⌘K or Ctrl K to open |
 | `spotlight.js` | Follows the pointer for `.spotlight` cards |
+| `waves.js` | Draws the wave lines on `canvas.waves` |
 | `apex-theme.js` | Reads the tokens into ApexCharts options, if you use ApexCharts |
 
 ```html

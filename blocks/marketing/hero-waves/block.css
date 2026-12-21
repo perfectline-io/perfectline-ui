@@ -1,0 +1,30 @@
+@layer components {
+  /* Fills the first screen under the header, so the lines have room to move. */
+  .hero-waves {
+    display: flex;
+    align-items: center;
+    min-height: min(58rem, calc(100svh - var(--header-height)));
+    > .contain {
+      width: 100%;
+    }
+  }
+  .hero-waves-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    > .display {
+      margin-block-start: 1.5rem;
+      /* One sentence to a line. */
+      > span {
+        display: block;
+      }
+    }
+    > .lead {
+      max-width: 42rem;
+      margin-block-start: 1.75rem;
+    }
+  }
+  .hero-waves-actions {
+    margin-block-start: 2.5rem;
+  }
+}

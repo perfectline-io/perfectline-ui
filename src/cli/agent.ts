@@ -264,8 +264,14 @@ function accessibleName(attrs: string, inner: string): boolean {
   return text.length > 0;
 }
 
+interface CheckOptions {
+  /** The pages come out of a bundler (Vite, Astro, Next.js). Their stylesheet is the package's and the app's CSS in
+   *  one renamed file, so it is not read: every class has to be the package's (or in a <style> on the page). */
+  bundled?: boolean | undefined;
+}
+
 /** Problems in one HTML page (or one CSS file: only its colours). */
-export function checkFile(dist: string, file: string): Problem[] {
+export function checkFile(dist: string, file: string, options: CheckOptions = {}): Problem[] {
   const path = resolvePath(file);
   const text = read(path);
   const problems: Problem[] = [];
@@ -289,7 +295,7 @@ export function checkFile(dist: string, file: string): Problem[] {
   const links = [...text.matchAll(/<link\b[^>]*\brel="?stylesheet"?[^>]*>/g)].map(
     (m) => /\bhref="([^"]+)"/.exec(m[0])?.[1] ?? ""
   );
-  const ownFiles = links.filter((h) => h && !/perfectline|^https?:|^\/\//.test(h));
+  const ownFiles = options.bundled ? [] : links.filter((h) => h && !/perfectline|^https?:|^\/\//.test(h));
   for (const href of ownFiles) {
     const css = join(dirname(path), href.replace(/[?#].*$/, ""));
     if (!existsSync(css)) continue;
@@ -309,7 +315,9 @@ export function checkFile(dist: string, file: string): Problem[] {
   }
 
   const linksPackage =
-    links.some((h) => /perfectline/.test(h)) || ownCss.some((css) => /@import[^;]*perfectline/.test(css));
+    options.bundled ||
+    links.some((h) => /perfectline/.test(h)) ||
+    ownCss.some((css) => /@import[^;]*perfectline/.test(css));
   if (!linksPackage) {
     problems.push({
       file,
@@ -355,8 +363,8 @@ export function checkFile(dist: string, file: string): Problem[] {
   return problems.sort((a, b) => (a.file === b.file ? a.line - b.line : a.file.localeCompare(b.file)));
 }
 
-export function check(dist: string, files: string[]): Problem[] {
-  return files.flatMap((f) => checkFile(dist, f));
+export function check(dist: string, files: string[], options: CheckOptions = {}): Problem[] {
+  return files.flatMap((f) => checkFile(dist, f, options));
 }
 
 /** `pl-ui icon --inline FILE…`: writes the files back with every placeholder swapped. */

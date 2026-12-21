@@ -1,0 +1,37 @@
+/* Slow wave lines behind a section: <canvas class="waves" aria-hidden="true"> as its first child, drawn by
+   src/js/waves.ts in the text colour. The section around it becomes the frame they fill. They fade out at the bottom;
+   .waves-start also quiets them on the side the text starts. Without the script nothing shows. */
+@layer components {
+  :where(:has(> .waves)) {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .waves {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    color: var(--color-base-content);
+    /* The script reads the colour as the theme changes: it must be the new one, not the start of a transition. */
+    transition: none;
+    mask-image: linear-gradient(to bottom, var(--color-base-content) 55%, transparent);
+  }
+  .waves-start {
+    --waves-side: right;
+    mask-image:
+      linear-gradient(to bottom, var(--color-base-content) 55%, transparent),
+      linear-gradient(
+        to var(--waves-side),
+        color-mix(in srgb, var(--color-base-content) 45%, transparent),
+        var(--color-base-content) 60%
+      );
+    mask-composite: intersect;
+    &:where([dir="rtl"] *) {
+      --waves-side: left;
+    }
+  }
+}

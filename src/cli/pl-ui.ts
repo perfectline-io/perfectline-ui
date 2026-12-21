@@ -229,6 +229,7 @@ Options:
   --strict              theme: exit 1 when a check fails (contrast, accent, chart palette)
   --init                theme: write a starter perfectline.config.json first
   --inline              show: icons as SVG; icon: swap {{icon:NAME}} in the given files
+  --bundled             check: pages a bundler built (Vite, Astro, Next.js), whose stylesheet has another name
   --find WORD           icon: list icon names containing WORD
   -h, --help            this help
 
@@ -248,6 +249,7 @@ async function run(argv: string[]): Promise<number> {
       strict: { type: "boolean" },
       init: { type: "boolean" },
       inline: { type: "boolean" },
+      bundled: { type: "boolean" },
       find: { type: "string" },
       help: { type: "boolean", short: "h" },
     },
@@ -297,7 +299,7 @@ async function run(argv: string[]): Promise<number> {
       console.error("check needs at least one file");
       return 1;
     }
-    const problems = check(dist, rest);
+    const problems = check(dist, rest, { bundled: values.bundled });
     for (const p of problems) console.log(`${p.file}:${p.line}: ${p.message}`);
     if (problems.length) {
       const files = new Set(problems.map((p) => p.file)).size;

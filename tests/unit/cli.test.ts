@@ -324,6 +324,20 @@ describe("pl-ui show, search, icon and check", () => {
     expect(check(dist, [join(root, "site.css")]).length).toBe(1);
   });
 
+  test("check --bundled leaves the bundled stylesheet alone and still finds the rest", () => {
+    writeFileSync(join(root, "Base.a1b2.css"), ":root { --color-muted: oklch(46% 0.01 255); }");
+    const f = page(
+      "bundled.html",
+      `<html><head><link rel="stylesheet" href="/Base.a1b2.css"></head>
+<body class="btn-primry"></body></html>`
+    );
+    const messages = (bundled: boolean) => check(dist, [f], { bundled }).map((p) => p.message);
+    expect(messages(false).some((m) => m.startsWith("no PerfectLine stylesheet"))).toBe(true);
+    expect(messages(true)).toEqual([
+      'class "btn-primry" is not in the package or your CSS; did you mean "btn-primary"?',
+    ]);
+  });
+
   test("the CLI prints check problems as file:line and exits 1, and 0 with nothing when clean", () => {
     const CLI = join(import.meta.dir, "../../src/cli/pl-ui.ts");
     const run = (...args: string[]) => {

@@ -1,0 +1,9 @@
+{
+  "id": "hero-waves",
+  "group": "marketing",
+  "family": "hero",
+  "title": "Full-height hero over waves",
+  "description": "A large two-line headline, a lead and a button on the left of a full first screen, with slow wave lines moving behind them. For a page that opens with words and one quiet motion.",
+  "uses": ["button", "motion-enter", "motion-waves"],
+  "tags": ["text-only", "animated", "left-aligned", "full-height"]
+}
