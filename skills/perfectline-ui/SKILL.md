@@ -22,7 +22,7 @@ Run as `npx pl-ui …` (or `./node_modules/.bin/pl-ui …`):
 - `pl-ui show ID` prints a block's markup with a header (what it is, what it uses), or a component's docs page with examples. Icons print as `{{icon:NAME}}` to keep it short.
 - `pl-ui search WORDS` finds components and blocks.
 - `pl-ui icon --inline FILE…` swaps every `{{icon:NAME}}` in your files for the Lucide SVG; `pl-ui icon --find WORD` lists icon names.
-- `pl-ui check FILE…` prints nothing for a clean page; otherwise `file:line: problem` (unknown classes with a did-you-mean, colour values, missing stylesheet, unnamed icon buttons, images without alt, duplicate ids, icons not inlined).
+- `pl-ui check FILE…` prints nothing for a clean page; otherwise `file:line: problem` (unknown classes with a did-you-mean, colour values, missing stylesheet, unnamed icon buttons, images without alt, duplicate ids, icons not inlined). For the pages a bundler built (Vite, Astro, Next.js), whose stylesheet has another name: `pl-ui check --bundled $(find dist -name '*.html')`.
 - `pl-ui theme` builds `styles/perfectline/theme.css` from `perfectline.config.json` (brand accent, fonts, corners) and checks contrast. `pl-ui show theming` explains the file.
 
 ## Workflow for a page
