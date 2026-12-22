@@ -1,0 +1,76 @@
+<div class="site-showcase">
+  <figure class="chart-card site-showcase-wide">
+    <figcaption class="chart-head">
+      <div>
+        <h3 class="chart-title">Seats by plan</h3>
+        <p class="chart-sub">End of each quarter</p>
+      </div>
+      <ul class="chart-legend"><li>Team</li><li>Pro</li><li>Free</li></ul>
+    </figcaption>
+    <div class="column-chart" style="--max: 1600; --ticks: 4">
+      <ol class="chart-ticks" aria-hidden="true"><li>1,600</li><li>1,200</li><li>800</li><li>400</li><li>0</li></ol>
+      <div class="column-plot chart-grid">
+        <!-- biome-ignore-start lint/a11y/noNoninteractiveTabindex: each column takes focus, so keyboard users get its tip too -->
+        <div class="column column-stack" tabindex="0"><span class="column-seg" style="--value: 320"></span><span class="column-seg" style="--value: 240"></span><span class="column-seg" style="--value: 180"></span><span class="column-tip">Q1 · 740 seats</span></div>
+        <div class="column column-stack" tabindex="0"><span class="column-seg" style="--value: 410"></span><span class="column-seg" style="--value: 300"></span><span class="column-seg" style="--value: 210"></span><span class="column-tip">Q2 · 920 seats</span></div>
+        <div class="column column-stack" tabindex="0"><span class="column-seg" style="--value: 520"></span><span class="column-seg" style="--value: 330"></span><span class="column-seg" style="--value: 260"></span><span class="column-tip">Q3 · 1,110 seats</span></div>
+        <div class="column column-stack" tabindex="0"><span class="column-seg" style="--value: 640"></span><span class="column-seg" style="--value: 380"></span><span class="column-seg" style="--value: 264"></span><span class="column-tip">Q4 · 1,284 seats</span></div>
+        <!-- biome-ignore-end lint/a11y/noNoninteractiveTabindex: each column takes focus, so keyboard users get its tip too -->
+      </div>
+      <div class="column-axis" aria-hidden="true"><span>Q1</span><span>Q2</span><span>Q3</span><span>Q4</span></div>
+    </div>
+  </figure>
+
+  <div class="card">
+    <div class="card-body stack">
+      <h3 class="card-title">Invite a teammate</h3>
+      <div class="field">
+        <label class="label" for="show-email">Email</label>
+        <input class="input" id="show-email" type="email" placeholder="maya@northwind.dev" autocomplete="off">
+      </div>
+      <div class="field">
+        <label class="label" for="show-role">Role</label>
+        <select class="select" id="show-role"><option>Admin</option><option selected>Member</option><option>Viewer</option></select>
+        <p class="hint">Members can deploy. Admins also see billing.</p>
+      </div>
+      <button class="btn btn-primary" type="button">Send invite</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body stack">
+      <h3 class="card-title">Buttons and controls</h3>
+      <div class="cluster" style="--cluster-gap: 0.5rem">
+        <button class="btn btn-primary btn-sm" type="button">Deploy</button>
+        <button class="btn btn-sm" type="button">Cancel</button>
+        <button class="btn btn-accent btn-sm" type="button">Upgrade</button>
+        <button class="btn btn-ghost btn-sm" type="button">Skip</button>
+      </div>
+      <div class="cluster" style="--cluster-gap: 0.5rem">
+        <span class="badge">Draft</span>
+        <span class="badge badge-accent">New</span>
+        <span class="badge badge-success">Ready</span>
+        <span class="badge badge-error">Failed</span>
+      </div>
+      <div class="cluster">
+        <input class="toggle toggle-accent" type="checkbox" role="switch" checked aria-label="Preview deploys">
+        <input class="toggle" type="checkbox" role="switch" aria-label="Email alerts">
+        <input class="checkbox" type="checkbox" checked aria-label="Remember this device">
+      </div>
+      <progress class="progress progress-accent" value="64" max="100" aria-label="Build progress">64%</progress>
+    </div>
+  </div>
+
+  <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling table must take focus -->
+  <section class="table-wrap site-showcase-wide" tabindex="0" aria-label="Recent deploys">
+    <table class="table table-hover">
+      <thead><tr><th>Project</th><th>Status</th><th>Branch</th><th class="num">Build</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">storefront</th><td><span class="badge badge-success">Ready</span></td><td class="mono">main</td><td class="num">41 s</td></tr>
+        <tr><th scope="row">docs</th><td><span class="badge badge-success">Ready</span></td><td class="mono">search-index</td><td class="num">28 s</td></tr>
+        <tr><th scope="row">billing-api</th><td><span class="badge badge-error">Failed</span></td><td class="mono">tax-rates</td><td class="num">12 s</td></tr>
+        <tr><th scope="row">status-page</th><td><span class="badge">Queued</span></td><td class="mono">main</td><td class="num">–</td></tr>
+      </tbody>
+    </table>
+  </section>
+</div>

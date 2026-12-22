@@ -19,6 +19,7 @@ import { BRAND_SVG, GITHUB_SVG } from "./site/brand.ts";
 import { GITHUB_URL, headTags } from "./site/meta.ts";
 import { writeOgImage } from "./site/og.ts";
 import { codeBlock, esc, frontMatter, type Heading, renderDoc } from "./site/render.ts";
+import { homeShowcase } from "./site/showcase.ts";
 
 const ROOT = resolve(import.meta.dir, "..");
 const OUT = join(ROOT, "site-dist");
@@ -315,10 +316,10 @@ function pager(list: Entry[], current: Entry): string {
 }
 
 const cards = (items: { href: string; title: string; text: string; meta?: string }[]) =>
-  `<div class="site-cards">${items
+  `<div class="site-cards${items.length === 5 ? " site-cards-five" : ""}">${items
     .map(
       (c) =>
-        `<a class="card card-link" href="${c.href}"><span class="card-body"><span class="heading">${esc(c.title)}</span><span class="muted site-card-text">${esc(c.text)}</span>${c.meta ? `<span class="eyebrow-mono">${esc(c.meta)}</span>` : ""}</span></a>`
+        `<a class="card card-link" href="${c.href}"><span class="card-body"><span class="heading">${esc(c.title)}</span><span class="muted site-card-text">${esc(c.text.replaceAll("`", ""))}</span>${c.meta ? `<span class="eyebrow-mono">${esc(c.meta)}</span>` : ""}</span></a>`
     )
     .join("")}</div>`;
 
@@ -442,6 +443,7 @@ function overview(nav: Nav): void {
 <div class="cluster"><a class="btn btn-primary" href="/guides/getting-started/">Get started{{icon:arrow-right}}</a><a class="btn" href="/blocks/">Browse blocks</a></div>
 </header>
 ${codeBlock(`npm install @perfectline-io/ui\n# or: bun add @perfectline-io/ui`, { lang: "bash", title: "Install" })}
+${homeShowcase(Object.values(nav.blocks).flat())}
 <h2 class="heading site-h2" id="parts">What's in it</h2>
 ${cards([
   ...nav.guides.map((g) => ({ href: g.path, title: g.title, text: g.description, meta: "Guide" })),
