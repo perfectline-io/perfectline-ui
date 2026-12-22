@@ -36,7 +36,7 @@ PerfectLine UI is a pure-CSS design system: themes and tokens, base styles, comp
 | `bun run build` | Builds `dist/`: the bundle, every module on its own, the Tailwind adapter, `tokens.json`, the registry |
 | `bun run site` | Build, then the docs and gallery site into `site-dist/` |
 | `bun run test` | Unit tests: contrast of every theme, size budget, token rules, copy check, registry |
-| `trun bun run e2e` | Playwright: every page at 390, 768 and 1440px in light and dark: no sideways overflow, no serious axe findings |
+| `trun bun run e2e` | Playwright: every page at 390, 768 and 1440px in light and dark: no sideways overflow, no serious axe findings; and from 320px up: no text cut off or under a button |
 | `bun run lint` / `bun run typecheck` | Biome, tsc |
 
 Heavy runs (Playwright, full builds in a loop) go through `trun`.
