@@ -61,6 +61,13 @@
     --cols: 4;
     --stat-pad: 1rem 1.25rem;
     background-color: var(--color-border-soft);
+    /* Small phones: tighter tiles, so the longest number fits. */
+    @media (width < 24.375rem) {
+      --stat-pad: 0.875rem 0.75rem;
+      .stat-value {
+        font-size: var(--text-lg);
+      }
+    }
   }
   .hero-frame-charts {
     display: grid;

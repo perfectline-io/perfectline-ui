@@ -57,6 +57,7 @@
 
   .tabs-segmented {
     display: inline-flex;
+    max-inline-size: 100%;
     gap: 0.125rem;
     height: var(--h-md);
     padding: 0.1875rem;

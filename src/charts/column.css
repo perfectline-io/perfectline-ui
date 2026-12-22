@@ -31,6 +31,17 @@
     line-height: 1;
     text-align: center;
     white-space: nowrap;
+    /* More than ten labels (six on a small phone) don't fit side by side: every other one goes, the last stays. */
+    @media (width < 40rem) {
+      &:has(> :nth-child(11)) > :nth-last-child(even) {
+        visibility: hidden;
+      }
+    }
+    @media (width < 24rem) {
+      &:has(> :nth-child(7)) > :nth-last-child(even) {
+        visibility: hidden;
+      }
+    }
   }
   .column {
     --column-color: var(--color-chart-ink);

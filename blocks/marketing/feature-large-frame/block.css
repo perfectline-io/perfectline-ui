@@ -27,6 +27,12 @@
       padding-inline-end: 1rem;
     }
   }
+  /* Small phones: what is left of the picture must fit, since a picture doesn't scroll. */
+  .feature-frame-table .num {
+    @media (width < 24.375rem) {
+      display: none;
+    }
+  }
   .feature-frame-time {
     @media (width < 40rem) {
       display: none;

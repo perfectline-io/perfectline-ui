@@ -58,6 +58,10 @@
     display: flex;
     align-items: center;
     gap: 1rem;
+    /* Small phones: the controls take the whole row, under the picture. */
+    @media (width < 24.375rem) {
+      grid-column: 1 / -1;
+    }
     @media (width >= 48rem) {
       grid-column: auto;
       align-items: start;

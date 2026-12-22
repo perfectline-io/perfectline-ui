@@ -70,6 +70,10 @@
     > summary:hover {
       color: var(--color-base-content);
     }
+    /* A table wider than the card scrolls inside it instead of widening the page. */
+    &::details-content {
+      overflow-x: auto;
+    }
     &[open] > summary {
       margin-block-end: 0.75rem;
     }
