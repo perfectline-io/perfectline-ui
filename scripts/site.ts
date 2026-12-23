@@ -13,10 +13,11 @@
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { BOOT_SNIPPET } from "../src/js/theme.ts";
+import { firstSentences } from "./agent-guide.ts";
 import { expandIcons } from "./icons.ts";
 import { buildLlmsTxt, writeAgentFiles } from "./site/agents.ts";
 import { BRAND_SVG, GITHUB_SVG } from "./site/brand.ts";
-import { GITHUB_URL, headTags } from "./site/meta.ts";
+import { GITHUB_URL, headTags, SITE_DESCRIPTION } from "./site/meta.ts";
 import { writeOgImage } from "./site/og.ts";
 import { codeBlock, esc, frontMatter, type Heading, renderDoc } from "./site/render.ts";
 import { homeShowcase } from "./site/showcase.ts";
@@ -249,7 +250,7 @@ function layout(o: {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(o.title)} · PerfectLine UI</title>
-<meta name="description" content="${esc(o.description)}">
+<meta name="description" content="${esc(firstSentences(o.description, 160))}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 ${headTags(o)}
 <script>${BOOT_SNIPPET}</script>
@@ -458,11 +459,7 @@ ${cards(BLOCK_GROUPS.map(([g, label, text]) => ({ href: `/blocks/${g}/`, title: 
 ${codeBlock(buildLlmsTxt(nav, { docs: DOC_LABELS, blocks: BLOCK_LABELS }), { lang: "text", title: "llms.txt" })}
 <div class="cluster"><a class="btn" href="/llms.txt">llms.txt</a><a class="btn" href="/llms-full.txt">llms-full.txt</a><a class="btn" href="/skills/perfectline-ui.zip" download>{{icon:download}}Skill (zip)</a></div>
 </div>`;
-  write(
-    "/",
-    layout({ title: "Overview", description: "PerfectLine UI, a pure-CSS design system.", path: "/", nav, body }),
-    "Overview"
-  );
+  write("/", layout({ title: "Overview", description: SITE_DESCRIPTION, path: "/", nav, body }), "Overview");
 }
 
 function indexPage(kind: string, label: string, text: string, items: DocItem[], nav: Nav): void {
@@ -491,7 +488,13 @@ function blocksIndex(nav: Nav): void {
   )}`;
   write(
     "/blocks/",
-    layout({ title: "Blocks", description: "Every block group.", path: "/blocks/", nav, body }),
+    layout({
+      title: "Blocks",
+      description: "Every block group: marketing, application, docs, courses and shop, with live previews.",
+      path: "/blocks/",
+      nav,
+      body,
+    }),
     "Blocks"
   );
 }

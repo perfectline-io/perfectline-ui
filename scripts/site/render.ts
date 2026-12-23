@@ -5,7 +5,7 @@
  */
 import { Marked, type Token, type Tokens } from "marked";
 import { expandIcons } from "../icons.ts";
-import { uniqueIds } from "../preview.ts";
+import { uniqueIds } from "../unique-ids.ts";
 
 export const esc = (s: string) =>
   s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");

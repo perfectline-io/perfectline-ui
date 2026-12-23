@@ -46,7 +46,7 @@
   ],
   "scripts": {
     "build": "bun scripts/build.ts",
-    "site": "bun scripts/build.ts && bun scripts/site.ts",
+    "site": "bun scripts/build.ts && bun scripts/site.ts && pl-seo build site-dist",
     "typecheck": "tsc --noEmit",
     "lint": "biome check .",
     "test": "bun test tests/unit",
@@ -57,6 +57,7 @@
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@biomejs/biome": "2.6.10",
+    "@perfectline-io/seo": "0.1.0",
     "@playwright/test": "1.65.2",
     "@tailwindcss/node": "4.3.5",
     "@types/bun": "1.4.5",

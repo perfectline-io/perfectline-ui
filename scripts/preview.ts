@@ -15,6 +15,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { expandIcons } from "./icons.ts";
+import { uniqueIds } from "./unique-ids.ts";
 
 const ROOT = resolve(import.meta.dir, "..");
 const OUT = join(ROOT, ".cache/preview");
@@ -31,18 +32,6 @@ export function parseDoc(md: string): DocPage {
   const field = (k: string) => fm?.[1]?.match(new RegExp(`^${k}:\\s*(.*)$`, "m"))?.[1]?.trim() ?? "";
   const previews = [...md.matchAll(/^```html preview[^\n]*\n([\s\S]*?)^```$/gm)].map((m) => m[1] ?? "");
   return { title: field("title"), description: field("description"), previews };
-}
-
-/** The same examples appear once per pane: give the copies their own ids and radio/details group names,
- *  so a checked radio or an open accordion item in one pane doesn't uncheck the other. */
-export function uniqueIds(html: string, suffix: string): string {
-  const one = (v: string) => `${v}${suffix}`;
-  return html
-    .replace(/\b(id|name|for|popovertarget|commandfor|anchor)="([^"]+)"/g, (_, a, v) => `${a}="${one(v)}"`)
-    .replace(/\b(aria-controls|aria-labelledby|aria-describedby)="([^"]+)"/g, (_, a, v: string) => {
-      return `${a}="${v.split(/\s+/).map(one).join(" ")}"`;
-    })
-    .replace(/href="#([^"]+)"/g, (_, v) => `href="#${one(v)}"`);
 }
 
 function page(doc: DocPage, file: string, themes: string[], accent: string, columns: number, block = false): string {

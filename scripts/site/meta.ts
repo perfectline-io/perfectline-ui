@@ -40,13 +40,18 @@ function jsonLd(): string {
   return `<script type="application/ld+json">${JSON.stringify(graph)}</script>`;
 }
 
+/** Where pl-seo writes the Markdown twin of a page: next to its index.html. The 404 page gets none. */
+const twinPath = (path: string): string | null => (path.endsWith("/") ? `${path}index.md` : null);
+
 /** The <head> tags that are the same on every page except the title, description and canonical URL. */
 export function headTags(o: { title: string; description: string; path: string }): string {
   const url = o.path === "/" ? `${SITE_URL}/` : `${SITE_URL}${o.path}`;
   const title = `${o.title} · ${SITE_NAME}`;
   const image = `${SITE_URL}/og.png`;
+  const twin = twinPath(o.path);
   return [
     `<link rel="canonical" href="${esc(url)}">`,
+    ...(twin ? [`<link rel="alternate" type="text/markdown" href="${esc(twin)}">`] : []),
     `<meta property="og:type" content="website">`,
     `<meta property="og:site_name" content="${esc(SITE_NAME)}">`,
     `<meta property="og:title" content="${esc(title)}">`,

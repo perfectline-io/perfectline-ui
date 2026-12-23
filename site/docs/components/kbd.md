@@ -1,6 +1,6 @@
 ---
 title: Kbd
-description: Keyboard keys and shortcuts.
+description: Keyboard keys and shortcuts, for menus, tooltips and help text.
 module: kbd
 ---
 

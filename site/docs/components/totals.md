@@ -1,6 +1,6 @@
 ---
 title: Totals
-description: The money summary of a cart, checkout or order.
+description: The money summary of a cart, checkout or order, line by line down to the total.
 module: totals
 ---
 

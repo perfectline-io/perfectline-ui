@@ -1,6 +1,6 @@
 ---
 title: Toggle
-description: A switch for settings that apply at once.
+description: A switch for settings that apply at once, without a save button.
 module: toggle
 ---
 
