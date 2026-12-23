@@ -7,7 +7,7 @@
       "devDependencies": {
         "@axe-core/playwright": "4.14.1",
         "@biomejs/biome": "2.6.10",
-        "@perfectline-io/seo": "0.1.0",
+        "@perfectline-io/seo": "0.1.1",
         "@playwright/test": "1.65.2",
         "@tailwindcss/node": "4.3.5",
         "@types/bun": "1.4.5",
@@ -72,7 +72,7 @@
 
     "@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.31", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.1.0", "@jridgewell/sourcemap-codec": "^1.4.14" } }, "sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw=="],
 
-    "@perfectline-io/seo": ["@perfectline-io/seo@0.1.0", "", { "dependencies": { "parse5": "8.1.1" }, "bin": { "pl-seo": "dist/main.js" } }, "sha512-3nlFKcfDMygxvkEgWoOVaGHJFJRcK/wUeTgdRCWoLAVeku5sYJ5TLWc7N0VwnOWzXxfbRux0fAxrxEZKWizt0Q=="],
+    "@perfectline-io/seo": ["@perfectline-io/seo@0.1.1", "", { "dependencies": { "parse5": "8.1.1" }, "bin": { "pl-seo": "dist/main.js" } }, "sha512-DdnkKXSzCqVbNCRmXJ36LgBKUjxBXn7gtJQ8EBzVfOkwFFUgs11kdL4640F3Vt36ZoowtAvtlvlz+pEpncmUdw=="],
 
     "@playwright/test": ["@playwright/test@1.65.2", "", { "dependencies": { "playwright": "1.65.2" }, "bin": { "playwright": "cli.js" } }, "sha512-YCNiTHPXCL7V3SOXfjAW27WcmwhqtInvsSbz8by1nRKZ7n6/GGgZfXtEx2ALLs+yUpiMptPFCT9V4HskTVw8Tg=="],
 
