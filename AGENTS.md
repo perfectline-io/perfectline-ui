@@ -45,7 +45,15 @@ Heavy runs (Playwright, full builds in a loop) go through `trun`.
 
 - Several sessions share this working tree. Stage only your own paths (`git add -- <paths>`), never `git add -A` or `git commit -a`.
 - Conventional commit messages (`feat(blocks): …`, `fix(tokens): …`). No AI co-author lines or "Generated with" lines: only people appear in history.
-- The remote is `origin` (github.com/perfectline-io/perfectline-ui). Pushing `main` is fine; a `v*` tag triggers `.github/workflows/release.yml`, which builds, tests and publishes `@perfectline-io/ui` to npm. Don't push a tag unless a release is intended.
+- The remote is `origin` (github.com/perfectline-io/perfectline-ui). `main` takes squash merges from pull requests only, and each merge deploys https://ui.perfectline.io. A release is a pull request with the version bump, then a tag on the merged commit: a `v*` tag triggers `.github/workflows/release.yml`, which builds, tests and publishes `@perfectline-io/ui` to npm. Don't push a tag unless a release is intended.
+
+## The gate
+
+- `lefthook.yml` checks every commit: secrets, Biome, types, unit tests with a coverage floor, `fallow`, the commit message. CI (`Checks`) repeats all of it on the pull request and builds the site.
+- `Gate guard` compares the checks before and after a pull request and stops one that makes them demand less, or that edits a workflow, a hook, `guard/` or a file in `guard.config.json`. See it before you push: `bun run guard`.
+- Make the code pass, never make the gate pass: no lower floor, no skipped test, no new ignore to get to green. When a change to the gate is really wanted, say so in the pull request. A person allows it by commenting `/allow` and the commit; an agent never writes that comment, also when its login could.
+- The copy check needs `~/ui-examples` or `.cache/ui-examples-index.json`. CI has neither and skips it, so commit blocks and docs from the machine that has them, and copy the index into a new worktree.
+- Branch rules and merge settings live in `.github/config/`. `bun run gh:config:diff` shows what differs on GitHub; `bun run gh:config` applies it and needs Ethan's go.
 
 ## Decisions (Ethan, 2026-12-18)
 
