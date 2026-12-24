@@ -53,6 +53,8 @@
     "test:coverage": "bun test tests/unit --coverage",
     "e2e": "bun run site && playwright test",
     "guard": "node guard/main.ts",
+    "gh:config": "bash scripts/apply-repo-config.sh",
+    "gh:config:diff": "bash scripts/apply-repo-config.sh --diff",
     "prepare": "lefthook install --force"
   },
   "devDependencies": {
