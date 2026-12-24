@@ -1,0 +1,92 @@
+name: CI
+
+# The same gate as lefthook.yml, repo-wide, plus every commit message on the
+# branch and the site build that a merge to main deploys. Hooks can be skipped
+# (--no-verify, LEFTHOOK=0, web edits, a clone that never ran install); this
+# can't, because main requires its check.
+
+on:
+  pull_request:
+    # `edited` re-runs the PR-title check when the title is fixed.
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    # The branch rule on main requires this name. Renaming it blocks every
+    # merge until the rule is changed too.
+    name: Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The commit check and fallow both compare with origin/main.
+          fetch-depth: 0
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.10
+
+      - run: bun install --frozen-lockfile
+
+      # Event values reach the shell only through env, never `${{ }}` inside
+      # run: a PR title is text anyone can type.
+      - name: Commit messages are conventional
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$EVENT" = pull_request ]; then
+            range="origin/$BASE_REF..HEAD"
+          elif [ -n "$BEFORE" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            range="$BEFORE..HEAD"
+          else
+            range="HEAD"
+          fi
+          bash scripts/hooks/check-commits.sh "$range"
+
+      # A squash merge makes the PR title the commit on main.
+      - name: PR title is conventional
+        if: github.event_name == 'pull_request'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: bash scripts/hooks/check-commit-msg.sh --text "$PR_TITLE"
+
+      - name: No secrets in tracked files
+        run: git ls-files -z | xargs -0 bash scripts/hooks/check-secrets.sh
+
+      - name: Lint and format
+        run: bun run lint
+
+      - name: Type check
+        run: bun run typecheck
+
+      # Some unit tests read dist/.
+      - name: Build
+        run: bun run build
+
+      - name: Unit tests with coverage
+        run: bun run test:coverage
+
+      - name: No new dead code, duplication or complexity
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: bunx fallow audit --base "origin/$BASE_REF"
+
+      # What deploy.yml does after a merge: og.png needs a browser.
+      - run: bunx playwright install chromium
+
+      - name: Site build
+        run: bun run site

@@ -15,7 +15,8 @@
       "!**/shots",
       "!**/test-results",
       "!**/playwright-report",
-      "!**/*.md"
+      "!**/*.md",
+      "!guard"
     ]
   },
   "formatter": {

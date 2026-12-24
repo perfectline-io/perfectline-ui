@@ -7,8 +7,9 @@
   // which do ship, fallow finds by itself from package.json.
   "supportEntry": ["scripts/*.ts", "playwright.config.ts", "tests/e2e/*.ts", "tests/unit/*.test.ts"],
 
-  // Blocks, docs pages and the CSS sources are files the build reads, not modules anything imports.
-  "ignorePatterns": ["blocks/**", "site/**", "src/**/*.css"],
+  // Blocks, docs pages and the CSS sources are files the build reads, not modules anything imports. guard/ is an
+  // unchanged copy of PerfectLine Gate, tested in its own repo.
+  "ignorePatterns": ["blocks/**", "site/**", "src/**/*.css", "guard/**"],
 
   // Read by path, never imported: the build inlines SVGs from lucide-static/icons/, and the Tailwind test compiles
   // dist/tailwind.css with the installed tailwindcss.

@@ -52,6 +52,7 @@
     "test": "bun test tests/unit",
     "test:coverage": "bun test tests/unit --coverage",
     "e2e": "bun run site && playwright test",
+    "guard": "node guard/main.ts",
     "prepare": "lefthook install --force"
   },
   "devDependencies": {
