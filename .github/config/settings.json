@@ -1,0 +1,20 @@
+{
+  "_comment": [
+    "Repository settings, applied by scripts/apply-repo-config.sh (bun run gh:config).",
+    "Change them here, never in GitHub's Settings page; `bun run gh:config:diff` shows drift.",
+    "Squash only: a commit on main is the PR title plus its number."
+  ],
+
+  "default_branch": "main",
+  "delete_branch_on_merge": true,
+  "allow_squash_merge": true,
+  "allow_merge_commit": false,
+  "allow_rebase_merge": false,
+  "allow_auto_merge": true,
+  "allow_update_branch": true,
+
+  "squash_merge_commit_title": "PR_TITLE",
+  "squash_merge_commit_message": "BLANK",
+  "merge_commit_title": "PR_TITLE",
+  "merge_commit_message": "PR_BODY"
+}

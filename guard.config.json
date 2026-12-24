@@ -1,0 +1,13 @@
+{
+  "protected": [
+    "lefthook.yml",
+    "scripts/hooks/**",
+    "scripts/apply-repo-config.sh",
+    ".github/config/**",
+    ".fallowrc.jsonc",
+    "size-budget.json",
+    "**/playwright.config.*"
+  ],
+  "tests": ["tests/unit/**/*.test.ts", "tests/e2e/**/*.spec.ts"],
+  "agents": []
+}

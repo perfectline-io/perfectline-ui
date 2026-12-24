@@ -11,8 +11,12 @@ set -euo pipefail
 if [[ "${1:-}" == "--text" ]]; then
   subject="${2:-}"
 else
-  # First non-comment line: `git commit -v` and templates can lead with '#'.
-  subject="$(grep -v '^#' "$1" | head -1)"
+  # First line that isn't a comment or blank: templates can lead with '#'.
+  # Stop at the scissors line: below it `git commit -v` puts the whole diff,
+  # and a diff line is not a subject. No pipe here on purpose: under pipefail
+  # `grep | head` dies of SIGPIPE on a large message and the hook would fail
+  # without a word. An empty subject falls through to the error text below.
+  subject="$(awk '/^# -+ >8 -+$/ { exit } /^#/ || /^[[:space:]]*$/ { next } { print; exit }' "$1")"
 fi
 
 TYPES='feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert'

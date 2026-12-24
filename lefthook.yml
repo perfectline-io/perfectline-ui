@@ -1,6 +1,5 @@
-# Pre-commit gate for perfectline-ui. Everything here must pass before a commit lands. The only CI is the release
-# workflow, which runs on `v*` tags, not on commits, so these hooks are the only gate on everyday commits: don't
-# skip them out of habit.
+# Pre-commit gate for perfectline-ui. CI (.github/workflows/ci.yml) runs the same checks on every pull request, and main
+# requires them, so skipping a job here only moves the failure later.
 #
 # Skip named jobs:   LEFTHOOK_EXCLUDE=test,debt-audit git commit ...
 # Skip everything:   LEFTHOOK=0 git commit ...
