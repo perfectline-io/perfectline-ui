@@ -1,0 +1,84 @@
+/* What this site adds to PerfectLine UI: a few layouts of its own. It is app CSS, so it needs no layer. */
+.learn-hero {
+  display: grid;
+  gap: 1.5rem clamp(2rem, 6vw, 6rem);
+  align-items: end;
+  margin-block-end: clamp(2.5rem, 2rem + 3vw, 5rem);
+  .cluster {
+    margin-block-start: 1.75rem;
+  }
+  @media (width >= 56rem) {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  }
+}
+
+/* Radio buttons that look like tabs. */
+.learn-switch {
+  /* A fieldset won't shrink below its content by default; the row scrolls instead. */
+  min-inline-size: 0;
+}
+.learn-switch input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.learn-list-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-block-end: 1.25rem;
+}
+/* The filter: a track is chosen, so the other tracks' courses go. */
+.learn-list:has([value="games"]:checked) [data-track]:not([data-track="games"]),
+.learn-list:has([value="agents"]:checked) [data-track]:not([data-track="agents"]),
+.learn-list:has([value="foundations"]:checked) [data-track]:not([data-track="foundations"]),
+.learn-list:has([value="systems"]:checked) [data-track]:not([data-track="systems"]) {
+  display: none;
+}
+@media (width >= 56rem) {
+  .learn-mine > .course-catalog-row {
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr) 6.5rem;
+  }
+}
+
+.lesson-layout-nav .sidebar-count {
+  white-space: nowrap;
+}
+/* The lesson column is narrow, so the transcript goes under the video. */
+.learn-lesson {
+  > .lesson-player-watch {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  > .learn-part {
+    max-inline-size: var(--container-prose);
+    margin-block-start: 3rem;
+  }
+  :is(.lesson-lab, .code-block) {
+    margin-block: 1.5rem;
+    /* Learners type what they see: <= stays two characters. */
+    font-variant-ligatures: none;
+  }
+}
+.learn-exercise {
+  padding-block-end: 4rem;
+}
+.learn-exercise-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+}
+
+.learn-top {
+  padding-block-end: 0;
+}
+.learn-block {
+  margin-block-start: 3rem;
+  > :is(.heading, .page-head) {
+    margin-block-end: 1rem;
+  }
+}

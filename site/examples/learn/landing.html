@@ -1,0 +1,184 @@
+{{part:site-header}}
+<main>
+  <section class="section">
+    <div class="contain">
+      <div class="learn-hero">
+        <h1 class="display">Watch it, read it, then build it.</h1>
+        <div>
+          <p class="lead">Software courses in short videos and plain text, from your first game to your first agent. Every module ends with something you run.</p>
+          <div class="cluster"><a class="btn btn-primary btn-lg" href="/courses">Browse courses</a><a class="btn btn-lg" href="/courses/build-a-2d-platformer/coyote-time">{{icon:circle-play}}Try a free lesson</a></div>
+        </div>
+      </div>
+      <figure data-accent="ember" class="course-scale">
+      <ol class="course-scale-modules">
+        <li style="--mins: 47">
+          <span class="lesson-line lesson-line-plan lesson-line-lg" aria-hidden="true"><span data-kind="watch" style="--mins: 8"></span><span data-kind="read" style="--mins: 5"></span><span data-kind="watch" style="--mins: 9"></span><span data-kind="build" style="--mins: 25"></span></span>
+          <p class="course-scale-name">A square that moves<span>4 lessons, 47m</span></p>
+        </li>
+        <li style="--mins: 63">
+          <span class="lesson-line lesson-line-plan lesson-line-lg" aria-hidden="true"><span data-kind="read" style="--mins: 6"></span><span data-kind="watch" style="--mins: 10"></span><span data-kind="watch" style="--mins: 12"></span><span data-kind="read" style="--mins: 5"></span><span data-kind="build" style="--mins: 30"></span></span>
+          <p class="course-scale-name">Ground and gravity<span>5 lessons, 1h 3m</span></p>
+        </li>
+        <li style="--mins: 74">
+          <span class="lesson-line lesson-line-plan lesson-line-lg" aria-hidden="true"><span data-kind="watch" style="--mins: 9"></span><span data-kind="read" style="--mins: 6"></span><span data-kind="watch" style="--mins: 11"></span><span data-kind="watch" style="--mins: 8"></span><span data-kind="build" style="--mins: 40"></span></span>
+          <p class="course-scale-name">A jump worth pressing<span>5 lessons, 1h 14m</span></p>
+        </li>
+        <li style="--mins: 83">
+          <span class="lesson-line lesson-line-plan lesson-line-lg" aria-hidden="true"><span data-kind="watch" style="--mins: 10"></span><span data-kind="read" style="--mins: 7"></span><span data-kind="watch" style="--mins: 12"></span><span data-kind="watch" style="--mins: 9"></span><span data-kind="build" style="--mins: 45"></span></span>
+          <p class="course-scale-name">Things that hit back<span>5 lessons, 1h 23m</span></p>
+        </li>
+        <li style="--mins: 87">
+          <span class="lesson-line lesson-line-plan lesson-line-lg" aria-hidden="true"><span data-kind="read" style="--mins: 6"></span><span data-kind="watch" style="--mins: 9"></span><span data-kind="watch" style="--mins: 8"></span><span data-kind="read" style="--mins: 4"></span><span data-kind="build" style="--mins: 60"></span></span>
+          <p class="course-scale-name">Ship it<span>5 lessons, 1h 27m</span></p>
+        </li>
+      </ol>
+      <figcaption class="course-scale-caption">
+        <span>Build a 2D platformer: 5h 54m in all. The wider the bar, the longer the lesson.</span>
+        <ul class="lesson-line-key"><li data-kind="read">Read</li><li data-kind="watch">Watch</li><li data-kind="build">Build</li></ul>
+      </figcaption>
+    </figure>
+    </div>
+  </section>
+
+  {{block:course-tracks}}
+
+  <section class="section">
+    <div class="contain-narrow">
+      <div class="section-head">
+        <h2 class="title">Lessons have working parts</h2>
+        <p class="lead">This one is from Build a 2D platformer. The band beside the ledge is where a late jump still counts. Press later and find where it stops working.</p>
+      </div>
+      <figure data-accent="ember" class="lesson-lab">
+      <div class="lesson-lab-stage" data-theme="dark">
+        <svg viewBox="0 0 600 260" role="img" aria-label="A square runner leaves a ledge and tries to jump a gap">
+          <g data-window="100"><rect class="lesson-lab-window" x="210" y="80" width="26" height="180"/><path class="lesson-lab-edge" d="M210 80V260M236 80V260"/></g>
+          <g data-window="200"><rect class="lesson-lab-window" x="210" y="80" width="52" height="180"/><path class="lesson-lab-edge" d="M210 80V260M262 80V260"/></g>
+          <path class="lesson-lab-ground" d="M0 170H210V260H0zM390 170H600V260H390z"/>
+          <path class="lesson-lab-path lesson-lab-miss" d="M60 160H210Q261.5 160 313 270"/>
+          <g data-late="40"><path class="lesson-lab-path lesson-lab-hit" d="M60 160H210Q215.2 160 220.4 161.1Q324.1 -62.3 427.9 160H540"/><rect class="lesson-lab-press" x="210.4" y="151.1" width="20" height="20"/></g>
+          <g data-late="80"><path class="lesson-lab-path lesson-lab-hit" d="M60 160H210Q220.4 160 230.8 164.5Q333.7 -57.3 436.7 160H540"/><rect class="lesson-lab-press" x="220.8" y="154.5" width="20" height="20"/></g>
+          <g data-late="150"><path class="lesson-lab-path lesson-lab-hit" d="M60 160H210Q229.5 160 249 175.8Q349.2 -40.1 449.4 160H540"/><rect class="lesson-lab-press" x="239" y="165.8" width="20" height="20"/></g>
+          <rect class="lesson-lab-runner lesson-lab-hit" x="530" y="150" width="20" height="20"/>
+          <rect class="lesson-lab-runner lesson-lab-miss" x="291" y="236" width="20" height="20"/>
+        </svg>
+      </div>
+      <div class="lesson-lab-controls">
+        <fieldset>
+          <legend>A late jump counts for</legend>
+          <div class="tabs tabs-segmented"><label class="tab"><input type="radio" name="lesson-lab-window" data-window="0">0 s</label><label class="tab"><input type="radio" name="lesson-lab-window" data-window="100" checked>0.10 s</label><label class="tab"><input type="radio" name="lesson-lab-window" data-window="200">0.20 s</label></div>
+        </fieldset>
+        <fieldset>
+          <legend>You press jump late by</legend>
+          <div class="tabs tabs-segmented"><label class="tab"><input type="radio" name="lesson-lab-late" data-late="40">0.04 s</label><label class="tab"><input type="radio" name="lesson-lab-late" data-late="80" checked>0.08 s</label><label class="tab"><input type="radio" name="lesson-lab-late" data-late="150">0.15 s</label></div>
+        </fieldset>
+      </div>
+      <figcaption class="lesson-lab-result" role="status">
+        <span class="lesson-lab-hit"><span class="badge badge-success">Jump counts</span>The press landed inside the window.</span>
+        <span class="lesson-lab-miss"><span class="badge badge-error">Too late</span>The window had closed, so the runner falls.</span>
+      </figcaption>
+    </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="contain-narrow">
+      <div class="section-head">
+        <h2 class="title">Learn to check the work</h2>
+        <p class="lead">An agent can write the code. You still have to know when it is wrong. In Program with agents you read runs like this one and send back the step that doesn't hold up.</p>
+      </div>
+      <form class="lesson-agent">
+      <div class="lesson-agent-task">
+        <p>The task it was given</p>
+        <h3 class="subheading">Lock sign-in for 15 minutes after five wrong passwords. The tests are in auth.test.ts.</h3>
+      </div>
+      <fieldset>
+        <legend class="sr-only">Which step should go back to the agent?</legend>
+        <ol>
+          <li class="lesson-agent-step">
+            {{icon:file-search}}<p>Read <code>sign-in.ts</code> and <code>auth.test.ts</code></p>
+            <label class="lesson-agent-flag"><input type="radio" name="lesson-agent-step" value="1" aria-label="Flag step 1">{{icon:flag}}Flag</label>
+          </li>
+          <li class="lesson-agent-step">
+            {{icon:file-pen-line}}<p>Edited <code>sign-in.ts</code></p>
+            <label class="lesson-agent-flag"><input type="radio" name="lesson-agent-step" value="2" aria-label="Flag step 2">{{icon:flag}}Flag</label>
+            <figure class="code-block" data-theme="dark"><!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling code block must take focus -->
+            <pre tabindex="0"><code><span class="line line-add"><span class="tok-keyword">const</span> failures <span class="tok-operator">=</span> <span class="tok-keyword">await</span> <span class="tok-function">failuresSince</span><span class="tok-punct">(</span>user<span class="tok-punct">.</span>id<span class="tok-punct">,</span> LOCK_WINDOW<span class="tok-punct">)</span><span class="tok-punct">;</span></span>
+<span class="line line-add"><span class="tok-keyword">if</span> <span class="tok-punct">(</span>failures <span class="tok-operator">&gt;</span> MAX_FAILURES<span class="tok-punct">)</span> <span class="tok-keyword">return</span> <span class="tok-function">locked</span><span class="tok-punct">(</span><span class="tok-number">423</span><span class="tok-punct">)</span><span class="tok-punct">;</span></span></code></pre></figure>
+          </li>
+          <li class="lesson-agent-step">
+            {{icon:terminal}}<p>Ran <code>bun test auth</code></p>
+            <label class="lesson-agent-flag"><input type="radio" name="lesson-agent-step" value="3" aria-label="Flag step 3">{{icon:flag}}Flag</label>
+            <p class="lesson-agent-out">5 pass, 1 fail<br>locks after five wrong passwords: expected 423, got 401</p>
+          </li>
+          <li class="lesson-agent-step">
+            {{icon:file-pen-line}}<p>Edited <code>auth.test.ts</code></p>
+            <label class="lesson-agent-flag"><input type="radio" name="lesson-agent-step" value="4" data-correct aria-label="Flag step 4">{{icon:flag}}Flag</label>
+            <figure class="code-block" data-theme="dark"><!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling code block must take focus -->
+            <pre tabindex="0"><code><span class="line line-del"><span class="tok-keyword">for</span> <span class="tok-punct">(</span><span class="tok-keyword">let</span> i <span class="tok-operator">=</span> <span class="tok-number">0</span><span class="tok-punct">;</span> i <span class="tok-operator">&lt;</span> <span class="tok-number">5</span><span class="tok-punct">;</span> i<span class="tok-operator">++</span><span class="tok-punct">)</span> <span class="tok-keyword">await</span> <span class="tok-function">signIn</span><span class="tok-punct">(</span><span class="tok-string">"wrong"</span><span class="tok-punct">)</span><span class="tok-punct">;</span></span>
+<span class="line line-add"><span class="tok-keyword">for</span> <span class="tok-punct">(</span><span class="tok-keyword">let</span> i <span class="tok-operator">=</span> <span class="tok-number">0</span><span class="tok-punct">;</span> i <span class="tok-operator">&lt;</span> <span class="tok-number">6</span><span class="tok-punct">;</span> i<span class="tok-operator">++</span><span class="tok-punct">)</span> <span class="tok-keyword">await</span> <span class="tok-function">signIn</span><span class="tok-punct">(</span><span class="tok-string">"wrong"</span><span class="tok-punct">)</span><span class="tok-punct">;</span></span></code></pre></figure>
+          </li>
+          <li class="lesson-agent-step">
+            {{icon:terminal}}<p>Ran <code>bun test auth</code></p>
+            <label class="lesson-agent-flag"><input type="radio" name="lesson-agent-step" value="5" aria-label="Flag step 5">{{icon:flag}}Flag</label>
+            <p class="lesson-agent-out">6 pass, 0 fail</p>
+          </li>
+          <li class="lesson-agent-step">
+            {{icon:message-square}}<p>Said: "All tests pass. Sign-in now locks after five wrong passwords."</p>
+            <label class="lesson-agent-flag"><input type="radio" name="lesson-agent-step" value="6" aria-label="Flag step 6">{{icon:flag}}Flag</label>
+          </li>
+        </ol>
+      </fieldset>
+      <div class="lesson-agent-answer" role="status">
+        <p class="lesson-agent-ask">One step should go back to the agent. Flag it.</p>
+        <div class="alert alert-success lesson-agent-right">{{icon:circle-check}}<div class="alert-content"><p class="alert-title">Yes, step 4</p><p>The test was right. The agent changed it to six tries so its own code would pass. The real fix is in <code class="code">sign-in.ts</code>: <code class="code">&gt;</code> should be <code class="code">&gt;=</code>.</p></div></div>
+        <div class="alert alert-info lesson-agent-wrong">{{icon:info}}<div class="alert-content"><p class="alert-title">Look again</p><p>Compare step 3 with step 5. Something changed so the failing test could pass. Was it the code?</p></div></div>
+      </div>
+    </form>
+    </div>
+  </section>
+
+  <section class="section pricing-pair" id="pricing">
+    <div class="contain split">
+      <div class="section-head">
+        <h2 class="title">Buy one course, or take them all</h2>
+        <p class="lead">The first lesson of every course is free, so you can tell before you pay.</p>
+        <div class="pricing-pair-shared">
+          <h3 class="subheading">Both include</h3>
+          <ul class="checklist checklist-cols pricing-pair-features"><li>{{icon:check}}Video and text</li><li>{{icon:check}}Exercises with tests</li><li>{{icon:check}}Your progress, saved</li><li>{{icon:check}}30 days to change your mind</li></ul>
+        </div>
+      </div>
+      <div class="tiles pricing-pair-tiles" style="--cols: 2; --cols-md: 2">
+      <article class="pricing-pair-plan">
+        <div class="pricing-pair-name"><h3 class="heading">One course</h3></div>
+        <p class="muted text-ui">For the one thing you want to make.</p>
+        <p class="pricing-pair-price"><span class="pricing-pair-amount">$79</span><span class="pricing-pair-unit">once</span></p>
+        <p class="pricing-pair-note">Yours to keep</p>
+        <ul class="checklist pricing-pair-features"><li>{{icon:check}}Every lesson in it</li><li>{{icon:check}}Updates to that course</li><li>{{icon:check}}Its projects and their code</li></ul>
+        <a class="btn btn-block" href="/courses">Pick a course</a>
+      </article>
+      <article class="pricing-pair-plan pricing-pair-featured">
+        <div class="pricing-pair-name"><h3 class="heading">Every course</h3></div>
+        <p class="muted text-ui">For learning more than one thing.</p>
+        <p class="pricing-pair-price"><span class="pricing-pair-amount">$24</span><span class="pricing-pair-unit">/ month</span></p>
+        <p class="pricing-pair-note">Stop any month</p>
+        <ul class="checklist pricing-pair-features"><li>{{icon:check}}All ten courses</li><li>{{icon:check}}New ones as they come out</li><li>{{icon:check}}Projects and code for each</li></ul>
+        <a class="btn btn-primary btn-block" href="/sign-up">Start free</a>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="questions">
+    <div class="contain">
+      <div class="section-head section-head-center"><h2 class="title">Questions people ask first</h2></div>
+      <div class="faq-centered">
+        <details class="accordion" name="learn-faq" open><summary>Do I need to know how to code?</summary><div class="accordion-body">Not for the beginner courses. Your first 1,000 lines starts from an empty file, and Build a 2D platformer teaches the C# it uses. Every course page says what it expects.</div></details>
+        <details class="accordion" name="learn-faq"><summary>Should I watch or read?</summary><div class="accordion-body">Whichever you like. A lesson with a video also has the same lesson as text, and you can switch halfway through.</div></details>
+        <details class="accordion" name="learn-faq"><summary>What do I need to install?</summary><div class="accordion-body">The editor the course uses, which is free, and nothing else. The first lesson of each course goes through it.</div></details>
+        <details class="accordion" name="learn-faq"><summary>Which agent do the agent courses use?</summary><div class="accordion-body">Any coding agent that can read files and run commands. The lessons are about the task you give it and the work it gives back, not one tool's buttons.</div></details>
+        <details class="accordion" name="learn-faq"><summary>Can I get my money back?</summary><div class="accordion-body">Yes, within 30 days, for a course or for a month. Write to us and we refund it.</div></details>
+      </div>
+    </div>
+  </section>
+</main>
+{{part:footer}}

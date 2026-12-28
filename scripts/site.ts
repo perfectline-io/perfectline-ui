@@ -4,8 +4,9 @@
  *
  * Sources: site/docs/guides/*.md (Getting started, Theming, …), site/docs/{components,motion,charts}/*.md (front
  * matter title/description/module, ```html preview``` fences render as a live example with its code), and the
- * blocks in dist/blocks/<group>/<id>/ with their meta.json. Every page is <path>/index.html with root-relative
- * links; each block also gets a standalone frame page (frame.html) that its page shows in an iframe.
+ * blocks in dist/blocks/<group>/<id>/ with their meta.json, and the example pages in site/examples/<set>/ (see
+ * scripts/site/examples.ts). Every page is <path>/index.html with root-relative links; each block and example also
+ * gets a standalone frame page (frame.html) that its page shows in an iframe.
  * Also written: search.json (the command palette's list), sitemap.json (every page and frame, for the e2e), the
  * registry under /r/ and dist/ under /dist/, and for agents and search engines: llms.txt, llms-full.txt,
  * robots.txt, sitemap.xml, 404.html, og.png (scripts/site/og.ts) and skills/perfectline-ui.zip.
@@ -17,6 +18,7 @@ import { firstSentences } from "./agent-guide.ts";
 import { expandIcons } from "./icons.ts";
 import { buildLlmsTxt, writeAgentFiles } from "./site/agents.ts";
 import { BRAND_SVG, GITHUB_SVG } from "./site/brand.ts";
+import { composePage, type ExamplePage, type ExampleSet, pageSource, readExamples } from "./site/examples.ts";
 import { GITHUB_URL, headTags, SITE_DESCRIPTION } from "./site/meta.ts";
 import { writeOgImage } from "./site/og.ts";
 import { codeBlock, esc, frontMatter, type Heading, renderDoc } from "./site/render.ts";
@@ -172,6 +174,7 @@ interface Nav {
   guides: DocItem[];
   docs: Record<string, DocItem[]>;
   blocks: Record<string, BlockItem[]>;
+  examples: ExampleSet[];
 }
 
 function sidebar(nav: Nav, current: string): string {
@@ -199,6 +202,12 @@ function sidebar(nav: Nav, current: string): string {
             : "";
           return link(`/blocks/${g}/`, `${label} (${(nav.blocks[g] ?? []).length})`) + items;
         }).join("")
+    ),
+    group(
+      "Examples",
+      nav.examples
+        .map((set) => link(set.path, set.title) + set.pages.map((p) => link(p.path, p.title)).join(""))
+        .join("")
     ),
   ];
   return parts.join("");
@@ -242,6 +251,7 @@ function layout(o: {
     ["/motion/", "Motion", "/motion/"],
     ["/charts/", "Charts", "/charts/"],
     ["/blocks/", "Blocks", "/blocks/"],
+    ["/examples/", "Examples", "/examples/"],
   ]
     .map(
       ([href, label, prefix]) =>
@@ -345,32 +355,58 @@ function docPage(item: DocItem, list: DocItem[], nav: Nav, names: Set<string>, e
   write(item.path, html, item.title);
 }
 
-function framePage(b: BlockItem): void {
-  const html = readFileSync(join(DIST, "blocks", b.group, b.id, "block.html"), "utf8");
+/** A page that shows only the markup, in the theme the reader picked on the site around it. */
+function writeFrame(path: string, title: string, markup: string, css = ""): void {
   const follow = `(function(){var d=document.documentElement;function sync(){try{var s=localStorage,t=s.getItem("pl-theme"),a=s.getItem("pl-accent"),c=s.getItem("pl-corners");if(t&&t!=="system")d.dataset.theme=t;else delete d.dataset.theme;if(a)d.dataset.accent=a;else delete d.dataset.accent;if(c&&c!=="sharp")d.dataset.corners=c;else delete d.dataset.corners}catch(e){}}addEventListener("storage",sync);try{parent.document.addEventListener("pl:theme",sync)}catch(e){}})();`;
   const out = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(b.title)} · frame · PerfectLine UI</title>
+<title>${esc(title)} · frame · PerfectLine UI</title>
 <script>${BOOT_SNIPPET}${follow}</script>
-<link rel="stylesheet" href="/dist/perfectline-ui.css">
+<link rel="stylesheet" href="/dist/perfectline-ui.css">${css ? `\n<style>\n${css}</style>` : ""}
 </head>
 <body class="site-frame">
-<main>
-${html}
-</main>
+${markup}
 <section class="toaster" aria-live="polite" aria-label="Notifications"></section>
 ${JS.map((j) => `<script type="module" src="/dist/js/${j}.js"></script>`).join("\n")}
 </body>
 </html>
 `;
-  write(`${b.path}frame.html`, out, b.title, "frame");
+  write(`${path}frame.html`, out, title, "frame");
 }
 
+const blockHtml = (b: BlockItem) => readFileSync(join(DIST, "blocks", b.group, b.id, "block.html"), "utf8");
+
+/** The live preview: width buttons, a link to open it alone, and the frame. */
+function preview(path: string, title: string, tall = false): string {
+  const widths = [
+    ["full", "Full"],
+    ["768", "768"],
+    ["390", "390"],
+  ]
+    .map(
+      ([w, label]) =>
+        `<button class="btn btn-sm" type="button" data-width="${w}" aria-pressed="${w === "full"}">${label}</button>`
+    )
+    .join("");
+  return `<section class="site-block" aria-label="Preview">
+  <div class="site-block-bar"><div class="join site-widths" role="group" aria-label="Preview width">${widths}</div><a class="btn btn-ghost btn-sm" href="${path}frame.html" target="_blank" rel="noopener">{{icon:external-link}}Open alone</a></div>
+  <div class="site-frame-wrap"><iframe class="site-frame-view${tall ? " site-frame-tall" : ""}" src="${path}frame.html" title="${esc(title)}, live preview" loading="eager"></iframe></div>
+</section>`;
+}
+
+const thumbs = (items: Pick<Entry, "path" | "title" | "description">[]) =>
+  `<div class="site-thumbs">${items
+    .map(
+      (b) =>
+        `<a class="card card-link site-thumb-card" href="${b.path}"><span class="site-thumb" inert><iframe src="${b.path}frame.html" title="${esc(b.title)}" loading="lazy" tabindex="-1"></iframe></span><span class="card-body"><span class="heading">${esc(b.title)}</span><span class="muted site-card-text">${esc(b.description)}</span></span></a>`
+    )
+    .join("")}</div>`;
+
 function blockPage(b: BlockItem, list: BlockItem[], nav: Nav, docIndex: Map<string, string>, groupLabel: string): void {
-  const raw = readFileSync(join(DIST, "blocks", b.group, b.id, "block.html"), "utf8");
+  const raw = blockHtml(b);
   const cssFile = join(ROOT, "blocks", b.group, b.id, "block.css");
   const css = existsSync(cssFile) ? readFileSync(cssFile, "utf8") : "";
   const uses = b.uses
@@ -381,28 +417,61 @@ function blockPage(b: BlockItem, list: BlockItem[], nav: Nav, docIndex: Map<stri
         : `<span class="badge badge-outline">${esc(u)}</span>`;
     })
     .join("");
-  const widths = `<div class="join site-widths" role="group" aria-label="Preview width">${[
-    ["full", "Full"],
-    ["768", "768"],
-    ["390", "390"],
-  ]
-    .map(
-      ([w, label]) =>
-        `<button class="btn btn-sm" type="button" data-width="${w}" aria-pressed="${w === "full"}">${label}</button>`
-    )
-    .join("")}</div>`;
   const body = `${pageHead(`Blocks · ${groupLabel}`, b.title, b.description, `<p class="site-meta"><span class="badge">${esc(b.id)}</span>${uses}</p>`)}
-<section class="site-block" aria-label="Preview">
-  <div class="site-block-bar">${widths}<a class="btn btn-ghost btn-sm" href="${b.path}frame.html" target="_blank" rel="noopener">{{icon:external-link}}Open alone</a></div>
-  <div class="site-frame-wrap"><iframe class="site-frame-view" src="${b.path}frame.html" title="${esc(b.title)}, live preview" loading="eager"></iframe></div>
-</section>
+${preview(b.path, b.title)}
 ${install(b.id)}
 <h2 class="heading site-h2" id="markup">Markup</h2>
 ${codeBlock(raw, { title: "block.html" })}
 ${css ? `<h2 class="heading site-h2" id="styles">Styles</h2>${codeBlock(css, { lang: "css", title: "block.css" })}` : ""}
 ${pager(list, b)}`;
   write(b.path, layout({ title: b.title, description: b.description, path: b.path, nav, body }), b.title);
-  framePage(b);
+  writeFrame(b.path, b.title, `<main>\n${raw}\n</main>`);
+}
+
+function examplePage(set: ExampleSet, p: ExamplePage, nav: Nav): void {
+  const blocks = new Map(
+    Object.values(nav.blocks)
+      .flat()
+      .map((b) => [b.id, b])
+  );
+  const find = (id: string) => {
+    const b = blocks.get(id);
+    if (!b) throw new Error(`examples/${set.id}/${p.id}: no block called ${id}`);
+    return b;
+  };
+  const uses = p.blocks.map((id) => `<a class="badge badge-outline" href="${find(id).path}">${id}</a>`).join("");
+  // The icon marks stay marks in the source: `pl-ui icon --inline` fills them in.
+  const code = (text: string, o: Parameters<typeof codeBlock>[1]) =>
+    codeBlock(text, o).replace(/<code>[\s\S]*<\/code>/, (m) => m.replaceAll("{{", "&#123;&#123;"));
+  const body = `${pageHead(`Examples · ${set.title}`, p.title, p.description, `<p class="site-meta">${uses}</p>`)}
+${preview(p.path, p.title, true)}
+<h2 class="heading site-h2" id="markup">Markup</h2>
+<p class="muted site-para">The words are examples; the classes are the blocks' own. Save it to a file, then <code class="code">npx pl-ui icon --inline FILE</code> puts the icons in.</p>
+${code(pageSource(set, p), { title: `${p.id}.html` })}
+${set.css ? `<h2 class="heading site-h2" id="styles">Styles</h2><p class="muted site-para">One small file for all ${set.pages.length} pages, for the few layouts the blocks don't have.</p>${codeBlock(set.css, { lang: "css", title: "example.css" })}` : ""}
+${pager(set.pages.map(exampleEntry), exampleEntry(p))}`;
+  write(p.path, layout({ title: p.title, description: p.description, path: p.path, nav, body }), p.title);
+  writeFrame(p.path, p.title, expandIcons(composePage(set, p, (id) => blockHtml(find(id)))), set.css);
+}
+
+const exampleEntry = (p: ExamplePage): Entry => ({ ...p, section: "Examples" });
+
+function examplesIndex(nav: Nav): void {
+  const text = "Whole pages made from the blocks. Click through them, then copy the one you need.";
+  const list = nav.examples.map((s) => ({
+    href: s.path,
+    title: s.title,
+    text: s.description,
+    meta: `${s.pages.length} pages`,
+  }));
+  const body = `${pageHead("Examples", "Examples", text)}${cards(list)}`;
+  write("/examples/", layout({ title: "Examples", description: text, path: "/examples/", nav, body }), "Examples");
+  for (const set of nav.examples) {
+    const { title, description, path } = set;
+    const setBody = `${pageHead("Examples", title, description)}${thumbs(set.pages)}`;
+    write(path, layout({ title, description, path, nav, body: setBody }), title);
+    for (const p of set.pages) examplePage(set, p, nav);
+  }
 }
 
 function blockGroupPage(group: string, label: string, text: string, items: BlockItem[], nav: Nav): void {
@@ -415,12 +484,7 @@ function blockGroupPage(group: string, label: string, text: string, items: Block
   const sections = families
     .map((f) => {
       const list = items.filter((b) => b.family === f);
-      return `<section class="site-family"><h2 class="heading site-h2" id="family-${f}">${esc(f.replace(/^\w/, (c) => c.toUpperCase()))} <span class="muted">${list.length}</span></h2><div class="site-thumbs">${list
-        .map(
-          (b) =>
-            `<a class="card card-link site-thumb-card" href="${b.path}"><span class="site-thumb" inert><iframe src="${b.path}frame.html" title="${esc(b.title)}" loading="lazy" tabindex="-1"></iframe></span><span class="card-body"><span class="heading">${esc(b.title)}</span><span class="muted site-card-text">${esc(b.description)}</span></span></a>`
-        )
-        .join("")}</div></section>`;
+      return `<section class="site-family"><h2 class="heading site-h2" id="family-${f}">${esc(f.replace(/^\w/, (c) => c.toUpperCase()))} <span class="muted">${list.length}</span></h2>${thumbs(list)}</section>`;
     })
     .join("\n");
   const path = `/blocks/${group}/`;
@@ -457,6 +521,9 @@ ${cards([
 <h2 class="heading site-h2" id="blocks">Blocks</h2>
 <p class="muted site-para">Whole page sections, ready to paste: the markup uses the components above, plus a few lines of block CSS where a layout needs it. Switch theme, accent and corners with the palette button at the top; every preview follows.</p>
 ${cards(BLOCK_GROUPS.map(([g, label, text]) => ({ href: `/blocks/${g}/`, title: label, text, meta: `${nav.blocks[g]?.length ?? 0} blocks` })))}
+<h2 class="heading site-h2" id="examples">Examples</h2>
+<p class="muted site-para">Whole pages made from those blocks, linked to each other so you can click through them.</p>
+${cards(nav.examples.map((s) => ({ href: s.path, title: s.title, text: s.description, meta: `${s.pages.length} pages` })))}
 <h2 class="heading site-h2" id="ai">For AI tools</h2>
 <p class="muted site-para">The site is built to be read by agents too: llms.txt maps every page, llms-full.txt holds the agent guide and every guide in one file, and the skill below unzips into your agent's skills folder.</p>
 <div class="site-ai">
@@ -529,7 +596,7 @@ export function buildSite(): void {
       a.order - b.order ||
       a.title.localeCompare(b.title)
   );
-  const nav: Nav = { guides, docs: {}, blocks: {} };
+  const nav: Nav = { guides, docs: {}, blocks: {}, examples: readExamples(join(ROOT, "site/examples")) };
   for (const [kind, label] of DOC_KINDS) nav.docs[kind] = readDocs(kind, label);
   for (const [g, label] of BLOCK_GROUPS) nav.blocks[g] = readBlocks(g, `${label} blocks`);
 
@@ -555,6 +622,7 @@ export function buildSite(): void {
     blockGroupPage(g, label, text, items, nav);
     for (const b of items) blockPage(b, items, nav, docIndex, label);
   }
+  examplesIndex(nav);
 
   const search = [
     { t: "Overview", s: "Get started", u: "/" },
@@ -568,6 +636,8 @@ export function buildSite(): void {
       { t: `${label} blocks`, s: "Blocks", u: `/blocks/${g}/` },
       ...(nav.blocks[g] ?? []).map((b) => ({ t: b.title, s: `${label} · ${b.id}`, u: b.path })),
     ]),
+    { t: "Examples", s: "Index", u: "/examples/" },
+    ...nav.examples.flatMap((set) => set.pages.map((p) => ({ t: p.title, s: `Example · ${set.title}`, u: p.path }))),
   ];
   writeFileSync(join(OUT, "search.json"), JSON.stringify(search));
   writeFileSync(join(OUT, "sitemap.json"), `${JSON.stringify(pages, null, 1)}\n`);
@@ -590,5 +660,5 @@ if (import.meta.main) {
   buildSite();
   await writeOgImage(OUT);
   const n = pages.filter((p) => p.kind === "page").length;
-  console.log(`site written to ${OUT}: ${n} pages, ${pages.length - n} block frames`);
+  console.log(`site written to ${OUT}: ${n} pages, ${pages.length - n} frames`);
 }

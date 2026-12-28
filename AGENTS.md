@@ -26,7 +26,8 @@ PerfectLine UI is a pure-CSS design system: themes and tokens, base styles, comp
 - `src/tokens/`: `scale.css` (everything but colour), `themes/*.css`, `accents.css`, `fonts.css`.
 - `src/base/`, `src/components/<name>.css`, `src/motion/<name>.css`, `src/charts/<name>.css`, `src/js/<name>.ts`, `src/tailwind/`.
 - `blocks/<group>/<block-id>/`: `block.html` (the markup, a fragment, no `<html>`), optional `block.css`, and `meta.json` (see `blocks/README.md`). Block ids are kebab-case and start with their family (`hero-split-code`).
-- `site/`: the docs and gallery site generator. `scripts/`: build, registry, checks. `tests/unit/` (bun test), `tests/e2e/` (Playwright).
+- `site/`: the docs and gallery site. `site/examples/<set>/`: whole pages made from blocks, with an `example.json` (pages, blocks, routes); the format is described in `scripts/site/examples.ts`. They are on the site, not in the package.
+- The site's generator is `scripts/site.ts`. `scripts/`: build, registry, checks. `tests/unit/` (bun test), `tests/e2e/` (Playwright).
 - File and folder names are kebab-case, never spaces.
 
 ## Commands
