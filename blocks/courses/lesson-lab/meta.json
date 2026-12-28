@@ -1,0 +1,9 @@
+{
+  "id": "lesson-lab",
+  "group": "courses",
+  "family": "lesson",
+  "title": "Lab with two settings",
+  "description": "A drawing that changes with two settings the reader picks. The example sets how long a late jump still counts and how late you press, and shows whether the runner makes the gap. No script: radio buttons pick what is drawn. For a lesson about a number people should feel.",
+  "uses": ["badge", "tabs"],
+  "tags": ["course", "lesson", "interactive", "figure", "no-js"]
+}

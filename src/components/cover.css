@@ -1,0 +1,47 @@
+/* A drawn picture for a course, a lesson or a post: an inline SVG (viewBox 0 0 320 180) of square shapes on a faint
+   20px grid, always dark (the markup sets data-theme="dark"), in greys plus one thing in the accent. */
+@layer components {
+  .cover {
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background-color: var(--color-base-300);
+    background-image:
+      linear-gradient(to right, var(--color-border-soft) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--color-border-soft) 1px, transparent 1px);
+    background-size: 6.25% 11.1111%;
+    > svg {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+    }
+  }
+  .cover-ink {
+    fill: var(--color-base-content);
+  }
+  .cover-mid {
+    fill: color-mix(in oklab, var(--color-base-content) 42%, var(--color-base-300));
+  }
+  .cover-low {
+    fill: color-mix(in oklab, var(--color-base-content) 20%, var(--color-base-300));
+  }
+  .cover-accent {
+    fill: var(--color-accent);
+  }
+  .cover-soft {
+    fill: var(--color-accent-soft);
+  }
+  .cover-line,
+  .cover-line-accent {
+    fill: none;
+    stroke: color-mix(in oklab, var(--color-base-content) 60%, var(--color-base-300));
+    stroke-width: 1.5;
+  }
+  .cover-line-accent {
+    stroke: var(--color-accent);
+  }
+  .cover-dash {
+    stroke-dasharray: 4 4;
+  }
+}

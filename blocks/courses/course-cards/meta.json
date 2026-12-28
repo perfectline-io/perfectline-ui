@@ -1,0 +1,9 @@
+{
+  "id": "course-cards",
+  "group": "courses",
+  "family": "course",
+  "title": "Course cards with covers",
+  "description": "Cards with a drawn cover, a note and a lesson line. Three courses, one under way and two new, with the level or the progress so far beside the total length; the whole card is the link. For short picks: what to take next, related courses.",
+  "uses": ["card", "cover", "lesson-line"],
+  "tags": ["course", "cards", "three-column", "drawn-cover", "progress"]
+}

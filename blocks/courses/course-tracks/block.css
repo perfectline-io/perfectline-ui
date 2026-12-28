@@ -1,0 +1,50 @@
+@layer components {
+  .course-track {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    /* The tiles clip, so the ring for the whole-tile link sits inside. */
+    &:has(a:focus-visible) {
+      outline: var(--focus-width) solid var(--color-focus);
+      outline-offset: calc(var(--focus-width) * -1);
+    }
+  }
+  .course-track-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.375rem;
+    padding: 1.25rem;
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+  }
+  .course-track-name {
+    color: var(--color-base-content);
+    font-size: var(--text-lg);
+    line-height: var(--text-lg--line-height);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-snug);
+    > a {
+      text-underline-offset: 0.2em;
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+      }
+      &:hover {
+        text-decoration: underline;
+      }
+      &:focus-visible {
+        outline: none;
+      }
+    }
+  }
+  .course-track-meta {
+    margin-block-start: auto;
+    padding-block-start: 0.75rem;
+    color: var(--color-subtle);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+}

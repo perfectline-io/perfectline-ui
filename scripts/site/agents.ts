@@ -28,6 +28,7 @@ interface AgentNav {
   guides: AgentGuide[];
   docs: Record<string, AgentItem[]>;
   blocks: Record<string, AgentItem[]>;
+  examples: (AgentItem & { pages: AgentItem[] })[];
 }
 
 interface AgentPage {
@@ -76,7 +77,11 @@ export function buildLlmsTxt(nav: AgentNav, labels: AgentLabels): string {
     `- [Blocks](${pageUrl("/blocks/")}): every block group, with live previews.`,
     ...Object.entries(nav.blocks).map(
       ([g, items]) => `- [${labels.blocks[g] ?? g} blocks](${pageUrl(`/blocks/${g}/`)}): ${items.length} blocks.`
-    )
+    ),
+    "",
+    "## Examples",
+    "",
+    ...nav.examples.flatMap((set) => [line(set), ...set.pages.map(line)])
   );
   lines.push(
     "",

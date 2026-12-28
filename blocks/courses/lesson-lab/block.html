@@ -1,0 +1,35 @@
+<section class="section-sm">
+  <div class="contain-narrow">
+    <h2 class="heading">Change the window, see the jump</h2>
+    <p class="muted lesson-lab-intro">The band beside the ledge is where a late jump still counts. Make it wider, press later, and find where it stops working.</p>
+    <figure class="lesson-lab">
+      <div class="lesson-lab-stage" data-theme="dark">
+        <svg viewBox="0 0 600 260" role="img" aria-label="A square runner leaves a ledge and tries to jump a gap">
+          <g data-window="100"><rect class="lesson-lab-window" x="210" y="80" width="26" height="180"/><path class="lesson-lab-edge" d="M210 80V260M236 80V260"/></g>
+          <g data-window="200"><rect class="lesson-lab-window" x="210" y="80" width="52" height="180"/><path class="lesson-lab-edge" d="M210 80V260M262 80V260"/></g>
+          <path class="lesson-lab-ground" d="M0 170H210V260H0zM390 170H600V260H390z"/>
+          <path class="lesson-lab-path lesson-lab-miss" d="M60 160H210Q261.5 160 313 270"/>
+          <g data-late="40"><path class="lesson-lab-path lesson-lab-hit" d="M60 160H210Q215.2 160 220.4 161.1Q324.1 -62.3 427.9 160H540"/><rect class="lesson-lab-press" x="210.4" y="151.1" width="20" height="20"/></g>
+          <g data-late="80"><path class="lesson-lab-path lesson-lab-hit" d="M60 160H210Q220.4 160 230.8 164.5Q333.7 -57.3 436.7 160H540"/><rect class="lesson-lab-press" x="220.8" y="154.5" width="20" height="20"/></g>
+          <g data-late="150"><path class="lesson-lab-path lesson-lab-hit" d="M60 160H210Q229.5 160 249 175.8Q349.2 -40.1 449.4 160H540"/><rect class="lesson-lab-press" x="239" y="165.8" width="20" height="20"/></g>
+          <rect class="lesson-lab-runner lesson-lab-hit" x="530" y="150" width="20" height="20"/>
+          <rect class="lesson-lab-runner lesson-lab-miss" x="291" y="236" width="20" height="20"/>
+        </svg>
+      </div>
+      <div class="lesson-lab-controls">
+        <fieldset>
+          <legend>A late jump counts for</legend>
+          <div class="tabs tabs-segmented"><label class="tab"><input type="radio" name="lesson-lab-window" data-window="0">0 s</label><label class="tab"><input type="radio" name="lesson-lab-window" data-window="100" checked>0.10 s</label><label class="tab"><input type="radio" name="lesson-lab-window" data-window="200">0.20 s</label></div>
+        </fieldset>
+        <fieldset>
+          <legend>You press jump late by</legend>
+          <div class="tabs tabs-segmented"><label class="tab"><input type="radio" name="lesson-lab-late" data-late="40">0.04 s</label><label class="tab"><input type="radio" name="lesson-lab-late" data-late="80" checked>0.08 s</label><label class="tab"><input type="radio" name="lesson-lab-late" data-late="150">0.15 s</label></div>
+        </fieldset>
+      </div>
+      <figcaption class="lesson-lab-result" role="status">
+        <span class="lesson-lab-hit"><span class="badge badge-success">Jump counts</span>The press landed inside the window.</span>
+        <span class="lesson-lab-miss"><span class="badge badge-error">Too late</span>The window had closed, so the runner falls.</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>

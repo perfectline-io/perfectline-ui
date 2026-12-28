@@ -71,13 +71,14 @@ if (tocLinks.length && "IntersectionObserver" in window) {
 }
 
 // Block preview: the frame takes its content's height (measured from a small start, so blocks sized in vh don't
-// grow it without end), and the width buttons narrow it to a tablet or phone.
+// grow it without end), and the width buttons narrow it to a tablet or phone. An example is a whole page, so it
+// keeps the height from site.css and scrolls inside.
 const view = document.querySelector(".site-frame-view");
 if (view instanceof HTMLIFrameElement) {
   const wrap = view.parentElement;
   const fit = (grow) => {
     const doc = view.contentDocument;
-    if (!doc?.body) return;
+    if (!doc?.body || view.classList.contains("site-frame-tall")) return;
     if (!grow) view.style.blockSize = "20rem";
     const h = Math.min(doc.documentElement.scrollHeight, 6000);
     if (!grow || h > view.offsetHeight + 1) view.style.blockSize = `${h}px`;

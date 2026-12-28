@@ -1,0 +1,53 @@
+{{part:learner-header}}
+<main class="page contain-narrow learn-account">
+  <div class="page-head"><div class="page-head-text"><h1 class="page-title">Account</h1></div></div>
+
+  <form class="form-sections" aria-label="Profile and lessons">
+    <fieldset class="form-section" aria-describedby="learn-you-desc">
+      <legend class="subheading">You</legend>
+      <p class="muted" id="learn-you-desc">Your name shows on the builds you publish. Your email never does.</p>
+      <div class="form-grid">
+        <div class="field"><label class="label" for="learn-name">Name</label><input class="input" id="learn-name" value="Ada Moreno" autocomplete="name"></div>
+        <div class="field"><label class="label" for="learn-email">Email</label><input class="input" id="learn-email" type="email" value="ada@example.com" autocomplete="email"></div>
+      </div>
+    </fieldset>
+    <fieldset class="form-section" aria-describedby="learn-start-desc">
+      <legend class="subheading">Lessons</legend>
+      <p class="muted" id="learn-start-desc">Where a lesson has both, you can still switch inside it.</p>
+      <div class="form-grid">
+        <div class="fieldset field-full"><label class="field-row"><input class="radio" type="radio" name="learn-start" checked><span><span class="label">Start with the video</span><span class="hint">The text is one tap away.</span></span></label><label class="field-row"><input class="radio" type="radio" name="learn-start"><span><span class="label">Start with the text</span><span class="hint">Videos wait until you press play.</span></span></label></div>
+        <div class="field"><label class="label" for="learn-speed">Playback speed</label><select class="select" id="learn-speed"><option>1×</option><option selected>1.25×</option><option>1.5×</option><option>2×</option></select></div>
+        <div class="field"><label class="label" for="learn-captions">Captions</label><select class="select" id="learn-captions"><option selected>English</option><option>Off</option></select></div>
+      </div>
+    </fieldset>
+    <fieldset class="form-section" aria-describedby="learn-mail-desc">
+      <legend class="subheading">Email</legend>
+      <p class="muted" id="learn-mail-desc">Receipts always arrive.</p>
+      <div class="fieldset"><label class="field-row"><input class="checkbox" type="checkbox" checked><span><span class="label">Where I left off</span><span class="hint">On Sunday, if you have a course open.</span></span></label><label class="field-row"><input class="checkbox" type="checkbox" checked><span><span class="label">Changes to my courses</span><span class="hint">When a lesson you finished is updated.</span></span></label><label class="field-row"><input class="checkbox" type="checkbox"><span><span class="label">New courses</span><span class="hint">A few times a year.</span></span></label></div>
+    </fieldset>
+    <div class="form-actions"><button class="btn btn-ghost" type="reset">Discard</button><button class="btn btn-primary" type="submit">Save changes</button></div>
+  </form>
+
+  <section class="learn-block" aria-labelledby="learn-plan">
+    <div class="page-head">
+      <div class="page-head-text"><h2 class="heading" id="learn-plan">Plan</h2><p class="muted">Every course, $24 a month. Renews on January 14, 2027, on the card ending 4242.</p></div>
+      <div class="page-head-actions"><button class="btn btn-sm" type="button">Change card</button><button class="btn btn-sm" type="button">Cancel plan</button></div>
+    </div>
+    <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling table must take focus -->
+    <section class="table-wrap" tabindex="0" aria-label="Receipts">
+      <table class="table">
+        <thead><tr><th>Date</th><th>For</th><th class="num">Amount</th><th><span class="sr-only">Receipt</span></th></tr></thead>
+        <tbody><tr><td>Dec 14, 2026</td><td>Every course, monthly</td><td class="num">$24.00</td><td class="num"><button class="btn btn-ghost btn-xs" type="button" aria-label="PDF receipt, Dec 14, 2026">{{icon:download}}PDF</button></td></tr><tr><td>Nov 14, 2026</td><td>Every course, monthly</td><td class="num">$24.00</td><td class="num"><button class="btn btn-ghost btn-xs" type="button" aria-label="PDF receipt, Nov 14, 2026">{{icon:download}}PDF</button></td></tr><tr><td>Oct 2, 2026</td><td>Build a 2D platformer</td><td class="num">$79.00</td><td class="num"><button class="btn btn-ghost btn-xs" type="button" aria-label="PDF receipt, Oct 2, 2026">{{icon:download}}PDF</button></td></tr></tbody>
+      </table>
+    </section>
+  </section>
+
+  <section class="learn-block" aria-labelledby="learn-leave">
+    <h2 class="heading" id="learn-leave">Leaving</h2>
+    <ul class="settings-danger">
+      <li><div><h3 class="settings-danger-title">Download your work</h3><p class="muted">Your exercises, builds and progress, as one zip.</p></div><button class="btn" type="button">{{icon:download}}Download</button></li>
+      <li><div><h3 class="settings-danger-title">Delete your account</h3><p class="muted">Removes your progress and cancels your plan. Courses you bought can't be restored.</p></div><button class="btn btn-error" type="button">{{icon:trash-2}}Delete account</button></li>
+    </ul>
+  </section>
+</main>
+{{part:footer}}

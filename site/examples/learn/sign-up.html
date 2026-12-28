@@ -1,0 +1,20 @@
+<main class="text-sm auth-screen section-band">
+  <div class="auth-panel auth-panel-wide">
+    <a class="auth-brand" href="/"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" stroke="none" aria-hidden="true"><path d="M176.337 109.581C184.589 92.1735 202.111 81.0669 221.366 81.0669H290.835C294.503 81.0669 296.895 84.8754 295.34 88.1855L146.516 402.419C138.263 419.827 120.742 430.934 101.486 430.934H32.0173C28.3495 430.934 25.9375 427.125 27.5123 423.815L176.337 109.581Z"/><path d="M342.746 109.56C350.961 92.1654 368.466 81.0669 387.7 81.0669H460.084C478.344 81.0669 490.358 100.116 482.561 116.634L389.829 312.84C381.614 330.235 364.109 341.334 344.875 341.334H241.063C237.423 341.334 235.016 337.528 236.568 334.22L342.746 109.56Z"/></svg>PerfectLine Learn</a>
+    <div class="card">
+      <div class="card-body">
+        <div class="auth-card">
+          <div class="auth-intro"><h1 class="heading">Create your account</h1><p class="muted">The first lesson of every course is free. No card needed.</p></div>
+          <form class="auth-form" aria-label="Create an account" action="/learn">
+            <div class="field"><label class="label" for="learn-new-name">Name</label><input class="input" id="learn-new-name" autocomplete="name"></div>
+            <div class="field"><label class="label" for="learn-new-email">Email</label><input class="input" id="learn-new-email" type="email" autocomplete="email"></div>
+            <div class="field"><label class="label" for="learn-new-password">Password</label><input class="input" id="learn-new-password" type="password" autocomplete="new-password" minlength="12" aria-describedby="learn-new-hint"><p class="hint" id="learn-new-hint">At least 12 characters. A short sentence works well.</p></div>
+            <button class="btn btn-primary btn-block" type="submit">Create account</button>
+          </form>
+          <p class="auth-terms">By creating an account you agree to the <a class="link" href="/terms">terms</a> and the <a class="link" href="/privacy">privacy policy</a>.</p>
+        </div>
+      </div>
+    </div>
+    <p class="auth-foot">Already have an account? <a class="link" href="/learn">Sign in</a></p>
+  </div>
+</main>

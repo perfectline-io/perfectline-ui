@@ -434,6 +434,11 @@
   border-radius: inherit;
 }
 
+/* A whole page needs more of the window than a block. */
+.site-frame-tall {
+  block-size: clamp(37.5rem, 80vh, 60rem);
+}
+
 /* Block group pages: thumbnails are the frame at 1440 wide, scaled to the card. */
 .site-family + .site-family {
   margin-block-start: 1rem;
