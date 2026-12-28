@@ -39,7 +39,11 @@ const BLOCK_GROUPS: [string, string, string][] = [
     "Signed-in screens: shells, page headings, dashboards, lists, tables, forms, settings and states.",
   ],
   ["docs", "Docs", "Documentation sites: the page shell, API reference, code groups, callouts, changelog and search."],
-  ["courses", "Courses", "Learning products: course pages, syllabus, lessons, quizzes, progress and completion."],
+  [
+    "courses",
+    "Courses",
+    "Learning products: catalogues, course pages, syllabus, lessons, exercises, quizzes and progress.",
+  ],
   ["shop", "Shop", "Commerce: product lists and pages, cart, checkout, orders, reviews and promotions."],
 ];
 const DOC_KINDS: [string, string, string][] = [

@@ -1,0 +1,9 @@
+{
+  "id": "course-continue",
+  "group": "courses",
+  "family": "course",
+  "title": "Continue where you left off",
+  "description": "A panel for the lesson a learner stopped in. It holds the lesson's cover and title, what is left of it, the whole course as a lesson line, and buttons to continue or read it instead. For the top of a learner's home page.",
+  "uses": ["button", "cover", "lesson-line"],
+  "tags": ["course", "learner", "dashboard", "progress", "two-column"]
+}

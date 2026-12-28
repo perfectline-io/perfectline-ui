@@ -1,0 +1,90 @@
+@layer components {
+  .lesson-lab-intro {
+    margin-block: 0.5rem 1.5rem;
+  }
+  .lesson-lab {
+    border: var(--border) solid var(--color-border);
+    border-radius: var(--radius-box);
+    background-color: var(--color-surface);
+    overflow: hidden;
+    fieldset {
+      min-inline-size: 0;
+    }
+    legend {
+      margin-block-end: 0.5rem;
+      font-size: var(--text-ui);
+      font-weight: var(--font-weight-medium);
+    }
+    input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+  }
+  .lesson-lab-stage > svg {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    background-color: var(--color-base-300);
+  }
+  .lesson-lab-ground {
+    fill: color-mix(in oklab, var(--color-base-content) 30%, var(--color-base-300));
+  }
+  .lesson-lab-window {
+    fill: var(--color-accent-soft);
+  }
+  .lesson-lab-edge {
+    fill: none;
+    stroke: var(--color-accent);
+  }
+  .lesson-lab-path {
+    fill: none;
+    stroke: color-mix(in oklab, var(--color-base-content) 62%, var(--color-base-300));
+    stroke-width: 1.5;
+    stroke-dasharray: 3 5;
+  }
+  .lesson-lab-runner {
+    fill: var(--color-base-content);
+  }
+  .lesson-lab-press {
+    fill: var(--color-accent);
+  }
+  .lesson-lab-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 2.5rem;
+    padding: 1.25rem;
+    border-block: var(--border) solid var(--color-border-soft);
+  }
+  .lesson-lab-result {
+    padding: 0.75rem 1.25rem;
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    .badge {
+      margin-inline-end: 0.625rem;
+    }
+  }
+
+  /* Draw the parts for the chosen settings only. */
+  .lesson-lab g,
+  .lesson-lab-miss {
+    display: none;
+  }
+  .lesson-lab:has([data-window="100"]:checked) g[data-window="100"],
+  .lesson-lab:has([data-window="200"]:checked) g[data-window="200"],
+  .lesson-lab:has([data-late="40"]:checked) g[data-late="40"],
+  .lesson-lab:has([data-late="80"]:checked) g[data-late="80"],
+  .lesson-lab:has([data-late="150"]:checked) g[data-late="150"] {
+    display: inline;
+  }
+  /* The pairs where the press comes after the window: no window at all, or 0.15 s against 0.10 s. */
+  .lesson-lab:is(:has([data-window="0"]:checked), :has([data-window="100"]:checked):has([data-late="150"]:checked)) {
+    .lesson-lab-hit {
+      display: none;
+    }
+    .lesson-lab-miss {
+      display: inline;
+    }
+  }
+}

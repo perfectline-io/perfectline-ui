@@ -1,0 +1,9 @@
+{
+  "id": "lesson-exercise",
+  "group": "courses",
+  "family": "lesson",
+  "title": "Code exercise with tests",
+  "description": "Brief, hints, code and test results in one frame. Hints fold, the failing test shows what it expected and got, and the code block stands where your own editor goes; the run button needs your code too.",
+  "uses": ["button", "code"],
+  "tags": ["course", "lesson", "code", "tests", "two-column"]
+}

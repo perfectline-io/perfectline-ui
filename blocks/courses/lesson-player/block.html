@@ -1,0 +1,49 @@
+<section class="section-sm">
+  <div class="contain lesson-player">
+    <div class="lesson-player-head">
+      <h2 class="lesson-player-title">Coyote time</h2>
+      <div class="tabs tabs-segmented lesson-player-switch" role="radiogroup" aria-label="How to take this lesson">
+        <label class="tab"><input type="radio" name="lesson-player-mode" value="watch" checked>{{icon:circle-play}}Watch, 11 min</label>
+        <label class="tab"><input type="radio" name="lesson-player-mode" value="read">{{icon:book-open-text}}Read, 6 min</label>
+      </div>
+    </div>
+
+    <div class="lesson-player-watch">
+      <section class="lesson-player-frame" data-theme="dark" aria-label="Video: Coyote time">
+        <div class="lesson-player-screen">
+          <div class="cover" data-theme="dark" aria-hidden="true"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="0" y="120" width="140" height="60" class="cover-mid"/><rect x="250" y="120" width="70" height="60" class="cover-mid"/><rect x="140" y="100" width="32" height="80" class="cover-soft"/><rect x="140" y="100" width="1" height="80" class="cover-accent"/><rect x="171" y="100" width="1" height="80" class="cover-accent"/><path d="M60 110H140Q150 110 156 113Q200 10 262 110" class="cover-line cover-dash"/><rect x="50" y="100" width="20" height="20" class="cover-low"/><rect x="100" y="100" width="20" height="20" class="cover-low"/><rect x="147" y="103" width="20" height="20" class="cover-ink"/><rect x="196" y="44" width="20" height="20" class="cover-low"/></svg></div>
+          <button class="btn btn-primary btn-lg btn-square" type="button" aria-label="Play from 4:12">{{icon:play}}</button>
+          <p class="lesson-player-caption">So we keep the time we last touched the ground, and compare.</p>
+        </div>
+        <ol class="lesson-player-chapters" aria-label="Chapters">
+          <li style="--secs: 95; --seen: 100%"><a href="/courses/build-a-2d-platformer/coyote-time?t=0" aria-label="The unfair miss"><span>The unfair miss</span></a></li>
+          <li style="--secs: 170; --seen: 92%"><a href="/courses/build-a-2d-platformer/coyote-time?t=95" aria-current="true" aria-label="Remember the ground"><span>Remember the ground</span></a></li>
+          <li style="--secs: 155; --seen: 0%"><a href="/courses/build-a-2d-platformer/coyote-time?t=265" aria-label="Pick the window"><span>Pick the window</span></a></li>
+          <li style="--secs: 125; --seen: 0%"><a href="/courses/build-a-2d-platformer/coyote-time?t=420" aria-label="When it goes wrong"><span>When it goes wrong</span></a></li>
+          <li style="--secs: 120; --seen: 0%"><a href="/courses/build-a-2d-platformer/coyote-time?t=545" aria-label="Recap"><span>Recap</span></a></li>
+        </ol>
+        <div class="lesson-player-bar">
+          <button class="btn btn-ghost btn-sm btn-square" type="button" aria-label="Play">{{icon:play}}</button>
+          <button class="btn btn-ghost btn-sm btn-square" type="button" aria-label="Back 10 seconds">{{icon:rotate-ccw}}</button>
+          <span class="lesson-player-time">4:12 / 11:05</span>
+          <button class="btn btn-ghost btn-sm" type="button" aria-label="Speed, 1.25 times">1.25×</button>
+          <button class="btn btn-ghost btn-sm btn-square" type="button" aria-label="Captions" aria-pressed="true">{{icon:captions}}</button>
+          <button class="btn btn-ghost btn-sm btn-square" type="button" aria-label="Full screen">{{icon:maximize}}</button>
+        </div>
+      </section>
+      <ol class="lesson-player-lines" aria-label="Transcript">
+        <li><a href="/courses/build-a-2d-platformer/coyote-time?t=211"><time>3:31</time><span>The player saw their feet on the ledge. The game says they had already left it.</span></a></li>
+        <li><a href="/courses/build-a-2d-platformer/coyote-time?t=228"><time>3:48</time><span>At 60 frames a second, one frame late is about 17 milliseconds.</span></a></li>
+        <li><a href="/courses/build-a-2d-platformer/coyote-time?t=244" aria-current="true"><time>4:04</time><span>So we keep the time we last touched the ground, and compare.</span></a></li>
+        <li><a href="/courses/build-a-2d-platformer/coyote-time?t=265"><time>4:25</time><span>How long should the window be? Start at a tenth of a second.</span></a></li>
+        <li><a href="/courses/build-a-2d-platformer/coyote-time?t=291"><time>4:51</time><span>Longer than two tenths and people start to see it.</span></a></li>
+      </ol>
+    </div>
+
+    <div class="lesson-player-read prose">
+      <p>A player runs off a ledge and presses jump one frame too late. The game is right, and it still feels broken, because on screen their feet were on the ground.</p>
+      <p>So bend the rule. Keep the time the runner last touched the ground. When jump is pressed, compare that time with now. If the gap is small enough, let the jump happen.</p>
+      <p>A tenth of a second is a good start. Past two tenths, people begin to notice the runner jumping off nothing.</p>
+    </div>
+  </div>
+</section>

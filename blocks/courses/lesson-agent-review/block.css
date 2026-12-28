@@ -1,0 +1,117 @@
+@layer components {
+  .lesson-agent {
+    border: var(--border) solid var(--color-border);
+    border-radius: var(--radius-box);
+    background-color: var(--color-surface);
+    overflow: hidden;
+    /* Reviewers must see what was typed: >= stays two characters. */
+    font-variant-ligatures: none;
+    > fieldset {
+      min-inline-size: 0;
+    }
+  }
+  .lesson-agent-task {
+    padding: 1.25rem;
+    border-block-end: var(--border) solid var(--color-border);
+    background-color: var(--color-base-200);
+    > p {
+      margin-block-end: 0.25rem;
+      color: var(--color-muted);
+      font-size: var(--text-ui);
+    }
+  }
+  .lesson-agent-step {
+    display: grid;
+    grid-template-columns: 1rem minmax(0, 1fr) auto;
+    gap: 0.25rem 0.875rem;
+    padding: 0.875rem 1.25rem;
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    & + & {
+      border-block-start: var(--border) solid var(--color-border-soft);
+    }
+    &:has(:checked) {
+      background-color: var(--color-selected);
+    }
+    > .icon {
+      --icon-size: 1rem;
+      margin-block-start: 0.1875rem;
+      color: var(--color-muted);
+    }
+    > p > code {
+      font-family: var(--font-mono);
+      font-size: var(--text-ui);
+    }
+    > :is(.code-block, .lesson-agent-out) {
+      grid-column: 2 / -1;
+      margin-block-start: 0.5rem;
+      @media (width < 40rem) {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+  .lesson-agent-out {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  .lesson-agent-flag {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    align-self: start;
+    gap: 0.375rem;
+    min-block-size: var(--h-xs);
+    padding-inline: 0.5rem;
+    border: var(--border) solid var(--color-border-control);
+    border-radius: var(--radius-field);
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-medium);
+    > input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+    > .icon {
+      --icon-size: 0.75rem;
+    }
+    &:hover {
+      background-color: var(--color-hover);
+      color: var(--color-base-content);
+    }
+    &:has(:checked) {
+      border-color: var(--color-primary);
+      background-color: var(--color-primary);
+      color: var(--color-primary-content);
+    }
+    &:has(:focus-visible) {
+      outline: var(--focus-width) solid var(--color-focus);
+      outline-offset: var(--focus-offset);
+    }
+    @media (pointer: coarse) {
+      min-block-size: 2.75rem;
+      padding-inline: 0.75rem;
+    }
+  }
+  /* The answer to the flag, in CSS: the right step carries data-correct. */
+  .lesson-agent-answer {
+    padding: 1rem 1.25rem;
+    border-block-start: var(--border) solid var(--color-border);
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+  }
+  .lesson-agent-right,
+  .lesson-agent-wrong,
+  .lesson-agent:has(:checked) .lesson-agent-ask {
+    display: none;
+  }
+  .lesson-agent:has([data-correct]:checked) .lesson-agent-right,
+  .lesson-agent:has(input:checked:not([data-correct])) .lesson-agent-wrong {
+    display: flex;
+  }
+}

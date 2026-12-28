@@ -1,0 +1,54 @@
+<section class="section-sm">
+  <div class="contain">
+    <article class="lesson-exercise">
+      <div class="lesson-exercise-brief">
+        <h2 class="heading">Count the words</h2>
+        <p>Write <code class="code">top_words(text, n)</code>. It returns the <code class="code">n</code> most common words in a text, each with its count.</p>
+        <p>Three of the four tests pass. Read what the last one expected, then change one line.</p>
+        <div class="lesson-exercise-hints">
+          <details open>
+            <summary>{{icon:lightbulb}}Hint 1</summary>
+            <p>To Python, <code class="code">"The"</code> and <code class="code">"the"</code> are different strings.</p>
+          </details>
+          <details>
+            <summary>{{icon:lightbulb}}Hint 2</summary>
+            <p>Change the text before you split it, not each word after.</p>
+          </details>
+          <details>
+            <summary>{{icon:eye}}Solution<span>Ends the exercise</span></summary>
+            <p><code class="code">words = text.lower().split()</code></p>
+          </details>
+        </div>
+      </div>
+      <div class="lesson-exercise-work">
+        <figure class="code-block code-numbers" data-theme="dark"><figcaption class="code-header"><span class="code-title">{{icon:file-code}}words.py</span><button class="code-copy" type="button" data-copy aria-label="Copy code">{{icon:copy}}{{icon:check}}</button></figcaption><!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling code block must take focus -->
+        <pre tabindex="0"><code><span class="line"><span class="tok-keyword">from</span> collections <span class="tok-keyword">import</span> <span class="tok-type">Counter</span></span>
+<span class="line"> </span>
+<span class="line"><span class="tok-keyword">def</span> <span class="tok-function">top_words</span><span class="tok-punct">(</span>text<span class="tok-punct">,</span> n<span class="tok-punct">)</span><span class="tok-punct">:</span></span>
+<span class="line line-hl">    words <span class="tok-operator">=</span> text<span class="tok-punct">.</span><span class="tok-function">split</span><span class="tok-punct">(</span><span class="tok-punct">)</span></span>
+<span class="line">    counts <span class="tok-operator">=</span> <span class="tok-type">Counter</span><span class="tok-punct">(</span>words<span class="tok-punct">)</span></span>
+<span class="line">    <span class="tok-keyword">return</span> counts<span class="tok-punct">.</span><span class="tok-function">most_common</span><span class="tok-punct">(</span>n<span class="tok-punct">)</span></span></code></pre></figure>
+        <div class="lesson-exercise-bar">
+          <span role="status">3 of 4 tests pass</span>
+          <button class="btn btn-ghost btn-sm" type="button">{{icon:rotate-ccw}}Start over</button>
+          <button class="btn btn-primary btn-sm" type="button">{{icon:play}}Run tests</button>
+        </div>
+        <ul class="lesson-exercise-tests" aria-label="Tests">
+          <li data-result="fail">
+            {{icon:circle-x}}<span>"The" and "the" are the same word</span><span class="lesson-exercise-state">Failed</span>
+            <dl><dt>Expected</dt><dd>[("the", 2)]</dd><dt>Got</dt><dd>[("The", 1)]</dd></dl>
+          </li>
+          <li data-result="pass">
+            {{icon:circle-check}}<span>Counts a repeated word</span><span class="lesson-exercise-state">Passed</span>
+          </li>
+          <li data-result="pass">
+            {{icon:circle-check}}<span>Returns only n words</span><span class="lesson-exercise-state">Passed</span>
+          </li>
+          <li data-result="pass">
+            {{icon:circle-check}}<span>Empty text gives an empty list</span><span class="lesson-exercise-state">Passed</span>
+          </li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
