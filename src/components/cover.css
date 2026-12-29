@@ -1,10 +1,11 @@
-/* A course's picture: layered waves in its subject's colour (data-cover: cobalt, iris, jade, ember or slate), a white
-   diagram or icon, and its name. Everything inside scales with the box. The waves come from src/js/cover.ts. */
+/* A course's picture: layered waves in its subject's colour (data-cover: cobalt, iris, jade, ember or slate), one
+   large faint shape, and its name. Everything inside scales with the box. The waves come from src/js/cover.ts. */
 @layer components {
   .cover {
     --cover-deep: var(--cover-cobalt-deep);
     --cover-lit: var(--cover-cobalt-lit);
 
+    position: relative;
     display: grid;
     grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     inline-size: 100%;
@@ -58,30 +59,33 @@
   .cover-body {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 4cqi;
-    padding: 4cqi 6cqi;
-    text-align: center;
+    justify-content: flex-end;
+    padding: 6.5cqi;
   }
+  /* One large, faint shape in the upper corner. A shape drawn inside another one is a hole. */
   .cover-art {
-    flex: none;
-    block-size: 21cqi;
-    max-inline-size: 100%;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    /* Solid parts of a diagram. */
-    .cover-solid {
-      fill: currentColor;
-      stroke: none;
+    position: absolute;
+    inset-block-start: -2cqi;
+    inset-inline-end: -2.5cqi;
+    inline-size: 41cqi;
+    block-size: 41cqi;
+    fill: currentColor;
+    fill-rule: evenodd;
+    opacity: 0.2;
+    /* Lines between shapes, and parts that stay in the background. */
+    .cover-line {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.5;
+    }
+    .cover-faint {
+      opacity: 0.35;
     }
   }
   .cover-title {
-    font-size: 7.2cqi;
-    line-height: 1.08;
+    position: relative;
+    font-size: 8.2cqi;
+    line-height: 1.05;
     font-weight: 800;
     letter-spacing: var(--tracking-snug);
     text-transform: uppercase;
@@ -90,26 +94,27 @@
   .cover-kicker {
     display: block;
     margin-block-end: 0.35em;
-    font-size: 0.5em;
+    font-size: 0.48em;
     font-weight: var(--font-weight-semibold);
     letter-spacing: var(--tracking-wide);
   }
 
-  /* The banner at the top of a course's page: low and wide, the diagram beside the name. Phones keep the 16:9 cover. */
+  /* The banner at the top of a course's page: low and wide, with the whole shape in view. Phones keep the 16:9 cover. */
   .cover-wide {
     @media (width >= 48rem) {
       aspect-ratio: 3 / 1;
       > .cover-body {
-        flex-direction: row;
-        gap: 5cqi;
-        text-align: start;
+        padding: 4cqi 5cqi;
       }
       .cover-art {
-        block-size: 16cqi;
+        inset-block-start: 1.5cqi;
+        inset-inline-end: 4cqi;
+        inline-size: 30cqi;
+        block-size: 30cqi;
       }
       .cover-title {
-        max-inline-size: 56cqi;
-        font-size: 5cqi;
+        max-inline-size: 60cqi;
+        font-size: 6cqi;
       }
     }
   }
