@@ -56,7 +56,7 @@ The adapter maps the tokens to Tailwind's theme variables (`bg-base-200`, `text-
 | `pl-ui show NAME` | A block's markup, or a component's docs page with examples |
 | `pl-ui search WORDS` | Find components and blocks |
 | `pl-ui check FILE…` | Problems in a page: classes the package doesn't have, colour values, missing stylesheet, unnamed icon buttons, images without alt, duplicate ids; `--bundled` for pages a bundler built |
-| `pl-ui icon NAME…` | Lucide icons as inline SVG; `--inline FILE` swaps `{{icon:NAME}}` placeholders |
+| `pl-ui icon NAME…` | Lucide icons, and solid Phosphor ones as `ph-NAME`, as inline SVG; `--inline FILE` swaps `{{icon:NAME}}` placeholders |
 | `pl-ui list [GROUP]` | Everything in the registry, or one block group |
 | `pl-ui add NAME…` | Copy components and blocks, with what they depend on, into your project as files you own |
 | `pl-ui theme` | Build and check `theme.css` from `perfectline.config.json` |
@@ -75,6 +75,6 @@ Behaviour comes from HTML first: `<dialog>`, the `popover` attribute, `<details>
 
 `bun run build` builds `dist/`, `bun run site` the docs site into `site-dist/`, `bun run test` the unit tests, `bun run e2e` the Playwright checks, `bun run lint` and `bun run typecheck` the rest. Rules for contributors and agents working here: `AGENTS.md`.
 
-Icons are Lucide (ISC licence, `dist/icons/LICENSE`).
+Icons are Lucide (ISC licence, `dist/icons/LICENSE`) and Phosphor (MIT licence, `dist/icons/LICENSE-phosphor`).
 
 The PerfectLine logo (`@perfectline-io/ui/brand/logo.svg` and `favicon.svg`) is for PerfectLine's own sites. The MIT licence does not cover it (`dist/brand/LICENSE`).

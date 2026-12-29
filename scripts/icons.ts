@@ -1,23 +1,28 @@
 /**
- * Inlines Lucide icons (ISC license) into block markup. Blocks write {{icon:NAME}} or
- * {{icon:NAME EXTRA CLASSES}}; scripts/build.ts calls expandIcons() on every block.html.
- * The SVG wrapper is ours (1.5 stroke, aria-hidden), only the inner children come from Lucide.
+ * Inlines icons into block markup: Lucide's lines (ISC licence) by name, Phosphor's solid ones (MIT licence)
+ * as ph-NAME. Blocks write {{icon:NAME}} or {{icon:NAME EXTRA CLASSES}}; scripts/build.ts calls expandIcons()
+ * on every block.html. The SVG wrapper is ours (src/cli/agent.ts), only the inner children come from the set.
  */
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { iconSvg as wrap } from "../src/cli/agent.ts";
 
-const ICONS_DIR = join(import.meta.dir, "..", "node_modules", "lucide-static", "icons");
+const MODULES = join(import.meta.dir, "..", "node_modules");
+const fileOf = (name: string) =>
+  name.startsWith("ph-")
+    ? join(MODULES, "@phosphor-icons/core/assets/fill", `${name.slice(3)}-fill.svg`)
+    : join(MODULES, "lucide-static/icons", `${name}.svg`);
 const NAME_RE = /^[a-z0-9-]+$/;
 const PLACEHOLDER = /\{\{icon:([^}]+)\}\}/g;
 
 /** One read per icon for the whole build. */
 const cache = new Map<string, string>();
 
-/** The children of a Lucide file's <svg>: no comment, no wrapper, whitespace between tags collapsed to one space. */
+/** The children of an icon file's <svg>: no comment, no wrapper, whitespace between tags collapsed to one space. */
 function innerSvg(name: string): string {
   const cached = cache.get(name);
   if (cached !== undefined) return cached;
-  const path = join(ICONS_DIR, `${name}.svg`);
+  const path = fileOf(name);
   if (!existsSync(path)) throw new Error(`Unknown icon "${name}" in (no file)`);
   const text = readFileSync(path, "utf8");
   const open = text.indexOf(">", text.indexOf("<svg"));
@@ -33,8 +38,7 @@ function innerSvg(name: string): string {
 
 export function iconSvg(name: string, extraClass?: string): string {
   if (!NAME_RE.test(name)) throw new Error(`Unknown icon "${name}" in (no file)`);
-  const cls = extraClass ? `icon ${extraClass}` : "icon";
-  return `<svg class="${cls}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${innerSvg(name)}</svg>`;
+  return wrap(name, innerSvg(name), extraClass);
 }
 
 export function expandIcons(html: string, file?: string): string {

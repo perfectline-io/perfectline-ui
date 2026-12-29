@@ -1,7 +1,7 @@
 /**
  * The pl-ui commands that help someone (or an agent) build pages from the package without browsing it:
  * show, search, icon and check. They read what scripts/agent-guide.ts writes into dist/: docs/ (the docs pages
- * and index.json), icons/lucide.json, blocks/ and perfectline-ui.css. Node built-ins only.
+ * and index.json), icons/*.json, blocks/ and perfectline-ui.css. Node built-ins only.
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve as resolvePath } from "node:path";
@@ -26,21 +26,30 @@ export function loadSearchIndex(dist: string): SearchEntry[] {
 let iconCache: { dist: string; icons: Record<string, string> } | undefined;
 export function loadIcons(dist: string): Record<string, string> {
   if (iconCache?.dist === dist) return iconCache.icons;
-  const p = join(dist, "icons/lucide.json");
-  const icons = existsSync(p) ? (JSON.parse(read(p)) as Record<string, string>) : {};
+  const icons: Record<string, string> = {};
+  for (const set of ["lucide", "phosphor"]) {
+    const p = join(dist, `icons/${set}.json`);
+    if (existsSync(p)) Object.assign(icons, JSON.parse(read(p)));
+  }
   iconCache = { dist, icons };
   return icons;
 }
 
-/** The SVG the build inlines for {{icon:NAME CLASSES}}: our wrapper (1.5 stroke, aria-hidden) round Lucide's shapes. */
-export function iconSvg(inner: string, extraClass?: string): string {
+const LINES =
+  'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"';
+const SOLID = 'viewBox="0 0 256 256" fill="currentColor"';
+
+/** The SVG the build inlines for {{icon:NAME CLASSES}}: our wrapper round Lucide's lines, or Phosphor's solid shapes (ph-NAME). */
+export function iconSvg(name: string, inner: string, extraClass?: string): string {
   const cls = extraClass ? `icon ${extraClass}` : "icon";
-  return `<svg class="${cls}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${inner}</svg>`;
+  return `<svg class="${cls}" xmlns="http://www.w3.org/2000/svg" ${name.startsWith("ph-") ? SOLID : LINES} aria-hidden="true" focusable="false">${inner}</svg>`;
 }
 
 const PLACEHOLDER = /\{\{icon:([^}]+)\}\}/g;
-const INLINED =
-  /<svg class="icon(?: ([^"]*))?" xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1\.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">([\s\S]*?)<\/svg>/g;
+const INLINED = new RegExp(
+  `<svg class="icon(?: ([^"]*))?" xmlns="http://www\\.w3\\.org/2000/svg" (?:${LINES}|${SOLID}) aria-hidden="true" focusable="false">([\\s\\S]*?)</svg>`,
+  "g"
+);
 
 /** Swaps every {{icon:NAME CLASSES}} for its SVG. Unknown names are left as they are and returned. */
 export function inlineIcons(html: string, dist: string): { html: string; count: number; unknown: string[] } {
@@ -55,12 +64,12 @@ export function inlineIcons(html: string, dist: string): { html: string; count: 
       return whole;
     }
     count++;
-    return iconSvg(svg, rest.length ? rest.join(" ") : undefined);
+    return iconSvg(name, svg, rest.length ? rest.join(" ") : undefined);
   });
   return { html: out, count, unknown };
 }
 
-/** The other way: inlined Lucide SVGs back to {{icon:NAME CLASSES}}, so printed markup stays short. */
+/** The other way: inlined SVGs back to {{icon:NAME CLASSES}}, so printed markup stays short. */
 export function collapseIcons(html: string, dist: string): string {
   const icons = loadIcons(dist);
   const byInner = new Map(Object.entries(icons).map(([name, inner]) => [inner, name]));

@@ -39,6 +39,7 @@
     "./brand/*": "./dist/brand/*",
     "./fonts/*": "./dist/fonts/*",
     "./registry/*": "./dist/registry/*",
+    "./icons/*": "./dist/icons/*",
     "./package.json": "./package.json"
   },
   "files": [
@@ -61,6 +62,7 @@
     "@axe-core/playwright": "4.14.1",
     "@biomejs/biome": "2.6.10",
     "@perfectline-io/seo": "0.1.1",
+    "@phosphor-icons/core": "2.1.1",
     "@playwright/test": "1.65.2",
     "@tailwindcss/node": "4.3.5",
     "@types/bun": "1.4.5",

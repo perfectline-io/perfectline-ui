@@ -196,7 +196,7 @@ describe("pl-ui show, search, icon and check", () => {
   // A tiny fake dist: one stylesheet, one block with an inlined icon, one docs page, two icons.
   const dist = join(root, "dist");
   const SUN = '<circle cx="12" cy="12" r="4" />';
-  const svg = (inner: string, extra?: string) => iconSvg(inner, extra);
+  const svg = (inner: string, extra?: string) => iconSvg("sun", inner, extra);
   mkdirSync(join(dist, "blocks/marketing/hero-test"), { recursive: true });
   mkdirSync(join(dist, "docs/components"), { recursive: true });
   mkdirSync(join(dist, "icons"), { recursive: true });
@@ -241,7 +241,16 @@ describe("pl-ui show, search, icon and check", () => {
       .replace(/<!--[\s\S]*?-->/g, "")
       .replace(/\s+/g, " ")
       .trim();
-    expect(iconSvg(inner, "icon-sm")).toBe(buildSvg("sun", "icon-sm"));
+    expect(iconSvg("sun", inner, "icon-sm")).toBe(buildSvg("sun", "icon-sm"));
+  });
+
+  test("a solid icon has its own wrapper, and goes back to its name", () => {
+    const other = join(root, "solid");
+    mkdirSync(join(other, "icons"), { recursive: true });
+    writeFileSync(join(other, "icons/phosphor.json"), JSON.stringify({ "ph-cube": '<path d="M2 2" />' }));
+    const cube = iconSvg("ph-cube", '<path d="M2 2" />', "cover-icon");
+    expect(cube).toContain('viewBox="0 0 256 256" fill="currentColor"');
+    expect(collapseIcons(cube, other)).toBe("{{icon:ph-cube cover-icon}}");
   });
 
   test("show prints a block with its header and icons as placeholders, or inlined", () => {

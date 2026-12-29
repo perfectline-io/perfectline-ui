@@ -86,5 +86,8 @@ describe("the guide for agents", () => {
     const icons = JSON.parse(readFileSync(join(out, "icons/lucide.json"), "utf8")) as Record<string, string>;
     expect(icons.sun).toContain("<circle");
     expect(existsSync(join(out, "icons/LICENSE"))).toBe(true);
+    const solid = JSON.parse(readFileSync(join(out, "icons/phosphor.json"), "utf8")) as Record<string, string>;
+    expect(solid["ph-game-controller"]).toContain("<path");
+    expect(existsSync(join(out, "icons/LICENSE-phosphor"))).toBe(true);
   });
 });

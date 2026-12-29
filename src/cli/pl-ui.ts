@@ -335,7 +335,7 @@ async function run(argv: string[]): Promise<number> {
         console.error(`no icon "${name}"${near.length ? `; close: ${near.join(", ")}` : ""}`);
         return 1;
       }
-      console.log(iconSvg(inner));
+      console.log(iconSvg(name, inner));
     }
     return 0;
   }

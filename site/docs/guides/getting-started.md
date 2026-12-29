@@ -89,7 +89,7 @@ The code samples on this site fold each icon's SVG into `…` to stay readable. 
 
 ## Icons
 
-Icons are inline SVG from Lucide, drawn with `class="icon"` so they take the text colour and size. Size one with `--icon-size` (for example `style="--icon-size: 1.25rem"`), and keep `aria-hidden="true"` on icons next to a text label. Icon-only buttons need an `aria-label`.
+Icons are inline SVG from Lucide, and solid ones from Phosphor under names that start with `ph-`, drawn with `class="icon"` so they take the text colour and size. Size one with `--icon-size` (for example `style="--icon-size: 1.25rem"`), and keep `aria-hidden="true"` on icons next to a text label. Icon-only buttons need an `aria-label`.
 
 ## Tailwind CSS v4
 
