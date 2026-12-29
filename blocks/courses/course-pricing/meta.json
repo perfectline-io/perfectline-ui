@@ -3,7 +3,7 @@
   "group": "courses",
   "family": "course",
   "title": "Course pricing",
-  "description": "A one-time price for a course in a framed card with the buy button and what's included, beside notes on team seats, refunds and expensing. For the buy section of a course landing page.",
+  "description": "A one-time price in a framed card with the buy button, beside notes on seats, refunds and expensing.",
   "uses": ["card", "button", "frame", "checklist"],
   "tags": ["course", "pricing", "one-time", "two-column", "checkout"]
 }

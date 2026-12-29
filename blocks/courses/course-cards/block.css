@@ -1,17 +1,12 @@
 @layer components {
-  .course-cards-line {
-    margin-block-start: auto;
-    padding-block-start: 0.75rem;
-  }
   .course-cards-meta {
     display: flex;
     justify-content: space-between;
     gap: 1rem;
-    color: var(--color-muted);
+    margin-block-start: auto;
+    padding-block-start: 0.5rem;
+    color: var(--color-subtle);
     font-size: var(--text-ui);
-    > :last-child {
-      font-family: var(--font-mono);
-      font-size: var(--text-xs);
-    }
+    line-height: var(--text-ui--line-height);
   }
 }

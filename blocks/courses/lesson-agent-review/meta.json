@@ -3,7 +3,7 @@
   "group": "courses",
   "family": "lesson",
   "title": "Review an agent's work",
-  "description": "A run to read, with one wrong step to flag. It shows what the agent read, changed, ran and claimed, step by step, and the learner's pick gets an answer at once, right or wrong. No script: the right step carries data-correct. For lessons on working with agents or reviewing code.",
+  "description": "An agent's run to read, with one wrong step to flag and an answer at once. No script.",
   "uses": ["alert", "code"],
   "tags": ["course", "lesson", "agents", "code-review", "no-js"]
 }

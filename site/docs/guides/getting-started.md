@@ -115,6 +115,7 @@ Behaviour comes from HTML first: `<dialog>`, the `popover` attribute, `<details>
 | `command.js` | Filtering and keys for the command palette, ⌘K or Ctrl K to open |
 | `spotlight.js` | Follows the pointer for `.spotlight` cards |
 | `waves.js` | Draws the wave lines on `canvas.waves` |
+| `cover.js` | Gives the waves of a course cover, for your build; it wires nothing |
 | `apex-theme.js` | Reads the tokens into ApexCharts options, if you use ApexCharts |
 
 ```html

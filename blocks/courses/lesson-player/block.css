@@ -29,11 +29,7 @@
 
   .lesson-player-watch {
     display: grid;
-    gap: 1rem 2rem;
-    align-items: start;
-    @media (width >= 64rem) {
-      grid-template-columns: minmax(0, 1fr) 20rem;
-    }
+    gap: 1rem;
   }
   .lesson-player-frame {
     min-inline-size: 0;

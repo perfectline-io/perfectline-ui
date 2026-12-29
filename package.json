@@ -39,6 +39,7 @@
     "./brand/*": "./dist/brand/*",
     "./fonts/*": "./dist/fonts/*",
     "./registry/*": "./dist/registry/*",
+    "./icons/*": "./dist/icons/*",
     "./package.json": "./package.json"
   },
   "files": [

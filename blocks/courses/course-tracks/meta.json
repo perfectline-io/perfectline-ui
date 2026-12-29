@@ -2,8 +2,8 @@
   "id": "course-tracks",
   "group": "courses",
   "family": "course",
-  "title": "Course tracks",
-  "description": "Subject tracks as joined tiles, each with its own accent. Every tile has a drawn cover, one line on what you learn, and how many courses and hours the track holds. For the top of a catalogue or a course site's home page.",
-  "uses": ["cover"],
-  "tags": ["course", "catalog", "tiles", "four-column", "drawn-cover"]
+  "title": "Course subjects",
+  "description": "One large cover per subject; it stays this size as courses are added. For a course site's top.",
+  "uses": ["card", "cover"],
+  "tags": ["course", "catalog", "tiles", "two-column", "cover"]
 }

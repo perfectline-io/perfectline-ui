@@ -1,0 +1,9 @@
+{
+  "id": "lesson-page",
+  "group": "courses",
+  "family": "lesson",
+  "title": "Lesson page with a lesson list",
+  "description": "One bar, the lesson list beside video, text and pager; on small screens a button opens the list.",
+  "uses": ["button", "card", "frame", "navbar", "sidebar"],
+  "tags": ["course", "lesson", "video", "sidebar", "prose", "full-page"]
+}

@@ -3,7 +3,7 @@
   "group": "courses",
   "family": "course",
   "title": "Course instructor",
-  "description": "A portrait placeholder holding the instructor's initials beside their name, role, a two-paragraph bio, a pull quote, three stats in hairline tiles and two links. For the about-the-teacher part of a course page.",
+  "description": "The teacher's initials, name, role, bio, a quote, three stats and two links.",
   "uses": ["avatar", "frame", "stat"],
   "tags": ["course", "person", "bio", "stats", "two-column"]
 }

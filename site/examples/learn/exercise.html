@@ -1,8 +1,17 @@
-<div class="lesson-layout" data-accent="jade">
-  <header class="lesson-layout-bar">
-    <a class="btn btn-ghost btn-sm lesson-layout-back" href="/courses/your-first-1-000-lines" aria-label="Back to Your first 1,000 lines">{{icon:arrow-left}}<span>Your first 1,000 lines</span></a>
-    <div class="lesson-layout-progress"><span>8 of 18</span><progress class="progress progress-accent" value="8" max="18" aria-label="Course progress">44%</progress></div>
-    <a class="btn btn-sm" href="/learn">My learning</a>
+<div class="lesson-page" data-accent="jade">
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a class="btn btn-ghost btn-sm lesson-page-course" href="/courses/your-first-1-000-lines" aria-label="Back to Your first 1,000 lines">{{icon:arrow-left}}<span>Your first 1,000 lines</span></a>
+      <div class="navbar-end">
+        <span class="lesson-page-count">8 of 18</span>
+        <button class="btn btn-sm" type="button" popovertarget="lesson-page-list">{{icon:list}}Lessons</button>
+      </div>
+      <nav class="sidebar lesson-page-list" id="lesson-page-list" aria-label="Course lessons" popover>
+          <p class="sidebar-label">Words and lines</p>
+          <a class="sidebar-link" href="/courses/your-first-1-000-lines/loops-you-can-read">{{icon:circle-check}}Loops you can read<span class="sr-only"> (done)</span><span class="sidebar-count">8 min</span></a>
+          <a class="sidebar-link" href="/courses/your-first-1-000-lines/build-count-the-words" aria-current="page">{{icon:circle-play}}Build: count the words<span class="sidebar-count">25 min</span></a>
+      </nav>
+    </div>
   </header>
   <main class="learn-exercise">
     <h1 class="sr-only">Build: count the words</h1>

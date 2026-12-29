@@ -4,7 +4,6 @@
   "routes": {
     "/": "landing",
     "/courses": "courses",
-    "/tracks/*": "courses",
     "/courses/*": "course",
     "/courses/*/build-count-the-words": "exercise",
     "/courses/*/*": "lesson",
@@ -18,10 +17,9 @@
     {
       "id": "landing",
       "title": "Landing page",
-      "description": "What the site teaches and what it costs. Two lessons work right on the page: a jump to tune and an agent's run to check.",
+      "description": "The subjects as large covers, then what a course costs. Two lessons work right on the page: a jump to tune and an agent's run to check.",
       "blocks": [
         "header-simple",
-        "course-scale",
         "course-tracks",
         "lesson-lab",
         "lesson-agent-review",
@@ -33,20 +31,18 @@
     {
       "id": "courses",
       "title": "Course list",
-      "description": "Every course on one scale, with a filter by track that needs no script.",
+      "description": "Every course with its cover, grouped by subject.",
       "blocks": ["header-simple", "course-catalog", "footer-simple"]
     },
     {
       "id": "course",
       "title": "Course page",
-      "description": "One course: the first lesson, its length and shape, every lesson by name, the final build, the price and what to take next.",
+      "description": "One course: its cover, what it holds, every lesson by name, the price, the final build and what to take next.",
       "blocks": [
         "header-simple",
-        "course-hero",
-        "course-scale",
         "course-syllabus",
-        "course-project-brief",
         "course-pricing",
+        "course-project-brief",
         "course-cards",
         "footer-simple"
       ]
@@ -54,20 +50,20 @@
     {
       "id": "lesson",
       "title": "Lesson page",
-      "description": "A lesson to watch or read, with a lab to try, the code, one question and the module's other lessons beside it.",
-      "blocks": ["lesson-layout", "lesson-player", "lesson-lab", "lesson-quiz"]
+      "description": "A lesson to watch or read, with a lab to try, the code and one question. The other lessons are listed beside it, or behind a button on a small screen.",
+      "blocks": ["lesson-page", "lesson-player", "lesson-lab", "lesson-quiz"]
     },
     {
       "id": "exercise",
       "title": "Exercise page",
       "description": "A coding exercise with hints and tests, and nothing else on the page to look at.",
-      "blocks": ["lesson-layout", "lesson-exercise"]
+      "blocks": ["lesson-page", "lesson-exercise"]
     },
     {
       "id": "learning",
       "title": "My learning",
       "description": "Where a learner lands after signing in: the lesson they stopped in, how far each course is, and what could come next.",
-      "blocks": ["header-simple", "course-continue", "course-catalog", "course-cards", "footer-simple"]
+      "blocks": ["header-simple", "course-continue", "course-cards", "footer-simple"]
     },
     {
       "id": "account",

@@ -2,8 +2,8 @@
   "id": "course-catalog",
   "group": "courses",
   "family": "course",
-  "title": "Course catalogue to scale",
-  "description": "A row per course, its lessons drawn to scale. Longer lines take longer and tall bars are the parts you build, so people compare courses by length and format; title, note, level and total time sit beside the line.",
-  "uses": ["lesson-line"],
-  "tags": ["course", "catalog", "list", "timeline", "dense"]
+  "title": "Course catalogue by subject",
+  "description": "Every course as a cover card, grouped by subject. For a course list page.",
+  "uses": ["card", "cover"],
+  "tags": ["course", "catalog", "grouped", "cards", "cover"]
 }
