@@ -1,0 +1,9 @@
+{
+  "id": "lesson-page",
+  "group": "courses",
+  "family": "lesson",
+  "title": "Lesson page in one column",
+  "description": "A lesson in one column: one bar with a button that opens the lesson list, then video, text and pager.",
+  "uses": ["button", "card", "frame", "navbar", "sidebar"],
+  "tags": ["course", "lesson", "video", "one-column", "prose", "full-page"]
+}

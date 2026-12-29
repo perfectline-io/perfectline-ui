@@ -3,7 +3,7 @@
   "group": "courses",
   "family": "lesson",
   "title": "Lesson to watch or read",
-  "description": "One lesson two ways: the video, or the same lesson as text. The video has chapters as its scrubber, a caption, controls and a transcript that marks the current line. The switch needs no script; the player is drawn, so wire it to your own video.",
+  "description": "One lesson as video or text, with chapters as the scrubber and a transcript. Wire it to your video.",
   "uses": ["button", "cover", "tabs"],
   "tags": ["course", "lesson", "video", "transcript", "no-js"]
 }

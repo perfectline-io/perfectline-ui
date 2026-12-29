@@ -3,7 +3,7 @@
   "group": "courses",
   "family": "course",
   "title": "Course syllabus",
-  "description": "Modules as folding rows with a mono number, lesson count and length, each opening to its lessons with done marks, the next lesson and durations. Totals and progress sit under the intro.",
+  "description": "Modules as folding rows with a lesson count and length, opening to lessons with done marks.",
   "uses": ["accordion", "badge"],
   "tags": ["course", "syllabus", "accordion", "progress", "list"]
 }

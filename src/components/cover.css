@@ -1,47 +1,116 @@
-/* A drawn picture for a course, a lesson or a post: an inline SVG (viewBox 0 0 320 180) of square shapes on a faint
-   20px grid, always dark (the markup sets data-theme="dark"), in greys plus one thing in the accent. */
+/* A course's picture: layered waves in its subject's colour (data-cover: cobalt, iris, jade, ember or slate), a white
+   diagram or icon, and its name. Everything inside scales with the box. The waves come from src/js/cover.ts. */
 @layer components {
   .cover {
-    display: block;
+    --cover-deep: var(--cover-cobalt-deep);
+    --cover-lit: var(--cover-cobalt-lit);
+
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     inline-size: 100%;
     aspect-ratio: 16 / 9;
+    container-type: inline-size;
     overflow: hidden;
-    background-color: var(--color-base-300);
-    background-image:
-      linear-gradient(to right, var(--color-border-soft) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--color-border-soft) 1px, transparent 1px);
-    background-size: 6.25% 11.1111%;
-    > svg {
-      display: block;
-      inline-size: 100%;
-      block-size: 100%;
+    background-color: var(--cover-deep);
+    color: var(--cover-ink);
+  }
+  .cover[data-cover="iris"] {
+    --cover-deep: var(--cover-iris-deep);
+    --cover-lit: var(--cover-iris-lit);
+  }
+  .cover[data-cover="jade"] {
+    --cover-deep: var(--cover-jade-deep);
+    --cover-lit: var(--cover-jade-lit);
+  }
+  .cover[data-cover="ember"] {
+    --cover-deep: var(--cover-ember-deep);
+    --cover-lit: var(--cover-ember-lit);
+  }
+  .cover[data-cover="slate"] {
+    --cover-deep: var(--cover-slate-deep);
+    --cover-lit: var(--cover-slate-lit);
+  }
+  .cover-waves,
+  .cover-body {
+    grid-area: 1 / 1;
+    min-block-size: 0;
+  }
+  .cover-waves {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    > path {
+      fill: color-mix(in oklab, var(--cover-lit) var(--mix, 20%), var(--cover-deep));
+    }
+    > :nth-child(2) {
+      --mix: 40%;
+    }
+    > :nth-child(3) {
+      --mix: 60%;
+    }
+    > :nth-child(4) {
+      --mix: 80%;
+    }
+    > :nth-child(5) {
+      --mix: 100%;
     }
   }
-  .cover-ink {
-    fill: var(--color-base-content);
+  .cover-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4cqi;
+    padding: 4cqi 6cqi;
+    text-align: center;
   }
-  .cover-mid {
-    fill: color-mix(in oklab, var(--color-base-content) 42%, var(--color-base-300));
-  }
-  .cover-low {
-    fill: color-mix(in oklab, var(--color-base-content) 20%, var(--color-base-300));
-  }
-  .cover-accent {
-    fill: var(--color-accent);
-  }
-  .cover-soft {
-    fill: var(--color-accent-soft);
-  }
-  .cover-line,
-  .cover-line-accent {
+  .cover-art {
+    flex: none;
+    block-size: 21cqi;
+    max-inline-size: 100%;
     fill: none;
-    stroke: color-mix(in oklab, var(--color-base-content) 60%, var(--color-base-300));
-    stroke-width: 1.5;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    /* Solid parts of a diagram. */
+    .cover-solid {
+      fill: currentColor;
+      stroke: none;
+    }
   }
-  .cover-line-accent {
-    stroke: var(--color-accent);
+  .cover-title {
+    font-size: 7.2cqi;
+    line-height: 1.08;
+    font-weight: 800;
+    letter-spacing: var(--tracking-snug);
+    text-transform: uppercase;
+    text-wrap: balance;
   }
-  .cover-dash {
-    stroke-dasharray: 4 4;
+  .cover-kicker {
+    display: block;
+    margin-block-end: 0.35em;
+    font-size: 0.5em;
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-wide);
+  }
+
+  /* The banner at the top of a course's page: low and wide, the diagram beside the name. Phones keep the 16:9 cover. */
+  .cover-wide {
+    @media (width >= 48rem) {
+      aspect-ratio: 3 / 1;
+      > .cover-body {
+        flex-direction: row;
+        gap: 5cqi;
+        text-align: start;
+      }
+      .cover-art {
+        block-size: 16cqi;
+      }
+      .cover-title {
+        max-inline-size: 56cqi;
+        font-size: 5cqi;
+      }
+    }
   }
 }

@@ -1,64 +1,24 @@
 @layer components {
-  .course-catalog {
-    border-block-start: var(--border) solid var(--color-border-strong);
-  }
-  /* Name and time, the line below them; from 56rem one row with the line in the middle, so lengths compare. */
-  .course-catalog-row {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 0.875rem 1.5rem;
-    padding-block: 1.25rem;
-    border-block-end: var(--border) solid var(--color-border);
-    transition: background-color var(--dur-1) var(--ease-standard);
-    &:hover {
-      background-color: var(--color-hover);
-    }
-    &:has(a:focus-visible) {
-      outline: var(--focus-width) solid var(--color-focus);
-      outline-offset: var(--focus-offset);
-    }
-    > .lesson-line {
-      grid-area: 2 / 1 / auto / -1;
-    }
-    @media (width >= 56rem) {
-      grid-template-columns: minmax(0, 20rem) minmax(0, 1fr) 6.5rem 4rem;
-      gap: 2.5rem;
-      > .lesson-line {
-        grid-area: 1 / 2;
-      }
+  .course-group {
+    scroll-margin-block-start: calc(var(--header-height) + 1.5rem);
+    + .course-group {
+      margin-block-start: clamp(3rem, 2.5rem + 2vw, 4.5rem);
     }
   }
-  .course-catalog-title {
-    font-weight: var(--font-weight-semibold);
-    letter-spacing: var(--tracking-snug);
-    > a::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-    }
-    > a:focus-visible {
-      outline: none;
-    }
+  .course-group-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-block-end: 1.5rem;
   }
-  .course-catalog-note,
-  .course-catalog-level {
-    color: var(--color-muted);
+  .course-group-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-block-start: auto;
+    padding-block-start: 0.5rem;
+    color: var(--color-subtle);
     font-size: var(--text-ui);
     line-height: var(--text-ui--line-height);
-  }
-  .course-catalog-level {
-    display: none;
-    @media (width >= 56rem) {
-      display: block;
-    }
-  }
-  .course-catalog-time {
-    grid-area: 1 / -2;
-    color: var(--color-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    text-align: end;
   }
 }

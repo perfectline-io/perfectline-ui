@@ -1,9 +1,0 @@
-{
-  "id": "course-scale",
-  "group": "courses",
-  "family": "course",
-  "title": "One course drawn to scale",
-  "description": "A course as one large line, a bar for each lesson. Bars are as wide as the lesson is long and as tall as it is hands-on, with module names under their stretch and a key. For a course page, right under the hero.",
-  "uses": ["lesson-line"],
-  "tags": ["course", "figure", "timeline", "full-width"]
-}

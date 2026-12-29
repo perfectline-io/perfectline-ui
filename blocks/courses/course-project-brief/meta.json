@@ -3,7 +3,7 @@
   "group": "courses",
   "family": "course",
   "title": "Project brief",
-  "description": "What to build at the end, and what it must have. A drawn picture beside the brief, a checklist of what counts as done, the time it takes and a finished example to open and try. For a course page or the last lesson of a module.",
-  "uses": ["button", "checklist", "cover"],
-  "tags": ["course", "project", "checklist", "two-column", "drawn-cover"]
+  "description": "What to build at the end: a cover, the brief and a checklist of what counts as done.",
+  "uses": ["button", "card", "checklist", "cover"],
+  "tags": ["course", "project", "checklist", "cover"]
 }

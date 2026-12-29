@@ -104,6 +104,7 @@ export function tokenSources(): { name: string; css: string }[] {
   return [
     { name: "fonts", css: read("src/tokens/fonts.css") },
     { name: "scale", css: read("src/tokens/scale.css") },
+    { name: "covers", css: read("src/tokens/covers.css") },
     { name: "themes", css: themeCss() },
   ];
 }

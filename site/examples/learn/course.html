@@ -2,26 +2,16 @@
 <main data-accent="ember">
   <section class="section">
     <div class="contain">
-      <div class="split course-hero">
-        <div class="course-hero-text">
-          <h1 class="display">Build a 2D platformer</h1>
-          <p class="lead">Start with a square that slides. Finish with a level on the web that your friends can play. You write the C# yourself, one behaviour at a time.</p>
-          <div class="cluster course-hero-actions"><a class="btn btn-primary btn-lg" href="/sign-up">Get the course for $79</a><a class="btn btn-lg" href="/courses/build-a-2d-platformer/scene-sprite-script">{{icon:circle-play}}Take lesson 1 free</a></div>
+      <div class="cover cover-wide" data-cover="cobalt">
+        <svg class="cover-waves" viewBox="0 0 320 180" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50.7C40 50.7 40 27.1 80 27.1C120 27.1 120 20.7 160 20.7C200 20.7 200 33.8 240 33.8C280 33.8 280 18.4 320 18.4V180H0z"/><path d="M0 64C40 64 40 57.7 80 57.7C120 57.7 120 65.4 160 65.4C200 65.4 200 60.9 240 60.9C280 60.9 280 72.8 320 72.8V180H0z"/><path d="M0 77.1C40 77.1 40 96 80 96C120 96 120 91.7 160 91.7C200 91.7 200 77.3 240 77.3C280 77.3 280 103.5 320 103.5V180H0z"/><path d="M0 133.6C40 133.6 40 140.9 80 140.9C120 140.9 120 131.5 160 131.5C200 131.5 200 135.6 240 135.6C280 135.6 280 114.6 320 114.6V180H0z"/><path d="M0 153.6C40 153.6 40 150.1 80 150.1C120 150.1 120 140 160 140C200 140 200 159.2 240 159.2C280 159.2 280 161.9 320 161.9V180H0z"/></svg>
+        <div class="cover-body">
+          <svg class="cover-art" viewBox="0 0 96 50" aria-hidden="true"><path d="M2 46H34V34H62V22H94"/><path d="M12 32Q26 -8 42 20" stroke-dasharray="3 5"/><rect class="cover-solid" x="6" y="34" width="10" height="10"/><rect class="cover-solid" x="72" y="10" width="10" height="10"/></svg>
+          <h1 class="cover-title">Build a 2D platformer</h1>
         </div>
-        <section class="lesson-player-frame" data-theme="dark" aria-label="Video: Scene, sprite, script">
-        <div class="lesson-player-screen">
-          <div class="cover" data-theme="dark" aria-hidden="true"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="0" y="120" width="140" height="60" class="cover-mid"/><rect x="250" y="120" width="70" height="60" class="cover-mid"/><rect x="140" y="100" width="32" height="80" class="cover-soft"/><rect x="140" y="100" width="1" height="80" class="cover-accent"/><rect x="171" y="100" width="1" height="80" class="cover-accent"/><path d="M60 110H140Q150 110 156 113Q200 10 262 110" class="cover-line cover-dash"/><rect x="50" y="100" width="20" height="20" class="cover-low"/><rect x="100" y="100" width="20" height="20" class="cover-low"/><rect x="147" y="103" width="20" height="20" class="cover-ink"/><rect x="196" y="44" width="20" height="20" class="cover-low"/></svg></div>
-          <button class="btn btn-primary btn-lg btn-square" type="button" aria-label="Play the first lesson">{{icon:play}}</button>
-        </div>
-        <div class="lesson-player-bar">
-          <button class="btn btn-ghost btn-sm btn-square" type="button" aria-label="Play">{{icon:play}}</button>
-          <button class="btn btn-ghost btn-sm btn-square" type="button" aria-label="Back 10 seconds">{{icon:rotate-ccw}}</button>
-          <span class="lesson-player-time">0:00 / 8:00</span>
-          <button class="btn btn-ghost btn-sm" type="button" aria-label="Speed, 1.25 times">1.25×</button>
-          <button class="btn btn-ghost btn-sm btn-square" type="button" aria-label="Captions" aria-pressed="true">{{icon:captions}}</button>
-          <button class="btn btn-ghost btn-sm btn-square" type="button" aria-label="Full screen">{{icon:maximize}}</button>
-        </div>
-      </section>
+      </div>
+      <div class="learn-course">
+        <p class="lead">Start with a square that slides. Finish with a level on the web that your friends can play. You write the C# yourself, one behaviour at a time.</p>
+        <div class="cluster"><a class="btn btn-primary btn-lg" href="/sign-up">Get the course for $79</a><a class="btn btn-lg" href="/courses/build-a-2d-platformer/scene-sprite-script">{{icon:circle-play}}Take lesson 1 free</a></div>
       </div>
       <dl class="tiles course-hero-facts" style="--cols: 4; --cols-md: 4; --cols-sm: 2">
         <div><dt>Level</dt><dd>Beginner</dd></div><div><dt>Video</dt><dd>1h 55m</dd></div><div><dt>Reading</dt><dd>39m</dd></div><div><dt>Building</dt><dd>3h 20m</dd></div>
@@ -29,10 +19,8 @@
     </div>
   </section>
 
-  {{block:course-scale}}
-
   <section class="section">
-    <div class="contain-narrow">
+    <div class="contain">
       <div class="section-head"><h2 class="title">Lesson by lesson</h2><p class="lead">Each module adds one thing to the same game, then hands it over to you.</p></div>
       <div>
         <details class="accordion" name="learn-syllabus" open>
@@ -118,42 +106,6 @@
     </div>
   </section>
 
-  <section class="section">
-    <div class="contain">
-      <div class="section-head-row">
-        <div class="section-head"><h2 class="title">After the platformer</h2><p class="lead">Three courses that pick up where it stops.</p></div>
-        <a class="link-arrow" href="/courses">All ten courses</a>
-      </div>
-      <div class="auto-grid" style="--min: 18rem">
-      <article class="card" data-accent="ember">
-        <div class="cover card-media" data-theme="dark" aria-hidden="true"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="0" y="140" width="320" height="2" class="cover-mid"/><rect x="30" y="40" width="20" height="20" class="cover-low"/><rect x="75" y="60" width="18" height="26" class="cover-low"/><rect x="120" y="92" width="16" height="34" class="cover-mid"/><rect x="155" y="126" width="44" height="14" class="cover-accent"/><rect x="222" y="102" width="18" height="30" class="cover-mid"/><rect x="270" y="118" width="20" height="22" class="cover-ink"/><path d="M40 50C90 60 130 100 177 133C200 120 220 100 231 100C250 100 262 118 280 118" class="cover-line cover-dash"/></svg></div>
-        <div class="card-body">
-          <h3 class="card-title"><a class="card-link" href="/courses/game-feel">Game feel</a></h3>
-          <p>Timing, camera and impact, one small change at a time.</p>
-          <div class="course-cards-line"><span class="lesson-line lesson-line-plan" role="img" aria-label="10 lessons, 2h 13m: 9m reading, 34m video, 1h 30m building"><span data-kind="watch" style="--mins: 7"></span><span data-kind="build" style="--mins: 15"></span><span data-kind="watch" data-module style="--mins: 9"></span><span data-kind="read" style="--mins: 4"></span><span data-kind="build" style="--mins: 20"></span><span data-kind="watch" data-module style="--mins: 8"></span><span data-kind="read" style="--mins: 5"></span><span data-kind="build" style="--mins: 20"></span><span data-kind="watch" data-module style="--mins: 10"></span><span data-kind="build" style="--mins: 35"></span></span></div>
-          <p class="course-cards-meta"><span>Intermediate</span><span>2h 13m</span></p>
-        </div>
-      </article>
-      <article class="card" data-accent="ember">
-        <div class="cover card-media" data-theme="dark" aria-hidden="true"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="0" y="140" width="320" height="40" class="cover-mid"/><path d="M120 110L280 60V140H150z" class="cover-soft"/><path d="M120 110L280 60M130 128L280 140" class="cover-line-accent"/><rect x="90" y="100" width="40" height="40" class="cover-ink"/><rect x="118" y="106" width="8" height="8" class="cover-accent"/><rect x="240" y="120" width="20" height="20" class="cover-low"/><path d="M20 156H110" class="cover-line cover-dash"/><rect x="18" y="153" width="6" height="6" class="cover-ink"/></svg></div>
-        <div class="card-body">
-          <h3 class="card-title"><a class="card-link" href="/courses/enemies-that-feel-fair">Enemies that feel fair</a></h3>
-          <p>Patrols, sight and attacks a player can read.</p>
-          <div class="course-cards-line"><span class="lesson-line lesson-line-plan" role="img" aria-label="10 lessons, 3h 10m: 19m reading, 46m video, 2h 5m building"><span data-kind="read" style="--mins: 6"></span><span data-kind="watch" style="--mins: 11"></span><span data-kind="build" style="--mins: 30"></span><span data-kind="watch" data-module style="--mins: 12"></span><span data-kind="watch" style="--mins: 9"></span><span data-kind="read" style="--mins: 8"></span><span data-kind="build" style="--mins: 45"></span><span data-kind="read" data-module style="--mins: 5"></span><span data-kind="watch" style="--mins: 14"></span><span data-kind="build" style="--mins: 50"></span></span></div>
-          <p class="course-cards-meta"><span>Intermediate</span><span>3h 10m</span></p>
-        </div>
-      </article>
-      <article class="card" data-accent="mono">
-        <div class="cover card-media" data-theme="dark" aria-hidden="true"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="20" y="40" width="280" height="100" class="cover-low"/><rect x="20" y="40" width="60" height="40" class="cover-ink"/><rect x="80" y="40" width="100" height="40" class="cover-mid"/><rect x="180" y="40" width="40" height="40" class="cover-ink"/><rect x="220" y="40" width="60" height="40" class="cover-accent"/><rect x="20" y="84" width="100" height="24" class="cover-mid"/><rect x="140" y="84" width="40" height="24" class="cover-ink"/><rect x="20" y="112" width="40" height="24" class="cover-ink"/><rect x="80" y="112" width="140" height="24" class="cover-mid"/><rect x="280" y="24" width="1.5" height="132" class="cover-accent"/></svg></div>
-        <div class="card-body">
-          <h3 class="card-title"><a class="card-link" href="/courses/how-an-engine-spends-a-frame">How an engine spends a frame</a></h3>
-          <p>Sixteen milliseconds, and where each one goes.</p>
-          <div class="course-cards-line"><span class="lesson-line lesson-line-plan" role="img" aria-label="9 lessons, 3h 18m: 27m reading, 36m video, 2h 15m building"><span data-kind="read" style="--mins: 10"></span><span data-kind="watch" style="--mins: 13"></span><span data-kind="build" style="--mins: 30"></span><span data-kind="watch" data-module style="--mins: 12"></span><span data-kind="read" style="--mins: 8"></span><span data-kind="build" style="--mins: 45"></span><span data-kind="watch" data-module style="--mins: 11"></span><span data-kind="read" style="--mins: 9"></span><span data-kind="build" style="--mins: 60"></span></span></div>
-          <p class="course-cards-meta"><span>Advanced</span><span>3h 18m</span></p>
-        </div>
-      </article>
-    </div>
-    </div>
-  </section>
+{{block:course-cards}}
 </main>
 {{part:footer}}

@@ -1,91 +1,112 @@
-<div class="lesson-layout" data-accent="ember">
-  <header class="lesson-layout-bar">
-    <a class="btn btn-ghost btn-sm lesson-layout-back" href="/courses/build-a-2d-platformer" aria-label="Back to Build a 2D platformer">{{icon:arrow-left}}<span>Build a 2D platformer</span></a>
-    <div class="lesson-layout-progress"><span>11 of 24</span><progress class="progress progress-accent" value="11" max="24" aria-label="Course progress">46%</progress></div>
-    <a class="btn btn-sm" href="/learn">My learning</a>
+<div class="lesson-page" data-accent="ember">
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a class="btn btn-ghost btn-sm lesson-page-course" href="/courses/build-a-2d-platformer" aria-label="Back to Build a 2D platformer">{{icon:arrow-left}}<span>Build a 2D platformer</span></a>
+      <div class="navbar-end">
+        <span class="lesson-page-count">12 of 24</span>
+        <button class="btn btn-sm" type="button" popovertarget="lesson-page-list">{{icon:list}}Lessons</button>
+      </div>
+      <nav class="sidebar lesson-page-list" id="lesson-page-list" aria-label="Course lessons" popover>
+          <p class="sidebar-label">Ground and gravity</p>
+          <a class="sidebar-link" href="/courses/build-a-2d-platformer/what-gravity-is-here">{{icon:circle-check}}What gravity is here<span class="sr-only"> (done)</span><span class="sidebar-count">6 min</span></a>
+          <a class="sidebar-link" href="/courses/build-a-2d-platformer/landing-without-sinking">{{icon:circle-check}}Landing without sinking<span class="sr-only"> (done)</span><span class="sidebar-count">10 min</span></a>
+          <p class="sidebar-label">A jump worth pressing</p>
+          <a class="sidebar-link" href="/courses/build-a-2d-platformer/tap-or-hold">{{icon:circle-check}}Tap or hold<span class="sr-only"> (done)</span><span class="sidebar-count">9 min</span></a>
+          <a class="sidebar-link" href="/courses/build-a-2d-platformer/coyote-time" aria-current="page">{{icon:circle-play}}Coyote time<span class="sidebar-count">11 min</span></a>
+          <a class="sidebar-link" href="/courses/build-a-2d-platformer/buffer-the-button">{{icon:circle}}Buffer the button<span class="sidebar-count">8 min</span></a>
+          <a class="sidebar-link" href="/courses/build-a-2d-platformer/build-tune-your-jump">{{icon:circle}}Build: tune your jump<span class="sidebar-count">40 min</span></a>
+          <p class="sidebar-label">Things that hit back</p>
+          <a class="sidebar-link" href="/courses/build-a-2d-platformer/one-patrol">{{icon:circle}}One patrol<span class="sidebar-count">10 min</span></a>
+          <a class="sidebar-link" href="/courses/build-a-2d-platformer/fair-hits">{{icon:circle}}Fair hits<span class="sidebar-count">7 min</span></a>
+      </nav>
+    </div>
   </header>
-  <div class="lesson-layout-body">
-    <main class="lesson-layout-main lesson-player learn-lesson">
-      <div class="lesson-player-head">
-        <h1 class="lesson-player-title">Coyote time</h1>
-        <div class="tabs tabs-segmented lesson-player-switch" role="radiogroup" aria-label="How to take this lesson">
-          <label class="tab"><input type="radio" name="learn-mode" value="watch" checked>{{icon:circle-play}}Watch, 11 min</label>
-          <label class="tab"><input type="radio" name="learn-mode" value="read">{{icon:book-open-text}}Read, 6 min</label>
-        </div>
+  <main class="contain lesson-page-main lesson-player learn-lesson">
+    <div class="lesson-player-head">
+      <h1 class="lesson-player-title">Coyote time</h1>
+      <div class="tabs tabs-segmented lesson-player-switch" role="radiogroup" aria-label="How to take this lesson">
+        <label class="tab"><input type="radio" name="learn-mode" value="watch" checked>{{icon:circle-play}}Watch, 11 min</label>
+        <label class="tab"><input type="radio" name="learn-mode" value="read">{{icon:book-open-text}}Read, 6 min</label>
       </div>
-      <div class="lesson-player-watch">
-        <section class="lesson-player-frame" data-theme="dark" aria-label="Video: Coyote time">
-        <div class="lesson-player-screen">
-          <div class="cover" data-theme="dark" aria-hidden="true"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="0" y="120" width="140" height="60" class="cover-mid"/><rect x="250" y="120" width="70" height="60" class="cover-mid"/><rect x="140" y="100" width="32" height="80" class="cover-soft"/><rect x="140" y="100" width="1" height="80" class="cover-accent"/><rect x="171" y="100" width="1" height="80" class="cover-accent"/><path d="M60 110H140Q150 110 156 113Q200 10 262 110" class="cover-line cover-dash"/><rect x="50" y="100" width="20" height="20" class="cover-low"/><rect x="100" y="100" width="20" height="20" class="cover-low"/><rect x="147" y="103" width="20" height="20" class="cover-ink"/><rect x="196" y="44" width="20" height="20" class="cover-low"/></svg></div>
-          <button class="btn btn-primary btn-lg btn-square" type="button" aria-label="Play from 4:12">{{icon:play}}</button>
-          <p class="lesson-player-caption">So we keep the time we last touched the ground, and compare.</p>
+    </div>
+    <div class="lesson-player-watch">
+      <section class="lesson-player-frame" data-theme="dark" aria-label="Video: Coyote time">
+      <div class="lesson-player-screen">
+        <div class="cover" data-cover="cobalt" aria-hidden="true">
+          <svg class="cover-waves" viewBox="0 0 320 180" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C40 46 40 32.8 80 32.8C120 32.8 120 49.4 160 49.4C200 49.4 200 41.3 240 41.3C280 41.3 280 49.6 320 49.6V180H0z"/><path d="M0 69.6C40 69.6 40 69.6 80 69.6C120 69.6 120 62.1 160 62.1C200 62.1 200 57.5 240 57.5C280 57.5 280 52.5 320 52.5V180H0z"/><path d="M0 80.2C40 80.2 40 94.6 80 94.6C120 94.6 120 111 160 111C200 111 200 95.6 240 95.6C280 95.6 280 99.8 320 99.8V180H0z"/><path d="M0 137.2C40 137.2 40 108.9 80 108.9C120 108.9 120 117.5 160 117.5C200 117.5 200 138.6 240 138.6C280 138.6 280 110.6 320 110.6V180H0z"/><path d="M0 166.5C40 166.5 40 157.5 80 157.5C120 157.5 120 157.9 160 157.9C200 157.9 200 147.3 240 147.3C280 147.3 280 143.1 320 143.1V180H0z"/></svg>
+          <div class="cover-body">
+            <svg class="cover-art" viewBox="0 0 96 50" aria-hidden="true"><path d="M2 46H34V34H62V22H94"/><path d="M12 32Q26 -8 42 20" stroke-dasharray="3 5"/><rect class="cover-solid" x="6" y="34" width="10" height="10"/><rect class="cover-solid" x="72" y="10" width="10" height="10"/></svg>
+          </div>
         </div>
-        <ol class="lesson-player-chapters" aria-label="Chapters">
-          <li style="--secs: 95; --seen: 100%"><a href="/courses/build-a-2d-platformer/coyote-time?t=0" aria-label="The unfair miss"><span>The unfair miss</span></a></li>
-          <li style="--secs: 170; --seen: 92%"><a href="/courses/build-a-2d-platformer/coyote-time?t=95" aria-current="true" aria-label="Remember the ground"><span>Remember the ground</span></a></li>
-          <li style="--secs: 155; --seen: 0%"><a href="/courses/build-a-2d-platformer/coyote-time?t=265" aria-label="Pick the window"><span>Pick the window</span></a></li>
-          <li style="--secs: 125; --seen: 0%"><a href="/courses/build-a-2d-platformer/coyote-time?t=420" aria-label="When it goes wrong"><span>When it goes wrong</span></a></li>
-          <li style="--secs: 120; --seen: 0%"><a href="/courses/build-a-2d-platformer/coyote-time?t=545" aria-label="Recap"><span>Recap</span></a></li>
-        </ol>
-        <div class="lesson-player-bar">
-          <button class="btn btn-ghost btn-sm btn-square" type="button" aria-label="Play">{{icon:play}}</button>
-          <button class="btn btn-ghost btn-sm btn-square" type="button" aria-label="Back 10 seconds">{{icon:rotate-ccw}}</button>
-          <span class="lesson-player-time">4:12 / 11:05</span>
-          <button class="btn btn-ghost btn-sm" type="button" aria-label="Speed, 1.25 times">1.25×</button>
-          <button class="btn btn-ghost btn-sm btn-square" type="button" aria-label="Captions" aria-pressed="true">{{icon:captions}}</button>
-          <button class="btn btn-ghost btn-sm btn-square" type="button" aria-label="Full screen">{{icon:maximize}}</button>
-        </div>
-      </section>
-        <details class="accordion"><summary>Transcript</summary><div class="accordion-body"><ol class="lesson-player-lines" aria-label="Transcript">
-        <li><a href="/courses/build-a-2d-platformer/coyote-time?t=211"><time>3:31</time><span>The player saw their feet on the ledge. The game says they had already left it.</span></a></li>
-        <li><a href="/courses/build-a-2d-platformer/coyote-time?t=228"><time>3:48</time><span>At 60 frames a second, one frame late is about 17 milliseconds.</span></a></li>
-        <li><a href="/courses/build-a-2d-platformer/coyote-time?t=244" aria-current="true"><time>4:04</time><span>So we keep the time we last touched the ground, and compare.</span></a></li>
-        <li><a href="/courses/build-a-2d-platformer/coyote-time?t=265"><time>4:25</time><span>How long should the window be? Start at a tenth of a second.</span></a></li>
-        <li><a href="/courses/build-a-2d-platformer/coyote-time?t=291"><time>4:51</time><span>Longer than two tenths and people start to see it.</span></a></li>
-      </ol></div></details>
+        <button class="btn btn-primary btn-lg btn-square" type="button" aria-label="Play from 4:12">{{icon:play}}</button>
+        <p class="lesson-player-caption">So we keep the time we last touched the ground, and compare.</p>
       </div>
-      <div class="lesson-player-read prose">
-        <p>A player runs off a ledge and presses jump one frame too late. The game is right, and it still feels broken, because on screen their feet were on the ground.</p>
-        <p>So bend the rule. Keep the time the runner last touched the ground. When jump is pressed, compare that time with now. If the gap is small enough, let the jump happen.</p>
-        <p>A tenth of a second is a good start. Past two tenths, people begin to notice the runner jumping off nothing.</p>
+      <ol class="lesson-player-chapters" aria-label="Chapters">
+        <li style="--secs: 95; --seen: 100%"><a href="/courses/build-a-2d-platformer/coyote-time?t=0" aria-label="The unfair miss"><span>The unfair miss</span></a></li>
+        <li style="--secs: 170; --seen: 92%"><a href="/courses/build-a-2d-platformer/coyote-time?t=95" aria-current="true" aria-label="Remember the ground"><span>Remember the ground</span></a></li>
+        <li style="--secs: 155; --seen: 0%"><a href="/courses/build-a-2d-platformer/coyote-time?t=265" aria-label="Pick the window"><span>Pick the window</span></a></li>
+        <li style="--secs: 125; --seen: 0%"><a href="/courses/build-a-2d-platformer/coyote-time?t=420" aria-label="When it goes wrong"><span>When it goes wrong</span></a></li>
+        <li style="--secs: 120; --seen: 0%"><a href="/courses/build-a-2d-platformer/coyote-time?t=545" aria-label="Recap"><span>Recap</span></a></li>
+      </ol>
+      <div class="lesson-player-bar">
+        <button class="btn btn-ghost btn-sm btn-square" type="button" aria-label="Play">{{icon:play}}</button>
+        <button class="btn btn-ghost btn-sm btn-square" type="button" aria-label="Back 10 seconds">{{icon:rotate-ccw}}</button>
+        <span class="lesson-player-time">4:12 / 11:05</span>
+        <button class="btn btn-ghost btn-sm" type="button" aria-label="Speed, 1.25 times">1.25×</button>
+        <button class="btn btn-ghost btn-sm btn-square" type="button" aria-label="Captions" aria-pressed="true">{{icon:captions}}</button>
+        <button class="btn btn-ghost btn-sm btn-square" type="button" aria-label="Full screen">{{icon:maximize}}</button>
       </div>
+    </section>
+      <details class="accordion"><summary>Transcript</summary><div class="accordion-body"><ol class="lesson-player-lines" aria-label="Transcript">
+      <li><a href="/courses/build-a-2d-platformer/coyote-time?t=211"><time>3:31</time><span>The player saw their feet on the ledge. The game says they had already left it.</span></a></li>
+      <li><a href="/courses/build-a-2d-platformer/coyote-time?t=228"><time>3:48</time><span>At 60 frames a second, one frame late is about 17 milliseconds.</span></a></li>
+      <li><a href="/courses/build-a-2d-platformer/coyote-time?t=244" aria-current="true"><time>4:04</time><span>So we keep the time we last touched the ground, and compare.</span></a></li>
+      <li><a href="/courses/build-a-2d-platformer/coyote-time?t=265"><time>4:25</time><span>How long should the window be? Start at a tenth of a second.</span></a></li>
+      <li><a href="/courses/build-a-2d-platformer/coyote-time?t=291"><time>4:51</time><span>Longer than two tenths and people start to see it.</span></a></li>
+    </ol></div></details>
+    </div>
+    <div class="lesson-player-read prose">
+      <p>A player runs off a ledge and presses jump one frame too late. The game is right, and it still feels broken, because on screen their feet were on the ground.</p>
+      <p>So bend the rule. Keep the time the runner last touched the ground. When jump is pressed, compare that time with now. If the gap is small enough, let the jump happen.</p>
+      <p>A tenth of a second is a good start. Past two tenths, people begin to notice the runner jumping off nothing.</p>
+    </div>
 
-      <section class="learn-part">
-        <div class="prose"><h2>Try the window</h2><p>The band beside the ledge is where a late jump still counts. Change both settings and find where it stops working.</p></div>
-        <figure class="lesson-lab">
-      <div class="lesson-lab-stage" data-theme="dark">
-        <svg viewBox="0 0 600 260" role="img" aria-label="A square runner leaves a ledge and tries to jump a gap">
-          <g data-window="100"><rect class="lesson-lab-window" x="210" y="80" width="26" height="180"/><path class="lesson-lab-edge" d="M210 80V260M236 80V260"/></g>
-          <g data-window="200"><rect class="lesson-lab-window" x="210" y="80" width="52" height="180"/><path class="lesson-lab-edge" d="M210 80V260M262 80V260"/></g>
-          <path class="lesson-lab-ground" d="M0 170H210V260H0zM390 170H600V260H390z"/>
-          <path class="lesson-lab-path lesson-lab-miss" d="M60 160H210Q261.5 160 313 270"/>
-          <g data-late="40"><path class="lesson-lab-path lesson-lab-hit" d="M60 160H210Q215.2 160 220.4 161.1Q324.1 -62.3 427.9 160H540"/><rect class="lesson-lab-press" x="210.4" y="151.1" width="20" height="20"/></g>
-          <g data-late="80"><path class="lesson-lab-path lesson-lab-hit" d="M60 160H210Q220.4 160 230.8 164.5Q333.7 -57.3 436.7 160H540"/><rect class="lesson-lab-press" x="220.8" y="154.5" width="20" height="20"/></g>
-          <g data-late="150"><path class="lesson-lab-path lesson-lab-hit" d="M60 160H210Q229.5 160 249 175.8Q349.2 -40.1 449.4 160H540"/><rect class="lesson-lab-press" x="239" y="165.8" width="20" height="20"/></g>
-          <rect class="lesson-lab-runner lesson-lab-hit" x="530" y="150" width="20" height="20"/>
-          <rect class="lesson-lab-runner lesson-lab-miss" x="291" y="236" width="20" height="20"/>
-        </svg>
-      </div>
-      <div class="lesson-lab-controls">
-        <fieldset>
-          <legend>A late jump counts for</legend>
-          <div class="tabs tabs-segmented"><label class="tab"><input type="radio" name="lesson-lab-window" data-window="0">0 s</label><label class="tab"><input type="radio" name="lesson-lab-window" data-window="100" checked>0.10 s</label><label class="tab"><input type="radio" name="lesson-lab-window" data-window="200">0.20 s</label></div>
-        </fieldset>
-        <fieldset>
-          <legend>You press jump late by</legend>
-          <div class="tabs tabs-segmented"><label class="tab"><input type="radio" name="lesson-lab-late" data-late="40">0.04 s</label><label class="tab"><input type="radio" name="lesson-lab-late" data-late="80" checked>0.08 s</label><label class="tab"><input type="radio" name="lesson-lab-late" data-late="150">0.15 s</label></div>
-        </fieldset>
-      </div>
-      <figcaption class="lesson-lab-result" role="status">
-        <span class="lesson-lab-hit"><span class="badge badge-success">Jump counts</span>The press landed inside the window.</span>
-        <span class="lesson-lab-miss"><span class="badge badge-error">Too late</span>The window had closed, so the runner falls.</span>
-      </figcaption>
-    </figure>
-      </section>
+    <section class="learn-part">
+      <div class="prose"><h2>Try the window</h2><p>The band beside the ledge is where a late jump still counts. Change both settings and find where it stops working.</p></div>
+      <figure class="lesson-lab">
+    <div class="lesson-lab-stage" data-theme="dark">
+      <svg viewBox="0 0 600 260" role="img" aria-label="A square runner leaves a ledge and tries to jump a gap">
+        <g data-window="100"><rect class="lesson-lab-window" x="210" y="80" width="26" height="180"/><path class="lesson-lab-edge" d="M210 80V260M236 80V260"/></g>
+        <g data-window="200"><rect class="lesson-lab-window" x="210" y="80" width="52" height="180"/><path class="lesson-lab-edge" d="M210 80V260M262 80V260"/></g>
+        <path class="lesson-lab-ground" d="M0 170H210V260H0zM390 170H600V260H390z"/>
+        <path class="lesson-lab-path lesson-lab-miss" d="M60 160H210Q261.5 160 313 270"/>
+        <g data-late="40"><path class="lesson-lab-path lesson-lab-hit" d="M60 160H210Q215.2 160 220.4 161.1Q324.1 -62.3 427.9 160H540"/><rect class="lesson-lab-press" x="210.4" y="151.1" width="20" height="20"/></g>
+        <g data-late="80"><path class="lesson-lab-path lesson-lab-hit" d="M60 160H210Q220.4 160 230.8 164.5Q333.7 -57.3 436.7 160H540"/><rect class="lesson-lab-press" x="220.8" y="154.5" width="20" height="20"/></g>
+        <g data-late="150"><path class="lesson-lab-path lesson-lab-hit" d="M60 160H210Q229.5 160 249 175.8Q349.2 -40.1 449.4 160H540"/><rect class="lesson-lab-press" x="239" y="165.8" width="20" height="20"/></g>
+        <rect class="lesson-lab-runner lesson-lab-hit" x="530" y="150" width="20" height="20"/>
+        <rect class="lesson-lab-runner lesson-lab-miss" x="291" y="236" width="20" height="20"/>
+      </svg>
+    </div>
+    <div class="lesson-lab-controls">
+      <fieldset>
+        <legend>A late jump counts for</legend>
+        <div class="tabs tabs-segmented"><label class="tab"><input type="radio" name="lesson-lab-window" data-window="0">0 s</label><label class="tab"><input type="radio" name="lesson-lab-window" data-window="100" checked>0.10 s</label><label class="tab"><input type="radio" name="lesson-lab-window" data-window="200">0.20 s</label></div>
+      </fieldset>
+      <fieldset>
+        <legend>You press jump late by</legend>
+        <div class="tabs tabs-segmented"><label class="tab"><input type="radio" name="lesson-lab-late" data-late="40">0.04 s</label><label class="tab"><input type="radio" name="lesson-lab-late" data-late="80" checked>0.08 s</label><label class="tab"><input type="radio" name="lesson-lab-late" data-late="150">0.15 s</label></div>
+      </fieldset>
+    </div>
+    <figcaption class="lesson-lab-result" role="status">
+      <span class="lesson-lab-hit"><span class="badge badge-success">Jump counts</span>The press landed inside the window.</span>
+      <span class="lesson-lab-miss"><span class="badge badge-error">Too late</span>The window had closed, so the runner falls.</span>
+    </figcaption>
+  </figure>
+    </section>
 
-      <section class="learn-part">
-        <div class="prose"><h2>In Unity</h2><p>One field, one timestamp and one comparison:</p></div>
-        <figure class="code-block" data-theme="dark"><figcaption class="code-header"><span class="code-title">{{icon:file-code}}PlayerJump.cs</span><button class="code-copy" type="button" data-copy aria-label="Copy code">{{icon:copy}}{{icon:check}}</button></figcaption><!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling code block must take focus -->
+    <section class="learn-part">
+      <div class="prose"><h2>In Unity</h2><p>One field, one timestamp and one comparison:</p></div>
+      <figure class="code-block" data-theme="dark"><figcaption class="code-header"><span class="code-title">{{icon:file-code}}PlayerJump.cs</span><button class="code-copy" type="button" data-copy aria-label="Copy code">{{icon:copy}}{{icon:check}}</button></figcaption><!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling code block must take focus -->
 <pre tabindex="0"><code><span class="line"><span class="tok-punct">[</span><span class="tok-type">SerializeField</span><span class="tok-punct">]</span> <span class="tok-keyword">float</span> coyoteTime <span class="tok-operator">=</span> <span class="tok-number">0.1f</span><span class="tok-punct">;</span></span>
 <span class="line"><span class="tok-keyword">float</span> lastGrounded<span class="tok-punct">;</span></span>
 <span class="line"> </span>
@@ -96,37 +117,23 @@
 <span class="line line-hl">    <span class="tok-keyword">bool</span> canJump <span class="tok-operator">=</span> <span class="tok-type">Time</span><span class="tok-punct">.</span>time <span class="tok-operator">-</span> lastGrounded <span class="tok-operator">&lt;=</span> coyoteTime<span class="tok-punct">;</span></span>
 <span class="line">    <span class="tok-keyword">if</span> <span class="tok-punct">(</span><span class="tok-type">Input</span><span class="tok-punct">.</span><span class="tok-function">GetButtonDown</span><span class="tok-punct">(</span><span class="tok-string">"Jump"</span><span class="tok-punct">)</span> <span class="tok-operator">&amp;&amp;</span> canJump<span class="tok-punct">)</span> <span class="tok-function">Jump</span><span class="tok-punct">(</span><span class="tok-punct">)</span><span class="tok-punct">;</span></span>
 <span class="line"><span class="tok-punct">}</span></span></code></pre></figure>
-        <p class="prose">Attach it to the runner, press play and walk off a ledge. Then set <code>coyoteTime</code> to 0 and feel the difference.</p>
-      </section>
+      <p class="prose">Attach it to the runner, press play and walk off a ledge. Then set <code>coyoteTime</code> to 0 and feel the difference.</p>
+    </section>
 
-      <form class="card lesson-quiz learn-part">
-        <div class="card-header"><h2 class="subheading">Check yourself</h2></div>
-        <div class="card-body">
-          <fieldset class="fieldset lesson-quiz-set">
-            <legend class="legend">With this code, a player taps jump twice, very fast, from flat ground. What happens?</legend>
-            <label class="lesson-quiz-option"><input class="radio" type="radio" name="learn-quiz"><span>One jump. The second tap does nothing.</span></label>
-            <label class="lesson-quiz-option"><input class="radio" type="radio" name="learn-quiz" data-correct><span>Two jumps. The second one starts in the air.</span></label>
-            <label class="lesson-quiz-option"><input class="radio" type="radio" name="learn-quiz"><span>No jump. The taps cancel out.</span></label>
-          </fieldset>
-          <div class="alert alert-success lesson-quiz-right" role="status">{{icon:circle-check}}<div class="alert-content"><p class="alert-title">Right</p><p>The window is still open after the first jump. Clear <code class="code">lastGrounded</code> when you jump, and the second tap finds it closed.</p></div></div>
-          <div class="alert alert-error lesson-quiz-wrong" role="status">{{icon:circle-x}}<div class="alert-content"><p class="alert-title">Not quite</p><p>Ask what <code class="code">lastGrounded</code> holds a moment after the first jump. Has anything changed it?</p></div></div>
-        </div>
-      </form>
+    <form class="card lesson-quiz learn-part">
+      <div class="card-header"><h2 class="subheading">Check yourself</h2></div>
+      <div class="card-body">
+        <fieldset class="fieldset lesson-quiz-set">
+          <legend class="legend">With this code, a player taps jump twice, very fast, from flat ground. What happens?</legend>
+          <label class="lesson-quiz-option"><input class="radio" type="radio" name="learn-quiz"><span>One jump. The second tap does nothing.</span></label>
+          <label class="lesson-quiz-option"><input class="radio" type="radio" name="learn-quiz" data-correct><span>Two jumps. The second one starts in the air.</span></label>
+          <label class="lesson-quiz-option"><input class="radio" type="radio" name="learn-quiz"><span>No jump. The taps cancel out.</span></label>
+        </fieldset>
+        <div class="alert alert-success lesson-quiz-right" role="status">{{icon:circle-check}}<div class="alert-content"><p class="alert-title">Right</p><p>The window is still open after the first jump. Clear <code class="code">lastGrounded</code> when you jump, and the second tap finds it closed.</p></div></div>
+        <div class="alert alert-error lesson-quiz-wrong" role="status">{{icon:circle-x}}<div class="alert-content"><p class="alert-title">Not quite</p><p>Ask what <code class="code">lastGrounded</code> holds a moment after the first jump. Has anything changed it?</p></div></div>
+      </div>
+    </form>
 
-      <nav class="lesson-layout-pager" aria-label="Previous and next lesson"><a class="card" href="/courses/build-a-2d-platformer/variable-jump-height" rel="prev"><span>{{icon:arrow-left}}Previous</span>Variable jump height</a><a class="card" href="/courses/build-a-2d-platformer/jump-buffering" rel="next"><span>Next{{icon:arrow-right}}</span>Jump buffering</a></nav>
-    </main>
-    <nav class="sidebar lesson-layout-nav" aria-label="Lessons">
-      <p class="sidebar-label">A jump worth pressing</p>
-      <a class="sidebar-link" href="/courses/build-a-2d-platformer/jump-arcs-from-two-numbers">{{icon:circle-check}}Jump arcs from two numbers<span class="sr-only"> (done)</span><span class="sidebar-count">9 min</span></a>
-      <a class="sidebar-link" href="/courses/build-a-2d-platformer/variable-jump-height">{{icon:circle-check}}Variable jump height<span class="sr-only"> (done)</span><span class="sidebar-count">6 min</span></a>
-      <a class="sidebar-link" href="/courses/build-a-2d-platformer/coyote-time" aria-current="page">{{icon:circle-play}}Coyote time<span class="sidebar-count">11 min</span></a>
-      <a class="sidebar-link" href="/courses/build-a-2d-platformer/jump-buffering">{{icon:circle-play}}Jump buffering<span class="sidebar-count">8 min</span></a>
-      <a class="sidebar-link" href="/courses/build-a-2d-platformer/build-pass-the-ledge-course">{{icon:hammer}}Build: pass the ledge course<span class="sidebar-count">40 min</span></a>
-      <p class="sidebar-label">Other modules</p>
-      <a class="sidebar-link" href="/courses/build-a-2d-platformer">{{icon:circle-check}}A square that moves<span class="sr-only"> (done)</span><span class="sidebar-count">4/4</span></a>
-      <a class="sidebar-link" href="/courses/build-a-2d-platformer">{{icon:circle-check}}Ground and gravity<span class="sr-only"> (done)</span><span class="sidebar-count">5/5</span></a>
-      <a class="sidebar-link" href="/courses/build-a-2d-platformer">{{icon:circle}}Things that hit back<span class="sidebar-count">0/5</span></a>
-      <a class="sidebar-link" href="/courses/build-a-2d-platformer">{{icon:circle}}Ship it<span class="sidebar-count">0/5</span></a>
-    </nav>
-  </div>
+    <nav class="lesson-page-pager" aria-label="Previous and next lesson"><a class="card" href="/courses/build-a-2d-platformer/variable-jump-height" rel="prev"><span>{{icon:arrow-left}}Previous</span>Variable jump height</a><a class="card" href="/courses/build-a-2d-platformer/jump-buffering" rel="next"><span>Next{{icon:arrow-right}}</span>Jump buffering</a></nav>
+  </main>
 </div>

@@ -1,0 +1,17 @@
+/* Colours of the course covers (src/components/cover.css): each subject has a deep and a lit end, and the waves run from
+   one to the other. They are pictures, so they stay the same in every theme. White text reads on both ends. */
+@layer theme {
+  :root {
+    --cover-ink: oklch(99% 0.003 255);
+    --cover-cobalt-deep: oklch(25% 0.075 258);
+    --cover-cobalt-lit: oklch(45% 0.125 257);
+    --cover-iris-deep: oklch(24% 0.08 292);
+    --cover-iris-lit: oklch(45% 0.15 294);
+    --cover-jade-deep: oklch(24% 0.045 170);
+    --cover-jade-lit: oklch(44% 0.085 166);
+    --cover-ember-deep: oklch(27% 0.06 48);
+    --cover-ember-lit: oklch(50% 0.12 52);
+    --cover-slate-deep: oklch(23% 0.015 250);
+    --cover-slate-lit: oklch(41% 0.025 245);
+  }
+}

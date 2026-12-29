@@ -3,7 +3,7 @@
   "group": "courses",
   "family": "course",
   "title": "Course hero with player",
-  "description": "Course title, lead, enroll and free-lesson buttons, rating and enrolment count beside a drawn video player in a frame, with a row of course facts below. The top of a course sales page.",
+  "description": "Title, lead, buttons, rating and enrolments beside a drawn video player, with course facts below.",
   "uses": ["button", "rating", "avatar", "frame", "progress"],
   "tags": ["course", "hero", "video", "two-column", "frame"]
 }
