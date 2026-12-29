@@ -2,7 +2,7 @@
  * The guide for agents: dist/AGENTS.md, one file that replaces browsing the package (page skeleton, rules,
  * recipes, one line per component, block and JS helper), plus what `pl-ui show`, `search`, `check` and `icon`
  * read: the docs pages in dist/docs/, a search index in dist/docs/index.json and the Lucide icons in
- * dist/icons/*.json. scripts/build.ts calls writeAgentFiles() on every build, so none of it goes stale.
+ * dist/icons/lucide.json. scripts/build.ts calls writeAgentFiles() on every build, so none of it goes stale.
  * Hand-written parts: docs/agents/rules.md and docs/agents/recipes.md.
  *
  *   bun scripts/agent-guide.ts     prints the guide's size; `bun run build` writes it
@@ -366,14 +366,15 @@ export function searchIndex(root: string): SearchEntry[] {
   ];
 }
 
-/** An icon set as { name: inner SVG }, the same inner markup scripts/icons.ts inlines. */
-function iconSet(dir: string, nameOf: (file: string) => string): Record<string, string> {
+/** Lucide's icons as { name: inner SVG }, the same inner markup scripts/icons.ts inlines. */
+export function lucideIcons(root: string): Record<string, string> {
+  const dir = join(root, "node_modules/lucide-static/icons");
   const out: Record<string, string> = {};
   if (!existsSync(dir)) return out;
   for (const f of readdirSync(dir).sort()) {
     if (!f.endsWith(".svg")) continue;
     const t = read(join(dir, f));
-    out[nameOf(basename(f, ".svg"))] = t
+    out[basename(f, ".svg")] = t
       .slice(t.indexOf(">", t.indexOf("<svg")) + 1, t.lastIndexOf("</svg>"))
       .replace(/<!--[\s\S]*?-->/g, "")
       .replace(/\s+/g, " ")
@@ -394,19 +395,9 @@ export function writeAgentFiles(root: string, dist: string): void {
   writeFileSync(join(docsOut, "index.json"), `${JSON.stringify(searchIndex(root))}\n`);
   const icons = join(dist, "icons");
   mkdirSync(icons, { recursive: true });
-  const lucide = join(root, "node_modules/lucide-static");
-  const phosphor = join(root, "node_modules/@phosphor-icons/core");
-  const sets = {
-    lucide: iconSet(join(lucide, "icons"), (f) => f),
-    phosphor: iconSet(join(phosphor, "assets/fill"), (f) => `ph-${f.replace(/-fill$/, "")}`),
-  };
-  for (const [set, all] of Object.entries(sets)) writeFileSync(join(icons, `${set}.json`), `${JSON.stringify(all)}\n`);
-  for (const [from, to] of [
-    [lucide, "LICENSE"],
-    [phosphor, "LICENSE-phosphor"],
-  ] as const) {
-    if (existsSync(join(from, "LICENSE"))) cpSync(join(from, "LICENSE"), join(icons, to));
-  }
+  writeFileSync(join(icons, "lucide.json"), `${JSON.stringify(lucideIcons(root))}\n`);
+  const license = join(root, "node_modules/lucide-static/LICENSE");
+  if (existsSync(license)) cpSync(license, join(icons, "LICENSE"));
 }
 
 if (import.meta.main) {

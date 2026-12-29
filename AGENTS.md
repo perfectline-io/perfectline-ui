@@ -7,7 +7,7 @@ PerfectLine UI is a pure-CSS design system: themes and tokens, base styles, comp
 - Never copy anything from `~/ui-examples/` (Tailwind Plus, Catalyst, daisyUI charts) or any other paid kit into this repo: no markup, no class lists, no copywriting, no images, no chart configs, no near-identical layouts. Their licenses forbid selling or giving away derivatives.
 - What we learned from them is written down, in our own words: the design calls in `skills/perfectline-ui/references/principles.md`, the study notes behind them in `docs/principles/`. Work from those files, not from the examples.
 - `tests/unit/copy-check.test.ts` fails if a long class list or an image from `~/ui-examples` shows up here.
-- Icons come from `lucide-static` (ISC license, lines, the default) and `@phosphor-icons/core` (MIT license, the solid set, written `ph-NAME`, for covers and other large marks), inlined as SVG. Images are our own SVG or CSS placeholders. No real company logos, no stock photos.
+- Icons come from `lucide-static` (ISC license), inlined as SVG. Images are our own SVG or CSS placeholders. No real company logos, no stock photos.
 
 ## How the CSS is built
 
