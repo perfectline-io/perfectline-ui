@@ -50,7 +50,7 @@
     {
       "id": "lesson",
       "title": "Lesson page",
-      "description": "A lesson to watch or read in one column, with a lab to try, the code and one question. The other lessons are behind a button in the bar.",
+      "description": "A lesson to watch or read, with a lab to try, the code and one question. The other lessons are listed beside it, or behind a button on a small screen.",
       "blocks": ["lesson-page", "lesson-player", "lesson-lab", "lesson-quiz"]
     },
     {

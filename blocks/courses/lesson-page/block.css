@@ -15,7 +15,8 @@
       display: none;
     }
   }
-  /* The lesson list, under the button that opens it and in line with the page's edge. */
+  /* The lesson list. Small screens, and a list left in the bar: under the button that opens it, in line with the
+     page's edge. */
   .lesson-page-list {
     position: fixed;
     inset: calc(var(--header-height) + 0.5rem) max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)))
@@ -43,8 +44,37 @@
       white-space: nowrap;
     }
   }
-  /* One column: the video, the text, the code and the pager all share the page's width. */
+  /* From 64rem the list is a column beside the lesson, open all the time, and its button goes. The page keeps its width. */
+  .lesson-page-body {
+    @media (width >= 64rem) {
+      display: grid;
+      grid-template-columns: 15rem minmax(0, 1fr);
+      gap: 2.5rem;
+      > .lesson-page-list:not(:popover-open) {
+        display: flex;
+        position: sticky;
+        inset: calc(var(--header-height) + 1.5rem) auto auto;
+        align-self: start;
+        inline-size: auto;
+        max-block-size: calc(100dvh - var(--header-height) - 3rem);
+        margin-block-start: 1.5rem;
+        margin-inline-start: -0.5rem;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background-color: transparent;
+        box-shadow: none;
+      }
+    }
+  }
+  .lesson-page-open {
+    @media (width >= 64rem) {
+      display: none;
+    }
+  }
+  /* The video, the text, the code and the pager all share one width. */
   .lesson-page-main {
+    min-inline-size: 0;
     padding-block: 1.5rem 4rem;
     > .prose {
       max-inline-size: none;

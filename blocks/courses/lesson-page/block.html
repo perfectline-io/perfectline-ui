@@ -4,46 +4,48 @@
       <a class="btn btn-ghost btn-sm lesson-page-course" href="/courses/build-a-2d-platformer" aria-label="Back to Build a 2D platformer">{{icon:arrow-left}}<span>Build a 2D platformer</span></a>
       <div class="navbar-end">
         <span class="lesson-page-count">12 of 24</span>
-        <button class="btn btn-sm" type="button" popovertarget="lesson-page-list">{{icon:list}}Lessons</button>
+        <button class="btn btn-sm lesson-page-open" type="button" popovertarget="lesson-page-list">{{icon:list}}Lessons</button>
       </div>
-      <nav class="sidebar lesson-page-list" id="lesson-page-list" aria-label="Course lessons" popover>
-          <p class="sidebar-label">Ground and gravity</p>
-          <a class="sidebar-link" href="/courses/build-a-2d-platformer/what-gravity-is-here">{{icon:circle-check}}What gravity is here<span class="sr-only"> (done)</span><span class="sidebar-count">6 min</span></a>
-          <a class="sidebar-link" href="/courses/build-a-2d-platformer/landing-without-sinking">{{icon:circle-check}}Landing without sinking<span class="sr-only"> (done)</span><span class="sidebar-count">10 min</span></a>
-          <p class="sidebar-label">A jump worth pressing</p>
-          <a class="sidebar-link" href="/courses/build-a-2d-platformer/tap-or-hold">{{icon:circle-check}}Tap or hold<span class="sr-only"> (done)</span><span class="sidebar-count">9 min</span></a>
-          <a class="sidebar-link" href="/courses/build-a-2d-platformer/coyote-time" aria-current="page">{{icon:circle-play}}Coyote time<span class="sidebar-count">11 min</span></a>
-          <a class="sidebar-link" href="/courses/build-a-2d-platformer/buffer-the-button">{{icon:circle}}Buffer the button<span class="sidebar-count">8 min</span></a>
-          <a class="sidebar-link" href="/courses/build-a-2d-platformer/build-tune-your-jump">{{icon:circle}}Build: tune your jump<span class="sidebar-count">40 min</span></a>
-          <p class="sidebar-label">Things that hit back</p>
-          <a class="sidebar-link" href="/courses/build-a-2d-platformer/one-patrol">{{icon:circle}}One patrol<span class="sidebar-count">10 min</span></a>
-          <a class="sidebar-link" href="/courses/build-a-2d-platformer/fair-hits">{{icon:circle}}Fair hits<span class="sidebar-count">7 min</span></a>
-      </nav>
     </div>
   </header>
-  <main class="contain lesson-page-main">
-    <div class="ph" style="--ratio: 16 / 9">
-      <button class="btn btn-primary btn-lg btn-square" type="button" aria-label="Play the lesson, 11 minutes">{{icon:play}}</button>
-    </div>
-    <div class="lesson-page-head">
-      <div>
-        <p class="muted">A jump worth pressing, lesson 2 of 4</p>
-        <h1 class="title">Coyote time</h1>
-      </div>
-      <button class="btn" type="button">{{icon:check}}Mark complete</button>
-    </div>
-    <article class="prose">
-      <p>A player runs off a ledge and presses jump one frame too late. The game is right, and it still feels broken, because on screen their feet were on the ground.</p>
-      <h2>Bend the rule a little</h2>
-      <p>Keep the time the runner last touched the ground. When jump is pressed, compare that time with now. If the gap is small enough, let the jump happen.</p>
-      <ul>
-        <li>A tenth of a second is a good start.</li>
-        <li>Past two tenths, people begin to notice the runner jumping off nothing.</li>
-      </ul>
-    </article>
-    <nav class="lesson-page-pager" aria-label="Previous and next lesson">
-      <a class="card" href="/courses/build-a-2d-platformer/tap-or-hold" rel="prev"><span>{{icon:arrow-left}}Previous</span>Tap or hold</a>
-      <a class="card" href="/courses/build-a-2d-platformer/buffer-the-button" rel="next"><span>Next{{icon:arrow-right}}</span>Buffer the button</a>
+  <div class="contain lesson-page-body">
+    <nav class="sidebar lesson-page-list" id="lesson-page-list" aria-label="Course lessons" popover>
+        <p class="sidebar-label">Ground and gravity</p>
+        <a class="sidebar-link" href="/courses/build-a-2d-platformer/what-gravity-is-here">{{icon:circle-check}}What gravity is here<span class="sr-only"> (done)</span><span class="sidebar-count">6 min</span></a>
+        <a class="sidebar-link" href="/courses/build-a-2d-platformer/landing-without-sinking">{{icon:circle-check}}Landing without sinking<span class="sr-only"> (done)</span><span class="sidebar-count">10 min</span></a>
+        <p class="sidebar-label">A jump worth pressing</p>
+        <a class="sidebar-link" href="/courses/build-a-2d-platformer/tap-or-hold">{{icon:circle-check}}Tap or hold<span class="sr-only"> (done)</span><span class="sidebar-count">9 min</span></a>
+        <a class="sidebar-link" href="/courses/build-a-2d-platformer/coyote-time" aria-current="page">{{icon:circle-play}}Coyote time<span class="sidebar-count">11 min</span></a>
+        <a class="sidebar-link" href="/courses/build-a-2d-platformer/buffer-the-button">{{icon:circle}}Buffer the button<span class="sidebar-count">8 min</span></a>
+        <a class="sidebar-link" href="/courses/build-a-2d-platformer/build-tune-your-jump">{{icon:circle}}Build: tune your jump<span class="sidebar-count">40 min</span></a>
+        <p class="sidebar-label">Things that hit back</p>
+        <a class="sidebar-link" href="/courses/build-a-2d-platformer/one-patrol">{{icon:circle}}One patrol<span class="sidebar-count">10 min</span></a>
+        <a class="sidebar-link" href="/courses/build-a-2d-platformer/fair-hits">{{icon:circle}}Fair hits<span class="sidebar-count">7 min</span></a>
     </nav>
-  </main>
+    <main class="lesson-page-main">
+      <div class="ph" style="--ratio: 16 / 9">
+        <button class="btn btn-primary btn-lg btn-square" type="button" aria-label="Play the lesson, 11 minutes">{{icon:play}}</button>
+      </div>
+      <div class="lesson-page-head">
+        <div>
+          <p class="muted">A jump worth pressing, lesson 2 of 4</p>
+          <h1 class="title">Coyote time</h1>
+        </div>
+        <button class="btn" type="button">{{icon:check}}Mark complete</button>
+      </div>
+      <article class="prose">
+        <p>A player runs off a ledge and presses jump one frame too late. The game is right, and it still feels broken, because on screen their feet were on the ground.</p>
+        <h2>Bend the rule a little</h2>
+        <p>Keep the time the runner last touched the ground. When jump is pressed, compare that time with now. If the gap is small enough, let the jump happen.</p>
+        <ul>
+          <li>A tenth of a second is a good start.</li>
+          <li>Past two tenths, people begin to notice the runner jumping off nothing.</li>
+        </ul>
+      </article>
+      <nav class="lesson-page-pager" aria-label="Previous and next lesson">
+        <a class="card" href="/courses/build-a-2d-platformer/tap-or-hold" rel="prev"><span>{{icon:arrow-left}}Previous</span>Tap or hold</a>
+        <a class="card" href="/courses/build-a-2d-platformer/buffer-the-button" rel="next"><span>Next{{icon:arrow-right}}</span>Buffer the button</a>
+      </nav>
+    </main>
+  </div>
 </div>

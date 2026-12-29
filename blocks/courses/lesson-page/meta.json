@@ -2,8 +2,8 @@
   "id": "lesson-page",
   "group": "courses",
   "family": "lesson",
-  "title": "Lesson page in one column",
-  "description": "A lesson in one column: one bar with a button that opens the lesson list, then video, text and pager.",
+  "title": "Lesson page with a lesson list",
+  "description": "One bar, the lesson list beside video, text and pager; on small screens a button opens the list.",
   "uses": ["button", "card", "frame", "navbar", "sidebar"],
-  "tags": ["course", "lesson", "video", "one-column", "prose", "full-page"]
+  "tags": ["course", "lesson", "video", "sidebar", "prose", "full-page"]
 }
