@@ -1,0 +1,45 @@
+/* A toolbar: one row of small controls above a list, table or board: search, selects, buttons. Below 40rem the search
+   takes a row of its own, the selects share the next one, and the end of the bar comes last. */
+@layer components {
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: var(--toolbar-pad, 0.625rem 1rem);
+    border-block-end: var(--border) solid var(--color-border);
+    > .input {
+      flex: 1 1 10rem;
+      max-width: 18rem;
+    }
+    > .select {
+      flex: 0 1 auto;
+      width: auto;
+      min-width: 0;
+      overflow: hidden;
+      font-size: var(--text-ui);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    @media (width < 40rem) {
+      > .input {
+        flex-basis: 100%;
+        max-width: none;
+      }
+      > .select {
+        flex: 1 1 0;
+      }
+    }
+  }
+  /* What stands at the end of the row: a count, a button that changes the view. */
+  .toolbar-end {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-inline-start: auto;
+    @media (width < 40rem) {
+      flex: 1 1 100%;
+      justify-content: space-between;
+    }
+  }
+}

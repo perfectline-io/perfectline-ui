@@ -25,6 +25,20 @@
     margin-block-start: calc((1lh - var(--icon-size, 1em)) / 2);
   }
 
+  /* The icon's hue, for a state beside its name. The name says it too: colour alone tells a screen reader nothing. */
+  .icon-success {
+    color: var(--color-success-text);
+  }
+  .icon-warning {
+    color: var(--color-warning-text);
+  }
+  .icon-error {
+    color: var(--color-error-text);
+  }
+  .icon-info {
+    color: var(--color-info-text);
+  }
+
   /* A square tile holding an icon: features, empty states, settings rows. */
   .icon-tile {
     display: inline-grid;

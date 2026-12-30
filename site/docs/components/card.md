@@ -83,3 +83,5 @@ When the text can be longer than the screen, `card-footer-sticky` keeps the butt
 | `card-media` | A picture or placeholder at the top, `--ratio` (16 / 9 by default) |
 | `card-link` | A link whose hit area covers the card |
 | `card-compact`, `card-flat` | Less padding; no fill and no shadow |
+| `card-dense` | The least padding, for a card among many, as on a [board](/components/board/) |
+| `card-meta` | A wrapping row of badges and small facts |
