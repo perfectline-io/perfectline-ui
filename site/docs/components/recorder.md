@@ -4,7 +4,7 @@ description: A live recording with level, time and buttons.
 module: recorder
 ---
 
-For voice messages and dictation. The row takes the place of the microphone button while it records.
+For voice messages and dictation. While it records, the row takes the whole line under the text box, the send button's place included.
 
 ## Recording
 
@@ -35,6 +35,6 @@ One small button starts it. While the words are written down, say so in text bes
 
 | Class | What it does |
 |---|---|
-| `recorder` | The row |
+| `recorder` | The row; it fills its line, with the buttons at the end |
 | `recorder-level` | Bars, one per `span` inside, as high as `--level` says (0 to 1) |
 | `recorder-time` | The time, or a word about the state, in small muted figures of one width |
