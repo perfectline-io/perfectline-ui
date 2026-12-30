@@ -1,6 +1,7 @@
 /**
- * Copy buttons for code blocks: a delegated click on [data-copy] copies the text of the selector in the
- * attribute value, or of the first visible <pre> of the .code-block, announces the result in a visually
+ * Copy buttons for code blocks, on [data-copy].
+ *
+ * A delegated click copies the text of the selector in the attribute value, or of the first visible <pre> of the .code-block, announces the result in a visually
  * hidden live region, and marks the button with data-copied for a moment. Importing this module wires
  * the page once.
  */

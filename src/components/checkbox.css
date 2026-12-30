@@ -52,6 +52,11 @@
     &:disabled {
       opacity: 0.5;
     }
+    /* A task list in prose reports what is done; nothing in it is switched off. */
+    .prose li > &:disabled {
+      opacity: 1;
+      cursor: default;
+    }
     @media (pointer: coarse) {
       &::after {
         content: "";

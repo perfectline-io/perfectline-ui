@@ -65,6 +65,48 @@
     }
   }
 
+  /* Cells that hold sentences, as in a report: they wrap and start at the top. Header cells and figures stay on one line. */
+  .table-text td {
+    vertical-align: top;
+    &:not(.num) {
+      white-space: normal;
+    }
+  }
+
+  /* The button in a sortable column's header; src/js/sort.ts sorts and sets aria-sort on the th. The mark shows the
+     direction, and on hover or focus that the column can be sorted. */
+  .th-sort {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    &::after {
+      content: "";
+      width: 0.5rem;
+      height: 0.3125rem;
+      background-color: currentColor;
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      opacity: 0;
+    }
+    &:is(:hover, :focus-visible) {
+      color: var(--color-base-content);
+      &::after {
+        opacity: 0.5;
+      }
+    }
+    th[aria-sort] > & {
+      color: var(--color-base-content);
+      &::after {
+        opacity: 1;
+      }
+    }
+    th[aria-sort="descending"] > &::after {
+      rotate: 180deg;
+    }
+  }
+
   .table-pin-head thead th {
     position: sticky;
     top: 0;

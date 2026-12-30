@@ -1,6 +1,7 @@
 /**
- * Fallback placement for dropdowns where anchor positioning is missing: an open `[popover].dropdown`
- * is placed below its `popovertarget` button (above with `dropdown-top`), its start edge on the
+ * Fallback placement for dropdowns where anchor positioning is missing.
+ *
+ * An open `[popover].dropdown` is placed below its `popovertarget` button (above with `dropdown-top`), its start edge on the
  * button's start edge (end edge with `dropdown-end`; rtl swaps start and end), flipped to the other
  * side when there is no room, then clamped to stay 8px inside the viewport. It re-places on scroll
  * and resize while open. Where `CSS.supports("position-area: block-end")` is true this module does

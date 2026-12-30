@@ -55,6 +55,24 @@ Below 40rem `rows-fold` moves each value under its name, and the action stays at
 </div>
 ```
 
+## With a filter
+
+Point a field at the list with `data-filter` and load `js/filter.js`: it hides every `data-filter-item` that doesn't hold all the typed words. Words to find an item by that don't show in it go in the attribute's value. A `data-filter-group` with nothing left hides too, and `data-filter-empty` shows when nothing matches. With `aria-keyshortcuts="/"` the `/` key moves to the field.
+
+```html preview
+<div class="stack">
+  <label class="input">{{icon:search}}<input type="search" placeholder="Search projects" aria-label="Search projects" aria-keyshortcuts="/" data-filter="#projects-list"><kbd class="kbd">/</kbd></label>
+  <div id="projects-list">
+    <ul class="rows rows-panel text-sm">
+      <li data-filter-item="typescript"><span class="label">api</span><span class="muted">Dec 9</span></li>
+      <li data-filter-item="astro"><span class="label">docs</span><span class="muted">Dec 12</span></li>
+      <li data-filter-item="react"><span class="label">web</span><span class="muted">Nov 30</span></li>
+    </ul>
+    <p class="muted text-sm" data-filter-empty hidden>No project matches.</p>
+  </div>
+</div>
+```
+
 ## Classes
 
 | Class | What it does |

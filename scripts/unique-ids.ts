@@ -7,5 +7,5 @@ export function uniqueIds(html: string, suffix: string): string {
     .replace(/\b(aria-controls|aria-labelledby|aria-describedby)="([^"]+)"/g, (_, a, v: string) => {
       return `${a}="${v.split(/\s+/).map(one).join(" ")}"`;
     })
-    .replace(/href="#([^"]+)"/g, (_, v) => `href="#${one(v)}"`);
+    .replace(/\b(href|data-filter)="#([^"]+)"/g, (_, a, v) => `${a}="#${one(v)}"`);
 }
