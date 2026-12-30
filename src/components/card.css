@@ -23,6 +23,13 @@
   .card-compact {
     --card-pad: 1rem;
   }
+  /* For a card among many: tickets on a board, results in a side list. */
+  .card-dense {
+    --card-pad: 0.75rem;
+    > .card-body {
+      gap: 0.375rem;
+    }
+  }
   .card-flat {
     background-color: transparent;
     box-shadow: none;
@@ -47,6 +54,14 @@
     & + & {
       padding-block-start: 0;
     }
+  }
+  /* A wrapping row of badges and small facts. */
+  .card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.375rem;
+    min-width: 0;
   }
   .card-title {
     font-size: var(--text-base);
@@ -90,6 +105,7 @@
   /* The link's hit area covers the whole card; the focus ring moves to the card. */
   .card-link {
     color: inherit;
+    text-align: start;
     text-decoration: none;
     &::after {
       content: "";
