@@ -1,6 +1,6 @@
 ---
 title: Banner
-description: A slim strip across the top of the page for one announcement, dismissible without a script.
+description: A slim strip on top of the page for one announcement, closed without a script.
 module: banner
 ---
 

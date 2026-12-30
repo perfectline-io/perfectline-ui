@@ -1,6 +1,6 @@
 ---
 title: Divider
-description: Hairline rules between sections, labelled rules, and short vertical rules between groups.
+description: Hairline rules between sections, with a label, or vertical between groups.
 module: divider
 ---
 

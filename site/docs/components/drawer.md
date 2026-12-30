@@ -1,6 +1,6 @@
 ---
 title: Drawer
-description: A full-height panel that slides in from the side, for details and settings next to the page.
+description: A full-height panel from the side, for details and settings.
 module: drawer
 ---
 
