@@ -1,0 +1,55 @@
+/* A conversation: .chat is the scrolling log, .chat-message an answer that fills the line, .chat-own the reader's own
+   words in a hairline box at the end. .chat-meta says who and when. Days are parted by a .divider-label.
+   .chat-jump holds the button for what came in below while he was reading further up. */
+@layer components {
+  .chat {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-width: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    > * {
+      flex-shrink: 0;
+    }
+    > .divider-label {
+      --divider-space: 0;
+    }
+  }
+  .chat-message {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .chat-own {
+    align-self: flex-end;
+    max-width: 85%;
+    padding: 0.625rem 0.875rem;
+    border: var(--border) solid var(--color-border);
+    border-radius: var(--radius-panel);
+    background-color: var(--color-surface);
+  }
+  .chat-meta {
+    color: var(--color-subtle);
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+  }
+  /* It takes no room, so the text above doesn't move when it comes. */
+  .chat > .chat-jump {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    height: 0;
+    margin-block-start: -1.25rem;
+    > .btn {
+      box-shadow: var(--shadow-md);
+    }
+  }
+}

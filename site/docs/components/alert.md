@@ -1,6 +1,6 @@
 ---
 title: Alert
-description: A message inside the page, tinted by what it is about: information, success, a warning or an error.
+description: A message inside the page, tinted by what it is about.
 module: alert
 ---
 

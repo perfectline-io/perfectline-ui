@@ -1,6 +1,6 @@
 ---
 title: Code
-description: Inline code and code blocks with a file name or tabs, a copy button, highlighted lines and diff marks.
+description: Inline code and code blocks with a file name or tabs, a copy button and diff marks.
 module: code
 ---
 

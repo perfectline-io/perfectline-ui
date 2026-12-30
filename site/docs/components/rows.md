@@ -1,6 +1,6 @@
 ---
 title: Rows
-description: A list whose rows share columns, so names, values and actions line up like a table's but wrap like a list's.
+description: A list whose rows share columns: names, values and actions line up, and still wrap like a list.
 module: rows
 ---
 

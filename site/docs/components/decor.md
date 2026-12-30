@@ -1,6 +1,6 @@
 ---
 title: Decoration
-description: Grid lines, dots, hatch, an accent glow, "+" corner marks and fades: quiet structure behind content.
+description: Grid lines, dots, hatch, an accent glow, "+" corner marks and fades behind content.
 module: decor
 ---
 

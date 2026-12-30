@@ -24,10 +24,22 @@ Use a status dot next to a text label, in tables, lists and headers. The pulse i
 <p class="cluster text-ui" style="--cluster-gap: 0.625rem"><span class="status status-success status-pulse"></span>Deploying to production</p>
 ```
 
+## Unread
+
+A plain mark for something new, after the name it belongs to. Say it in words too, for screen readers.
+
+```html preview
+<ul class="stack text-ui" style="--stack-gap: 0.75rem">
+  <li class="cluster" style="--cluster-gap: 0.625rem">Checkout<span class="status status-unread"></span><span class="sr-only">, new messages</span></li>
+  <li>Billing</li>
+</ul>
+```
+
 ## Classes
 
 | Class | What it does |
 |---|---|
 | `status` | An 8px dot with a 20% halo, grey by default |
 | `status-success`, `status-warning`, `status-error`, `status-info`, `status-accent` | The dot's hue (`--status`) |
+| `status-unread` | An accent mark without a halo, for new messages |
 | `status-pulse` | A ring that grows and fades; still under reduced motion |

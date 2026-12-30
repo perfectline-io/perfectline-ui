@@ -1,6 +1,6 @@
 ---
 title: Description list
-description: Label and value pairs with hairlines between rows, for details pages and settings summaries.
+description: Label and value pairs with hairlines, for details and settings.
 module: description-list
 ---
 

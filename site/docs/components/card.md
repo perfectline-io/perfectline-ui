@@ -60,12 +60,25 @@ A `.card-link` stretches over the whole card; the border darkens on hover and th
 </div>
 ```
 
+## Long cards
+
+When the text can be longer than the screen, `card-footer-sticky` keeps the buttons in view. If the scroller around the card has padding, set `--card-sticky` to minus that padding, so the buttons reach its edge.
+
+```html preview
+<div class="card card-compact">
+  <div class="card-header"><h3 class="card-title">Publish version 2.4?</h3></div>
+  <div class="card-body"><p>All 312 tests pass. The export now wraps long addresses, and invoices from before March keep their old layout.</p></div>
+  <div class="card-footer card-footer-sticky"><button class="btn btn-sm" type="button">Not yet</button><button class="btn btn-primary btn-sm" type="button">Publish</button></div>
+</div>
+```
+
 ## Classes
 
 | Class | What it does |
 |---|---|
 | `card` | Surface panel, hairline border, panel corners, card shadow (a highlight in dark) |
 | `card-header`, `card-body`, `card-footer` | Parts; header and footer are separated by soft hairlines |
+| `card-footer-sticky` | With `card-footer`: the buttons stay in view while a long card scrolls by |
 | `card-title` | 16px semibold title |
 | `card-media` | A picture or placeholder at the top, `--ratio` (16 / 9 by default) |
 | `card-link` | A link whose hit area covers the card |

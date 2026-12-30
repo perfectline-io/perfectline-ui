@@ -1,0 +1,23 @@
+/* The number of a ticket, an issue or an order inside a sentence, as a <button> or a link that opens it: "C-12".
+   Mono, with a hairline under it, so it reads as part of the line and still shows that it can be pressed. */
+@layer components {
+  .ref {
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-selector);
+    background: none;
+    color: var(--color-base-content);
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    font-variant-numeric: tabular-nums;
+    line-height: inherit;
+    white-space: nowrap;
+    text-decoration: underline;
+    text-decoration-color: var(--color-border-strong);
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+}

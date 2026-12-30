@@ -1,6 +1,6 @@
 ---
 title: Prose
-description: Long-form text from Markdown or a CMS, with headings, lists, code, quotes and tables spaced for reading.
+description: Long-form text from Markdown or a CMS, spaced for reading.
 module: base/prose
 ---
 
