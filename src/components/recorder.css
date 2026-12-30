@@ -1,0 +1,42 @@
+/* A recording that runs, in a row that fills its line: a dot, the sound level, the time, and at the end what can be
+   done with it. The bars follow
+   --level (0 to 1) on .recorder-level, which the page sets from the microphone; without it they rest. */
+@layer components {
+  .recorder {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    min-width: 0;
+  }
+  .recorder-time {
+    margin-inline-end: auto;
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .recorder-level {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.125rem;
+    height: 1rem;
+
+    > span {
+      --reach: 0.6;
+
+      width: 0.1875rem;
+      height: calc(20% + 80% * var(--reach) * clamp(0, var(--level, 0), 1));
+      border-radius: var(--radius-full);
+      background-color: var(--color-primary);
+      transition: height var(--dur-1) var(--ease-out);
+    }
+    > :nth-child(3n + 2) {
+      --reach: 1;
+    }
+    > :nth-child(3n) {
+      --reach: 0.8;
+    }
+  }
+}

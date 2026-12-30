@@ -1,6 +1,6 @@
 ---
 title: Table
-description: Data tables with hairlines, tabular numbers and a frame that scrolls sideways on its own.
+description: Data tables with hairlines, tabular numbers and a frame that scrolls sideways.
 module: table
 ---
 
