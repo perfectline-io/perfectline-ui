@@ -28,6 +28,12 @@
   .status-accent {
     --status: var(--color-accent);
   }
+  /* Something new here: a plain accent mark without the halo, at the end of a row's name or a sidebar link. */
+  .status-unread {
+    --status: var(--color-accent);
+
+    box-shadow: none;
+  }
   /* A ring that grows and fades: for "live" and "deploying". The reduced-motion switch in core.css stops it. */
   .status-pulse::after {
     content: "";

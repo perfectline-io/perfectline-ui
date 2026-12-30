@@ -1,6 +1,6 @@
 ---
 title: Frame
-description: Double-rule frames and plain app windows for screenshots, and hatched placeholders for images you don't have yet.
+description: Double-rule frames and app windows for screenshots, and hatched placeholders for images.
 module: frame
 ---
 

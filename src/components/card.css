@@ -75,6 +75,15 @@
     border-end-start-radius: inherit;
     border-end-end-radius: inherit;
   }
+  /* The buttons of a long card stay in view while its text scrolls by. Opaque, or the text would show through. In a
+     scroller with padding, --card-sticky: minus that padding, brings them down to its edge. */
+  .card-footer-sticky {
+    position: sticky;
+    inset-block-end: var(--card-sticky, 0);
+    z-index: 2;
+    background: linear-gradient(color-mix(in srgb, var(--color-base-content) 2.5%, transparent) 0 0)
+      var(--color-surface);
+  }
   .card-media {
     display: block;
     width: 100%;

@@ -1,6 +1,6 @@
 ---
 title: Doc layout
-description: A documentation page: navigation, article and an "On this page" column, with a table of contents.
+description: A documentation page: navigation, article and an "On this page" column.
 module: doc
 ---
 

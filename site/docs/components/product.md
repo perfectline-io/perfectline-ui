@@ -1,6 +1,6 @@
 ---
 title: Product
-description: The pieces every shop page repeats: product cards, prices, rating and stock lines, and the buying column of a product page.
+description: Product cards, prices, rating and stock lines, and the buying column of a product page.
 module: product
 ---
 

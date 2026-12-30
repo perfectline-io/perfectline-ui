@@ -1,6 +1,6 @@
 ---
 title: Layout
-description: Containers, the section rhythm, the intro above a section's content, and the stack, cluster, grid and split primitives.
+description: Containers, the section rhythm, section intros, and the stack, cluster, grid and split primitives.
 module: base/layout
 ---
 
