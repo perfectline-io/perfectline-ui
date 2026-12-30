@@ -65,7 +65,19 @@ const DOC_KINDS: [string, string, string][] = [
     "Bars, columns, donuts and sparklines in CSS and inline SVG, with legends and a card to hold them.",
   ],
 ];
-const JS = ["theme", "tabs", "copy", "dialog", "popover-anchor", "toast", "command", "spotlight", "waves"];
+const JS = [
+  "theme",
+  "tabs",
+  "copy",
+  "dialog",
+  "popover-anchor",
+  "toast",
+  "command",
+  "spotlight",
+  "waves",
+  "sort",
+  "filter",
+];
 const DOC_LABELS: Record<string, string> = Object.fromEntries(DOC_KINDS.map(([kind, label]) => [kind, label]));
 const BLOCK_LABELS: Record<string, string> = Object.fromEntries(BLOCK_GROUPS.map(([g, label]) => [g, label]));
 

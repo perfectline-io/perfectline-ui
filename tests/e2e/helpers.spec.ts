@@ -49,6 +49,37 @@ test("tabs move with the arrow keys and select with Enter", async ({ page }) => 
   await expect(page.locator(`[id="${panel}"]`)).toBeVisible();
 });
 
+test("a sortable header sorts by size, then the other way", async ({ page }) => {
+  await page.goto("/components/table/");
+  const table = page.locator(".site-preview table", { has: page.locator(".th-sort") });
+  const first = table.locator("tbody tr").first();
+  const time = table.getByRole("button", { name: "Time" });
+  await time.click();
+  await expect(first).toContainText("docs");
+  await expect(table.locator("th[aria-sort]")).toHaveCount(1);
+  await expect(table.locator("th", { hasText: "Time" })).toHaveAttribute("aria-sort", "ascending");
+  await time.click();
+  await expect(first).toContainText("api");
+  await table.getByRole("button", { name: "Last build" }).click();
+  await expect(first).toContainText("web");
+});
+
+test("the filter field narrows its list and says when nothing matches", async ({ page }) => {
+  await page.goto("/components/rows/");
+  const field = page.locator(".site-preview [data-filter]");
+  const shown = page.locator(".site-preview li[data-filter-item]:visible");
+  await expect(shown).toHaveCount(3);
+  await page.keyboard.press("/");
+  await expect(field).toBeFocused();
+  await page.keyboard.type("astro");
+  await expect(shown).toHaveCount(1);
+  await expect(shown).toContainText("docs");
+  await field.fill("nothing like it");
+  await expect(page.locator(".site-preview [data-filter-empty]")).toBeVisible();
+  await field.fill("");
+  await expect(shown).toHaveCount(3);
+});
+
 test("a dialog opens from its button and closes with Escape", async ({ page }) => {
   await page.goto("/components/dialog/");
   await page.locator(".site-preview").getByRole("button", { name: "Rename" }).first().click();

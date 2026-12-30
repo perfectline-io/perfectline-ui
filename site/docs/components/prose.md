@@ -33,6 +33,23 @@ Wrap rendered Markdown in `.prose` (or `.prose prose-sm` for dense docs) inside 
 </article>
 ```
 
+## Task lists, fold-outs and sound
+
+A list item that starts with a checkbox drops its bullet, the way Markdown renderers write task lists; give the box `class="checkbox"` and `disabled`, and a name. A plain `<details>` folds between hairlines. A `.code-block` keeps its own frame. Audio and video take the full width.
+
+```html preview
+<article class="prose">
+  <ul>
+    <li><input class="checkbox" type="checkbox" checked disabled aria-label="Done"> Move the previews to the new region</li>
+    <li><input class="checkbox" type="checkbox" disabled aria-label="To do"> Turn the old region off</li>
+  </ul>
+  <details open><summary>How the region was chosen</summary><p>Three regions ran the same build for a week. The new one was fastest on every day.</p></details>
+  <details><summary>What it costs</summary><p>The same as before.</p></details>
+  <figure class="code-block" data-theme="dark"><figcaption class="code-header"><span class="code-title">Terminal</span></figcaption><pre tabindex="0"><code>bun run build --preview</code></pre></figure>
+  <audio controls aria-label="The recorded walkthrough"></audio>
+</article>
+```
+
 ## Small
 
 ```html preview

@@ -111,6 +111,8 @@ Behaviour comes from HTML first: `<dialog>`, the `popover` attribute, `<details>
 | `dialog.js` | `commandfor`/`command` and `closedby` where the browser lacks them |
 | `popover-anchor.js` | Places popovers under their button where anchor positioning is missing |
 | `copy.js` | Copy buttons (`data-copy`) for code blocks |
+| `sort.js` | Sorts a table by the column whose `.th-sort` button is clicked |
+| `filter.js` | A search field (`data-filter`) that narrows a list as you type |
 | `toast.js` | `toast({ title, text, tone })` shows a toast in the page's `.toaster` |
 | `command.js` | Filtering and keys for the command palette, ⌘K or Ctrl K to open |
 | `spotlight.js` | Follows the pointer for `.spotlight` cards |
