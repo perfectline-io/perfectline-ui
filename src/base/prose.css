@@ -57,7 +57,7 @@
     margin-block-start: 2rem;
   }
   /* A heading sits close to the text it introduces. */
-  .prose > :where(h1, h2, h3, h4) + :where(*) {
+  .prose > :where(h1, h2, h3, h4) + * {
     margin-block-start: 0.75rem;
   }
 
