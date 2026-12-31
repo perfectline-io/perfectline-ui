@@ -8,6 +8,6 @@
     "size-budget.json",
     "**/playwright.config.*"
   ],
-  "tests": ["tests/unit/**/*.test.ts", "tests/e2e/**/*.spec.ts"],
+  "tests": ["tests/unit/**/*.test.ts", "tests/hooks/**/*.test.ts", "tests/e2e/**/*.spec.ts"],
   "agents": []
 }

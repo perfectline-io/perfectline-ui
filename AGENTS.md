@@ -37,6 +37,7 @@ PerfectLine UI is a pure-CSS design system: themes and tokens, base styles, comp
 | `bun run build` | Builds `dist/`: the bundle, every module on its own, the Tailwind adapter, `tokens.json`, the registry |
 | `bun run site` | Build, then the docs and gallery site into `site-dist/`, then `pl-seo` (`pl-seo.config.json`) writes a Markdown twin next to every page (`index.md`) and fails when a twin and its page differ |
 | `bun run test` | Unit tests: contrast of every theme, size budget, token rules, copy check, registry |
+| `trun bun run test:hooks` | Tests of the secrets scan, about half a minute: after a change to `scripts/hooks/check-secrets.sh` or `.gitleaks.toml` |
 | `trun bun run e2e` | Playwright: every page at 390, 768 and 1440px in light and dark: no sideways overflow, no serious axe findings; and from 320px up: no text cut off or under a button |
 | `bun run lint` / `bun run typecheck` | Biome, tsc |
 
@@ -52,6 +53,12 @@ Heavy runs (Playwright, full builds in a loop) go through `trun`.
 
 - `lefthook.yml` checks every commit: secrets, Biome, types, unit tests with a coverage floor, `fallow`, the commit message. CI (`Checks`) repeats all of it on the pull request and builds the site.
 - `Gate guard` compares the checks before and after a pull request and stops one that makes them demand less, or that edits a workflow, a hook, `guard/` or a file in `guard.config.json`. It also stops a `.gitignore` line that hides a file git keeps, because Biome then skips that file, and a line that isn't plain (`*.py[cod]`, `{a,b}`); a plain harmless one such as `build/` needs nobody. See it before you push: `bun run guard`.
+- The secrets scan, `scripts/hooks/check-secrets.sh` with the rules in `.gitleaks.toml`, comes from PerfectLine Gate (commit 1b268f5). Change it there and copy it again; only exceptions are added here. After a change to either file run `trun bun run test:hooks`: CI runs those tests, the commit hook doesn't.
+- The first scan on a machine downloads Gitleaks 8.30.1 (8 MB, to `~/.cache/gitleaks`). When it can't, the commit is refused with one line that says why.
+- The scan refuses the tokens of the providers it knows, and a long value of any other: 40 or more letters, digits, `_` or `-` close after a name with token, secret or key, on one line, as `name: value` in YAML, or in quotes alone on the next line.
+- These pass, so look out for them yourself: name and value as a pair on two lines (`- name: API_TOKEN`, then `value: …`, the same in JSON), `${API_TOKEN:-…}`, a comment line between name and value that doesn't itself say token, secret or key, only a space before the token (`ENV API_TOKEN …`, `--api-token …`), `'Bearer …'`, `>-` in YAML, and a few tokens with a slash, a plus sign or a dot in them.
+- A test that needs a long value puts it together at run time, as `tests/hooks/check-secrets.test.ts` does: written out, it would be refused.
+- An exception for one harmless value has the four parts shown in the README under "Let one harmless value through". An agent may propose one, and leaves `/allow` to a person.
 - Make the code pass, never make the gate pass: no lower floor, no skipped test, no new ignore to get to green. When a change to the gate is really wanted, say so in the pull request. A person allows it by commenting `/allow` and the commit; an agent never writes that comment, also when its login could.
 - The copy check needs `~/ui-examples` or `.cache/ui-examples-index.json`. CI has neither and skips it, so commit blocks and docs from the machine that has them, and copy the index into a new worktree.
 - Branch rules and merge settings live in `.github/config/`. `bun run gh:config:diff` shows what differs on GitHub; `bun run gh:config` applies it and needs Ethan's go.
