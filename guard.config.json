@@ -4,7 +4,7 @@
     "scripts/hooks/**",
     "scripts/apply-repo-config.sh",
     ".github/config/**",
-    ".fallowrc.jsonc",
+    ".fallowrc.*",
     "size-budget.json",
     "**/playwright.config.*"
   ],

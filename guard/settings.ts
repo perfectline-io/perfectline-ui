@@ -7,6 +7,17 @@ export const ALWAYS_PROTECTED = [
   '**/CODEOWNERS',
   'guard/**',
   'guard.config.json',
+  // Every place where lefthook looks for its config. A local one can switch all hooks off.
+  'lefthook.*',
+  'lefthook-local.*',
+  '.lefthook.*',
+  '.lefthook-local.*',
+  '.config/lefthook.*',
+  '.config/lefthook-local.*',
+  // Biome skips what it names, and git doesn't know it.
+  '**/.ignore',
+  // What the secrets scan looks for, and what it lets through.
+  '.gitleaks.toml',
 ];
 
 export function parseSettings(source: string): GuardConfig {
