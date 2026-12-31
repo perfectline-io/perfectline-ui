@@ -172,6 +172,15 @@
   }
 }
 
+/* One line under every page, clear of the sidebar. */
+.site-footer {
+  max-width: 100rem;
+  margin-inline: auto;
+  padding: 1.5rem var(--gutter);
+  border-block-start: var(--border) solid var(--color-border);
+  font-size: var(--text-sm);
+}
+
 .site-toc {
   display: none;
   @media (width >= 90rem) {

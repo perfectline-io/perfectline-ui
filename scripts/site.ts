@@ -316,6 +316,7 @@ ${headTags(o)}
   <main class="site-main" id="main">${o.body}</main>
   ${tocHtml}
 </div>
+<footer class="site-footer"><a class="link" href="https://www.perfectline.io/privacy/">Privacy</a></footer>
 <section class="toaster" aria-live="polite" aria-label="Notifications"></section>
 ${JS.map((j) => `<script type="module" src="/dist/js/${j}.js"></script>`).join("\n")}
 <script type="module" src="/assets/site.js"></script>
