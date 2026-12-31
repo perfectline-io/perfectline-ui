@@ -51,7 +51,7 @@ Heavy runs (Playwright, full builds in a loop) go through `trun`.
 ## The gate
 
 - `lefthook.yml` checks every commit: secrets, Biome, types, unit tests with a coverage floor, `fallow`, the commit message. CI (`Checks`) repeats all of it on the pull request and builds the site.
-- `Gate guard` compares the checks before and after a pull request and stops one that makes them demand less, or that edits a workflow, a hook, `guard/` or a file in `guard.config.json`. See it before you push: `bun run guard`.
+- `Gate guard` compares the checks before and after a pull request and stops one that makes them demand less, or that edits a workflow, a hook, `guard/` or a file in `guard.config.json`. It also stops a `.gitignore` line that hides a file git keeps, because Biome then skips that file, and a line that isn't plain (`*.py[cod]`, `{a,b}`); a plain harmless one such as `build/` needs nobody. See it before you push: `bun run guard`.
 - Make the code pass, never make the gate pass: no lower floor, no skipped test, no new ignore to get to green. When a change to the gate is really wanted, say so in the pull request. A person allows it by commenting `/allow` and the commit; an agent never writes that comment, also when its login could.
 - The copy check needs `~/ui-examples` or `.cache/ui-examples-index.json`. CI has neither and skips it, so commit blocks and docs from the machine that has them, and copy the index into a new worktree.
 - Branch rules and merge settings live in `.github/config/`. `bun run gh:config:diff` shows what differs on GitHub; `bun run gh:config` applies it and needs Ethan's go.
