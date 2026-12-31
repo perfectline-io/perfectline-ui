@@ -13,6 +13,9 @@ const WIDTHS = [320, 360, 390, 768, 1440];
 const only = process.env.E2E_ONLY?.split(",").filter(Boolean);
 // Pictures of an app that run past their frame on purpose, and rows of logos that scroll by.
 const BLEEDS = ".hero-window, .hero-code, .marquee";
+// The two heroes the layout test caught mid-transition on a resize (P-20): under reduced motion a resize
+// from 1280 to 320 must not transition any layout property, so the headline is 40px at once and nothing runs.
+const RESIZE_FRAMES = ["/blocks/marketing/hero-stats/frame.html", "/blocks/marketing/hero-dark-band/frame.html"];
 
 /** Runs in the page. Returns one line per problem. */
 function layoutProblems(bleeds: string): string[] {
@@ -125,5 +128,26 @@ for (const { path } of sitemap) {
       writeFileSync(join(dir, file), JSON.stringify({ theme: "light", path, problems }, null, 1));
     }
     expect(problems).toEqual([]);
+  });
+}
+
+if (!only || only.some((p) => RESIZE_FRAMES.includes(p))) {
+  test(`layout reduced motion: a resize transitions nothing on ${RESIZE_FRAMES.join(" and ")}`, async ({ page }) => {
+    for (const path of RESIZE_FRAMES) {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await page.goto(path, { waitUntil: "load" });
+      await page.evaluate(() => {
+        const w = window as unknown as { transitionRuns: number };
+        w.transitionRuns = 0;
+        addEventListener("transitionrun", () => w.transitionRuns++, true);
+        return document.fonts.ready;
+      });
+      await page.setViewportSize({ width: 320, height: 900 });
+      // The first reading after the resize, without waiting for a frame: the value must already be there.
+      const size = await page.evaluate(() => getComputedStyle(document.querySelector("h1")!).fontSize);
+      expect(size, path).toBe("40px");
+      await page.waitForTimeout(200);
+      expect(await page.evaluate(() => (window as unknown as { transitionRuns: number }).transitionRuns), path).toBe(0);
+    }
   });
 }

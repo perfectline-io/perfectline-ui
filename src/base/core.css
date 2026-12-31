@@ -29,13 +29,16 @@
     animation-timing-function: var(--ease-standard);
   }
 
-  /* One switch for every animation in the system. Motion classes also show their end state (see motion/). */
+  /* One switch for every animation in the system. Motion classes also show their end state (see motion/).
+     transition-property defaults to all, so a duration alone makes every property of every element transition;
+     transition: none stops that. Components that declare a transition of their own do it in a later layer. */
   @media (prefers-reduced-motion: reduce) {
     *,
     ::before,
     ::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
+      transition: none;
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
