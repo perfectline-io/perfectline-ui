@@ -78,3 +78,24 @@ Behaviour comes from HTML first: `<dialog>`, the `popover` attribute, `<details>
 Icons are Lucide (ISC licence, `dist/icons/LICENSE`).
 
 The PerfectLine logo (`@perfectline-io/ui/brand/logo.svg` and `favicon.svg`) is for PerfectLine's own sites. The MIT licence does not cover it (`dist/brand/LICENSE`).
+
+### Let one harmless value through
+
+This is for people who commit to this repo. Every commit and every pull request is scanned for secrets, and the scan can stop something that is no secret, such as the commit hash of a model next to the word tokenizer. Skipping the hook doesn't help, because CI finds the value again. Write an exception instead:
+
+1. Look at what the scan printed: `SECRET DETECTED in config/model.json:3 (long-value-beside-a-secret-word)`. That is the file, the line and the rule, never the value.
+2. Add an exception for that rule, that file and that exact value at the end of `.gitleaks.toml`:
+
+   ```toml
+   [[allowlists]]
+   description = "The commit of the tokenizer model we use"
+   targetRules = ["long-value-beside-a-secret-word"]
+   condition = "AND"
+   paths = ['''(?:^|/)config/model\.json$''']
+   regexes = ['''^0123456789abcdef0123456789abcdef01234567$''']
+   ```
+
+3. Stage both files and commit them together. If the scan now prints another rule for the same value, such as `generic-api-key`, add it to `targetRules` too: a value that two rules find needs both.
+4. `Gate guard` stops the pull request until a person has looked at the value and commented `/allow` with the commit.
+
+Keep all four parts. Without `targetRules` the whole file is skipped, real keys included. Without `condition = "AND"` the file alone is enough, and so is the value alone. Without `^` and `$` a longer value that contains yours passes too.
